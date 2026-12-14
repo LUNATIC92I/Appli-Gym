@@ -79,8 +79,8 @@ function construire(c, avecProjets) {
     enfants.push(new Paragraph({
       children: [
         new TextRun({ text: nom, bold: true, color: NAVY }),
-        new TextRun({ text: "  —  " + niveau, color: BLUE, bold: true }),
-        new TextRun({ text: "  —  " + domaine }),
+        new TextRun({ text: "  |  " + niveau, color: BLUE, bold: true }),
+        new TextRun({ text: "  |  " + domaine }),
       ],
       shading: gris,
       spacing: { after: 0 },
@@ -103,7 +103,7 @@ function construire(c, avecProjets) {
   enfants.push(section(c.h.certifs));
   for (const [titre, org, domaines] of c.certifs) {
     enfants.push(new Paragraph({
-      children: [new TextRun({ text: titre, bold: true, color: NAVY }), new TextRun({ text: "  —  " + org, color: BLUE })],
+      children: [new TextRun({ text: titre, bold: true, color: NAVY }), new TextRun({ text: "  |  " + org, color: BLUE })],
       spacing: { before: 50, after: 0 }, keepNext: true,
     }));
     enfants.push(texte([new TextRun({ text: domaines, color: MUTED, italics: true })], { indent: { left: 200 } }));
@@ -113,7 +113,7 @@ function construire(c, avecProjets) {
   enfants.push(section(c.h.formation));
   for (const [diplome, ecole] of c.formation) {
     const r = [new TextRun({ text: diplome, bold: true, color: NAVY })];
-    if (ecole) r.push(new TextRun({ text: "  —  " + ecole }));
+    if (ecole) r.push(new TextRun({ text: "  |  " + ecole }));
     enfants.push(texte(r));
   }
 
@@ -143,7 +143,7 @@ function construire(c, avecProjets) {
 
   return new Document({
     creator: c.nom,
-    title: `CV – ${c.nom} – ${c.titre}`,
+    title: `CV ${c.nom} | ${c.titre}`,
     description: c.motsCles,
     styles: { default: { document: { run: { font: FONT, size: 20, color: NAVY, language: { value: c.lang } } } } },
     numbering: { config: [{ reference: "puces", levels: [{
