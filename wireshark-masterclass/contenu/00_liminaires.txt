@@ -6,6 +6,7 @@
 | Élément | Description |
 |---|---|
 | Titre | Wireshark Masterclass. De zéro à héros : le guide complet de l'analyse réseau, du Packet Analysis et du Network Forensics |
+| Auteur | Hissein Banaye Hassan, Expert certifié en Cybersécurité |
 | Nature | Manuel de formation professionnelle en cybersécurité |
 | Public | Techniciens réseau et systèmes, analystes SOC de niveau 1 à 3, étudiants en cybersécurité, administrateurs souhaitant diagnostiquer leurs flux |
 | Logiciels de référence | Wireshark 4.2.2 et TShark 4.2.2 (Ubuntu 24.04 LTS), dumpcap, editcap, mergecap, capinfos ; les fonctions décrites existent aussi dans les branches 4.4 et 4.6 |

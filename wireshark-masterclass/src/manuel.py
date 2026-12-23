@@ -171,7 +171,7 @@ class Manuel(BaseDocTemplate):
     def __init__(self, chemin, **kw):
         super().__init__(chemin, pagesize=(C.PAGE_L, C.PAGE_H), leftMargin=C.MARGE_G, rightMargin=C.MARGE_D,
                          topMargin=C.MARGE_H, bottomMargin=C.MARGE_B, title="Wireshark Masterclass : de zéro à héros",
-                         author="Formation professionnelle en cybersécurité",
+                         author="Hissein Banaye Hassan",
                          subject="Analyse réseau, Packet Analysis et Network Forensics avec Wireshark",
                          keywords="Wireshark, TShark, analyse réseau, forensics, SOC, PCAP", lang="fr-FR", **kw)
         cadre = Frame(C.MARGE_G, C.MARGE_B, C.LARGEUR_UTILE, C.PAGE_H - C.MARGE_H - C.MARGE_B, id="corps",
@@ -220,7 +220,7 @@ class Manuel(BaseDocTemplate):
         bas = 12 * mm
         c.line(C.MARGE_G, bas + 9, C.PAGE_L - C.MARGE_D, bas + 9)
         c.setFont("Plex", 7.4)
-        c.drawString(C.MARGE_G, bas, "Formation professionnelle en cybersécurité")
+        c.drawString(C.MARGE_G, bas, "Hissein Banaye Hassan, Expert certifié en Cybersécurité")
         c.setFont("Plex-SemiBold", 8.2)
         c.setFillColor(C.BLEU_NUIT)
         c.drawRightString(C.PAGE_L - C.MARGE_D, bas, str(doc.page))
@@ -288,6 +288,15 @@ def dessiner_couverture(c, doc):
               "Dix laboratoires, cinq études de cas et un examen final corrigé."]
     for i, t in enumerate(lignes):
         c.drawString(48, H * 0.34 - 112 - i * 15, t)
+    # Auteur
+    c.setFillColor(C.ORANGE)
+    c.rect(48, 92, 3, 30, stroke=0, fill=1)
+    c.setFillColor(C.BLEU_NUIT)
+    c.setFont("Plex-SemiBold", 13)
+    c.drawString(58, 110, "Hissein Banaye Hassan")
+    c.setFillColor(C.BLEU_ELEC)
+    c.setFont("Plex", 10)
+    c.drawString(58, 94, "Expert certifié en Cybersécurité")
     c.setStrokeColor(C.GRIS_TRAIT)
     c.line(48, 70, L - 48, 70)
     c.setFillColor(C.BLEU_NUIT)

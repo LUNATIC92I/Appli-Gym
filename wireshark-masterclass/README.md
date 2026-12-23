@@ -2,6 +2,8 @@
 
 Manuel de formation professionnel en français consacré à l'analyse réseau, au Packet Analysis et au Network Forensics avec Wireshark 4.2 et TShark.
 
+Auteur : Hissein Banaye Hassan, Expert certifié en Cybersécurité.
+
 Le document final est `sortie/WIRESHARK_MASTERCLASS_ZERO_TO_HERO.pdf` (177 pages) : douze modules, dix laboratoires, cinq études de cas, un examen final de 100 points avec son corrigé séparé, les corrigés des exercices, un glossaire et une bibliographie.
 
 ## Organisation
