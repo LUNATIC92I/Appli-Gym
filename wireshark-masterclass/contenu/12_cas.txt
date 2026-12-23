@@ -1,0 +1,173 @@
+# Module 12 : Études de cas professionnelles
+
+>> Les cinq études de cas de ce module sont rédigées du point de vue d'un analyste SOC expérimenté, qui raconte une investigation telle qu'il l'a menée : ce qu'il savait au départ, ce qu'il a cherché, ce qu'il a trouvé, les fausses pistes, et ce qu'il en a conclu. Elles s'appuient sur les captures du laboratoire, que le lecteur peut ouvrir pour suivre chaque étape. Les noms d'organisation, de personnes et de machines sont fictifs.
+
+## Cas 1 : Une infrastructure suspecte derrière une adresse IP
+
+#### Le contexte
+
+Un mardi matin, la plateforme de renseignement sur les menaces de l'entreprise nous transmet une notification automatique : l'adresse 198.51.100.23 vient d'être ajoutée par un partenaire sectoriel à une liste d'adresses associées à une campagne d'hameçonnage visant des services comptables. La notification ne précise ni la famille de logiciel malveillant ni la date des premières observations. Ma première question n'est pas « est-ce dangereux ? », mais « avons-nous parlé à cette adresse, et si oui, qui, quand et comment ? ».
+
+#### La démarche
+
+Je commence par le SIEM, qui couvre plusieurs mois. Les journaux du pare-feu montrent des connexions sortantes vers 198.51.100.23 sur les ports 80 et 443 depuis un seul poste, PC-COMPTA-015, et uniquement depuis la veille. Pas d'autre machine, pas de connexion entrante. Le DNS montre que ce poste résout `cdn-update.example.net` vers cette adresse. Le nom est construit pour inspirer confiance : « cdn » et « update » évoquent un réseau de diffusion de contenu et une mise à jour logicielle. Le domaine n'apparaît dans aucun usage métier connu.
+
+Le volume est faible, quelques dizaines de kilooctets, ce qui exclut une exfiltration massive par ce canal mais pas une activité de commande. Je demande à l'équipe réseau les captures disponibles. Deux nous intéressent : une capture prise la veille lors d'un diagnostic sur l'accès au portail, `04_tls.pcapng`, et une capture du port miroir du poste déclenchée dans la matinée, `12_beaconing.pcapng`.
+
+#### Les constats
+
+Dans la capture TLS, le Client Hello de la trame 25 vers 198.51.100.23 ne porte aucun SNI. Un navigateur qui suit un lien envoie toujours le nom du site ; une connexion TLS directe vers une adresse IP est le fait d'un programme qui a reçu cette adresse en configuration, ou d'un outil en ligne de commande. L'empreinte JA4, `t13i3111h2_e8f1e7e78f70_b26ce05bbdd6`, est presque identique à celle de la connexion légitime au portail : même liste de suites, mêmes extensions à l'exception du SNI. Il s'agit donc de la même bibliothèque cliente, ce qui m'oriente vers un outil qui s'appuie sur des composants standard plutôt que vers un implant à la pile TLS exotique.
+
+La capture du port miroir est plus parlante. Le filtre `ip.addr == 198.51.100.23` fait apparaître 288 paquets en moins de deux minutes : 24 requêtes HTTP identiques, `GET /api/v1/status?id=PC-COMPTA-015`, chacune précédée d'une résolution DNS. L'I/O Graph montre des pics parfaitement espacés. La colonne de délai donne des intervalles entre 4,62 et 5,33 secondes ; la moyenne est de 4,95 secondes, l'écart type de 0,23. Le User-Agent, `Mozilla/4.0 (compatible; UpdateAgent 2.1)`, combine une chaîne de navigateur datant de près de vingt ans et le nom d'un agent de mise à jour qui n'existe pas dans notre inventaire logiciel. La réponse du serveur, un JSON de 44 octets contenant `"task": "none"`, a la forme typique d'une réponse de serveur de commande en attente.
+
+#### L'analyse
+
+À ce stade, j'ai un faisceau d'indices cohérents : une adresse signalée par un partenaire, un nom de domaine trompeur, un trafic périodique avec gigue, un identifiant de machine dans l'URI, un User-Agent fabriqué, un protocole de dialogue minimaliste. Aucune de ces observations, isolée, ne prouve une compromission : beaucoup d'agents légitimes interrogent périodiquement un serveur. Mais la conjonction, l'absence de logiciel correspondant dans l'inventaire et la notification du partenaire rendent l'hypothèse d'un implant très probable.
+
+Ce que la capture ne dit pas, c'est quel processus génère ce trafic. Je l'obtiens par l'EDR : la requête sur les événements réseau du poste rattache les connexions à un exécutable lancé depuis le répertoire temporaire du profil de l'utilisateur, créé la veille à 15 h 56. C'est cet élément, extérieur à l'analyse réseau, qui fait passer le cas de « activité suspecte » à « compromission probable ».
+
+#### La conclusion et les recommandations
+
+J'ai escaladé le cas au niveau 3 avec une synthèse de dix lignes, la capture, son empreinte et les requêtes utilisées. Le poste a été isolé par l'EDR, le domaine et l'adresse bloqués sur le proxy, le pare-feu et le résolveur DNS. La recherche des indicateurs sur l'ensemble du parc, sur 90 jours, n'a trouvé aucune autre machine. J'ai proposé une règle de détection fondée non sur l'adresse, que l'attaquant changera, mais sur le comportement : connexions HTTP périodiques avec un coefficient de variation inférieur à 0,1 vers une destination contactée par moins de trois machines du parc.
+
+::: soc Ce que retient l'analyste
+Une adresse signalée n'est qu'un point de départ. La valeur de l'analyse réside dans la caractérisation du comportement, qui permet d'écrire une détection durable, et dans la recherche de l'élément décisif, ici le processus, que l'analyse réseau seule ne peut pas fournir.
+:::
+
+## Cas 2 : Une activité DNS inhabituelle
+
+#### Le contexte
+
+Une règle de détection de notre SIEM se déclenche : un poste a émis plus de dix requêtes DNS de type TXT en moins de cinq secondes vers des sous-domaines distincts d'un même domaine. La règle est connue pour ses faux positifs, déclenchés notamment par certains logiciels de sécurité qui interrogent leurs serveurs de réputation par DNS. Le premier réflexe du niveau 1 aurait pu être de clore l'alerte. L'analyste a eu le bon réflexe de regarder les noms.
+
+#### La démarche
+
+Les journaux du résolveur interne donnent les noms complets. Ils ressemblent à ceci : `nfsdw3tpnu5xm2lmnrstw43pnrsgkctjmq5w433nhn3gs3dm.000.cdn-update.example.net`. Trois éléments sautent aux yeux : un premier label de 48 caractères, un alphabet restreint aux lettres minuscules et aux chiffres 2 à 7, et un second label numérique qui s'incrémente de 000 à 012. Les logiciels de réputation utilisent des empreintes hexadécimales, pas du base32, et ne numérotent pas leurs requêtes. Le domaine parent, `cdn-update.example.net`, est celui du cas précédent.
+
+Je récupère la capture `13_exfiltration.pcapng`, prise sur le port miroir du poste pendant l'alerte. Le filtre `dns.flags.response == 0` montre treize requêtes TXT à environ 230 ms d'intervalle, puis une quatorzième, de type A, pour `files-share.example.org`. Toutes les requêtes TXT reçoivent une réponse NXDOMAIN.
+
+#### Les constats
+
+L'alphabet base32 se décode sans difficulté. En exportant les noms avec TShark, en isolant le premier label de chaque nom dans l'ordre du compteur et en concaténant le tout, le décodage produit une suite de lignes `id;nom;ville;solde` : l'en-tête d'un fichier CSV de clients, répété. Le volume utile est minime, une trentaine d'octets par requête, et la réponse NXDOMAIN n'a aucune importance pour l'émetteur : la donnée est dans la question, et la question parvient au serveur qui fait autorité sur le domaine, quelle que soit la réponse.
+
+La suite de la capture répond à la question que tout le monde se pose : pourquoi exfiltrer si peu ? Juste après les requêtes DNS, le poste ouvre une connexion HTTP vers 203.0.113.77 et envoie une requête POST de 400 215 octets vers `/upload`, avec le User-Agent `curl/8.5.0`. La fenêtre Conversations montre 419 kilooctets envoyés contre quelques kilooctets reçus. Le canal DNS ressemble à un test du canal ou à un signal envoyé à l'opérateur, le canal HTTP au transfert proprement dit.
+
+#### L'analyse
+
+L'hypothèse d'un faux positif est écartée : l'encodage base32, la numérotation, le contenu décodé et la concomitance avec un envoi HTTP volumineux sont incompatibles avec un logiciel de sécurité. L'activité correspond aux techniques T1071.004 (protocole de la couche application, DNS), T1132.001 (encodage standard) et T1048.003 (exfiltration par un protocole non chiffré distinct du canal de commande).
+
+Deux points méritent d'être soulignés dans le rapport. Le premier est que le résolveur interne a relayé fidèlement les requêtes vers Internet : notre architecture DNS n'empêche pas ce type de canal. Le second est que l'envoi HTTP est passé directement vers Internet, sans proxy : le poste disposait d'une route de sortie que la politique de sécurité ne prévoyait pas.
+
+#### La conclusion et les recommandations
+
+L'incident a été traité conjointement avec le cas précédent, dont il est la suite. Au-delà du confinement, j'ai recommandé trois évolutions : la journalisation et l'analyse systématique des requêtes DNS avec un calcul d'entropie et de longueur des labels, la limitation des requêtes TXT vers l'extérieur aux seuls serveurs qui en ont besoin, et la fermeture des flux HTTP directs des postes vers Internet, qui doivent passer par le proxy. La règle d'origine a été conservée, mais enrichie d'un critère sur la longueur des labels pour réduire les faux positifs sans perdre ce type de détection.
+
+::: soc Ce que retient l'analyste
+Une règle bruyante n'est pas une règle inutile. Avant de clore une alerte comme faux positif, il faut regarder les données qui l'ont déclenchée : ici, trente secondes de lecture des noms suffisaient à écarter l'hypothèse bénigne.
+:::
+
+## Cas 3 : Un transfert de données anormal
+
+#### Le contexte
+
+Ce cas ne commence pas par une alerte de sécurité, mais par une question du responsable de l'exploitation : le serveur de fichiers `ftp.corp.example` (10.10.30.25), qui ne sert normalement qu'à des échanges ponctuels avec un logiciel de comptabilité, a enregistré deux téléchargements du fichier `export_clients.csv` dans la même journée, alors que ce fichier n'est utilisé qu'une fois par mois. Il demande s'il doit s'inquiéter.
+
+#### La démarche
+
+Le serveur FTP journalise les connexions : les deux téléchargements proviennent de 10.10.20.15 et utilisent le compte `compta`. Le compte est partagé par trois personnes du service comptable, et les journaux ne permettent pas de savoir laquelle était à l'origine des connexions. Le poste 10.10.20.15 étant celui des cas précédents, l'hypothèse d'un lien est évidente, mais je m'efforce de ne pas conclure trop vite : un utilisateur du service peut avoir eu une raison légitime de télécharger le fichier.
+
+Deux captures sont disponibles. La première, `05_ftp.pcapng`, a été prise à la demande d'un administrateur qui diagnostiquait un problème de mode passif. La seconde est la capture du port miroir du poste, `15_incident_complet.pcapng`, prise pendant l'incident.
+
+#### Les constats
+
+La capture `05_ftp.pcapng` montre un usage conforme : un listing, puis un téléchargement en mode binaire, avec le client `curl` qu'utilise le script de l'administrateur. Elle montre aussi le problème de fond : le mot de passe du compte `compta` circule en clair dans la trame 11. Toute personne capable d'observer le trafic du segment pouvait l'obtenir.
+
+Dans la capture d'incident, la connexion FTP intervient à 15:57:02, moins de deux secondes après un balayage des ports 21, 22, 80, 445 et 3389 de onze adresses du réseau des serveurs, émis par le même poste. Le balayage a révélé le service FTP de 10.10.30.25 ; la connexion suit immédiatement, avec le compte `compta` et le bon mot de passe, sans aucun échec. Le fichier est téléchargé en mode binaire, puis la session est fermée par QUIT. Onze secondes plus tard, une requête POST envoie un formulaire de 15 933 octets vers `files-share.example.org`.
+
+Pour relier formellement les deux événements, j'ai reconstitué le fichier téléchargé à partir du canal de données FTP, en exportant la charge utile des segments du flux 106 avec TShark, et extrait le formulaire envoyé avec l'export des objets HTTP. Le fichier contenu dans le formulaire mesure 15 722 octets, comme le fichier téléchargé, et les deux ont la même empreinte SHA-256, `f1b87bdc37ac0439f8555eeec8694d985a789fa0f545ee19784abbf1a4bdcd3d`.
+
+#### L'analyse
+
+Le premier téléchargement de la journée, celui de la capture 05, est légitime. Le second ne l'est pas : il fait partie d'un enchaînement automatisé, balayage, connexion, téléchargement, envoi, qui s'est déroulé en treize secondes, ce qui exclut une action humaine. Le compte `compta` a été utilisé avec le bon mot de passe dès la première tentative : l'attaquant le connaissait. Deux origines sont possibles, la récupération sur le poste compromis, où un utilisateur du service l'avait peut-être enregistré, ou l'observation du trafic FTP en clair. La capture ne permet pas de trancher ; l'analyse du poste par l'équipe de réponse à incident l'a ensuite établi : le mot de passe figurait dans un fichier de notes sur le bureau.
+
+#### La conclusion et les recommandations
+
+J'ai répondu au responsable de l'exploitation que son inquiétude était fondée et que le fichier de clients avait été exfiltré. L'incident a été requalifié en violation de données personnelles, ce qui a déclenché la procédure d'évaluation avec le délégué à la protection des données. Les recommandations ont porté sur le service lui-même : remplacement de FTP par SFTP, suppression du compte partagé, restriction des accès au serveur par le pare-feu interne aux seuls postes du service, et alerte sur tout téléchargement du fichier en dehors de la fenêtre mensuelle prévue.
+
+::: soc Ce que retient l'analyste
+L'identité d'empreinte entre le fichier téléchargé et le fichier envoyé transforme une forte présomption en fait établi. C'est le type de preuve que la forensique réseau sait produire et qu'il faut rechercher dès qu'un transfert de données est en jeu.
+:::
+
+## Cas 4 : Une reconnaissance sur le réseau local
+
+#### Le contexte
+
+Le commutateur d'accès du deuxième étage remonte dans le SIEM une alerte de sécurité des ports : une adresse MAC a changé de port. En parallèle, un utilisateur appelle le support : sa navigation vers l'intranet est « parfois lente ». Pris isolément, ni l'un ni l'autre ne justifierait une investigation. Le hasard a voulu que les deux concernent le même commutateur, et l'analyste de garde a demandé une capture sur un port miroir du réseau 10.10.20.0/24.
+
+#### La démarche
+
+Deux captures ont été réalisées : `08_scan.pcapng`, sur 1,7 seconde, déclenchée lorsque la sonde de détection d'intrusion a signalé une rafale de SYN, et `14_arp_spoofing.pcapng`, sur 7,9 secondes, prise un peu plus tard à la suite de l'appel de l'utilisateur. J'ai commencé par les statistiques de conversations de la première : 107 conversations TCP entre 10.10.20.66 et deux serveurs, presque toutes réduites à deux paquets.
+
+#### Les constats
+
+L'adresse 10.10.20.66 n'est attribuée à aucun poste de l'inventaire. Son adresse MAC, 00:0c:29:9b:42:66, porte l'OUI de VMware : il s'agit d'une machine virtuelle. La capture 08 montre une séquence classique de reconnaissance avec Nmap : découverte ARP séquentielle du réseau, balayage SYN de cent ports de 10.10.30.20 depuis un port source unique avec une fenêtre de 1024 octets, balayage par connexion complète de sept ports de 10.10.30.25, puis sondes UDP spécifiques vers les ports 53, 123 et 161. Les services découverts sont le serveur web de 10.10.30.20 et le serveur FTP de 10.10.30.25.
+
+La capture 14 explique les lenteurs signalées. La même machine envoie chaque seconde au poste 10.10.20.15 une réponse ARP non sollicitée qui associe l'adresse de la passerelle à sa propre adresse MAC. Le poste lui confie désormais son trafic sortant, qu'elle relaie vers la vraie passerelle : chaque paquet apparaît deux fois dans la capture, avec un TTL décrémenté, et les diagnostics de retransmission se multiplient. La lenteur ressentie vient de ce relais par une machine virtuelle peu performante. Pendant la capture, l'attaquant a pu lire la requête `GET /login` du poste vers l'intranet.
+
+#### L'analyse
+
+La qualification ne fait aucun doute : reconnaissance active (T1018, T1046) suivie d'une attaque de l'homme du milieu par empoisonnement ARP (T1557.002), depuis une machine virtuelle non inventoriée raccordée au réseau des postes. Restait à savoir qui. L'adresse MAC a permis de retrouver le port du commutateur, et le port le bureau : un prestataire en mission avait lancé sur son ordinateur portable une machine virtuelle d'audit, sans autorisation, « pour vérifier la sécurité du réseau ».
+
+Ce cas rappelle que toute activité malveillante en apparence n'est pas le fait d'un attaquant extérieur, et que l'analyste doit rester factuel. Le rapport décrit les actions observées, leurs effets et leurs risques, sans préjuger des intentions, qui relèvent d'autres instances.
+
+#### La conclusion et les recommandations
+
+La machine a été déconnectée, le prestataire reçu par le responsable de la sécurité, et les journaux du poste de l'utilisateur vérifiés pour s'assurer qu'aucun identifiant n'avait été exposé pendant l'attaque. Sur le plan technique, j'ai recommandé l'activation de l'inspection ARP dynamique et de la surveillance DHCP sur les commutateurs d'accès, qui auraient bloqué l'attaque, ainsi qu'une alerte sur l'apparition d'adresses MAC de machines virtuelles sur les ports des postes de travail. Sur le plan organisationnel, une clause rappelant l'interdiction des tests non autorisés a été ajoutée aux contrats de prestation.
+
+::: soc Ce que retient l'analyste
+Deux signaux faibles qui se recoupent valent mieux qu'une alerte forte isolée. La corrélation entre un changement de port, une plainte d'utilisateur et une rafale de SYN a permis de découvrir une activité qu'aucune de ces sources ne révélait seule.
+:::
+
+## Cas 5 : Un incident aux communications multiples
+
+#### Le contexte
+
+Ce dernier cas reprend l'ensemble de l'incident dont les cas 1 à 3 ont exploré des facettes, tel qu'il a été reconstitué a posteriori à partir de la capture `15_incident_complet.pcapng`, qui couvre 39,6 secondes de la vie du poste PC-COMPTA-015 le 23 décembre 2026 entre 15:56:34 et 15:57:13 UTC. C'est la capture que l'on rêve d'avoir et que l'on a rarement : elle contient l'incident complet, de l'arrivée du programme malveillant à l'exfiltration. Elle permet de montrer comment un analyste structure une investigation lorsque les communications sont nombreuses et entremêlées.
+
+#### La démarche
+
+J'ai commencé par l'intégrité et les propriétés du fichier, puis par la hiérarchie des protocoles : Ethernet, ARP, IPv4, UDP avec DNS, TCP avec HTTP et FTP. Pas de TLS, ce qui simplifie l'analyse. La fenêtre Conversations, onglet IPv4, fait apparaître les interlocuteurs du poste : la passerelle et résolveur DNS, l'intranet 10.10.30.20, le serveur FTP 10.10.30.25, le serveur 10.10.30.30, une série d'adresses de 10.10.30.21 à 10.10.30.29 qui ne répondent pas, et deux adresses externes, 198.51.100.23 (140 paquets sur 34,8 secondes) et 203.0.113.77 (36 paquets, 18 kilooctets en 2 millisecondes).
+
+Plutôt que de lire la capture dans l'ordre, j'ai traité chaque interlocuteur comme un fil à tirer, puis j'ai remis les fils dans l'ordre chronologique avec une extraction TShark des requêtes DNS, HTTP et FTP. La statistique `http_req,tree` donne en une commande la liste des ressources demandées par hôte, et la statistique `credentials` signale l'authentification FTP.
+
+#### Les constats
+
+La chronologie s'établit ainsi. À 15:56:34, l'utilisateur consulte l'intranet. Une seconde plus tard, le navigateur télécharge `facture_novembre.zip` depuis `cdn-update.example.net`. Deux secondes après, un autre client, qui s'annonce comme `UpdateAgent 2.1`, télécharge depuis le même serveur `maj_agent.bin`, 6091 octets de type `application/octet-stream` dont les premiers octets sont `MZ`, la signature des exécutables Windows. Quatorze millisecondes plus tard commence le beaconing, avec le même User-Agent, toutes les quatre secondes environ.
+
+À 15:57:00, après six interrogations du serveur de commande, le poste balaie les ports 21, 22, 80, 445 et 3389 de onze adresses du réseau des serveurs. En moins de deux secondes, il identifie trois services ouverts : HTTP sur 10.10.30.20, FTP sur 10.10.30.25 et SSH sur 10.10.30.30. Il se connecte aussitôt au serveur FTP avec le compte `compta`, télécharge `export_clients.csv` et ferme la session. Le beaconing reprend pendant une dizaine de secondes, puis, à 15:57:13, le poste résout `files-share.example.org` et y envoie le fichier par une requête POST avec le client `curl`.
+
+#### L'analyse
+
+L'enchaînement est celui d'une intrusion classique, condensée par les besoins du laboratoire : accès initial probablement par hameçonnage, installation d'un implant, établissement d'un canal de commande, découverte du réseau, accès à des données avec un compte légitime, exfiltration par un canal distinct. Chaque étape a sa correspondance dans ATT&CK, et chaque étape a laissé des traces réseau caractéristiques que les modules précédents ont appris à reconnaître.
+
+@@colonnes 18 24 58
+| Heure UTC | Tactique | Observation et technique |
+|---|---|---|
+| 15:56:35 | Accès initial | Téléchargement de `facture_novembre.zip` par le navigateur ; hameçonnage probable (T1566), à confirmer |
+| 15:56:37 | Commande et contrôle | Téléchargement de `maj_agent.bin` (T1105) |
+| 15:56:37 | Commande et contrôle | Beaconing HTTP toutes les 4 s environ (T1071.001) |
+| 15:57:00 | Découverte | Balayage de 11 adresses sur 5 ports (T1046) |
+| 15:57:02 | Accès aux identifiants et collecte | Connexion FTP avec le compte `compta` (T1078), téléchargement du fichier de clients |
+| 15:57:13 | Exfiltration | Envoi du fichier par HTTP vers un autre serveur (T1048.003) |
+
+Plusieurs points restent hors de portée de la capture et doivent figurer comme tels dans le rapport : le contenu réel de l'archive téléchargée et la façon dont l'utilisateur a été amené à l'ouvrir, la manière dont l'implant a été exécuté, la source du mot de passe FTP, et l'éventuelle persistance installée sur le poste. Ces questions relèvent de l'analyse du poste et de la messagerie. La capture apporte en revanche ce qu'aucune autre source n'apporte avec cette précision : la chronologie à la milliseconde, le contenu exact des échanges en clair et la preuve, par l'identité d'empreinte, que le fichier exfiltré est celui du serveur FTP.
+
+#### La conclusion et les recommandations
+
+L'incident a été qualifié de compromission avérée avec exfiltration de données personnelles. La synthèse remise à la direction tenait en cinq phrases : un poste du service comptable a été compromis par un fichier piégé reçu par courrier électronique ; l'attaquant a pris le contrôle du poste à distance ; il a exploré le réseau interne et récupéré le fichier des clients sur un serveur interne avec un mot de passe partagé ; il a envoyé ce fichier vers un serveur externe ; l'ensemble a duré moins d'une minute et le poste a été isolé le lendemain matin.
+
+Les recommandations, classées par horizon, comprenaient : à court terme, l'isolement, la réinstallation du poste, le changement des mots de passe, le blocage des indicateurs et la notification à l'autorité de contrôle dans les délais réglementaires ; à moyen terme, la suppression de FTP, la segmentation entre postes et serveurs, le passage obligatoire des flux web par le proxy et la détection comportementale du beaconing ; à long terme, la sensibilisation du service comptable aux fichiers piégés et l'intégration de la capture réseau à la demande dans la procédure de réponse à incident, puisque c'est elle qui a permis de reconstituer l'incident avec certitude.
+
+::: soc Ce que retient l'analyste
+Face à une capture riche, il ne faut pas lire, il faut interroger. Les statistiques donnent les interlocuteurs, chaque interlocuteur donne un fil, et la chronologie remet les fils dans l'ordre. La rigueur consiste ensuite à séparer ce que la capture prouve de ce qu'elle suggère.
+:::

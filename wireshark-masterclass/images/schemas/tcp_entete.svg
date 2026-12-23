@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="158" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 158" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="158"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-158)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="28.05" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">0</text>
+			<text x="138.60511811023622" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">8</text>
+			<text x="247.21023622047244" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">16</text>
+			<text x="357.7653543307087" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">24</text>
+			<text x="468.3204724409449" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">32</text>
+			<text x="20.1" y="126.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,252) scale(1,-1)">0</text>
+			<rect x="30" y="118" width="221.11023622047244" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="121.3995181102362" y="126.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">Port source</text>
+			<rect x="251.11023622047244" y="118" width="221.11023622047244" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="334.8021543307087" y="126.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">Port destination</text>
+			<text x="20.1" y="104.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,208) scale(1,-1)">4</text>
+			<rect x="30" y="96" width="442.2204724409449" height="22" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,95%,90%); fill-rule: evenodd;"/>
+			<text x="215.82663622047244" y="104.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,209) scale(1,-1)">Numéro de séquence</text>
+			<text x="20.1" y="82.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,164) scale(1,-1)">8</text>
+			<rect x="30" y="74" width="442.2204724409449" height="22" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,95%,90%); fill-rule: evenodd;"/>
+			<text x="211.31223622047244" y="82.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,165) scale(1,-1)">Numéro d'acquittement</text>
+			<text x="16.2" y="60.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">12</text>
+			<rect x="30" y="52" width="55.277559055118104" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="45.64987952755905" y="60.5" style="font-family: Plex; font-size: 6.3px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,121) scale(1,-1)">Data off.</text>
+			<rect x="85.2775590551181" y="52" width="55.277559055118104" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="106.78013858267715" y="60.5" style="font-family: Plex; font-size: 6.3px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,121) scale(1,-1)">Rés.</text>
+			<rect x="140.5551181102362" y="52" width="110.55511811023621" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="186.92627716535432" y="60.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,121) scale(1,-1)">Flags</text>
+			<rect x="251.11023622047242" y="52" width="221.11023622047242" height="22" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,95%,90%); fill-rule: evenodd;"/>
+			<text x="348.6837543307086" y="60.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,121) scale(1,-1)">Fenêtre</text>
+			<text x="16.2" y="38.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,76) scale(1,-1)">16</text>
+			<rect x="30" y="30" width="221.11023622047244" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="108.99391811023621" y="38.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,77) scale(1,-1)">Somme de contrôle</text>
+			<rect x="251.11023622047244" y="30" width="221.11023622047244" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="336.51575433070866" y="38.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,77) scale(1,-1)">Pointeur urgent</text>
+			<text x="16.2" y="16.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,32) scale(1,-1)">20</text>
+			<rect x="30" y="8" width="442.2204724409449" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="171.58263622047244" y="16.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,33) scale(1,-1)">Options : MSS, SACK, Window Scale, Timestamps</text>
+		</g>
+	</g>
+</svg>

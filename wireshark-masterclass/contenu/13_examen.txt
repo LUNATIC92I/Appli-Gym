@@ -1,0 +1,422 @@
+#* Examen final
+
+>> Cet examen évalue l'ensemble des compétences du manuel. Il se compose de quatre parties : 50 questions à choix multiple, 20 questions techniques, 5 exercices d'analyse de captures et une étude de cas SOC. Il est noté sur 100 points, et le seuil de réussite est fixé à 70 points. Le corrigé détaillé figure dans la partie suivante ; ne le consultez qu'après avoir terminé.
+
+## Modalités
+
+@@colonnes 40 20 40
+| Partie | Points | Durée conseillée |
+|---|---|---|
+| A. Questions à choix multiple (50 × 1 point) | 50 | 50 minutes |
+| B. Questions techniques (20 × 1 point) | 20 | 40 minutes |
+| C. Exercices d'analyse de captures (5 × 4 points) | 20 | 90 minutes |
+| D. Étude de cas SOC | 10 | 60 minutes |
+| **Total** | **100** | **4 heures environ** |
+
+Les parties A et B se traitent sans ordinateur. Les parties C et D nécessitent Wireshark 4.2 ou ultérieur et les captures du dossier `pcaps`. Pour chaque question à choix multiple, une seule réponse est correcte ; une réponse fausse ou absente vaut 0 point. Dans les parties C et D, les réponses doivent citer les filtres utilisés et les numéros de trames qui les justifient.
+
+## Partie A : questions à choix multiple
+
+?? 1 | À quelle couche du modèle OSI appartient le protocole ARP dans l'usage courant ?
+A. À la couche physique
+B. À l'interface entre la couche liaison et la couche réseau
+C. À la couche application
+D. À la couche transport
+
+?? 2 | Quel outil, livré avec Wireshark, réalise réellement la capture des paquets ?
+A. mergecap
+B. editcap
+C. capinfos
+D. dumpcap
+
+?? 3 | Sur Windows, quelle bibliothèque Wireshark utilise-t-il pour capturer le trafic ?
+A. libpcap
+B. Npcap
+C. NDIS Monitor
+D. WinDivert
+
+?? 4 | Quelle est la principale différence entre un filtre de capture et un filtre d'affichage ?
+A. Le filtre de capture détermine ce qui est enregistré, le filtre d'affichage ce qui est montré
+B. Les deux utilisent exactement la même syntaxe
+C. Le filtre d'affichage réduit la taille du fichier enregistré
+D. Le filtre de capture s'applique après la dissection
+
+?? 5 | Lequel de ces filtres est un filtre de capture BPF valide ?
+A. `ip.addr == 10.10.20.15`
+B. `tcp.port == 80`
+C. `host 10.10.20.15 and port 53`
+D. `dns.qry.name contains "corp"`
+
+?? 6 | Que signifie une barre de filtre d'affichage colorée en rouge ?
+A. Le filtre ne correspond à aucun paquet
+B. Le filtre est syntaxiquement invalide
+C. Le filtre utilise une syntaxe dépréciée
+D. Le filtre est en cours d'application
+
+?? 7 | Quel filtre affiche uniquement les ouvertures de connexion TCP (SYN sans ACK) ?
+A. `tcp.flags.syn == 1 && tcp.flags.ack == 0`
+B. `tcp.flags.syn == 1 && !tcp.flags.ack`
+C. `tcp.syn && not ack`
+D. `tcp.flags == SYN`
+
+?? 8 | Pourquoi préfère-t-on `!(ip.addr == 10.10.20.15)` à `ip.addr != 10.10.20.15` pour exclure une adresse ?
+A. Parce que la négation est plus rapide à évaluer
+B. Parce que `!=` n'existe pas dans le langage des filtres
+C. Parce que la négation explicite a un sens sans ambiguïté, quelle que soit la version et y compris pour les paquets sans champ IP
+D. Parce que `!=` ne fonctionne qu'avec les champs numériques
+
+?? 9 | Quel filtre sélectionne les noms DNS demandés dont le premier label comporte au moins 40 caractères base32 ?
+A. `len(dns.qry.name) == 40`
+B. `dns.qry.name contains "[a-z2-7]{40,}"`
+C. `dns.qry.name matches "^[a-z2-7]{40,}\\."`
+D. `dns.qry.name ~ base32`
+
+?? 10 | Dans un filtre, que teste l'expression `http.authorization` seule ?
+A. Que le champ d'en-tête Authorization est présent
+B. Que le mot de passe est vide
+C. Que la réponse vaut 401
+D. Que l'authentification HTTP a réussi
+
+?? 11 | Quelle option TCP n'est annoncée que dans les segments SYN et SYN-ACK et conditionne la lecture correcte des fenêtres ?
+A. SACK
+B. Timestamps
+C. Urgent pointer
+D. Window scale
+
+?? 12 | Dans la capture 01, la fenêtre brute vaut 63 et Wireshark affiche 64 512. Pourquoi ?
+A. Wireshark ajoute la taille de l'en-tête
+B. La fenêtre est exprimée en paquets
+C. Il s'agit d'une erreur de dissection
+D. Le facteur d'échelle négocié vaut 1024
+
+?? 13 | Combien d'acquittements dupliqués déclenchent classiquement une retransmission rapide ?
+A. Cinq
+B. Trois
+C. Un
+D. Deux
+
+?? 14 | Que signifie le diagnostic « TCP Previous segment not captured » ?
+A. Le récepteur annonce une fenêtre nulle
+B. Le segment précédent a été rejeté par le récepteur
+C. Un trou a été constaté dans les numéros de séquence de la capture
+D. Le segment est une retransmission
+
+?? 15 | Une fenêtre de réception nulle indique en premier lieu :
+A. Un balayage de ports
+B. Un récepteur qui ne lit pas assez vite les données reçues
+C. Une perte de paquets
+D. Une congestion du réseau
+
+?? 16 | Quelle réponse reçoit un SYN envoyé vers un port TCP fermé sur une machine accessible ?
+A. Aucune réponse
+B. Un SYN-ACK
+C. Un RST-ACK
+D. Un message ICMP Time Exceeded
+
+?? 17 | Que vaut le champ `tcp.completeness` d'une connexion complète fermée proprement par des FIN ?
+A. 31
+B. 1
+C. 15
+D. 63
+
+?? 18 | Quel est le délai initial de retransmission recommandé par la RFC 6298, observé sur le SYN perdu de la capture 09 ?
+A. 200 millisecondes
+B. 3 secondes
+C. 1 seconde
+D. 60 secondes
+
+?? 19 | Dans une négociation TLS 1.3, quels messages restent lisibles sans les clés de session ?
+A. Le certificat du serveur
+B. Toute la négociation
+C. Aucun message
+D. Le Client Hello et le Server Hello
+
+?? 20 | Quelle extension TLS transporte le nom du serveur visé ?
+A. SNI
+B. ALPN
+C. supported_groups
+D. key_share
+
+?? 21 | Dans un Client Hello TLS 1.3, que contient le champ Version de l'en-tête de négociation ?
+A. 0x0303, pour la compatibilité, la vraie version figurant dans `supported_versions`
+B. 0x0304, la version TLS 1.3
+C. Il est absent
+D. 0x0300
+
+?? 22 | Comment Wireshark peut-il déchiffrer une capture TLS 1.3 ?
+A. Avec un fichier de clés de session produit, par exemple, grâce à la variable `SSLKEYLOGFILE`
+B. C'est impossible
+C. Avec le certificat du serveur
+D. Avec la clé privée RSA du serveur
+
+?? 23 | Que représente une empreinte JA3 ou JA4 ?
+A. Le numéro de session TLS
+B. Le condensat du certificat du serveur
+C. Un résumé des paramètres du Client Hello, qui caractérise le logiciel client
+D. L'empreinte SHA-256 du fichier téléchargé
+
+?? 24 | Quel code de retour DNS correspond à un nom inexistant ?
+A. 2
+B. 3
+C. 5
+D. 0
+
+?? 25 | Quel type d'enregistrement DNS est fréquemment détourné pour les tunnels DNS ?
+A. A
+B. PTR
+C. TXT
+D. SOA
+
+?? 26 | Quel message DHCP est émis par le serveur pour confirmer l'attribution d'un bail ?
+A. Discover
+B. ACK
+C. Offer
+D. Request
+
+?? 27 | En FTP passif étendu, comment le serveur communique-t-il le port de données ?
+A. Il utilise toujours le port 20
+B. Dans la réponse 229 à la commande EPSV
+C. Dans la réponse 220 de bienvenue
+D. Par un message ICMP
+
+?? 28 | Quel menu permet d'extraire les fichiers transférés par HTTP ?
+A. Statistics > HTTP
+B. Edit > Copy
+C. Analyze > Follow > HTTP Stream
+D. File > Export Objects > HTTP
+
+?? 29 | Quel signe caractérise un empoisonnement ARP visible dans une capture ?
+A. Des requêtes ARP diffusées
+B. L'absence de trafic ARP
+C. Des réponses ARP unicast
+D. Une même adresse IP annoncée par deux adresses MAC différentes
+
+?? 30 | Lors d'un empoisonnement ARP, pourquoi certains paquets apparaissent-ils deux fois avec un TTL différent ?
+A. Wireshark les affiche deux fois par erreur
+B. L'attaquant les reçoit puis les relaie vers la vraie passerelle en décrémentant le TTL
+C. Le commutateur les duplique
+D. La victime les retransmet
+
+?? 31 | Quelle caractéristique est typique d'un balayage SYN réalisé par Nmap avec privilèges ?
+A. Des SYN avec de nombreuses options et des ports sources variés
+B. Des SYN de 58 octets avec une fenêtre de 1024 et un même port source
+C. Des requêtes ARP gratuites
+D. Des connexions complètes suivies d'un FIN
+
+?? 32 | Un balayage UDP se reconnaît notamment à :
+A. Des réponses NXDOMAIN
+B. De nombreux messages ICMP Port unreachable renvoyés vers la même source
+C. Des SYN-ACK
+D. Des Client Hello sans SNI
+
+?? 33 | Le beaconing se caractérise principalement par :
+A. Un transfert unique et volumineux
+B. Des connexions à intervalles réguliers, souvent avec une légère gigue
+C. Des retransmissions TCP
+D. Des réponses DNS NXDOMAIN
+
+?? 34 | Quel outil de Wireshark rend la périodicité d'un trafic immédiatement visible ?
+A. I/O Graphs
+B. Coloring Rules
+C. Protocol Hierarchy
+D. Capture File Properties
+
+?? 35 | Dans la pyramide de la douleur, quel indicateur est le plus coûteux à changer pour un attaquant ?
+A. L'adresse IP
+B. Le nom de domaine
+C. L'empreinte d'un fichier
+D. Le comportement, comme la technique d'exfiltration
+
+?? 36 | Quelle technique MITRE ATT&CK correspond à un balayage de ports internes ?
+A. T1046 Network Service Discovery
+B. T1078 Valid Accounts
+C. T1557.002 ARP Cache Poisoning
+D. T1105 Ingress Tool Transfer
+
+?? 37 | Quelle technique ATT&CK correspond à un beaconing HTTP ?
+A. T1048.003
+B. T1110.003
+C. T1018
+D. T1071.001
+
+?? 38 | Dans Microsoft Sentinel, quel langage permet d'interroger les journaux ?
+A. KQL
+B. SPL
+C. Lucene
+D. SQL
+
+?? 39 | Quelle table Microsoft Sentinel contient les événements réseau collectés par Microsoft Defender for Endpoint ?
+A. DeviceNetworkEvents
+B. CommonSecurityLog
+C. DnsEvents
+D. SecurityAlert
+
+?? 40 | Quel est le rôle principal d'un analyste SOC de niveau 1 ?
+A. La forensique sur disque
+B. La création de l'architecture du SIEM
+C. La surveillance des alertes, le triage et l'escalade
+D. La rétro-ingénierie des logiciels malveillants
+
+?? 41 | Pourquoi faut-il calculer l'empreinte SHA-256 d'une capture dès sa collecte ?
+A. Pour la chiffrer
+B. Pour accélérer son ouverture
+C. Pour la compresser
+D. Pour pouvoir démontrer ensuite qu'elle n'a pas été modifiée
+
+?? 42 | Quel document décrit l'ordre de volatilité pour la collecte des preuves ?
+A. RFC 1918
+B. RFC 9293
+C. RFC 8446
+D. RFC 3227
+
+?? 43 | Quelle commande extrait d'une capture les paquets compris entre deux instants ?
+A. `capinfos -t ...`
+B. `mergecap -A ... -B ...`
+C. `editcap -A ... -B ...`
+D. `tshark -c ...`
+
+?? 44 | Que fait l'option `-2` de TShark ?
+A. Elle active IPv6
+B. Elle limite la sortie à deux paquets
+C. Elle effectue une analyse en deux passes
+D. Elle double la vitesse de lecture
+
+?? 45 | Quelle option de TShark extrait des champs choisis, un paquet par ligne ?
+A. `-x`
+B. `-q`
+C. `-T fields -e champ`
+D. `-V`
+
+?? 46 | Quelle statistique TShark donne la hiérarchie des protocoles ?
+A. `-z expert`
+B. `-z io,phs`
+C. `-z conv,ip`
+D. `-z http,tree`
+
+?? 47 | Qu'est-ce qu'un profil de configuration dans Wireshark ?
+A. Un compte utilisateur
+B. Un format de fichier de capture
+C. Une licence
+D. Un ensemble nommé de préférences, colonnes, règles de coloration et filtres
+
+?? 48 | Que montre la fenêtre Expert Information ?
+A. Les diagnostics produits par les dissecteurs, classés par sévérité
+B. La liste des experts disponibles
+C. L'aide en ligne
+D. Les préférences avancées
+
+?? 49 | Pourquoi la géolocalisation des adresses IP ne permet-elle pas d'attribuer une attaque ?
+A. Parce qu'elle est approximative et qu'un attaquant peut utiliser des serveurs dans n'importe quel pays
+B. Parce que Wireshark ne la prend pas en charge
+C. Parce qu'elle ne fonctionne qu'en IPv6
+D. Parce que les bases MaxMind sont payantes
+
+?? 50 | Quelle conclusion est correctement formulée dans un rapport d'investigation ?
+A. « Le poste est piraté. »
+B. « L'attaquant est probablement étranger. »
+C. « Il y a beaucoup de trafic suspect. »
+D. « Le poste 10.10.20.15 a émis 24 requêtes périodiques vers 198.51.100.23 ; ce comportement est caractéristique d'un canal de commande ; niveau de confiance élevé, à confirmer par l'analyse du poste. »
+
+## Partie B : questions techniques
+
+Répondez à chaque question en quelques lignes. Chaque réponse complète et exacte vaut 1 point ; une réponse partiellement correcte peut valoir 0,5 point.
+
+1. Expliquez pourquoi une capture réalisée sur le poste de l'analyste, branché sur un commutateur, ne montre pas le trafic des autres postes, et citez deux moyens d'obtenir ce trafic.
+2. Écrivez un filtre de capture BPF qui enregistre le trafic DNS et HTTP de la machine 10.10.20.15, et uniquement celui-ci.
+3. Écrivez un filtre d'affichage qui affiche les requêtes HTTP vers des hôtes autres que `intranet.corp.example`, émises par 10.10.20.15.
+4. Décrivez l'échange DORA de DHCP en précisant, pour chaque message, l'émetteur et le destinataire au niveau IP.
+5. Expliquez à quoi sert le numéro d'acquittement TCP et calculez l'acquittement attendu après un segment de Seq=182 portant 141 octets.
+6. Distinguez une retransmission rapide d'une retransmission sur expiration de délai, et indiquez comment Wireshark les distingue.
+7. Pourquoi la mesure du temps entre SYN et SYN-ACK est-elle utile pour diagnostiquer une lenteur applicative ?
+8. Citez trois informations exploitables dans une négociation TLS 1.3 non déchiffrée.
+9. Expliquez pourquoi un tunnel DNS peut traverser un pare-feu qui bloque pourtant tout le trafic sortant direct des postes.
+10. Quelles différences observe-t-on entre un balayage SYN et un balayage par connexion complète dans une capture ?
+11. Expliquez le principe de l'empoisonnement ARP et deux mesures de prévention sur les commutateurs.
+12. Pourquoi le beaconing comporte-t-il souvent une gigue, et comment la prendre en compte dans une détection ?
+13. Donnez deux explications légitimes possibles à un trafic périodique vers une destination externe.
+14. Quelles sont les cinq questions du triage d'une alerte présentées dans le module 8 ?
+15. Pourquoi faut-il vérifier les fuseaux horaires avant de corréler une capture et les journaux d'un SIEM ?
+16. Qu'est-ce que la chaîne de possession, et quelles informations doit-elle contenir au minimum ?
+17. Expliquez pourquoi `editcap -D` peut supprimer des informations utiles dans une capture d'attaque.
+18. Pourquoi une capture TLS 1.3 ne peut-elle pas être déchiffrée a posteriori avec la clé privée du serveur ?
+19. Écrivez la commande TShark qui liste, pour la capture 15, l'heure UTC, l'hôte et l'URI de chaque requête HTTP.
+20. Expliquez la différence entre une activité suspecte et une compromission avérée, avec un exemple pour chacune.
+
+## Partie C : exercices d'analyse de captures
+
+Chaque exercice vaut 4 points. Indiquez pour chaque réponse le filtre ou la commande utilisés et les trames qui la justifient.
+
+::: exercice Exercice C1 : première capture (01_premiere_capture.pcapng)
+a) Quelle adresse IP le poste a-t-il obtenue, auprès de quel serveur, et pour quelle durée ? (1 point)
+
+b) Combien de requêtes DNS le poste a-t-il émises, et lesquelles ont échoué ? (1 point)
+
+c) Quel est le RTT initial de la connexion HTTP, mesuré entre le SYN et le SYN-ACK ? (1 point)
+
+d) Quel logiciel serveur répond, et quelle version annonce-t-il ? (1 point)
+:::
+
+::: exercice Exercice C2 : HTTP (03_http.pcapng)
+a) Listez les ressources demandées et leur code de réponse. (1 point)
+
+b) Retrouvez les identifiants transmis et indiquez la trame. (1 point)
+
+c) Extrayez le document PDF et donnez sa taille. (1 point)
+
+d) Proposez deux mesures correctives pour cette application. (1 point)
+:::
+
+::: exercice Exercice C3 : performance TCP (09_tcp_pertes.pcapng et 10_zero_window.pcapng)
+a) Dans la capture 09, combien de retransmissions et de retransmissions rapides Wireshark signale-t-il ? (1 point)
+
+b) Expliquez la séquence des trames 47 à 83. (1 point)
+
+c) Dans la capture 10, pendant combien de temps la fenêtre du serveur est-elle restée nulle ? (1 point)
+
+d) Formulez en deux phrases votre diagnostic pour la capture 10. (1 point)
+:::
+
+::: exercice Exercice C4 : reconnaissance et homme du milieu (08_scan.pcapng et 14_arp_spoofing.pcapng)
+a) Quelle machine effectue la reconnaissance, et quels ports ouverts découvre-t-elle ? (1 point)
+
+b) Écrivez le filtre qui isole les réponses ARP usurpées de la capture 14. (1 point)
+
+c) Montrez, à l'aide de deux trames, que le trafic du poste transite par l'attaquant. (1 point)
+
+d) Associez chaque capture à une technique ATT&CK. (1 point)
+:::
+
+::: exercice Exercice C5 : commande et contrôle (12_beaconing.pcapng)
+a) Combien de requêtes de beaconing la capture contient-elle, et quel est leur intervalle moyen ? (1 point)
+
+b) Quels éléments de la requête HTTP sont des indicateurs exploitables ? (1 point)
+
+c) Que contient la réponse du serveur, et que signifie-t-elle ? (1 point)
+
+d) Écrivez une requête KQL qui rechercherait ce domaine dans les journaux DNS sur 30 jours. (1 point)
+:::
+
+## Partie D : étude de cas SOC
+
+::: lab Étude de cas : incident PC-COMPTA-015 (15_incident_complet.pcapng)
+Le SIEM a produit à 15 h 58 UTC une alerte de sévérité faible, « Connexions répétées vers une destination rare », pour le poste PC-COMPTA-015 (10.10.20.15). Vous êtes analyste de niveau 2 et disposez de la capture du port miroir du poste. Rédigez un rapport d'investigation de deux pages au plus qui comprend :
+
+1. une synthèse de cinq phrases au plus (1 point) ;
+2. la chronologie horodatée en UTC des événements significatifs, avec les numéros de trames (3 points) ;
+3. la liste des indicateurs de compromission, classés par type (2 points) ;
+4. la preuve que le fichier exfiltré provient du serveur FTP interne (2 points) ;
+5. la correspondance avec MITRE ATT&CK et vos recommandations immédiates (2 points).
+:::
+
+## Barème et validation
+
+@@colonnes 50 50
+| Résultat | Appréciation |
+|---|---|
+| 90 à 100 points | Maîtrise complète, niveau analyste N2 confirmé |
+| 80 à 89 points | Très bonne maîtrise |
+| 70 à 79 points | Réussite, compétences opérationnelles acquises |
+| 50 à 69 points | Échec, révision des modules signalés par les erreurs |
+| Moins de 50 points | Échec, reprise du parcours recommandée |
+
+Le seuil de réussite est de 70 points sur 100. Un candidat qui obtient moins de la moitié des points de la partie C ou de la partie D est invité à refaire les laboratoires correspondants, même si son total dépasse le seuil : ces deux parties mesurent la capacité à analyser réellement une capture, qui est l'objectif du manuel.

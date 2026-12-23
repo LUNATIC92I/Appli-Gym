@@ -1,0 +1,80 @@
+#* Glossaire
+
+>> Ce glossaire rassemble les termes techniques utilisés dans le manuel. Les termes anglais sont donnés sous leur forme usuelle, avec leur traduction ou leur explication en français.
+
+@@colonnes 24 76
+| Terme | Définition |
+|---|---|
+| ACK | Indicateur TCP qui signale que le champ d'acquittement est valide ; par extension, segment d'acquittement. |
+| Adresse MAC | Adresse de 48 bits d'une interface réseau Ethernet ou Wi-Fi, dont les trois premiers octets (OUI) identifient le constructeur. |
+| ARP | Address Resolution Protocol : protocole qui associe une adresse IPv4 à une adresse MAC sur un réseau local. |
+| ATT&CK | Base de connaissances de MITRE qui décrit les tactiques et techniques des attaquants observées dans des attaques réelles. |
+| Base32 | Encodage qui représente des données binaires avec 32 caractères (lettres et chiffres 2 à 7), utilisable dans des noms DNS. |
+| Beaconing | Communication périodique d'un implant avec son serveur de commande pour signaler sa présence et recevoir des ordres. |
+| BPF | Berkeley Packet Filter : langage et mécanisme de filtrage utilisé par les filtres de capture de libpcap et Npcap. |
+| C2 | Command and Control : infrastructure et canal par lesquels un attaquant pilote les machines compromises. |
+| Chaîne de possession | Registre qui retrace la collecte, la conservation et les accès à un élément de preuve (chain of custody). |
+| CIDR | Notation d'un réseau sous la forme adresse/longueur de préfixe, par exemple 10.10.30.0/24. |
+| Client Hello | Premier message d'une négociation TLS, envoyé par le client, qui contient les versions, suites et extensions proposées. |
+| Coefficient de variation | Rapport entre l'écart type et la moyenne d'une série, utilisé pour mesurer la régularité d'intervalles. |
+| Coloring rule | Règle de coloration : filtre d'affichage associé à des couleurs dans la liste des paquets. |
+| Conversation | Ensemble des échanges entre deux extrémités à une couche donnée (Ethernet, IP, TCP, UDP). |
+| DGA | Domain Generation Algorithm : algorithme qui génère des noms de domaine pseudo-aléatoires pour joindre un serveur de commande. |
+| DHCP | Dynamic Host Configuration Protocol : protocole d'attribution automatique d'adresses et de paramètres réseau. |
+| Dissecteur | Module de Wireshark qui décode un protocole et produit l'arbre de ses champs. |
+| DNS | Domain Name System : système de résolution des noms de domaine en adresses et autres enregistrements. |
+| DoH, DoT | DNS over HTTPS et DNS over TLS : transports chiffrés des requêtes DNS. |
+| DORA | Discover, Offer, Request, ACK : séquence des quatre messages d'une attribution DHCP. |
+| dumpcap | Programme de capture livré avec Wireshark, utilisé en interne par Wireshark et TShark. |
+| EDR | Endpoint Detection and Response : outil de détection et de réponse installé sur les postes et serveurs. |
+| Empreinte cryptographique | Condensat d'un fichier calculé par une fonction comme SHA-256, qui permet d'en vérifier l'intégrité (hash). |
+| Encapsulation | Insertion des données d'une couche dans l'unité de données de la couche inférieure, avec son en-tête. |
+| Endpoint | Extrémité d'une communication, identifiée par une adresse à une couche donnée. |
+| Escalade | Transmission d'un cas à un niveau d'analyse ou à une équipe plus apte à le traiter. |
+| Expert Information | Fenêtre de Wireshark qui regroupe les diagnostics produits par les dissecteurs, classés par sévérité. |
+| Exfiltration | Sortie non autorisée de données hors du système d'information. |
+| Fenêtre TCP | Quantité de données qu'un récepteur accepte de recevoir au-delà du dernier octet acquitté. |
+| Filtre d'affichage | Expression qui sélectionne les paquets affichés parmi ceux de la capture, dans le langage propre à Wireshark. |
+| Filtre de capture | Expression BPF qui sélectionne les paquets enregistrés pendant la capture. |
+| FIN | Indicateur TCP qui signale que l'émetteur a fini d'envoyer des données. |
+| Gigue | Variation des intervalles autour d'une valeur moyenne (jitter), en voix sur IP comme dans le beaconing. |
+| Homme du milieu | Attaque dans laquelle un tiers s'interpose dans une communication pour la lire ou la modifier (man in the middle). |
+| I/O Graph | Graphe de Wireshark qui représente l'évolution d'une mesure du trafic au cours du temps. |
+| ICMP | Internet Control Message Protocol : protocole de messages de contrôle et d'erreur d'IP. |
+| IOA | Indicator of Attack : indicateur de comportement, qui décrit une manière d'agir plutôt qu'une valeur précise. |
+| IOC | Indicator of Compromise : donnée technique observable associée à une activité malveillante connue. |
+| JA3, JA4 | Méthodes de calcul d'une empreinte du client TLS à partir des paramètres du Client Hello. |
+| KQL | Kusto Query Language : langage de requête de Microsoft Sentinel et d'Azure Data Explorer. |
+| Keep-alive | Segment TCP de maintien de connexion, envoyé sur une connexion inactive pour vérifier la présence de l'autre partie. |
+| Kerberoasting | Technique qui demande des tickets de service Kerberos pour tenter de casser hors ligne le mot de passe des comptes de service. |
+| Kerberos | Protocole d'authentification par tickets, utilisé par défaut dans Active Directory. |
+| LDAP | Lightweight Directory Access Protocol : protocole d'accès aux annuaires, dont Active Directory. |
+| libpcap, Npcap | Bibliothèques de capture de paquets pour les systèmes Unix et pour Windows. |
+| Mode promiscuité | Mode dans lequel une carte réseau transmet au système toutes les trames reçues, et non seulement celles qui lui sont destinées. |
+| MSS | Maximum Segment Size : taille maximale des données qu'un hôte accepte dans un segment TCP. |
+| NXDOMAIN | Code de réponse DNS 3, qui indique que le nom demandé n'existe pas. |
+| OUI | Organizationally Unique Identifier : trois premiers octets d'une adresse MAC, attribués à un constructeur. |
+| Paquet, trame, segment | Unités de données des couches réseau, liaison et transport ; Wireshark appelle « frame » chaque unité capturée. |
+| pcap, pcapng | Formats de fichiers de capture ; pcapng, format par défaut de Wireshark, conserve davantage de métadonnées. |
+| Point de capture | Endroit du réseau où la capture est réalisée, qui détermine ce qui est visible. |
+| Port miroir | Fonction d'un commutateur qui recopie le trafic d'un ou plusieurs ports vers un port d'analyse (SPAN). |
+| Profil | Ensemble nommé de préférences de Wireshark : colonnes, couleurs, filtres, disposition. |
+| QUIC | Protocole de transport chiffré au-dessus d'UDP, base de HTTP/3. |
+| Quintuplet | Ensemble protocole, adresse et port source, adresse et port destination, qui identifie une connexion. |
+| RST | Indicateur TCP de réinitialisation, qui met fin immédiatement à une connexion ou refuse son ouverture. |
+| RTO | Retransmission Timeout : délai au terme duquel TCP retransmet un segment non acquitté. |
+| RTT | Round-Trip Time : temps aller-retour entre deux hôtes. |
+| SACK | Selective Acknowledgment : option TCP qui permet d'acquitter des blocs reçus au-delà d'un trou. |
+| SIEM | Security Information and Event Management : plateforme de collecte, de corrélation et d'analyse des journaux de sécurité. |
+| SMB | Server Message Block : protocole de partage de fichiers et d'imprimantes de Windows. |
+| SNI | Server Name Indication : extension TLS qui transporte en clair le nom du serveur visé. |
+| SOC | Security Operations Center : centre opérationnel de surveillance et de traitement des incidents de sécurité. |
+| SYN | Indicateur TCP d'ouverture de connexion et de synchronisation des numéros de séquence. |
+| TAP | Test Access Point : équipement placé en coupure d'un lien qui recopie intégralement le trafic vers un outil d'analyse. |
+| TLS | Transport Layer Security : protocole de chiffrement et d'authentification des communications. |
+| Triage | Qualification initiale d'une alerte, qui décide de sa clôture ou de son escalade. |
+| TShark | Version en ligne de commande de Wireshark. |
+| TTL | Time To Live : champ IPv4 décrémenté à chaque routeur, qui limite la durée de vie d'un paquet ; Hop Limit en IPv6. |
+| Tunnel DNS | Canal de communication dissimulé dans des requêtes et réponses DNS. |
+| Window scale | Option TCP qui multiplie la valeur du champ Window par une puissance de deux pour permettre de grandes fenêtres. |
+| Zero window | Fenêtre de réception nulle, annoncée par un récepteur qui ne peut plus accepter de données. |

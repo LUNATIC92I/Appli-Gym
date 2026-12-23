@@ -1,0 +1,169 @@
+# Module 3 : Réaliser des captures réseau
+
+>> Une analyse n'est jamais meilleure que la capture sur laquelle elle repose. Ce module explique comment démarrer et arrêter une capture, choisir l'interface et le point d'observation, utiliser le mode promiscuité, écrire des filtres de capture au format BPF, connaître les limites de l'exercice et adopter les bonnes pratiques qui rendent une capture exploitable et défendable.
+
+## Démarrer et arrêter une capture
+
+La manière la plus simple de démarrer une capture consiste à double-cliquer sur une interface dans l'écran d'accueil. Wireshark lance alors dumpcap sur cette interface avec les options par défaut, et les paquets apparaissent dans le volet Packet List au fur et à mesure de leur arrivée. Le bouton carré rouge de la barre d'outils, ou le raccourci Ctrl+E, arrête la capture ; le bouton aileron vert, ou Ctrl+R, la redémarre en effaçant les paquets déjà capturés. Le même résultat s'obtient par le menu **Capture > Start** et **Capture > Stop**.
+
+Pour toute capture qui n'est pas un simple essai, passez plutôt par **Capture > Options** (Ctrl+K). Cette fenêtre comporte trois onglets. L'onglet **Input** liste les interfaces avec leur activité, leur type de lien, l'état du mode promiscuité, la longueur de capture (snaplen), la taille du tampon et le filtre de capture éventuel. L'onglet **Output** définit le fichier de destination, son format et le découpage automatique en plusieurs fichiers. L'onglet **Options** règle l'affichage pendant la capture et les conditions d'arrêt automatique.
+
+![La fenêtre Capture Options, onglet Input, sur la machine du laboratoire](captures/options_capture.png){92}
+
+La colonne Link-layer Header de l'onglet Input indique le type d'en-tête de niveau 2 que fournira l'interface. Une interface Ethernet fournit des trames Ethernet, tandis que la pseudo-interface `any` de Linux fournit un en-tête artificiel appelé Linux cooked capture, qui remplace les adresses MAC par une indication de direction et d'interface. C'est pratique pour capturer sur toutes les interfaces à la fois, mais les adresses MAC de destination ne sont plus visibles et le mode promiscuité ne s'applique pas.
+
+::: pratique Préférer dumpcap pour les captures longues
+L'interface graphique conserve en mémoire l'état de dissection de chaque paquet. Pour une capture de plusieurs heures ou sur un lien chargé, lancez directement dumpcap en ligne de commande et n'ouvrez les fichiers produits dans Wireshark qu'ensuite. Vous éviterez les ralentissements de l'interface et, surtout, les pertes de paquets qu'ils peuvent entraîner.
+:::
+
+## Choisir l'interface et le point de capture
+
+Le choix de l'endroit où l'on capture détermine ce que l'on pourra voir. Trois situations se rencontrent dans la pratique.
+
+@@schema points_capture | Trois points de capture : sur le poste (1), par recopie de port du commutateur (2) ou par un TAP sur un lien (3)
+
+La **capture sur l'hôte** (1) consiste à installer Wireshark ou un outil de capture sur la machine concernée. Elle voit tout le trafic émis et reçu par cette machine, y compris le trafic de boucle locale si l'on capture sur l'interface correspondante, mais rien d'autre que la diffusion de son segment. Elle a l'avantage de la simplicité. Elle a deux inconvénients : elle modifie la machine observée, ce qui peut poser problème dans une investigation, et elle capture le trafic tel que le système le voit, c'est-à-dire avant les traitements de la carte réseau. Avec les cartes modernes, le système confie à la carte le calcul des sommes de contrôle et le découpage des gros segments TCP (offload). La capture montre alors des paquets dont la somme de contrôle semble fausse ou dont la taille dépasse la MTU, alors que les paquets réellement émis sont parfaitement corrects.
+
+La **recopie de port** (2), appelée SPAN (Switched Port Analyzer) chez Cisco et port mirroring chez d'autres constructeurs, demande au commutateur de copier vers un port d'analyse le trafic d'un ou plusieurs autres ports, ou d'un VLAN entier. C'est la méthode la plus répandue en entreprise, car elle ne nécessite ni matériel supplémentaire ni intervention sur les machines observées. Elle a cependant des limites : un commutateur chargé peut abandonner silencieusement des paquets de la copie, certaines trames en erreur ne sont pas recopiées, et la somme des trafics recopiés peut dépasser la capacité du port d'analyse.
+
+Le **TAP** (Test Access Point) (3) est un boîtier passif ou actif inséré physiquement sur un lien, qui recopie l'intégralité du trafic dans les deux sens vers des ports d'analyse. C'est la solution la plus fidèle, celle qu'on privilégie pour les liens critiques et les besoins probatoires, au prix d'une coupure lors de l'installation et d'un coût matériel.
+
+@@colonnes 20 27 27 26
+| Critère | Capture sur l'hôte | Recopie de port (SPAN) | TAP |
+|---|---|---|---|
+| Visibilité | Trafic de la machine | Ports ou VLAN choisis | Intégralité du lien |
+| Fidélité | Vue du système, effets d'offload | Pertes possibles si saturation | Excellente |
+| Impact | Logiciel installé sur la cible | Configuration du commutateur | Coupure à l'installation |
+| Usage type | Dépannage d'un poste ou d'un serveur | Supervision, investigation | Lien Internet, besoin probatoire |
+
+::: soc Capturer au plus près de la question posée
+Si la question est « ce poste communique-t-il avec un serveur externe ? », une capture en sortie de site ou sur le port du poste suffit. Si la question est « ce poste a-t-il tenté de se propager sur le réseau interne ? », une capture en sortie de site ne verra rien : il faut observer le segment du poste ou les segments des serveurs visés. Avant de demander une capture à l'équipe réseau, formulez précisément la question à laquelle elle doit répondre.
+:::
+
+## Le mode promiscuité
+
+Une carte réseau ignore normalement les trames qui ne lui sont pas destinées : elle ne transmet au système que les trames portant son adresse MAC, ainsi que la diffusion et les groupes multicast auxquels il est abonné. Le **mode promiscuité** demande à la carte de transmettre toutes les trames qu'elle reçoit, quelle que soit leur destination. Wireshark l'active par défaut.
+
+Sur un réseau commuté moderne, ce mode a moins d'effet qu'on ne le croit : puisque le commutateur n'envoie à un port que les trames destinées à la machine connectée, la carte ne reçoit de toute façon pas le trafic des voisins. Le mode promiscuité devient en revanche indispensable sur un port d'analyse SPAN ou derrière un TAP, où la carte reçoit des trames destinées à d'autres adresses MAC. C'est aussi ce qui permet, dans le laboratoire de ce manuel, d'observer depuis l'interface du pont l'ensemble des échanges entre le poste, l'attaquant et la passerelle.
+
+Le Wi-Fi obéit à des règles différentes. En mode normal, dit géré (managed), une carte Wi-Fi associée à un point d'accès fournit au système des trames déjà converties en pseudo-trames Ethernet, et seulement pour son propre trafic ; le mode promiscuité y est souvent inopérant. Pour voir les trames 802.11 brutes, y compris les trames de gestion, les balises des points d'accès et le trafic des autres stations, il faut le **mode moniteur**, que toutes les cartes et tous les pilotes ne prennent pas en charge. Sur un réseau protégé par WPA2 ou WPA3, le trafic des autres stations reste chiffré, sauf à disposer de la phrase secrète et d'avoir capturé la négociation des clés de chaque station.
+
+## Les filtres de capture
+
+Un filtre de capture limite les paquets enregistrés à ceux qui répondent à une condition. Il est appliqué très tôt, dans le noyau ou le pilote, avant même que les paquets ne soient copiés vers dumpcap : c'est ce qui le rend efficace, et c'est aussi ce qui le rend irréversible. Un paquet écarté par le filtre de capture n'est jamais enregistré et ne pourra jamais être analysé.
+
+@@schema capture_vs_affichage | Le filtre de capture agit avant l'enregistrement, le filtre d'affichage seulement sur la présentation
+
+Les filtres de capture utilisent la syntaxe BPF (Berkeley Packet Filter) de la bibliothèque libpcap, documentée dans la page de manuel `pcap-filter`. Cette syntaxe est totalement différente de celle des filtres d'affichage étudiés au module 4, ce qui est une source d'erreurs fréquente chez les débutants. Une expression BPF est formée de primitives composées d'un identifiant, comme une adresse ou un port, précédé de qualificatifs de type (`host`, `net`, `port`, `portrange`), de direction (`src`, `dst`) et de protocole (`ether`, `ip`, `ip6`, `arp`, `tcp`, `udp`, `icmp`). Les primitives se combinent avec `and`, `or` et `not`, et les parenthèses permettent de grouper les conditions.
+
+```bpf
+host 10.10.20.15
+net 10.10.30.0/24
+src host 10.10.20.15 and dst port 53
+tcp port 80 or tcp port 443
+not port 22
+udp portrange 50000-50100
+ether host 00:0c:29:3a:1f:15
+arp or icmp
+host 10.10.20.15 and not (port 22 or port 3389)
+tcp[tcpflags] & (tcp-syn|tcp-fin|tcp-rst) != 0
+icmp[icmptype] == icmp-echo or icmp[icmptype] == icmp-echoreply
+greater 1000
+vlan and host 10.10.20.15
+```
+
+Les quatre dernières lignes illustrent des possibilités moins connues. L'expression `tcp[tcpflags]` lit l'octet des indicateurs TCP : la ligne correspondante ne conserve que les paquets d'ouverture et de fermeture de connexion, ce qui permet de cartographier les connexions d'un réseau chargé en capturant très peu de volume. La primitive `greater` filtre sur la longueur des paquets. La primitive `vlan` est indispensable lorsque le trafic recopié porte des étiquettes 802.1Q : sans elle, une expression comme `host 10.10.20.15` ne trouverait pas l'adresse IP à l'endroit attendu et ne sélectionnerait rien.
+
+Dans Wireshark, le filtre se saisit dans le champ situé au-dessus de la liste des interfaces de l'écran d'accueil ou dans la colonne Capture Filter de la fenêtre des options. Le champ devient vert lorsque la syntaxe est valide. Pour vérifier un filtre en ligne de commande, la commande `dumpcap -d` affiche le programme BPF compilé ; une erreur de syntaxe est signalée immédiatement.
+
+```bash
+dumpcap -i eth0 -f "tcp port 80 or tcp port 443" -d
+```
+
+::: attention Une syntaxe ne remplace pas l'autre
+`ip.addr == 10.10.20.15` est un filtre d'affichage et sera refusé comme filtre de capture. À l'inverse, `host 10.10.20.15` est un filtre de capture et sera refusé comme filtre d'affichage. Le filtre de capture est vérifié par libpcap, le filtre d'affichage par Wireshark : le champ de saisie devient rouge si vous vous trompez de syntaxe.
+:::
+
+### Quand utiliser un filtre de capture
+
+Le filtre de capture se justifie dans trois cas : lorsque le volume total serait trop important pour le disque ou pour la machine de capture, lorsque le cadre juridique impose de ne collecter que ce qui est nécessaire, et lorsque l'on sait exactement ce que l'on cherche. Exclure son propre trafic d'administration avec `not port 22` lorsque l'on capture sur un serveur à distance est un usage classique et sans risque. En revanche, lors d'une investigation de sécurité dont on ignore encore la nature, un filtre trop restrictif fait courir le risque de manquer précisément ce qui importait : la connexion de commande et contrôle sur un port inattendu, la résolution DNS qui a précédé la connexion, ou le balayage du réseau interne. Dans le doute, capturez largement et filtrez à l'affichage.
+
+## Les limites d'une capture
+
+Toute capture est une observation partielle, et l'analyste doit connaître ses limites pour ne pas tirer de conclusions erronées. La première est la **perte de paquets**. Lorsque le flux dépasse la capacité de la machine de capture, du tampon du noyau ou du port d'analyse, des paquets sont abandonnés. dumpcap affiche le nombre de paquets perdus à l'arrêt de la capture et l'enregistre dans le fichier pcapng ; la fenêtre des propriétés du fichier l'indique dans la colonne Dropped packets. Une perte côté capture se traduit dans Wireshark par des indications trompeuses comme `[TCP Previous segment not captured]` ou `[TCP ACKed unseen segment]` : la machine observée a bien reçu le segment, c'est la capture qui l'a manqué. Augmenter la taille du tampon dans les options de capture, réduire le volume par un filtre ou utiliser une machine de capture plus performante sont les remèdes habituels.
+
+La deuxième limite est la **longueur de capture** (snaplen). Par défaut, Wireshark enregistre les paquets en entier, dans la limite de 262 144 octets. Il est possible de tronquer chaque paquet à une longueur donnée pour ne conserver que les en-têtes, ce qui réduit fortement le volume et limite la collecte de contenus personnels ; en contrepartie, l'analyse applicative devient impossible. Un paquet tronqué se reconnaît à la différence entre `frame.len`, la longueur sur le fil, et `frame.cap_len`, la longueur enregistrée.
+
+La troisième limite est **l'horodatage**. Les dates enregistrées sont celles de l'horloge de la machine de capture au moment où le paquet a été remis au logiciel. Si cette horloge n'est pas synchronisée par NTP, la corrélation avec les journaux d'autres équipements devient hasardeuse. Si plusieurs captures prises à des endroits différents doivent être fusionnées, un décalage de quelques millisecondes entre les horloges peut suffire à inverser l'ordre apparent d'une question et de sa réponse.
+
+La quatrième limite est le **chiffrement**. Une part croissante du trafic est chiffrée par TLS, QUIC, SSH ou des tunnels VPN. La capture conserve alors les métadonnées, c'est-à-dire les adresses, les ports, les volumes, les durées et certaines informations de négociation comme le nom de serveur demandé, mais pas le contenu. Le module 9 explique comment déchiffrer le trafic TLS lorsque l'on dispose des clés de session, et comment raisonner sur les seules métadonnées dans le cas contraire.
+
+## Capturer sur Ethernet et sur Wi-Fi
+
+Sur Ethernet, la capture ne pose en général pas de difficulté particulière, en dehors des effets d'offload déjà mentionnés. Si les sommes de contrôle IP ou TCP apparaissent comme incorrectes uniquement pour les paquets émis par la machine de capture, c'est très probablement l'effet de l'offload et non une anomalie réelle ; Wireshark désactive d'ailleurs par défaut la validation des sommes de contrôle TCP et UDP pour cette raison. Si l'on capture sur une machine Linux dont on maîtrise la configuration, la commande `ethtool -K` permet de désactiver ces mécanismes le temps de la capture, comme l'a fait le script du laboratoire.
+
+Sur Wi-Fi, il faut d'abord décider de ce que l'on veut voir. Pour analyser le trafic applicatif de la machine elle-même, une capture en mode normal sur l'interface Wi-Fi suffit : Wireshark affiche des pseudo-trames Ethernet et l'analyse se déroule comme sur un réseau filaire. Pour analyser le réseau Wi-Fi lui-même, par exemple des problèmes d'association, d'itinérance ou des trames de désauthentification suspectes, il faut une carte en mode moniteur réglée sur le bon canal. Le menu **View > Wireless Toolbar** et le menu **Wireless** donnent alors accès aux outils spécifiques au 802.11.
+
+## Analyse en temps réel
+
+Pendant une capture en direct, Wireshark met à jour la liste des paquets et peut faire défiler automatiquement l'affichage. Le filtre d'affichage fonctionne normalement : il est réévalué sur chaque nouveau paquet. Cette analyse en temps réel est utile pour vérifier immédiatement l'effet d'une action, par exemple reproduire une erreur applicative et voir les paquets correspondants apparaître, ou confirmer qu'un poste cesse de communiquer avec une adresse après une modification du pare-feu.
+
+Pour une observation prolongée, il est préférable de séparer la capture de l'analyse. Wireshark peut écrire dans une série de fichiers de taille ou de durée limitée, en ne conservant que les plus récents ; c'est le principe du **tampon circulaire** (ring buffer), configurable dans l'onglet Output des options de capture ou directement avec dumpcap. La commande suivante capture en continu sur `eth0` en fichiers de 100 Mo environ, en n'en gardant que vingt, soit environ 2 Go d'historique glissant, en excluant le trafic SSH de la session d'administration.
+
+```bash
+dumpcap -i eth0 -f "not port 22" -b filesize:100000 -b files:20 -w /srv/captures/span.pcapng
+dumpcap -i eth0 -a duration:3600 -w /srv/captures/une_heure.pcapng
+```
+
+Il est également possible de capturer sur une machine distante et d'analyser localement en temps réel, en faisant transiter le flux de capture dans une session SSH. Wireshark lit alors les paquets sur son entrée standard grâce à l'option `-i -`, et l'option `-k` démarre la capture immédiatement.
+
+```bash
+ssh admin@10.10.30.20 "sudo tcpdump -i eth0 -U -w - not port 22" | wireshark -k -i -
+```
+
+## Capturer sur un réseau local : scénarios
+
+Les situations suivantes reviennent régulièrement et illustrent la démarche à suivre.
+
+#### Scénario 1 : une application métier est lente sur un poste
+
+L'utilisateur se plaint de lenteurs sur une application web interne. On capture sur le poste lui-même, sans filtre de capture, pendant que l'utilisateur reproduit le problème, puis on arrête la capture dès que le symptôme a été observé. Le temps de réponse du serveur se mesure ensuite entre la requête et la réponse, et l'analyse TCP du module 6 permet de déterminer si le temps est perdu dans le réseau, dans le serveur ou dans le poste. Si la capture côté poste ne suffit pas, une seconde capture simultanée côté serveur permet de localiser précisément la source du délai.
+
+#### Scénario 2 : un poste est suspecté de communiquer avec l'extérieur
+
+Une alerte signale des connexions inhabituelles depuis le poste PC-COMPTA-015. On demande à l'équipe réseau une recopie du port du poste vers une sonde, ou l'on capture en sortie de site avec le filtre `host 10.10.20.15`. Le filtre de capture est acceptable ici, car la question porte sur un seul poste, mais il ne doit pas filtrer les ports : la communication suspecte peut emprunter n'importe lequel. La capture est horodatée, son empreinte calculée et sa réalisation consignée, car elle pourrait devenir une pièce du dossier d'incident.
+
+#### Scénario 3 : vérifier qu'un serveur reçoit bien un flux
+
+Un partenaire affirme envoyer des fichiers par SFTP, mais rien n'arrive. On capture sur le serveur avec le filtre `host 198.51.100.40 and port 22`, en remplaçant l'adresse par celle du partenaire. Si aucun paquet n'apparaît, le flux est bloqué en amont et la question relève du pare-feu ou du routage. Si des paquets SYN arrivent sans réponse, le service n'écoute pas ou un filtre local le bloque. Si la connexion s'établit puis se ferme rapidement, il faut regarder du côté de l'authentification. En quelques minutes, la capture a remplacé une discussion sans fin par un fait.
+
+## Les bonnes pratiques de capture
+
+Une capture réalisée dans un contexte professionnel doit pouvoir être expliquée et réutilisée. Disposez d'une autorisation explicite et définissez le périmètre avant de commencer. Synchronisez l'horloge de la machine de capture. Notez le point de capture, l'interface, le filtre éventuel, l'heure de début et de fin, ainsi que la raison de la capture. Préférez dumpcap à l'interface graphique pour les captures longues ou chargées. Vérifiez à l'arrêt le nombre de paquets perdus. Calculez l'empreinte SHA-256 du fichier dès la fin de la capture, et travaillez ensuite sur une copie. Limitez la conservation au temps nécessaire, car une capture contient presque toujours des données personnelles et parfois des secrets d'authentification.
+
+```bash
+sha256sum span_20261223.pcapng > span_20261223.pcapng.sha256
+capinfos -A span_20261223.pcapng
+```
+
+::: note À retenir sur la capture
+Le bon point de capture et une capture complète valent mieux que le meilleur filtre. Filtrez à l'affichage, pas à la capture, sauf contrainte de volume ou de droit. Une capture sans contexte documenté perd l'essentiel de sa valeur probante.
+:::
+
+## Exercices du module 3
+
+::: exercice Exercice 3.1 : écrire des filtres de capture
+Écrivez un filtre de capture pour chacun des besoins suivants et vérifiez sa syntaxe avec `dumpcap -d` : tout le trafic du poste 10.10.20.15 sauf SSH ; uniquement les requêtes et réponses DNS ; uniquement les paquets TCP portant l'indicateur SYN ; tout le trafic à destination du réseau 10.10.30.0/24 ; uniquement le trafic ARP et ICMP.
+:::
+
+::: exercice Exercice 3.2 : choisir le point de capture
+Pour chacune des questions suivantes, indiquez le point de capture le plus adapté et justifiez : un serveur de fichiers répond lentement à tous les utilisateurs ; un poste semble envoyer des données vers Internet la nuit ; deux serveurs du même VLAN n'arrivent pas à communiquer ; un lien vers un site distant est saturé en fin de journée.
+:::
+
+::: exercice Exercice 3.3 : interpréter des pertes
+Une capture réalisée sur un port SPAN montre de nombreux messages `[TCP ACKed unseen segment]` alors que les utilisateurs ne se plaignent d'aucune lenteur. Proposez une explication et deux moyens de la vérifier.
+:::
+
+::: exercice Exercice 3.4 : capture longue durée
+Rédigez la commande dumpcap qui capture le trafic de l'interface `eth1` pendant 24 heures, en fichiers de 200 Mo, en conservant au maximum 50 fichiers, en excluant le trafic de sauvegarde vers 10.10.40.10. Calculez la profondeur d'historique disponible si le trafic moyen est de 20 Mbit/s.
+:::

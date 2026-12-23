@@ -1,0 +1,113 @@
+#* Bibliographie et ressources officielles
+
+>> Cette partie rassemble les références qui ont servi à la rédaction du manuel et celles qui permettent d'aller plus loin. Les ressources en ligne étaient accessibles à la date de rédaction ; leurs adresses peuvent évoluer.
+
+## Documentation officielle de Wireshark
+
+@@colonnes 34 66
+| Ressource | Adresse |
+|---|---|
+| Wireshark User's Guide | `https://www.wireshark.org/docs/wsug_html_chunked/` |
+| Display Filter Reference | `https://www.wireshark.org/docs/dfref/` |
+| Syntaxe des filtres d'affichage (wireshark-filter) | `https://www.wireshark.org/docs/man-pages/wireshark-filter.html` |
+| Manuel de TShark | `https://www.wireshark.org/docs/man-pages/tshark.html` |
+| Manuel de dumpcap | `https://www.wireshark.org/docs/man-pages/dumpcap.html` |
+| Manuels d'editcap, mergecap et capinfos | `https://www.wireshark.org/docs/man-pages/` |
+| Wiki de Wireshark | `https://wiki.wireshark.org/` |
+| Captures d'exemple du wiki | `https://wiki.wireshark.org/SampleCaptures` |
+| Téléchargement et notes de version | `https://www.wireshark.org/download.html` |
+| Npcap | `https://npcap.com/` |
+| Syntaxe des filtres de capture (pcap-filter) | `https://www.tcpdump.org/manpages/pcap-filter.7.html` |
+
+## RFC et spécifications de protocoles
+
+Les RFC sont publiées par l'IETF et consultables sur `https://www.rfc-editor.org/`. Une RFC se consulte à l'adresse `https://www.rfc-editor.org/rfc/rfcNNNN`, où NNNN est son numéro.
+
+@@colonnes 18 82
+| RFC | Objet |
+|---|---|
+| 791 | Internet Protocol (IPv4) |
+| 8200 | Internet Protocol, Version 6 (IPv6) |
+| 826 | Address Resolution Protocol (ARP) |
+| 768 | User Datagram Protocol (UDP) |
+| 792 | Internet Control Message Protocol (ICMP) |
+| 9293 | Transmission Control Protocol (TCP) |
+| 7323 | Extensions TCP pour la haute performance (window scale, timestamps) |
+| 2018 | Acquittements sélectifs TCP (SACK) |
+| 6298 | Calcul du délai de retransmission TCP |
+| 1034, 1035 | Domain Name System |
+| 2131 | Dynamic Host Configuration Protocol |
+| 9110, 9112 | Sémantique de HTTP et HTTP/1.1 |
+| 9114 | HTTP/3 |
+| 9000 | QUIC |
+| 5246 | TLS 1.2 |
+| 8446 | TLS 1.3 |
+| 8484, 7858 | DNS over HTTPS, DNS over TLS |
+| 4253 | Protocole de transport de SSH |
+| 959, 2428 | File Transfer Protocol et ses extensions IPv6 et NAT (EPSV) |
+| 4120 | Kerberos version 5 |
+| 4511 | LDAP, protocole |
+| 5321 | Simple Mail Transfer Protocol |
+| 9051 | IMAP version 4 révision 2 |
+| 3411 à 3418 | Architecture et protocole SNMP |
+| 5905 | Network Time Protocol version 4 |
+| 3261 | Session Initiation Protocol |
+| 3550 | RTP, protocole de transport temps réel |
+| 4648 | Encodages Base16, Base32 et Base64 |
+| 1918 | Adresses privées IPv4 |
+| 5737 | Plages d'adresses IPv4 réservées à la documentation |
+| 2606 | Noms de domaine réservés à la documentation et aux tests |
+| 3227 | Lignes directrices pour la collecte et l'archivage des preuves |
+
+La spécification de SMB 2 et 3, publiée par Microsoft sous la référence MS-SMB2, est disponible dans la documentation des protocoles ouverts de Windows sur `https://learn.microsoft.com/openspecs/`.
+
+## Sécurité, détection et réponse aux incidents
+
+@@colonnes 34 66
+| Ressource | Adresse |
+|---|---|
+| MITRE ATT&CK | `https://attack.mitre.org/` |
+| Documentation de Microsoft Sentinel | `https://learn.microsoft.com/azure/sentinel/` |
+| Langage KQL | `https://learn.microsoft.com/kusto/query/` |
+| Schéma de la table DeviceNetworkEvents | `https://learn.microsoft.com/defender-xdr/advanced-hunting-devicenetworkevents-table` |
+| NIST SP 800-86, intégration de la forensique dans la réponse aux incidents | `https://csrc.nist.gov/pubs/sp/800/86/final` |
+| NIST SP 800-61 révision 3, réponse aux incidents | `https://csrc.nist.gov/pubs/sp/800/61/r3/final` |
+| ISO/IEC 27037, preuves numériques | `https://www.iso.org/standard/44381.html` |
+| Méthode JA4 et suite JA4+ | `https://github.com/FoxIO-LLC/ja4` |
+| Bases de géolocalisation GeoLite2 | `https://dev.maxmind.com/geoip/geolite2-free-geolocation-data` |
+| Zeek, analyse de trafic réseau | `https://zeek.org/` |
+| Suricata, détection d'intrusion | `https://suricata.io/` |
+| Captures d'analyse de trafic malveillant | `https://www.malware-traffic-analysis.net/` |
+| Liste de captures publiques de Netresec | `https://www.netresec.com/?page=PcapFiles` |
+| Texte du RGPD sur EUR-Lex | `https://eur-lex.europa.eu/eli/reg/2016/679/oj` |
+
+::: attention Captures issues d'Internet
+Les captures publiques d'activités malveillantes contiennent parfois des fichiers réellement dangereux, qu'il est possible d'extraire. Ouvrez-les sur une machine d'analyse isolée, ne lancez jamais les fichiers extraits et respectez les consignes de leurs auteurs, qui protègent souvent les archives par un mot de passe.
+:::
+
+## Ouvrages
+
+Chris Sanders, *Practical Packet Analysis: Using Wireshark to Solve Real-World Network Problems*, 3e édition, No Starch Press, 2017. Une introduction progressive et très pratique à l'analyse de paquets.
+
+Laura Chappell, *Wireshark Network Analysis: The Official Wireshark Certified Network Analyst Study Guide*, Chappell University. Un ouvrage de référence, très complet sur les protocoles et les fonctions de Wireshark.
+
+Richard Bejtlich, *The Practice of Network Security Monitoring: Understanding Incident Detection and Response*, No Starch Press, 2013. La démarche de la surveillance de sécurité fondée sur le réseau.
+
+Sherri Davidoff et Jonathan Ham, *Network Forensics: Tracking Hackers through Cyberspace*, Prentice Hall, 2012. Une présentation complète de la forensique réseau, des sources de preuves à l'analyse.
+
+Kevin R. Fall et W. Richard Stevens, *TCP/IP Illustrated, Volume 1: The Protocols*, 2e édition, Addison-Wesley, 2011. L'explication de référence du fonctionnement de TCP/IP, paquet par paquet.
+
+## Ressources du manuel
+
+Le dossier qui accompagne ce manuel contient les éléments suivants, qui permettent de reproduire toutes les manipulations.
+
+@@colonnes 30 70
+| Élément | Contenu |
+|---|---|
+| `pcaps/` | Les seize captures du laboratoire, le fichier de clés TLS et les fichiers de données inoffensifs utilisés par les services |
+| `scripts/lab_reseau.sh` | Construction et suppression du laboratoire à base d'espaces de noms réseau Linux |
+| `scripts/captures.py` | Scénarios qui produisent les captures |
+| `scripts/services.py` | Services simulés du laboratoire : intranet, serveur de commande, dépôt, portail TLS, FTP |
+| `scripts/exemples/` | Scripts Python du module 10 et liste d'indicateurs d'exemple |
+| `scripts/verifier.py` | Contrôle automatique des filtres, des commandes et de la typographie du manuel |
+| `src/` et `build.py` | Code source de génération du manuel |

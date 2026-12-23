@@ -1,0 +1,197 @@
+# Module 7 : L'analyse de sécurité
+
+>> Ce module applique les connaissances des modules précédents à la détection de comportements malveillants. Il présente une méthode, puis les grandes familles de comportements que l'on recherche dans une capture : reconnaissance, usurpation sur le réseau local, communications de commande et de contrôle, transferts et exfiltrations, protocoles en clair. Chaque famille est illustrée par une capture du laboratoire. Le module se termine sur une question essentielle : à partir de quand un comportement suspect devient-il une compromission avérée ?
+
+## Une méthode d'analyse de sécurité
+
+Une capture de sécurité se lit rarement de la première à la dernière trame. Elle s'aborde par le haut, avec les vues statistiques, avant de descendre vers les conversations et les paquets. La démarche suivante, qui sera reprise dans les modules 8 et 9, a fait ses preuves.
+
+1. **Établir le contexte.** Quelle est l'origine de la capture, sa période, le point de capture, la question posée ? Une capture prise sur le poste d'un utilisateur ne s'interprète pas comme une capture prise en sortie de pare-feu.
+2. **Faire l'inventaire.** **Statistics > Protocol Hierarchy** indique quels protocoles sont présents, **Statistics > Endpoints** et **Statistics > Conversations** quelles machines communiquent et avec quels volumes.
+3. **Chercher l'inattendu.** Destinations externes inconnues, protocoles inhabituels pour la machine concernée, volumes déséquilibrés, régularités temporelles, ports non standard.
+4. **Examiner les métadonnées applicatives.** Noms résolus en DNS, hôtes et URI en HTTP, SNI et empreintes en TLS, comptes utilisés dans les protocoles d'authentification.
+5. **Reconstituer les échanges.** Suivre les flux, extraire les objets, établir une chronologie.
+6. **Qualifier.** Distinguer ce qui est observé, ce qui est déduit et ce qui reste à vérifier, puis conclure en termes de niveau de confiance.
+
+::: definition Indicateur de compromission
+Un indicateur de compromission (IOC, indicator of compromise) est une donnée technique observable associée à une activité malveillante connue : adresse IP, nom de domaine, URL, empreinte de fichier, empreinte JA3 ou JA4, User-Agent. Un indicateur de comportement (IOA, indicator of attack) décrit plutôt une manière de faire, comme des connexions périodiques ou un balayage de ports, indépendamment des valeurs précises. Wireshark sert aux deux : rechercher des IOC connus par des filtres, et révéler des comportements par l'analyse.
+:::
+
+## La reconnaissance du réseau
+
+Avant d'agir, un attaquant cherche à savoir quelles machines existent et quels services elles exposent. Cette phase de reconnaissance est bruyante sur le réseau, car elle consiste à solliciter de nombreuses adresses et de nombreux ports. C'est souvent la première trace visible d'une intrusion interne.
+
+### La découverte des machines
+
+La capture 08_scan.pcapng a été enregistrée pendant l'exécution de Nmap depuis le poste attaquant 10.10.20.66. Elle commence par une découverte des machines du réseau local par ARP : en quelques microsecondes, l'attaquant demande successivement qui possède 10.10.20.1, 10.10.20.2, 10.10.20.3 et ainsi de suite. Seules la passerelle et le poste 10.10.20.15 répondent. Sur un réseau local, Nmap utilise ARP plutôt que ping, car aucune machine ne peut ignorer une requête ARP sans se couper du réseau. Une telle série de requêtes ARP séquentielles émises par une même machine est un indicateur fiable de découverte du réseau.
+
+Vers des réseaux distants, la découverte utilise des requêtes ICMP Echo, des requêtes ICMP Timestamp, des SYN vers le port 443 et des ACK vers le port 80, qui provoquent une réponse de la part des machines actives même lorsque le ping est filtré.
+
+### Le balayage de ports TCP
+
+Le balayage SYN, mode par défaut de Nmap lorsqu'il dispose des privilèges nécessaires, envoie un SYN à chaque port. Un port ouvert répond par un SYN-ACK, auquel l'outil répond aussitôt par un RST sans terminer la poignée de main ; un port fermé répond par un RST-ACK ; un port filtré ne répond pas ou renvoie un message ICMP d'interdiction. Dans la capture 08, l'attaquant envoie 100 SYN vers 10.10.30.20 en moins d'une milliseconde, de la trame 37 à la trame 236. Un seul port répond par un SYN-ACK, le port 80 (trame 40), tous les autres par un RST-ACK.
+
+![Capture 08_scan.pcapng filtrée sur les SYN : ports successifs, même port source, fenêtre de 1024 octets](captures/scan_syn.png){100}
+
+Ces SYN présentent une signature caractéristique. Ils proviennent tous du même port source, 46478, ce qu'aucun système ne fait pour des connexions légitimes successives. Ils annoncent une fenêtre de 1024 octets et une seule option, le MSS, d'où des trames de 58 octets, alors que les SYN d'un système Linux ou Windows portent plusieurs options et mesurent 66 ou 74 octets. Les ports sont visités dans un ordre qui n'a rien à voir avec une activité applicative.
+
+![Réponses de 10.10.30.20 : un SYN-ACK pour le port 80, des RST-ACK pour les ports fermés](captures/scan_reponses.png){100}
+
+Le balayage par connexion complète, que Nmap utilise sans privilèges (option `-sT`), passe par la pile TCP du système : ses SYN ressemblent à des SYN ordinaires, et les ports ouverts donnent lieu à une poignée de main complète suivie d'un RST. Dans la capture 08, les trames 238 à 253 montrent ce mode vers 10.10.30.25 : seul le port 21 accepte la connexion. Un tel balayage se reconnaît au nombre de ports visés et au rythme, pas à la forme des paquets.
+
+### Le balayage UDP
+
+Le balayage UDP est plus lent et plus ambigu, car un port UDP ouvert ne répond pas forcément. Nmap envoie donc des sondes adaptées à chaque service : une requête DNS `version.bind` pour le port 53, une requête SNMP pour le port 161, une requête NTP pour le port 123. Dans la capture 08, ces sondes figurent dans les trames 254 à 265. Le serveur répond à chacune par un message ICMP Port unreachable : les trois ports sont fermés. Des messages ICMP Port unreachable nombreux, émis par une même machine vers une même source, signent un balayage UDP.
+
+### Repérer un balayage avec les statistiques
+
+Sur une capture volumineuse, les balayages se détectent plus facilement par les statistiques que par la lecture. Dans **Statistics > Conversations**, onglet TCP, un balayage apparaît comme une longue liste de conversations entre les deux mêmes adresses, de un ou deux paquets chacune, vers des ports différents. Dans **Statistics > Endpoints**, la machine qui balaie a un nombre de conversations sans commune mesure avec les autres. Le filtre suivant affiche les ouvertures de connexion émises par une machine donnée ; il suffit ensuite d'ajouter la colonne `tcp.dstport` et de trier.
+
+```filtre
+ip.src == 10.10.20.66 && tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.flags.reset == 1 && tcp.flags.ack == 1 && tcp.seq == 1
+icmp.type == 3 && icmp.code == 3
+arp.opcode == 1 && arp.src.proto_ipv4 == 10.10.20.66
+```
+
+## Les anomalies ARP et l'homme du milieu
+
+L'attaque par empoisonnement ARP (ARP spoofing ou ARP poisoning) exploite l'absence d'authentification d'ARP. L'attaquant envoie à la victime des réponses ARP non sollicitées qui associent l'adresse IP de la passerelle à sa propre adresse MAC. La victime met à jour son cache et envoie désormais à l'attaquant tout le trafic destiné à la passerelle. L'attaquant le relaie vers la vraie passerelle, si bien que la victime ne remarque rien, tandis qu'il peut lire et modifier les échanges : c'est une attaque de l'homme du milieu (MITM, man in the middle).
+
+@@schema arp_mitm | Empoisonnement ARP : le trafic de la victime transite par l'attaquant
+
+![Capture 14_arp_spoofing.pcapng : réponse légitime de la passerelle (1), réponses usurpées répétées (2), adresse MAC de l'attaquant dans le champ Sender MAC (3) et diagnostic d'adresse IP dupliquée (4)](captures/arp_spoofing.png){100}
+
+La capture 14 montre l'attaque du point de vue du segment. En trame 2, la passerelle répond légitimement que 10.10.20.1 est à l'adresse 00:1b:54:3c:4d:01, une adresse Cisco. À partir de la trame 17, l'attaquant 10.10.20.66 envoie environ chaque seconde une réponse non sollicitée affirmant que 10.10.20.1 est à 00:0c:29:9b:42:66, son adresse. Wireshark le détecte : il mémorise les associations observées et signale chaque contradiction par le diagnostic « Duplicate IP address configured (10.10.20.1) », visible dans la fenêtre Expert Information et dans l'arbre du paquet.
+
+L'effet sur le trafic est tout aussi caractéristique. À partir de la trame 19, chaque paquet que le poste envoie vers un autre réseau apparaît deux fois : une première fois avec l'adresse MAC de l'attaquant en destination et un TTL de 64, une seconde fois émis par l'attaquant vers la vraie passerelle avec un TTL de 63, puisque l'attaquant l'a routé. Wireshark interprète ces doublons comme des retransmissions et des acquittements dupliqués. Les réponses du serveur, en revanche, arrivent directement de la passerelle, car seule la victime a été empoisonnée : l'attaque est ici unidirectionnelle.
+
+@@colonnes 12 28 28 22 10
+| Trame | MAC source | MAC destination | IP source | TTL |
+|---|---|---|---|---|
+| 19 | 00:0c:29:3a:1f:15 (poste) | 00:0c:29:9b:42:66 (attaquant) | 10.10.20.15 | 64 |
+| 22 | 00:0c:29:9b:42:66 (attaquant) | 00:1b:54:3c:4d:01 (passerelle) | 10.10.20.15 | 63 |
+| 23 | 00:1b:54:3c:4d:01 (passerelle) | 00:0c:29:3a:1f:15 (poste) | 10.10.30.20 | 63 |
+
+Les indicateurs de l'empoisonnement ARP sont donc : une adresse IP associée à deux adresses MAC, des réponses ARP non sollicitées répétées à intervalle régulier, des paquets IP dupliqués avec un TTL décrémenté de un et des adresses MAC différentes, et une hausse soudaine des retransmissions apparentes. Ce dernier point illustre l'importance du contexte : sans l'analyse ARP, on pourrait conclure à tort à un problème de performance.
+
+```filtre
+arp.duplicate-address-detected
+arp.opcode == 2 && arp.src.proto_ipv4 == 10.10.20.1 && !(eth.src == 00:1b:54:3c:4d:01)
+ip.src == 10.10.20.15 && eth.dst == 00:0c:29:9b:42:66
+```
+
+::: note Les autres attaques de l'homme du milieu
+L'empoisonnement ARP a des équivalents dans d'autres protocoles : faux serveur DHCP qui distribue une passerelle ou des serveurs DNS malveillants, fausses annonces de routeur IPv6, réponses empoisonnées aux protocoles de résolution locaux LLMNR, NBT-NS et mDNS, que des outils offensifs exploitent pour capter des authentifications Windows. Dans tous les cas, l'indicateur est le même : une machine qui répond à une question qui ne lui était pas adressée, ou qui revendique un rôle qui n'est pas le sien.
+:::
+
+## Les anomalies DNS et les domaines suspects
+
+DNS révèle les intentions des machines : avant presque chaque connexion, un nom est résolu. L'analyse des requêtes DNS d'une machine dresse la liste de ses destinations, y compris celles des connexions chiffrées. Plusieurs familles d'anomalies méritent une attention particulière.
+
+Les domaines malveillants connus se recherchent par comparaison avec des listes de renseignement sur les menaces : un filtre `dns.qry.name in {...}` permet de vérifier rapidement une liste courte. Les domaines générés algorithmiquement se reconnaissent à des noms aléatoires, souvent longs, interrogés en rafale et majoritairement inexistants, d'où des réponses NXDOMAIN nombreuses. Les domaines récents, les extensions de premier niveau peu courantes et les noms qui imitent une marque connue avec une faute de frappe (typosquatting) sont des signaux plus faibles mais utiles. Enfin, les TTL très courts associés à des adresses qui changent à chaque réponse peuvent indiquer une infrastructure de type fast flux.
+
+### Le tunnel DNS et l'exfiltration par DNS
+
+DNS traverse presque tous les pare-feu, puisque les résolveurs internes relaient les requêtes vers Internet. Un attaquant qui contrôle un domaine et son serveur faisant autorité peut donc faire sortir des données en les encodant dans les noms demandés, et en recevoir en les encodant dans les réponses, typiquement des enregistrements TXT. Des outils comme iodine ou dnscat2 construisent ainsi de véritables tunnels.
+
+![Capture 13_exfiltration.pcapng : requêtes TXT dont le premier label de 48 caractères encode des données en base32, suivi d'un compteur](captures/dns_exfiltration.png){100}
+
+La capture 13 contient treize requêtes TXT vers des sous-domaines de `cdn-update.example.net`, émises à environ 230 ms d'intervalle. Chaque nom commence par un label de 48 caractères composé uniquement des lettres a à z et des chiffres 2 à 7, l'alphabet base32, suivi d'un compteur de 000 à 012. Toutes reçoivent une réponse NXDOMAIN, ce qui n'a aucune importance pour l'attaquant : la donnée est déjà parvenue au serveur qui fait autorité sur le domaine, qui a reçu la requête. En concaténant les labels et en décodant le base32, on retrouve la première ligne d'un fichier CSV, `id;nom;ville;solde`.
+
+Les indicateurs d'un tunnel DNS sont la longueur des noms et de leurs labels, l'entropie élevée des labels, la proportion de requêtes TXT, NULL ou CNAME inhabituelle pour la machine, le nombre de sous-domaines distincts d'un même domaine, et le volume total de requêtes vers ce domaine. Le filtre `dns.qry.name matches "^[a-z2-7]{40,}\\."` du module 4 cible précisément le premier critère.
+
+## Les transferts inhabituels et l'exfiltration
+
+L'exfiltration de données se manifeste par un déséquilibre : un poste de travail reçoit normalement beaucoup plus de données qu'il n'en envoie. Un flux sortant important, surtout vers une destination inconnue, est donc un signal fort. La suite de la capture 13 le montre : après la résolution de `files-share.example.org`, le poste envoie en trame 335 une requête POST vers `/upload`, de type `multipart/form-data`, avec un corps de 400 215 octets, et le serveur répond 200. Le User-Agent est `curl/8.5.0`, peu compatible avec l'usage d'un poste de comptabilité.
+
+L'outil le plus efficace pour repérer ces flux est la fenêtre **Statistics > Conversations**. Il suffit de trier par la colonne des octets envoyés de A vers B, ou de B vers A, pour faire apparaître les conversations dont le volume sortant est le plus élevé. Il faut ensuite qualifier chaque destination : service connu de l'entreprise (sauvegarde, messagerie, stockage en ligne autorisé), ou destination inconnue.
+
+::: attention Le chiffrement ne masque pas les volumes
+Même lorsque le transfert est chiffré par TLS, les métadonnées restent visibles : destination, SNI, durée, volumes dans chaque sens. Une connexion TLS qui envoie 400 Mo vers un nom de domaine enregistré la semaine précédente reste suspecte, quel que soit son contenu. L'analyse de sécurité moderne repose largement sur ces métadonnées.
+:::
+
+## Les communications de commande et de contrôle
+
+Un logiciel malveillant installé sur une machine doit recevoir ses instructions. Il établit donc un canal de commande et de contrôle (C2) avec l'infrastructure de l'attaquant. La plupart des implants modernes utilisent HTTP ou HTTPS pour se fondre dans le trafic web, et contactent leur serveur à intervalles réguliers pour demander s'ils ont du travail : c'est le beaconing.
+
+### Reconnaître le beaconing
+
+La capture 12_beaconing.pcapng contient 24 requêtes `GET /api/v1/status?id=PC-COMPTA-015` envoyées par le poste à 198.51.100.23 sur un peu moins de deux minutes. Le serveur répond chaque fois par un petit document JSON, `{"status": "ok", "next": 60, "task": "none"}`. Le User-Agent, `Mozilla/4.0 (compatible; UpdateAgent 2.1)`, imite un navigateur ancien.
+
+![Capture 12_beaconing.pcapng : requêtes HTTP avec la colonne du délai depuis la requête précédente (1) et les URI identiques (2)](captures/beaconing.png){100}
+
+La colonne de délai, construite sur le champ `frame.time_delta_displayed` après application du filtre `http.request`, montre des intervalles proches de 5 secondes. Sur les 23 intervalles, la moyenne est de 4,95 secondes, l'écart type de 0,23 seconde, le minimum de 4,62 et le maximum de 5,33. Cette variation de quelques pour cent autour d'une valeur fixe, appelée gigue (jitter), est volontairement introduite par les implants pour échapper aux détections trop naïves fondées sur un intervalle strictement constant.
+
+@@schema beaconing_frise | Frise temporelle d'un beaconing : intervalle de base et gigue
+
+La fenêtre **Statistics > I/O Graphs** rend ce comportement immédiatement visible. Avec un intervalle d'une seconde et le filtre `http.request`, le graphe montre des pics isolés d'une hauteur identique, régulièrement espacés, ce que l'œil humain repère bien plus vite qu'une liste de délais.
+
+![I/O Graph de la capture 12 : pics réguliers caractéristiques d'une communication automatisée](captures/io_graph.png){92}
+
+### Les autres caractéristiques d'un canal C2
+
+La régularité n'est pas le seul indice. Les requêtes d'un implant ont souvent une taille constante, une même URI ou une URI qui varie selon un motif, un identifiant de la machine dans les paramètres, un User-Agent rare ou incohérent, et elles s'adressent à une adresse IP ou à un domaine sans réputation. Les réponses sont petites tant que l'attaquant n'envoie pas d'ordre, puis grossissent soudainement lorsqu'une tâche est transmise. En HTTPS, les mêmes caractéristiques s'observent sur les métadonnées : SNI, certificat, empreintes JA3 ou JA4, taille et périodicité des enregistrements chiffrés.
+
+Il faut garder à l'esprit que de nombreux logiciels légitimes ont un comportement périodique : agents de mise à jour, antivirus, clients de synchronisation, supervision, horloge NTP. La régularité est un indice qui oriente l'investigation, et non une preuve. La démarche consiste à identifier le processus à l'origine du trafic, au besoin avec les outils de l'EDR du poste, et à vérifier la réputation et la légitimité de la destination.
+
+```filtre
+http.request && http.request.uri contains "id="
+http.user_agent contains "compatible;" && !(http.user_agent contains "Windows NT")
+tls.handshake.type == 1 && !tls.handshake.extensions_server_name
+ip.dst == 198.51.100.23
+```
+
+## Les métadonnées TLS au service de la détection
+
+Le chiffrement généralisé a réduit la visibilité sur les contenus, mais pas sur la négociation. Trois métadonnées TLS sont particulièrement utiles à l'analyste. Le SNI révèle le nom du service demandé et se compare à des listes de réputation comme un nom DNS. Le certificat, visible en TLS 1.2, révèle l'émetteur, le sujet et la période de validité : un certificat auto-signé émis pour `localhost` sur un serveur exposé à Internet est un indice classique d'infrastructure malveillante montée à la hâte. Les empreintes JA3 et JA4 du client permettent de rapprocher des connexions émises par un même outil vers des destinations différentes, et de comparer avec des empreintes publiées pour des outils offensifs.
+
+Lorsque l'organisation dispose des clés de session, par exemple sur un poste de test où la variable `SSLKEYLOGFILE` a été définie, Wireshark peut déchiffrer le trafic. La préférence **Protocols > TLS > (Pre)-Master-Secret log filename** indique le fichier de clés. La capture 04_tls.pcapng est fournie avec son fichier `04_tls_cles.log` : une fois celui-ci déclaré, les requêtes HTTP transportées dans TLS deviennent lisibles.
+
+![Capture 04_tls.pcapng déchiffrée avec le fichier de clés : les requêtes HTTP apparaissent sous la couche TLS](captures/tls_dechiffre.png){100}
+
+## Les protocoles en clair et les données sensibles
+
+Une partie de l'analyse de sécurité consiste simplement à repérer ce qui ne devrait pas circuler en clair. Les captures du laboratoire en donnent plusieurs exemples : identifiants du formulaire de connexion dans la capture 03, mot de passe FTP dans la capture 05, fichier de clients transféré par FTP dans la même capture. Sur un réseau réel, on rencontre aussi des authentifications HTTP Basic, des communautés SNMP, des authentifications LDAP simples, des sessions Telnet, des messages SMTP et IMAP non chiffrés.
+
+Wireshark propose un outil dédié, **Tools > Credentials**, qui liste les identifiants qu'il a reconnus dans la capture pour plusieurs protocoles, dont HTTP, FTP, SMTP, IMAP, POP et LDAP, avec le numéro de la trame correspondante. Les filtres du tableau 10 du module 4 complètent cette vue. Ces constats doivent être traités avec soin : un rapport d'analyse ne reproduit jamais un mot de passe en clair, il indique la trame, le protocole et le compte concerné.
+
+## Les protocoles inhabituels
+
+Chaque environnement a son profil de protocoles. Un protocole absent de ce profil mérite une explication : Tor, identifiable par ses certificats aux noms aléatoires et ses connexions vers des relais publiés, des protocoles pair à pair, des outils de prise de main à distance non autorisés (AnyDesk, TeamViewer et équivalents), IRC, encore utilisé par certains réseaux de machines compromises, SSH sortant depuis des postes utilisateurs, SMB ou RDP vers Internet, tunnels ICMP ou DNS. La fenêtre **Statistics > Protocol Hierarchy** donne la répartition des protocoles et permet de repérer rapidement un intrus ; une ligne « Data » importante sous TCP ou UDP signale du trafic que Wireshark n'a pas su identifier, et qui doit être examiné.
+
+## Suspicion ou compromission avérée
+
+L'analyse réseau produit des observations, et la tentation est forte d'en tirer trop vite des conclusions. Il faut distinguer clairement plusieurs niveaux, et les nommer comme tels dans les rapports.
+
+@@colonnes 20 42 38
+| Niveau | Définition | Exemple dans les captures du manuel |
+|---|---|---|
+| Observation | Fait technique constaté dans la capture, vérifiable par un tiers | 24 requêtes HTTP vers 198.51.100.23 à environ 5 secondes d'intervalle |
+| Activité suspecte | Ensemble d'observations compatible avec une technique d'attaque, sans explication légitime identifiée | Beaconing avec un User-Agent inhabituel vers une adresse sans réputation |
+| Activité malveillante probable | Activité suspecte corroborée par d'autres éléments indépendants | Le même poste télécharge un exécutable depuis cette adresse, puis balaie le réseau interne |
+| Compromission avérée | Preuve qu'un attaquant a obtenu un accès ou atteint un objectif | Fichier de clients récupéré par FTP puis envoyé vers un serveur externe, confirmé par les journaux du poste |
+
+Quelques principes évitent la plupart des erreurs d'interprétation. Une observation isolée ne suffit pas : il faut chercher des éléments indépendants qui la confirment ou l'infirment, dans d'autres captures, dans les journaux des systèmes et dans les données de l'EDR. L'absence de preuve n'est pas une preuve d'absence : une capture partielle, un trafic chiffré ou un point de capture mal placé peuvent masquer une activité. Les explications légitimes doivent être activement recherchées et écartées, pas seulement supposées absentes. Enfin, la conclusion doit indiquer son niveau de confiance et ce qui permettrait de l'augmenter.
+
+::: soc Rédiger une conclusion d'analyse
+Une bonne conclusion d'analyse réseau sépare les faits des hypothèses. Par exemple : « Le poste 10.10.20.15 a émis entre 15 h 56 et 15 h 57 des requêtes HTTP périodiques (intervalle moyen de 4,95 s) vers 198.51.100.23, avec un User-Agent non standard. Ce comportement est caractéristique d'un canal de commande et de contrôle. Il n'est pas expliqué par les logiciels déployés sur ce poste selon l'inventaire. Niveau de confiance : élevé pour l'activité suspecte, à confirmer par l'analyse du poste pour la compromission. »
+:::
+
+## Exercices du module 7
+
+::: exercice Exercice 7.1 : caractériser un balayage
+Dans la capture 08_scan.pcapng, déterminez la machine qui effectue le balayage, les machines visées, les types de balayage utilisés, la durée de chacun et la liste des ports ouverts découverts. Expliquez quelles caractéristiques des paquets trahissent l'utilisation d'un outil spécialisé.
+:::
+
+::: exercice Exercice 7.2 : homme du milieu
+Dans la capture 14_arp_spoofing.pcapng, construisez un filtre qui n'affiche que les réponses ARP usurpées. Mesurez l'intervalle entre ces réponses. Expliquez pourquoi le paquet de la trame 22 n'est pas une vraie retransmission, et indiquez quelles mesures de protection auraient empêché cette attaque.
+:::
+
+::: exercice Exercice 7.3 : beaconing
+Dans la capture 12_beaconing.pcapng, exportez avec TShark les temps des requêtes HTTP, puis calculez la moyenne et l'écart type des intervalles avec un tableur ou un script Python. Retrouvez la réponse du serveur et commentez le champ `next`. Quels éléments supplémentaires chercheriez-vous pour confirmer qu'il s'agit d'un implant ?
+:::
+
+::: exercice Exercice 7.4 : exfiltration
+Dans la capture 13_exfiltration.pcapng, extrayez les labels encodés des requêtes DNS et décodez-les. Évaluez ensuite le volume de données sorties par DNS et par HTTP, et comparez l'efficacité des deux canaux du point de vue de l'attaquant et du point de vue de la détection.
+:::

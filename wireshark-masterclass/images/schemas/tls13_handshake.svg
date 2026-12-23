@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="233" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 233" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="233"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-233)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="52.0" y="199" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="99.072" y="214.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,428) scale(1,-1)">Client</text>
+			<text x="87.38325" y="204.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,408) scale(1,-1)">navigateur, curl</text>
+			<path d="M 110,199 L 110,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<rect x="308.2204724409449" y="199" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="351.7204724409449" y="214.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,428) scale(1,-1)">Serveur</text>
+			<text x="330.1454724409449" y="204.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,408) scale(1,-1)">portal.example.com:443</text>
+			<path d="M 366.220472,199 L 366.220472,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<path d="M 110,177 L 366.220472,177 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 177, 361.655 179.0388, 361.655 174.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="218.50223622047244" y="181" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,362) scale(1,-1)">ClientHello</text>
+			<text x="162.87023622047246" y="168" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,336) scale(1,-1)">SNI, versions, suites, key_share, ALPN</text>
+			<path d="M 366.220472,152 L 110,152 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 152, 114.5654 149.9612, 114.5654 154.0388" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="217.34323622047245" y="156" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,312) scale(1,-1)">ServerHello</text>
+			<text x="190.59023622047243" y="143" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,286) scale(1,-1)">suite choisie, key_share</text>
+			<path d="M 366.220472,127 L 110,127 Z" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 127, 114.5654 124.9612, 114.5654 129.0388" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(35%,39%,45%); fill-rule: evenodd;"/>
+			<text x="175.97263622047245" y="131" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,262) scale(1,-1)">Change Cipher Spec (compatibilité)</text>
+			<path d="M 366.220472,102 L 110,102 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 102, 114.5654 99.9612, 114.5654 104.0388" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="170.33343622047244" y="106" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,212) scale(1,-1)">Données chiffrées : certificat, Finished</text>
+			<text x="176.73023622047245" y="93" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,186) scale(1,-1)">invisibles sans clés de session</text>
+			<path d="M 110,77 L 366.220472,77 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 77, 361.655 79.0388, 361.655 74.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="208.09023622047243" y="81" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,162) scale(1,-1)">Finished (chiffré)</text>
+			<path d="M 110,52 L 366.220472,52 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 52, 361.655 54.0388, 361.655 49.9612" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="208.72863622047245" y="56" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,112) scale(1,-1)">Application Data</text>
+			<text x="214.35023622047245" y="43" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,86) scale(1,-1)">HTTP chiffré</text>
+			<path d="M 366.220472,27 L 110,27 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 27, 114.5654 24.9612, 114.5654 29.0388" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="208.72863622047245" y="31" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,62) scale(1,-1)">Application Data</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="70" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 70" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="70"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-70)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="28.05" y="60" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">0</text>
+			<text x="138.60511811023622" y="60" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">8</text>
+			<text x="247.21023622047244" y="60" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">16</text>
+			<text x="357.7653543307087" y="60" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">24</text>
+			<text x="468.3204724409449" y="60" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">32</text>
+			<text x="20.1" y="38.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,76) scale(1,-1)">0</text>
+			<rect x="30" y="30" width="221.11023622047244" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="121.3995181102362" y="38.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,77) scale(1,-1)">Port source</text>
+			<rect x="251.11023622047244" y="30" width="221.11023622047244" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="334.8021543307087" y="38.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,77) scale(1,-1)">Port destination</text>
+			<text x="20.1" y="16.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,32) scale(1,-1)">4</text>
+			<rect x="30" y="8" width="221.11023622047244" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="125.40271811023621" y="16.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,33) scale(1,-1)">Longueur</text>
+			<rect x="251.11023622047244" y="8" width="221.11023622047244" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="330.1041543307087" y="16.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,33) scale(1,-1)">Somme de contrôle</text>
+		</g>
+	</g>
+</svg>

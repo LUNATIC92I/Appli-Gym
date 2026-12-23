@@ -1,0 +1,194 @@
+# Module 6 : TCP en profondeur
+
+>> TCP transporte l'essentiel du trafic des entreprises : web, messagerie, partages de fichiers, bases de données, administration. Savoir lire une connexion TCP permet de répondre à deux questions qui reviennent sans cesse, « pourquoi est-ce lent ? » et « que s'est-il réellement passé entre ces deux machines ? ». Ce module détaille les mécanismes du protocole tels qu'ils apparaissent dans Wireshark, et apprend à interpréter les diagnostics que le logiciel calcule pour chaque segment.
+
+## L'ouverture de connexion
+
+Une connexion TCP s'ouvre par la poignée de main en trois temps, décrite dans la RFC 9293 qui a remplacé en 2022 la RFC 793 d'origine. Le client envoie un segment SYN, le serveur répond par un segment SYN-ACK, le client confirme par un ACK. Chaque partie choisit un numéro de séquence initial aléatoire et annonce ses capacités dans les options : taille maximale de segment (MSS), facteur d'échelle de fenêtre (window scale), autorisation des acquittements sélectifs (SACK) et horodatages (timestamps).
+
+@@schema tcp_handshake | Poignée de main en trois temps et échange des options
+
+![Capture 01_premiere_capture.pcapng : la poignée de main des trames 28 à 30 et le détail des options du SYN](captures/tcp_handshake.png){100}
+
+Dans la capture 01, le SYN de la trame 28 annonce un MSS de 1460 octets, une fenêtre de 64 240 octets et un facteur d'échelle de 10, c'est-à-dire un multiplicateur de 1024 pour toutes les fenêtres qui suivront. Le serveur répond trame 29 avec des options équivalentes, et le client acquitte trame 30. Wireshark affiche à partir de ce point une fenêtre calculée de 64 512 octets pour une valeur brute de 63 : c'est le produit 63 × 1024.
+
+::: attention Le facteur d'échelle n'est visible que dans le SYN
+Le facteur d'échelle n'est annoncé qu'au moment de la poignée de main. Si la capture commence après l'ouverture de la connexion, Wireshark ne le connaît pas et affiche les valeurs brutes de la fenêtre, beaucoup trop petites. Le champ « Calculated window size » porte alors la mention « window size scaling factor: -1 (unknown) ». Avant de conclure à une fenêtre trop petite, vérifiez que la poignée de main figure dans la capture.
+:::
+
+Le temps qui sépare le SYN du SYN-ACK mesure le temps aller-retour réseau (RTT, round-trip time) entre le point de capture et le serveur, sans traitement applicatif notable, puisque c'est le système d'exploitation qui répond. Wireshark le stocke dans le champ `tcp.analysis.initial_rtt` pour toute la connexion. Cette mesure sert de référence : un serveur qui répond au SYN en 2 ms mais met 800 ms à envoyer la réponse HTTP souffre d'un problème applicatif, pas d'un problème réseau.
+
+## Les indicateurs TCP
+
+L'en-tête TCP contient neuf indicateurs d'un bit. Wireshark les présente dans le champ `tcp.flags` et sous forme textuelle dans `tcp.flags.str`, où chaque indicateur positionné apparaît par sa lettre.
+
+@@colonnes 16 84
+| Indicateur | Rôle |
+|---|---|
+| SYN | Ouverture de connexion, synchronisation des numéros de séquence |
+| ACK | Le champ d'acquittement est valide ; présent dans tous les segments après le premier SYN |
+| PSH | Demande au récepteur de remettre les données à l'application sans attendre |
+| FIN | L'émetteur n'a plus de données à envoyer ; fermeture ordonnée d'un sens |
+| RST | Réinitialisation immédiate de la connexion, ou refus d'une ouverture |
+| URG | Le pointeur d'urgence est valide ; presque jamais utilisé en pratique |
+| ECE | Écho de notification de congestion explicite (ECN) |
+| CWR | La fenêtre de congestion a été réduite en réponse à ECN |
+| AE | Indicateur de l'ECN précise (Accurate ECN), anciennement NS |
+
+Les combinaisons normales sont peu nombreuses : SYN, SYN-ACK, ACK, PSH-ACK, FIN-ACK et RST ou RST-ACK. Toute autre combinaison mérite attention. Un segment sans aucun indicateur (balayage NULL), avec FIN seul sans connexion établie (balayage FIN) ou avec FIN, PSH et URG simultanément (balayage Xmas) est presque toujours produit par un outil de reconnaissance comme Nmap. Une combinaison SYN et FIN est impossible dans un échange légitime.
+
+## Numéros de séquence et acquittements
+
+Chaque octet transmis par TCP porte un numéro de séquence. Le champ Sequence Number d'un segment indique le numéro du premier octet de données qu'il contient, et le champ Acknowledgment Number indique le prochain octet attendu de l'autre partie, c'est-à-dire que tous les octets précédents ont été reçus. Pour faciliter la lecture, Wireshark affiche par défaut des numéros relatifs, qui commencent à 0 au SYN, et conserve les valeurs réelles dans les champs `tcp.seq_raw` et `tcp.ack_raw`.
+
+Suivons la capture 01. Le client envoie en trame 31 une requête HTTP de 181 octets avec Seq=1 ; le prochain segment du client portera donc Seq=182, et le serveur acquitte en trame 32 avec Ack=182. Le serveur envoie sa réponse de 141 octets en trame 33 puis de 166 octets en trame 35, avec Seq=1 puis Seq=142. Le client acquitte successivement 142 et 308. Les champs `tcp.nxtseq` et `tcp.analysis.acks_frame` permettent de suivre ces relations sans calcul : le second indique, dans un acquittement, la trame dont il acquitte les données.
+
+@@colonnes 12 18 14 14 12 30
+| Trame | Sens | Seq relatif | Ack relatif | Données | Valeur réelle de Seq |
+|---|---|---|---|---|---|
+| 28 | client vers serveur | 0 | 0 | 0 | 664 787 368 |
+| 29 | serveur vers client | 0 | 1 | 0 | 2 686 243 959 |
+| 31 | client vers serveur | 1 | 1 | 181 | 664 787 369 |
+| 32 | serveur vers client | 1 | 182 | 0 | 2 686 243 960 |
+| 33 | serveur vers client | 1 | 182 | 141 | 2 686 243 960 |
+| 35 | serveur vers client | 142 | 182 | 166 | 2 686 244 101 |
+
+Le SYN et le FIN consomment chacun un numéro de séquence bien qu'ils ne portent pas de données. C'est pourquoi le premier octet de données porte le numéro relatif 1 et non 0.
+
+## La fenêtre de réception et le contrôle de flux
+
+Chaque segment annonce, dans le champ Window, la quantité de données que son émetteur est prêt à recevoir au-delà du dernier octet acquitté. C'est le contrôle de flux : il empêche un émetteur rapide de saturer un récepteur lent. Avec le facteur d'échelle négocié à l'ouverture, cette fenêtre peut atteindre un gigaoctet. L'émetteur est par ailleurs limité par sa propre fenêtre de congestion, qu'il ajuste en fonction des pertes observées et qui n'apparaît pas dans les paquets.
+
+@@schema tcp_fenetre | Fenêtre glissante : données acquittées, en vol et autorisées
+
+Le débit maximal d'une connexion TCP est borné par le rapport entre la fenêtre et le RTT. Une fenêtre de 64 Ko sur un lien dont le RTT est de 100 ms limite le débit à environ 5 Mbit/s, quelle que soit la capacité du lien. Wireshark calcule à chaque segment la quantité de données envoyées et non encore acquittées, dans le champ `tcp.analysis.bytes_in_flight`. Comparer ce champ à la fenêtre annoncée par le récepteur indique si l'émetteur est limité par le récepteur ou par autre chose.
+
+## Les retransmissions
+
+Lorsqu'un segment est perdu, TCP le retransmet. Deux mécanismes déclenchent une retransmission. Le premier est l'expiration du délai de retransmission (RTO, retransmission timeout), calculé à partir des RTT mesurés : si aucun acquittement n'arrive à temps, l'émetteur renvoie le segment et double le délai pour la tentative suivante. Le second est la retransmission rapide : lorsqu'un récepteur reçoit des segments après un trou, il acquitte à nouveau le dernier octet reçu dans l'ordre. Au troisième acquittement dupliqué, l'émetteur considère le segment comme perdu et le renvoie sans attendre l'expiration du délai.
+
+@@schema tcp_retransmission | Perte d'un segment, acquittements dupliqués et retransmission rapide
+
+La capture 09_tcp_pertes.pcapng a été enregistrée pendant le téléchargement d'un fichier, avec une perte aléatoire de paquets introduite par le pare-feu de la passerelle. Elle illustre tous les cas. Le premier SYN, trame 3, a été perdu : le client le retransmet en trame 6, 1,028 seconde plus tard, ce qui correspond au délai initial de retransmission d'une seconde recommandé par la RFC 6298. Ce délai est caractéristique : une connexion qui met une seconde, puis trois secondes, à s'établir a perdu un ou deux SYN.
+
+![Capture 09_tcp_pertes.pcapng : retransmission du SYN (1), segment précédent non capturé (2), série d'acquittements dupliqués (3) et retransmission rapide (4)](captures/tcp_anomalies.png){100}
+
+Plus loin, la trame 47 porte l'étiquette « TCP Previous segment not captured » : Wireshark constate un trou dans les numéros de séquence, parce que le segment qui devait couvrir les octets 32 002 à 33 449 a été perdu entre le serveur et la passerelle. Le client répond alors par une série d'acquittements dupliqués, trames 57 à 66, qui répètent tous Ack=32002. Chacun porte une option SACK qui indique les blocs déjà reçus au-delà du trou (SLE=33450, SRE croissant). Le serveur renvoie le segment manquant en trame 83, étiqueté « TCP Fast Retransmission ».
+
+### Les diagnostics de Wireshark
+
+Wireshark analyse chaque connexion et ajoute ses conclusions dans l'arbre du paquet, sous « SEQ/ACK analysis », dans la colonne Info entre crochets, et dans la fenêtre **Analyze > Expert Information**. Ces diagnostics ne sont pas transmis par le réseau : ce sont des déductions, qui dépendent de ce que la capture contient. Il faut donc les interpréter en tenant compte du point de capture.
+
+@@colonnes 30 38 32
+| Diagnostic | Signification | Champ de filtre |
+|---|---|---|
+| TCP Retransmission | Segment dont les données ont déjà été vues | `tcp.analysis.retransmission` |
+| TCP Fast Retransmission | Retransmission qui suit au moins deux acquittements dupliqués | `tcp.analysis.fast_retransmission` |
+| TCP Spurious Retransmission | Retransmission de données déjà acquittées | `tcp.analysis.spurious_retransmission` |
+| TCP Previous segment not captured | Trou dans les numéros de séquence | `tcp.analysis.lost_segment` |
+| TCP ACKed unseen segment | Acquittement de données jamais vues dans la capture | `tcp.analysis.ack_lost_segment` |
+| TCP Dup ACK | Acquittement identique au précédent, sans données | `tcp.analysis.duplicate_ack` |
+| TCP Out-Of-Order | Segment arrivé avant un segment de numéro inférieur | `tcp.analysis.out_of_order` |
+| TCP Window Full | L'émetteur a rempli la fenêtre annoncée par le récepteur | `tcp.analysis.window_full` |
+| TCP ZeroWindow | Le récepteur annonce une fenêtre nulle | `tcp.analysis.zero_window` |
+| TCP ZeroWindowProbe | Sonde envoyée vers une fenêtre nulle | `tcp.analysis.zero_window_probe` |
+| TCP Window Update | Seule la fenêtre a changé par rapport au segment précédent | `tcp.analysis.window_update` |
+| TCP Keep-Alive | Segment de maintien de connexion | `tcp.analysis.keep_alive` |
+| TCP Port numbers reused | Nouveau SYN sur un quintuplet déjà utilisé | `tcp.analysis.reused_ports` |
+
+Le tableau ci-dessous résume les compteurs relevés dans la capture 09 avec ces filtres. Le transfert de 1,6 Mo a duré 1,04 seconde malgré les pertes, parce que les pertes ont été récupérées par la retransmission rapide sans attendre l'expiration des délais.
+
+@@colonnes 50 50
+| Diagnostic | Nombre de segments |
+|---|---|
+| Retransmissions (toutes) | 18 |
+| dont retransmissions rapides | 6 |
+| Acquittements dupliqués | 43 |
+| Segments précédents non capturés | 24 |
+| Segments hors séquence | 7 |
+
+::: note Pertes réelles ou pertes de capture ?
+« Previous segment not captured » signifie seulement que le segment n'est pas dans le fichier. Si le récepteur l'acquitte ensuite sans retransmission, il l'a bien reçu : c'est la capture qui l'a manqué, par exemple parce qu'un port miroir était saturé ou que la carte de capture perdait des paquets. Wireshark le signale alors avec « ACKed unseen segment ». Avant de diagnostiquer des pertes réseau, vérifiez toujours le nombre de paquets perdus par la capture elle-même, affiché dans **Statistics > Capture File Properties**.
+:::
+
+## La fenêtre nulle
+
+Lorsqu'une application ne lit pas assez vite les données reçues, le tampon de réception du système se remplit et la fenêtre annoncée diminue jusqu'à zéro. L'émetteur doit alors s'arrêter. Il envoie périodiquement des sondes, de plus en plus espacées, pour savoir si la fenêtre s'est rouverte. Dès que l'application a lu des données, le récepteur envoie une mise à jour de fenêtre et le transfert reprend.
+
+![Capture 10_zero_window.pcapng : fenêtre pleine, fenêtre nulle, sondes successives et réouverture de la fenêtre](captures/zero_window.png){100}
+
+La capture 10 reproduit ce cas avec un serveur dont le tampon de réception est volontairement minuscule et qui ne lit pas les données. Les trames 7 et 10 sont marquées « TCP Window Full » : le client a envoyé tout ce que le serveur pouvait accepter. La trame 11 annonce une fenêtre nulle. Le client envoie alors des sondes, trames 12, 14 et 15, à des intervalles qui doublent : 0,22 seconde, puis 0,45 seconde, puis 0,86 seconde. Le serveur répond à chaque sonde par une nouvelle annonce de fenêtre nulle. À 3,25 secondes, en trame 17, il rouvre la fenêtre à 2896 octets et le client reprend l'envoi immédiatement.
+
+Wireshark 4.2 étiquette ici les sondes « TCP Keep-Alive » et non « TCP ZeroWindowProbe ». La pile TCP de Linux sonde une fenêtre nulle en envoyant un segment sans données dont le numéro de séquence est inférieur d'une unité au prochain octet attendu, exactement comme un segment de maintien de connexion, et Wireshark ne peut pas les distinguer par leur forme. C'est le contexte, une fenêtre nulle annoncée juste avant, qui permet de les interpréter correctement.
+
+La fenêtre nulle est un symptôme côté récepteur : le réseau n'est pas en cause, c'est l'application ou la machine réceptrice qui ne suit pas. Les causes typiques sont un serveur surchargé, une application bloquée sur un verrou, un disque lent ou un client qui télécharge plus vite qu'il n'écrit. Une fenêtre nulle qui dure plusieurs secondes, suivie d'une coupure, indique souvent une application figée.
+
+## Maintien de connexion et réinitialisations
+
+Une connexion TCP inactive ne génère aucun trafic. Pour vérifier que l'autre partie est toujours présente, ou pour empêcher un équipement intermédiaire d'oublier la connexion, un système peut envoyer des segments de maintien (keep-alive). Ces segments portent un numéro de séquence égal au dernier octet déjà acquitté moins un, et l'autre partie y répond par un acquittement. Sous Linux, le premier keep-alive part par défaut après deux heures d'inactivité ; les applications peuvent choisir des valeurs beaucoup plus courtes.
+
+La capture 11_tcp_rst_keepalive.pcapng regroupe deux comportements. Dans les trames 1 et 2, le client tente d'ouvrir une connexion sur le port 8080 où aucun service n'écoute : le serveur répond immédiatement par un RST-ACK. C'est la signature d'un port fermé. Ensuite, une connexion vers le port 80 reste inactive ; le client envoie des keep-alive toutes les deux secondes, trames 6, 8 et 10, auxquels le serveur répond. À 7,04 secondes, le client met fin brutalement à la connexion par un RST-ACK, trame 12, sans échange de FIN.
+
+Un RST n'est pas en soi une anomalie. Beaucoup d'applications ferment ainsi leurs connexions pour libérer rapidement les ressources, et les navigateurs le font couramment. Les situations qui méritent une analyse sont les RST envoyés par un équipement intermédiaire au milieu d'un échange, par exemple un pare-feu ou un système de prévention d'intrusion qui coupe une connexion, que l'on reconnaît à un TTL différent de celui des autres paquets du serveur, et les RST en grand nombre en réponse à des SYN, qui trahissent un balayage de ports ou un service arrêté.
+
+## La fermeture de connexion
+
+La fermeture ordonnée utilise les FIN. Chaque sens se ferme indépendamment : la partie qui a terminé envoie un FIN, l'autre l'acquitte, puis envoie à son tour son propre FIN quand elle a fini, qui est acquitté. Dans la capture 01, les trames 37 à 39 montrent la forme courante en trois segments, où le serveur combine l'acquittement du FIN du client et son propre FIN dans la trame 38. La partie qui ferme en premier conserve ensuite la connexion dans l'état TIME_WAIT pendant une durée de l'ordre de la minute, pour absorber d'éventuels segments retardés.
+
+Une connexion à moitié fermée, dont un seul sens a envoyé un FIN, est parfaitement légale : un client peut signaler qu'il a fini d'envoyer sa requête tout en continuant à recevoir la réponse. Le champ `tcp.completeness` de Wireshark résume en un nombre les étapes observées pour une connexion : 1 pour le SYN, 2 pour le SYN-ACK, 4 pour un ACK, 8 pour des données, 16 pour un FIN et 32 pour un RST. Une connexion complète et fermée proprement vaut 31. Une tentative refusée par un RST-ACK vaut 37, soit 1 + 4 + 32, puisque le RST porte aussi l'indicateur ACK ; c'est la valeur de 105 des connexions du balayage de la capture 08. Une connexion ouverte par un SYN-ACK puis aussitôt réinitialisée, comme le fait un balayage SYN sur un port ouvert, vaut 35. Le filtre `tcp.completeness == 1` isole les SYN restés sans réponse, ce qui est très utile pour repérer les ports filtrés lors d'un balayage.
+
+::: attention Valeur définitive et analyse en deux passes
+La valeur de `tcp.completeness` n'est définitive qu'une fois la connexion entièrement lue. L'interface graphique applique les filtres après le chargement complet du fichier et donne donc la bonne valeur. TShark, en revanche, évalue le filtre au fil de la lecture : il faut lui demander une analyse en deux passes avec l'option `-2`, faute de quoi chaque paquet est jugé avec la valeur partielle connue au moment de sa lecture. Sur la capture 15, `tshark -2 -r 15_incident_complet.pcapng -Y "tcp.completeness == 1"` affiche 87 paquets, les SYN et leurs retransmissions vers des adresses où aucune machine ne répond, contre 38 seulement sans l'option `-2`, un résultat incomplet.
+:::
+
+## Mesurer la latence
+
+Wireshark fournit plusieurs mesures de temps, qu'il faut savoir choisir. `frame.time_delta` donne l'écart avec la trame précédente de la capture, toutes connexions confondues. `tcp.time_delta` donne l'écart avec le segment précédent de la même connexion, à condition d'activer l'option **Calculate conversation timestamps** dans les préférences TCP. `tcp.analysis.ack_rtt` mesure le délai entre l'envoi d'un segment et son acquittement. `tcp.analysis.initial_rtt` donne le RTT de la poignée de main. Enfin, les dissecteurs applicatifs ajoutent leurs propres mesures : `http.time` pour le délai d'une réponse HTTP, `dns.time` pour une réponse DNS, `smb2.time` pour SMB.
+
+La méthode de diagnostic d'une lenteur consiste à décomposer le temps total. On compare d'abord le RTT initial à l'expérience habituelle de ce lien. On mesure ensuite le délai entre la requête applicative et le premier octet de la réponse : s'il est grand devant le RTT, le serveur prend du temps à traiter la requête. On examine enfin la durée du transfert lui-même : des retransmissions indiquent des pertes, des fenêtres pleines ou nulles indiquent un récepteur limitant, des pauses entre segments sans fenêtre pleine indiquent un émetteur qui ne produit pas ses données assez vite.
+
+::: pratique Ajouter des colonnes de diagnostic
+Pour l'analyse de performance, ajoutez en colonnes les champs `tcp.stream`, `tcp.time_delta`, `tcp.analysis.ack_rtt`, `tcp.analysis.bytes_in_flight` et `tcp.window_size`. Un clic droit sur un champ du volet Packet Details puis **Apply as Column** suffit. Enregistrez ces colonnes dans un profil dédié, par exemple « Performance-TCP », pour les retrouver sans encombrer votre profil quotidien.
+:::
+
+## Analyser une connexion dans son ensemble
+
+Pour étudier une connexion précise, la première étape est de l'isoler par le filtre `tcp.stream eq N`. La fenêtre **Statistics > Conversations**, onglet TCP, donne pour chaque connexion sa durée, ses volumes dans chaque sens et son débit. Le menu **Statistics > TCP Stream Graphs** propose plusieurs graphes pour la connexion du paquet sélectionné. Le graphe Stevens trace les numéros de séquence en fonction du temps : une pente régulière correspond à un transfert fluide, les paliers horizontaux à des pauses, et les points isolés sous la courbe à des retransmissions. Le graphe tcptrace ajoute la fenêtre annoncée et les acquittements, ce qui permet de voir si l'émetteur bute sur la fenêtre du récepteur. Les graphes Throughput et Round Trip Time montrent l'évolution du débit et du RTT, et Window Scaling l'évolution de la fenêtre.
+
+![Capture 15_incident_complet.pcapng : onglet TCP de la fenêtre Conversations](captures/conversations_tcp.png){100}
+
+Enfin, **Follow > TCP Stream** reconstitue le contenu applicatif de la connexion, comme nous l'avons vu pour HTTP et FTP. Cette fonction ne s'appuie pas sur les diagnostics : elle réassemble les données dans l'ordre des numéros de séquence, et signale les trous éventuels.
+
+## Les connexions anormales du point de vue de la sécurité
+
+Les mécanismes étudiés dans ce module servent aussi à repérer des comportements suspects. Une machine qui émet de nombreux SYN vers des ports ou des machines différents, avec une majorité de réponses RST ou d'absences de réponse, effectue un balayage. Des connexions courtes et répétées vers un même service, avec des volumes identiques, évoquent une tentative de force brute ou une communication automatisée. Une connexion de très longue durée avec peu de données, entretenue par des keep-alive ou de petits échanges réguliers, peut correspondre à un canal de commande. Un RST injecté au milieu d'une connexion par un tiers, reconnaissable à un TTL ou à une adresse MAC incohérents, peut révéler une coupure volontaire. Les combinaisons d'indicateurs impossibles, déjà mentionnées, signent les balayages furtifs.
+
+```filtre
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.completeness == 1
+tcp.flags.reset == 1 && tcp.seq > 1
+tcp.flags == 0x000
+tcp.flags == 0x029
+tcp.flags.syn == 1 && tcp.flags.fin == 1
+tcp.analysis.reused_ports
+```
+
+Ces filtres isolent respectivement les ouvertures de connexion, les SYN sans réponse, les RST au milieu d'une connexion, les segments sans indicateur (balayage NULL), les segments FIN, PSH et URG (balayage Xmas), la combinaison impossible SYN et FIN, et la réutilisation de ports, fréquente lors de balayages rapides.
+
+## Exercices du module 6
+
+::: exercice Exercice 6.1 : numéros de séquence
+Dans la capture 01_premiere_capture.pcapng, désactivez l'option **Relative sequence numbers** dans les préférences TCP. Relevez les numéros réels de séquence et d'acquittement des trames 28 à 39, puis vérifiez par le calcul que chaque acquittement correspond à la somme du numéro de séquence et de la longueur des données reçues.
+:::
+
+::: exercice Exercice 6.2 : diagnostic de pertes
+Dans la capture 09_tcp_pertes.pcapng, utilisez la fenêtre Expert Information pour compter les diagnostics par catégorie. Pour la première retransmission rapide, retrouvez le segment perdu, les acquittements dupliqués qui l'ont signalé et l'acquittement final qui confirme la réception. Tracez le graphe Stevens et repérez les retransmissions.
+:::
+
+::: exercice Exercice 6.3 : fenêtre nulle
+Dans la capture 10_zero_window.pcapng, ajoutez la colonne `tcp.window_size` et mesurez la durée totale pendant laquelle le serveur a annoncé une fenêtre nulle. Expliquez pourquoi les sondes du client sont étiquetées « Keep-Alive » et quelle conclusion vous tireriez de cette capture pour le responsable du serveur.
+:::
+
+::: exercice Exercice 6.4 : complétude des connexions
+Dans la capture 08_scan.pcapng, utilisez le champ `tcp.completeness` pour classer les connexions du balayage en trois catégories : ports ouverts, ports fermés, ports sans réponse. Combien de connexions appartiennent à chaque catégorie ?
+:::

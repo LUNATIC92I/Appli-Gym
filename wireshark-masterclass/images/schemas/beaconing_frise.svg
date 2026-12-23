@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="110" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 110" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="110"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-110)" style="clip-path: url(#clip)">
+		<g transform="">
+			<path d="M 20,50 L 466.220472,50 Z" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="30" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="54.68024044868717" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="78.69607061984075" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="104.17636183289416" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="128.45122318690622" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="152.28379866530418" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="177.79175373772955" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="205.88152895316813" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="233.38379071064716" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="260.7096037231744" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="285.319244601626" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="311.50264464250006" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="336.3860578597073" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="360.7493805061342" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="384.78029696829185" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<circle cx="409.35229913118644" cy="50" r="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<rect x="70" y="60" width="3" height="18" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(35%,39%,45%); fill-rule: evenodd;"/>
+			<rect x="230" y="60" width="3" height="18" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(35%,39%,45%); fill-rule: evenodd;"/>
+			<rect x="380" y="60" width="3" height="18" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 1; fill: rgb(35%,39%,45%); fill-rule: evenodd;"/>
+			<text x="30" y="80" style="font-family: Plex-SemiBold; font-size: 7.4px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,160) scale(1,-1)">Requêtes de la machine infectée (intervalle quasi constant, faible gigue)</text>
+			<text x="70" y="22" style="font-family: Plex-Italic; font-size: 7.2px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,44) scale(1,-1)">Trafic humain : irrégulier, en rafales, lié à l'activité de l'utilisateur</text>
+			<path d="M 30,36 L 56,36 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<polygon points="56 36, 51.43456 38.0388, 51.43456 33.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<polygon points="30 36, 34.56544 33.9612, 34.56544 38.0388" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="39.339" y="26" style="font-family: Plex-SemiBold; font-size: 7px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,52) scale(1,-1)">Δt</text>
+		</g>
+	</g>
+</svg>

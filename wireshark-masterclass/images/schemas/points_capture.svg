@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="206" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 206" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="206"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-206)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="8" y="120" width="100" height="46" rx="4" ry="4" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="46.801249999999996" y="148.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,297) scale(1,-1)">Poste</text>
+			<text x="35.677" y="138.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,276) scale(1,-1)">capture locale</text>
+			<text x="27.4485" y="129.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,258) scale(1,-1)">(Wireshark installé)</text>
+			<rect x="188" y="120" width="100" height="46" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="210.73624999999998" y="148.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,297) scale(1,-1)">Commutateur</text>
+			<text x="221.7985" y="138.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,276) scale(1,-1)">port SPAN</text>
+			<text x="221.2" y="129.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,258) scale(1,-1)">(mirroring)</text>
+			<rect x="368" y="120" width="100" height="46" rx="4" ry="4" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="381.25875" y="144.25" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,288) scale(1,-1)">Routeur / pare-feu</text>
+			<text x="391.0185" y="133.75" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,267) scale(1,-1)">lien vers Internet</text>
+			<path d="M 108,143 L 188,143 Z" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="188 143, 183.4346 145.0388, 183.4346 140.9612" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<polygon points="108 143, 112.5654 140.9612, 112.5654 145.0388" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<path d="M 288,143 L 324,143 Z" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="324 143, 319.4346 145.0388, 319.4346 140.9612" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<polygon points="288 143, 292.5654 140.9612, 292.5654 145.0388" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<path d="M 332,143 L 368,143 Z" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="368 143, 363.4346 145.0388, 363.4346 140.9612" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<polygon points="332 143, 336.5654 140.9612, 336.5654 145.0388" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<rect x="320" y="132" width="16" height="22" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="320.8066" y="172" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,344) scale(1,-1)">TAP</text>
+			<rect x="188" y="22" width="100" height="44" rx="4" ry="4" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,95%,90%); fill-rule: evenodd;"/>
+			<text x="205.71275" y="49.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,99) scale(1,-1)">Sonde d'analyse</text>
+			<text x="204.617" y="39.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,78) scale(1,-1)">Wireshark, dumpcap,</text>
+			<text x="215.5965" y="30.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,60) scale(1,-1)">Zeek, Suricata</text>
+			<path d="M 238,120 L 238,66 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="238 66, 240.0388 70.56544, 235.9612 70.56544" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="244" y="92" style="font-family: Plex; font-size: 7px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,184) scale(1,-1)">copie SPAN</text>
+			<path d="M 328,132 L 280,66 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="280 66, 284.3341 68.49307, 281.0364 70.89141" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="318" y="98" style="font-family: Plex; font-size: 7px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,196) scale(1,-1)">copie TAP</text>
+			<text x="55.3" y="104" style="font-family: Plex-SemiBold; font-size: 9px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,208) scale(1,-1)">1</text>
+			<text x="222.3" y="104" style="font-family: Plex-SemiBold; font-size: 9px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,208) scale(1,-1)">2</text>
+			<text x="342.3" y="104" style="font-family: Plex-SemiBold; font-size: 9px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,208) scale(1,-1)">3</text>
+		</g>
+	</g>
+</svg>

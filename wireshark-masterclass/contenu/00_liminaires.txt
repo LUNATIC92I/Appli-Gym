@@ -1,0 +1,120 @@
+## Présentation de l'ouvrage
+
+>> Wireshark Masterclass est un manuel de formation complet consacré à l'analyse du trafic réseau. Il accompagne le lecteur depuis les notions fondamentales des réseaux jusqu'aux pratiques d'investigation d'un centre opérationnel de sécurité.
+
+@@colonnes 30 70
+| Élément | Description |
+|---|---|
+| Titre | Wireshark Masterclass. De zéro à héros : le guide complet de l'analyse réseau, du Packet Analysis et du Network Forensics |
+| Nature | Manuel de formation professionnelle en cybersécurité |
+| Public | Techniciens réseau et systèmes, analystes SOC de niveau 1 à 3, étudiants en cybersécurité, administrateurs souhaitant diagnostiquer leurs flux |
+| Logiciels de référence | Wireshark 4.2.2 et TShark 4.2.2 (Ubuntu 24.04 LTS), dumpcap, editcap, mergecap, capinfos ; les fonctions décrites existent aussi dans les branches 4.4 et 4.6 |
+| Captures d'écran | Réalisées avec l'interface Qt de Wireshark en anglais, la langue la plus répandue dans les équipes et la documentation officielle |
+| Fichiers d'exemple | Seize captures PCAPNG produites dans un laboratoire isolé décrit à la fin de cette partie liminaire |
+| Organisation | Douze modules progressifs, dix laboratoires, cinq études de cas, un examen final et son corrigé, un glossaire et une bibliographie |
+| Édition | Décembre 2026 |
+
+#### Avertissement légal et éthique
+
+La capture de trafic réseau touche directement à la confidentialité des communications. En France, l'interception de correspondances sans autorisation est réprimée par l'article 226-15 du Code pénal, et l'accès frauduleux à un système d'information par les articles 323-1 et suivants. Le Règlement général sur la protection des données s'applique dès qu'une capture contient des données personnelles, ce qui est presque toujours le cas : adresses IP, identifiants, noms de machines, contenus de requêtes. Toutes les manipulations de ce manuel doivent donc être réalisées sur votre propre matériel, dans un laboratoire isolé, ou sur un réseau pour lequel vous disposez d'une autorisation écrite précisant le périmètre, la durée et la finalité de la capture.
+
+Les adresses utilisées dans les exemples appartiennent aux plages réservées à la documentation (192.0.2.0/24, 198.51.100.0/24 et 203.0.113.0/24, définies par la RFC 5737), aux plages privées de la RFC 1918 et au domaine `example.com` réservé par la RFC 2606. Les noms de personnes, de postes et de comptes sont fictifs. Les fichiers prétendument suspects utilisés dans les scénarios ne contiennent aucun code exécutable : ce sont des données inertes destinées à l'apprentissage.
+
+@@sommaire
+
+#* Avant-propos
+
+Wireshark occupe une place à part dans la boîte à outils des professionnels du réseau et de la sécurité. Là où un pare-feu, un proxy ou une solution EDR produisent des journaux, c'est-à-dire une interprétation déjà résumée de ce qui s'est passé, Wireshark montre les paquets eux-mêmes. Cette différence est fondamentale. Un journal peut être incomplet, mal configuré ou volontairement effacé par un attaquant ; une capture réseau correctement réalisée reflète ce qui a réellement circulé sur le câble au moment de l'acquisition. C'est pourquoi l'analyse de paquets reste, près de trente ans après la première version d'Ethereal (1998), une compétence attendue d'un administrateur réseau comme d'un analyste de centre opérationnel de sécurité (SOC).
+
+Cette compétence s'acquiert pourtant difficilement. Les tutoriels disponibles en ligne présentent souvent l'interface et quelques filtres, puis s'arrêtent au moment où les questions deviennent intéressantes : pourquoi une connexion est-elle lente alors que le débit est suffisant, comment distinguer un balayage de ports d'un simple incident applicatif, que faut-il réellement conclure d'une requête DNS vers un domaine inconnu, comment présenter une capture dans un rapport d'incident sans affirmer plus que ce que les paquets démontrent. Ce manuel a été écrit pour répondre à ces questions de manière structurée.
+
+Le parti pris est celui de la pratique raisonnée. Chaque notion est d'abord expliquée, puis observée dans une capture réelle, puis exercée. Les captures n'ont pas été dessinées ou inventées : elles ont été produites dans un laboratoire réseau isolé, avec de vrais échanges DHCP, DNS, HTTP, TLS, FTP et SSH, de vrais balayages Nmap, une vraie usurpation ARP et de vraies pertes de paquets. Les filtres d'affichage, les filtres de capture et les commandes TShark présentés ont été exécutés sur ces fichiers avec Wireshark 4.2.2 avant d'être imprimés. Lorsque le manuel décrit une fonction dont il n'a pas pu montrer le fonctionnement dans le laboratoire, par exemple la géolocalisation qui exige des bases MaxMind, il le précise.
+
+Un second parti pris concerne la rigueur du raisonnement. L'analyse réseau appliquée à la sécurité expose en permanence au risque de surinterprétation. Une connexion vers une adresse étrangère n'est pas une exfiltration, un certificat auto-signé n'est pas une preuve de commande et contrôle, un pic de trafic n'est pas une attaque. Tout au long du manuel, nous distinguons soigneusement ce qui est observé, ce qui est suspect et ce qui est démontré. Cette discipline est ce qui sépare un analyste fiable d'un générateur de fausses alertes, et elle protège autant l'organisation que les personnes dont l'activité apparaît dans les captures.
+
+Enfin, ce manuel ne prétend pas remplacer la documentation officielle. Le User's Guide de Wireshark, la référence des filtres d'affichage et les pages de manuel de TShark restent les sources de vérité, et la bibliographie indique où les trouver. L'objectif est de vous donner la structure mentale qui permet d'exploiter ces références efficacement, puis de vous entraîner jusqu'à ce que l'analyse d'une capture devienne une démarche méthodique plutôt qu'une exploration au hasard.
+
+#* Objectifs pédagogiques
+
+À l'issue de cette formation, le lecteur qui aura réalisé les exercices et les laboratoires sera capable d'expliquer le fonctionnement d'un réseau TCP/IP en s'appuyant sur ce qu'il observe dans une capture, et non sur un schéma appris par cœur. Il saura installer et configurer Wireshark sur les trois grands systèmes d'exploitation, choisir le bon point de capture et le bon filtre de capture, puis conduire une analyse en utilisant les filtres d'affichage avec précision.
+
+Sur le plan protocolaire, il saura reconnaître le comportement normal d'Ethernet, ARP, IPv4, IPv6, TCP, UDP, ICMP, DNS, DHCP, HTTP, TLS, SSH, FTP, SMB, LDAP, Kerberos, RDP, SMTP, IMAP, SNMP, NTP, QUIC et des protocoles de voix sur IP, et repérer les écarts qui méritent une investigation. Il saura diagnostiquer les problèmes de performance liés à TCP : retransmissions, acquittements dupliqués, fenêtre nulle, réinitialisations et latence.
+
+Sur le plan de la sécurité, il saura identifier dans une capture les traces d'un balayage de ports, d'une communication périodique de type beaconing, d'une anomalie DNS, d'un transfert inhabituel, d'une usurpation ARP ou d'identifiants transmis en clair, en qualifiant chaque observation avec le niveau de certitude approprié. Il saura enfin intégrer Wireshark dans une démarche SOC : triage d'une alerte, corrélation avec les journaux et Microsoft Sentinel, rattachement aux techniques MITRE ATT&CK, préservation de la preuve, rédaction d'un rapport et décision d'escalade. Il disposera aussi des bases nécessaires pour automatiser une partie de ce travail avec TShark et Python.
+
+@@colonnes 26 74
+| Niveau visé | Compétences attendues |
+|---|---|
+| Fondamental (modules 1 à 4) | Lire une capture, comprendre l'encapsulation, utiliser l'interface, capturer proprement, écrire des filtres justes |
+| Intermédiaire (modules 5 et 6) | Analyser les protocoles courants, diagnostiquer TCP, expliquer une lenteur ou un échec de connexion |
+| Avancé (modules 7 à 10) | Conduire une investigation de sécurité, préserver la preuve, automatiser avec TShark et Python |
+| Professionnel (modules 11 et 12, examen) | Traiter un incident complet de bout en bout et produire un rapport défendable |
+
+#* Prérequis et mode d'emploi
+
+## Ce que vous devez savoir avant de commencer
+
+Aucune connaissance préalable de Wireshark n'est requise. Il est en revanche utile d'être à l'aise avec un système d'exploitation, de savoir ouvrir un terminal et exécuter une commande, et de connaître la notion d'adresse IP. Le module 1 reprend les fondamentaux des réseaux de manière complète, mais à un rythme soutenu : si ces notions sont totalement nouvelles pour vous, prévoyez d'y passer davantage de temps et de refaire les exercices. Pour les modules 8 à 10, une première expérience d'un SIEM, d'un langage de script ou de la ligne de commande Linux facilite la lecture, sans être indispensable.
+
+Sur le plan matériel, un ordinateur récent avec 8 Go de mémoire suffit. Les laboratoires peuvent être réalisés sur une machine Linux, de préférence une machine virtuelle dédiée, ou sous Windows avec Wireshark et Npcap. Les commandes de construction du laboratoire présentées plus loin s'appuient sur Linux, car les espaces de noms réseau permettent de simuler plusieurs machines sans matériel supplémentaire.
+
+## Comment utiliser ce manuel
+
+Les modules sont conçus pour être lus dans l'ordre. Chacun commence par une présentation de ses objectifs, développe les notions en alternant explications, captures commentées et encadrés, puis se termine par des exercices. Les éléments de correction de ces exercices sont regroupés à la fin du manuel pour que vous puissiez chercher par vous-même avant de les consulter. Les laboratoires du module 11 reprennent l'ensemble des compétences dans des mises en situation plus longues, et les études de cas du module 12 montrent comment un analyste expérimenté rédige ses conclusions.
+
+Un rythme raisonnable consiste à traiter un module par semaine en y consacrant quatre à six heures, laboratoires compris. Les lecteurs pressés peuvent se concentrer sur les modules 2, 3, 4 et 6 pour un usage orienté dépannage, ou sur les modules 4, 5, 7, 8 et 9 pour un usage orienté sécurité. Dans tous les cas, ouvrez les captures fournies dans Wireshark pendant la lecture : un filtre se comprend vraiment le jour où on le tape soi-même.
+
+## Conventions typographiques
+
+Les noms de champs, les filtres et les commandes apparaissent en police à chasse fixe, par exemple `ip.addr == 10.10.20.15`. Les blocs de code sont précédés d'une étiquette qui indique leur nature : filtre d'affichage, filtre de capture au format BPF, commande de terminal, script Python ou requête KQL. Les menus de Wireshark sont cités en anglais, tels qu'ils apparaissent à l'écran, avec le chemin complet : **Statistics > Conversations** signifie « ouvrir le menu Statistics puis choisir Conversations ». Les termes techniques anglais consacrés par l'usage sont conservés et expliqués lors de leur première apparition.
+
+::: note Les encadrés du manuel
+Quatre types d'encadrés structurent la lecture. Les encadrés bleus « À retenir » résument une notion essentielle. Les encadrés orange « Attention » signalent un piège fréquent ou une limite. Les encadrés verts « Bonne pratique » décrivent la manière professionnelle de procéder. Les encadrés « Point de vue SOC » relient la notion au travail quotidien d'un analyste de sécurité.
+:::
+
+Les numéros de trames cités dans le texte correspondent aux fichiers d'exemple fournis. Les horodatages relatifs peuvent différer de quelques millisecondes si vous régénérez les captures, mais la structure des échanges reste identique.
+
+## Le laboratoire du manuel
+
+Toutes les captures du manuel proviennent d'un laboratoire construit avec les espaces de noms réseau de Linux (network namespaces). Chaque espace de noms possède ses propres interfaces, sa table de routage et ses processus : du point de vue du réseau, c'est une machine indépendante. Cinq machines sont ainsi simulées sur un seul hôte : un poste de travail nommé PC-COMPTA-015, un poste attaquant, une passerelle qui assure le routage, le DNS et le DHCP, un serveur interne et une portion d'Internet simulée. Le segment des utilisateurs est relié par un pont Linux configuré pour recopier toutes les trames vers l'interface de capture, ce qui reproduit le comportement d'un port miroir de commutateur.
+
+@@schema architecture_labo | Architecture du laboratoire utilisé pour produire les captures du manuel
+
+@@colonnes 30 22 48
+| Machine | Adresse | Rôle dans les scénarios |
+|---|---|---|
+| PC-COMPTA-015 | 10.10.20.15 | Poste utilisateur ; obtient son adresse par DHCP ; victime dans les scénarios d'incident |
+| Poste attaquant | 10.10.20.66 | Balayages Nmap et usurpation ARP |
+| Passerelle | 10.10.20.1 et 10.10.30.1 | Routage, DNS (dnsmasq), DHCP, accès à Internet simulé |
+| srv | 10.10.30.20, .25, .30 | Intranet HTTP (Apache simulé), serveur FTP, serveur SSH |
+| inet | 203.0.113.10 | Portail HTTPS `portal.example.com` (TLS 1.3 et TLS 1.2) |
+| inet | 198.51.100.23 | Serveur suspect `cdn-update.example.net` (HTTP et TLS auto-signé) |
+| inet | 203.0.113.77 | Service de dépôt `files-share.example.org` |
+
+Les scripts qui construisent ce laboratoire et rejouent les scénarios sont fournis avec le manuel, dans le dossier `scripts` : `lab_reseau.sh` crée la topologie, `services.py` lance les serveurs et `captures.py` produit les seize fichiers PCAPNG. Ils doivent être exécutés avec les droits d'administrateur sur une machine virtuelle Linux dédiée. Aucun paquet ne quitte la machine hôte.
+
+```bash
+sudo ./scripts/lab_reseau.sh start
+sudo ip netns exec poste dhclient eth0
+sudo python3 scripts/captures.py
+sudo ./scripts/lab_reseau.sh stop
+```
+
+@@colonnes 34 66
+| Fichier | Contenu |
+|---|---|
+| 01_premiere_capture.pcapng | Libération et obtention d'un bail DHCP, ARP, DNS, ping, requête HTTP |
+| 02_dns.pcapng | Requêtes A, AAAA, MX, TXT, réponse NXDOMAIN, requête DNS sur TCP |
+| 03_http.pcapng | Navigation HTTP, formulaire de connexion en clair, redirections, erreur 404, téléchargement d'un PDF |
+| 04_tls.pcapng et 04b_tls12.pcapng | Sessions TLS 1.3 et TLS 1.2, fichier de clés `04_tls_cles.log` pour le déchiffrement |
+| 05_ftp.pcapng | Session FTP passive avec authentification et transfert d'un fichier CSV |
+| 06_ssh.pcapng | Connexion SSH avec authentification par clé |
+| 07_icmp.pcapng | Ping, traceroute, hôte injoignable, port UDP fermé |
+| 08_scan.pcapng | Découverte ARP, balayages SYN, connect et UDP avec Nmap |
+| 09_tcp_pertes.pcapng | Téléchargement de 1,5 Mo avec 3 % de pertes : retransmissions, SACK, acquittements dupliqués |
+| 10_zero_window.pcapng | Récepteur lent : fenêtre pleine, fenêtre nulle, sondes, reprise |
+| 11_tcp_rst_keepalive.pcapng | Port fermé, keep-alive, fermeture brutale par RST |
+| 12_beaconing.pcapng | Vingt-quatre requêtes HTTP périodiques vers un serveur suspect |
+| 13_exfiltration.pcapng | Requêtes DNS à sous-domaines encodés et téléversement HTTP volumineux |
+| 14_arp_spoofing.pcapng | Usurpation ARP de la passerelle et interception du trafic |
+| 15_incident_complet.pcapng | Scénario d'incident complet : téléchargement, beaconing, reconnaissance interne, vol de données |

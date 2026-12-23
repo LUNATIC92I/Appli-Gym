@@ -1,0 +1,189 @@
+# Module 1 : Les fondamentaux des réseaux
+
+>> Avant d'ouvrir Wireshark, il faut savoir ce que l'on va regarder. Ce module reprend le fonctionnement d'un réseau à partir de ce qu'une capture permet réellement d'observer : des trames, des en-têtes empilés, des adresses et des ports. Chaque notion est reliée au fichier 01_premiere_capture.pcapng, que vous pourrez ouvrir dès le module 2.
+
+## Comment circulent les données sur un réseau
+
+Un réseau informatique transporte des données entre des équipements en les découpant en petites unités autonomes appelées paquets. Ce principe, la commutation de paquets, s'oppose à la commutation de circuits des anciens réseaux téléphoniques, où une liaison était réservée de bout en bout pendant toute la durée d'une communication. Dans un réseau à commutation de paquets, chaque unité porte dans ses en-têtes les informations nécessaires à son acheminement : adresse de destination, adresse de l'émetteur, protocole transporté, informations de contrôle. Les équipements intermédiaires lisent ces en-têtes, prennent une décision de transmission, puis passent au paquet suivant sans conserver d'état sur la communication dans son ensemble.
+
+Cette conception a deux conséquences directes pour l'analyste. La première est qu'une conversation entre deux machines n'existe pas en tant qu'objet sur le réseau : elle n'est qu'une succession de paquets que l'on peut regrouper parce qu'ils partagent les mêmes adresses et les mêmes ports. Wireshark reconstruit ces conversations après coup, à partir des paquets capturés. La seconde est que chaque paquet est observable individuellement. Un analyseur placé au bon endroit voit passer les en-têtes et, si le trafic n'est pas chiffré, le contenu lui-même. C'est ce qui rend l'analyse de paquets si puissante, et c'est aussi ce qui impose les précautions juridiques rappelées dans la partie liminaire.
+
+On distingue habituellement le réseau local (LAN, Local Area Network), qui relie les équipements d'un même site au travers de commutateurs et de points d'accès Wi-Fi, et le réseau étendu (WAN, Wide Area Network), qui relie des sites distants au travers d'opérateurs. Entre les deux, les routeurs et les pare-feu décident de ce qui peut passer d'un réseau à l'autre. Ce découpage détermine ce qu'une capture peut contenir : une capture réalisée sur un poste de travail ne voit que le trafic de ce poste et la diffusion de son segment, tandis qu'une capture réalisée sur le lien Internet d'un site voit le trafic de toutes les machines qui sortent, mais plus le trafic interne. Le module 3 reviendra en détail sur le choix du point de capture.
+
+::: definition Analyseur de protocoles
+Un analyseur de protocoles, ou analyseur de paquets (packet analyzer, parfois packet sniffer), est un logiciel qui capture les trames circulant sur une interface réseau et les décode couche par couche pour en présenter les champs de manière lisible. Wireshark est l'analyseur de protocoles libre le plus utilisé ; TShark en est la version en ligne de commande.
+:::
+
+## Le modèle OSI et ses sept couches
+
+Pour organiser la complexité des communications, la norme ISO 7498 a défini en 1984 un modèle de référence en sept couches, l'Open Systems Interconnection model, connu sous le nom de modèle OSI. Chaque couche rend un service à la couche supérieure et s'appuie sur la couche inférieure. Ce découpage n'est pas qu'une abstraction pédagogique : il correspond à la manière dont Wireshark présente un paquet dans le volet Packet Details, où chaque ligne de premier niveau représente un protocole empilé sur le précédent.
+
+@@schema osi_tcpip | Correspondance entre le modèle OSI et le modèle TCP/IP
+
+La couche physique (1) transporte des bits sous forme de signaux électriques, optiques ou radio. Wireshark ne la voit pas : il reçoit des trames déjà reconstituées par la carte réseau, sans les préambules ni les signaux. La couche liaison de données (2) organise les bits en trames et gère l'adressage local par adresses MAC ; c'est le domaine d'Ethernet et du Wi-Fi. La couche réseau (3) assure l'acheminement de bout en bout à travers plusieurs réseaux grâce à l'adressage logique, aujourd'hui IPv4 et IPv6. La couche transport (4) fournit aux applications un service de communication, fiable et ordonné avec TCP, ou simple et rapide avec UDP. Les couches session (5), présentation (6) et application (7) sont, dans la pratique d'Internet, souvent fusionnées dans le protocole applicatif lui-même : HTTP gère ses propres sessions par des cookies, TLS assure le chiffrement que l'OSI rangeait dans la présentation, et DNS, SMTP ou SSH définissent directement leurs formats d'échange.
+
+@@colonnes 9 20 36 35
+| Couche | Nom | Unité et adressage | Ce que l'on voit dans Wireshark |
+|---|---|---|---|
+| 7 | Application | Message ; noms, URL | Ligne « Hypertext Transfer Protocol », « Domain Name System » |
+| 6 | Présentation | Encodage, chiffrement | Ligne « Transport Layer Security », encodages de contenu |
+| 5 | Session | Dialogue | Rarement une ligne distincte ; sessions portées par l'application |
+| 4 | Transport | Segment ou datagramme ; ports | Ligne « Transmission Control Protocol » ou « User Datagram Protocol » |
+| 3 | Réseau | Paquet ; adresses IP | Ligne « Internet Protocol Version 4 » ou « Version 6 » |
+| 2 | Liaison | Trame ; adresses MAC | Ligne « Ethernet II » ou « IEEE 802.11 » |
+| 1 | Physique | Bits, signaux | Ligne « Frame », qui décrit la capture et non la couche physique |
+
+::: attention La ligne « Frame » n'est pas la couche physique
+La première ligne du volet Packet Details, intitulée « Frame », est ajoutée par Wireshark. Elle contient des métadonnées de capture : numéro de trame, horodatage d'arrivée, longueur capturée, interface d'origine, protocoles reconnus. Ces informations sont précieuses pour l'analyse, mais aucune n'a circulé sur le réseau.
+:::
+
+## Le modèle TCP/IP
+
+Le modèle réellement utilisé par Internet est le modèle TCP/IP, décrit dans la RFC 1122. Il regroupe les fonctions en quatre couches : accès réseau, Internet, transport et application. La correspondance avec le modèle OSI est imparfaite, mais le vocabulaire OSI est resté dans l'usage professionnel : on parle de filtrage de niveau 3 pour un filtrage sur adresses IP, d'équipement de niveau 2 pour un commutateur et de pare-feu de niveau 7 pour un équipement capable d'inspecter HTTP. Retenez les deux modèles et sachez passer de l'un à l'autre.
+
+Le modèle TCP/IP repose sur un principe essentiel, celui de bout en bout : l'intelligence est placée dans les machines aux extrémités, tandis que le réseau se contente d'acheminer des paquets au mieux, sans garantie (best effort). C'est TCP, dans les machines d'extrémité, qui détecte les pertes et retransmet. Pour l'analyste, cela signifie qu'un problème de fiabilité se lit dans le comportement de TCP aux extrémités, comme le montrera le module 6, et qu'il faut souvent capturer au plus près de l'une des deux machines pour comprendre ce qu'elle a réellement envoyé et reçu.
+
+## L'encapsulation
+
+Lorsqu'une application envoie des données, chaque couche ajoute devant elles son propre en-tête, puis transmet l'ensemble à la couche inférieure. Ce mécanisme s'appelle l'encapsulation. À la réception, chaque couche retire l'en-tête qui la concerne et transmet le reste à la couche supérieure : c'est la désencapsulation. Le travail de Wireshark consiste précisément à refaire cette désencapsulation à partir des octets bruts, en identifiant à chaque étape le protocole suivant grâce à un champ de l'en-tête courant.
+
+@@schema encapsulation | Encapsulation d'une requête HTTP dans TCP, IP puis Ethernet
+
+Prenons la trame 36 de la capture 03_http.pcapng, qui contient l'envoi d'un formulaire de connexion. Sa longueur totale est de 366 octets. L'en-tête Ethernet occupe 14 octets, l'en-tête IPv4 20 octets et l'en-tête TCP 32 octets, car il contient l'option d'horodatage de 12 octets en plus des 20 octets fixes. Il reste 300 octets de données HTTP, ce que Wireshark confirme en affichant `Len: 300` sur la ligne TCP. Le code de contrôle Ethernet (FCS) de 4 octets n'apparaît pas, car la plupart des cartes réseau le retirent avant de transmettre la trame au système.
+
+Chaque en-tête indique la nature de ce qu'il transporte. Ethernet utilise le champ EtherType : la valeur 0x0800 annonce IPv4, 0x86DD annonce IPv6 et 0x0806 annonce ARP. IPv4 utilise le champ Protocol : 6 pour TCP, 17 pour UDP, 1 pour ICMP. TCP et UDP n'ont pas de champ équivalent : ce sont les numéros de port qui permettent de deviner le protocole applicatif. Cette dernière étape est une convention et non une garantie, ce qui explique pourquoi Wireshark peut se tromper lorsqu'un service fonctionne sur un port inhabituel, et pourquoi le module 4 présente la fonction Decode As.
+
+::: definition MTU et MSS
+La MTU (Maximum Transmission Unit) est la taille maximale du paquet IP qu'un lien peut transporter sans fragmentation : 1500 octets sur Ethernet standard. La MSS (Maximum Segment Size) est la quantité maximale de données qu'un segment TCP peut porter ; elle vaut en général la MTU diminuée des en-têtes IP et TCP de base, soit 1460 octets. Chaque extrémité annonce sa MSS dans le paquet SYN, comme on le voit dans la trame 28 de la capture 01 (`MSS=1460`).
+:::
+
+## Ethernet et les adresses MAC
+
+Ethernet, normalisé par l'IEEE sous la référence 802.3, est la technologie de réseau local filaire dominante. Une trame Ethernet commence par l'adresse MAC de destination, suivie de l'adresse MAC source et du champ EtherType, puis des données. Une adresse MAC (Media Access Control) est un identifiant de 48 bits noté en hexadécimal, par exemple `00:0c:29:3a:1f:15`. Les 24 premiers bits forment l'OUI (Organizationally Unique Identifier), attribué par l'IEEE à un constructeur. Wireshark remplace par défaut l'OUI par le nom abrégé du constructeur : dans nos captures, `00:0c:29` devient VMware et `00:1b:54` devient Cisco.
+
+@@schema ethernet_trame | Structure d'une trame Ethernet II telle que la reçoit Wireshark (le FCS est en général absent)
+
+Trois types de destinations existent. Une adresse unicast désigne une seule interface. L'adresse de diffusion `ff:ff:ff:ff:ff:ff` (broadcast) s'adresse à toutes les machines du segment ; ARP et la première phase de DHCP l'utilisent. Les adresses multicast, dont le bit de poids faible du premier octet vaut 1, s'adressent à un groupe ; IPv6 s'en sert massivement pour la découverte de voisins. Le second bit de poids faible du premier octet indique une adresse administrée localement, ce qui est le cas des adresses aléatoires que les systèmes récents utilisent sur les réseaux Wi-Fi pour limiter le pistage.
+
+::: attention Une adresse MAC n'est pas une preuve d'identité
+Une adresse MAC se modifie en une commande sur tous les systèmes courants. Elle n'est pas transmise au-delà du premier routeur. Dans une investigation, elle aide à corréler des événements sur un même segment, mais elle ne prouve ni l'identité d'un matériel ni celle de son utilisateur. Le module 7 montre comment une usurpation ARP exploite précisément cette absence d'authentification.
+:::
+
+Les réseaux d'entreprise segmentent souvent un même commutateur en plusieurs réseaux logiques appelés VLAN (Virtual LAN), définis par la norme IEEE 802.1Q. Une étiquette de 4 octets, identifiée par l'EtherType 0x8100, est insérée dans la trame entre l'adresse source et l'EtherType d'origine ; elle contient notamment le numéro de VLAN sur 12 bits. Selon le point de capture et la configuration de la carte réseau, ces étiquettes peuvent être visibles ou non dans Wireshark, ce qui surprend souvent lors des premières captures sur un port miroir.
+
+## IPv4 : adressage et en-tête
+
+IPv4, défini par la RFC 791, attribue à chaque interface une adresse de 32 bits notée en quatre octets décimaux, par exemple 10.10.20.15. Associée à un masque ou à une longueur de préfixe en notation CIDR, comme /24, elle permet de déterminer la partie réseau et la partie hôte de l'adresse. Deux machines dont les adresses partagent la même partie réseau communiquent directement au niveau 2 ; dans le cas contraire, l'émetteur confie le paquet à sa passerelle par défaut.
+
+@@schema ipv4_entete | En-tête IPv4 (20 octets sans options). Les champs mis en évidence sont les plus utilisés en analyse.
+
+Parmi les champs de l'en-tête, quelques-uns reviennent constamment en analyse. Le TTL (Time To Live) est décrémenté de 1 par chaque routeur traversé ; le paquet est détruit lorsqu'il atteint zéro, et le routeur renvoie alors un message ICMP Time Exceeded. Les systèmes initialisent le TTL avec une valeur caractéristique, 64 pour Linux et macOS, 128 pour Windows et 255 pour de nombreux équipements réseau. Dans la capture 01, la requête ping de la trame 16 part avec un TTL de 64 et la réponse de la trame 17 arrive avec un TTL de 63 : le serveur se trouve derrière un routeur, la passerelle 10.10.20.1. Le champ Protocol identifie la couche supérieure. Les champs Identification, Flags et Fragment Offset gèrent la fragmentation, rare dans les réseaux modernes mais parfois exploitée pour contourner des équipements de détection.
+
+@@colonnes 28 22 50
+| Plage | Référence | Usage |
+|---|---|---|
+| 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | RFC 1918 | Adresses privées, non routées sur Internet |
+| 100.64.0.0/10 | RFC 6598 | Espace partagé des opérateurs (CGNAT) |
+| 127.0.0.0/8 | RFC 1122 | Boucle locale (loopback) |
+| 169.254.0.0/16 | RFC 3927 | Adresses lien-local attribuées en l'absence de DHCP |
+| 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 | RFC 5737 | Plages réservées à la documentation |
+| 224.0.0.0/4 | RFC 5771 | Multicast |
+| 255.255.255.255 | RFC 919 | Diffusion limitée au segment local |
+
+La pénurie d'adresses IPv4 a généralisé la traduction d'adresses (NAT, Network Address Translation). Un équipement de bordure remplace l'adresse privée de l'émetteur par sa propre adresse publique et mémorise la correspondance pour aiguiller les réponses. Pour l'analyste, c'est une source majeure de confusion : une capture prise côté Internet montre l'adresse publique de la passerelle, pas celle du poste interne. Retrouver la machine réellement à l'origine d'un flux exige alors de corréler l'horodatage, les ports et les journaux de traduction du pare-feu.
+
+## IPv6
+
+IPv6, défini par la RFC 8200, utilise des adresses de 128 bits notées en huit groupes hexadécimaux séparés par des deux-points, les groupes nuls consécutifs pouvant être abrégés par `::`, par exemple `2001:db8::15`. Son en-tête de base a une taille fixe de 40 octets et a été simplifié : il n'y a plus de somme de contrôle, la fragmentation n'est plus réalisée par les routeurs, et le TTL est devenu le Hop Limit. Les fonctions optionnelles sont portées par des en-têtes d'extension chaînés grâce au champ Next Header.
+
+Plusieurs mécanismes changent la lecture d'une capture. ARP disparaît au profit du protocole de découverte des voisins (NDP, Neighbor Discovery Protocol, RFC 4861), qui repose sur des messages ICMPv6 de sollicitation et d'annonce. Chaque interface possède une adresse lien-local en fe80::/10, utilisée pour ces échanges de proximité, et peut configurer elle-même une adresse globale grâce aux annonces de routeur (SLAAC). Enfin, la plupart des systèmes actuels activent IPv6 par défaut : même sur un réseau administré uniquement en IPv4, une capture montre souvent du trafic ICMPv6, des requêtes DNS de type AAAA et parfois des tentatives de connexion IPv6. Ces échanges sont normaux, mais un tunnel IPv6 inattendu ou un faux routeur IPv6 sont des scénarios d'attaque connus.
+
+::: note IPv6 dans les captures du manuel
+Dans le laboratoire, IPv6 a été désactivé sur les machines pour garder des captures lisibles. Vous observerez néanmoins des requêtes DNS de type AAAA, par exemple la trame 13 de la capture 01 : le client demande systématiquement les deux familles d'adresses, et le serveur répond qu'aucune adresse IPv6 n'existe pour ce nom.
+:::
+
+## Ports, sockets et sessions
+
+Une adresse IP désigne une machine ; un numéro de port, codé sur 16 bits, désigne un service ou une application sur cette machine. L'IANA distingue les ports systèmes de 0 à 1023, attribués aux services standards comme 22 pour SSH, 53 pour DNS, 80 pour HTTP et 443 pour HTTPS, les ports enregistrés de 1024 à 49151, et les ports dynamiques de 49152 à 65535. Le client choisit pour chaque connexion un port source temporaire, appelé port éphémère. Windows utilise par défaut la plage 49152 à 65535, conformément à la recommandation de l'IANA, tandis que Linux utilise par défaut la plage 32768 à 60999. Dans la capture 01, le client ouvre sa connexion HTTP depuis le port 50676 vers le port 80 du serveur.
+
+Le couple formé d'une adresse IP et d'un port constitue une extrémité de communication, ou socket au sens réseau. Une connexion est identifiée sans ambiguïté par un quintuplet : protocole, adresse source, port source, adresse destination, port destination. C'est sur ce quintuplet que Wireshark s'appuie pour regrouper les paquets en conversations et attribuer à chaque connexion TCP un index de flux, le champ `tcp.stream`. La notion de session, enfin, est plus large : une session applicative, comme une session authentifiée sur un intranet, peut s'étendre sur plusieurs connexions TCP successives, reliées entre elles par un cookie ou un jeton. Dans la capture 03, la requête POST de connexion et la requête GET suivante utilisent deux connexions TCP différentes, mais appartiennent à la même session grâce au cookie `SESSIONID`.
+
+::: soc Le modèle client-serveur dans une investigation
+Savoir qui est le client et qui est le serveur est la première question de toute analyse. Le client est celui qui envoie le premier paquet, le SYN pour TCP. Le port de destination indique en général le service visé, et le port source éphémère n'a pas de signification particulière. Une machine interne qui joue le rôle de serveur pour une adresse externe inconnue, ou un poste de travail qui accepte des connexions entrantes sur un port élevé, sont des situations qui méritent toujours une vérification.
+:::
+
+## TCP et UDP
+
+La couche transport propose deux services aux applications. TCP (Transmission Control Protocol), défini aujourd'hui par la RFC 9293, établit une connexion, numérote chaque octet transmis, acquitte ce qu'il reçoit, retransmet ce qui est perdu, remet les données dans l'ordre et adapte son débit à la capacité du récepteur et du réseau. UDP (User Datagram Protocol), défini par la RFC 768, se contente d'ajouter des ports et une somme de contrôle à un datagramme IP : il n'y a ni connexion, ni acquittement, ni retransmission.
+
+@@colonnes 26 37 37
+| Critère | TCP | UDP |
+|---|---|---|
+| Connexion | Établie par une poignée de main en trois temps | Aucune : chaque datagramme est indépendant |
+| Fiabilité | Acquittements, retransmissions, remise en ordre | Aucune garantie de remise ni d'ordre |
+| Contrôle de flux | Fenêtre de réception annoncée par le récepteur | Aucun |
+| En-tête | 20 octets minimum, jusqu'à 60 avec options | 8 octets |
+| Usages typiques | HTTP/1.1 et HTTP/2, TLS, SSH, SMTP, SMB, RDP | DNS, DHCP, NTP, SNMP, voix et vidéo, QUIC |
+| Ce que l'on analyse | Établissement, pertes, délais, fermeture | Requêtes et réponses appariées par l'application |
+
+@@schema tcp_entete | En-tête TCP. Les numéros de séquence et la fenêtre sont au cœur du module 6.
+
+Le fait qu'UDP soit dépourvu de connexion ne signifie pas qu'il est dépourvu de dialogue. DNS associe chaque réponse à sa requête grâce à un identifiant de transaction, et QUIC, le transport de HTTP/3, reconstruit au-dessus d'UDP toutes les garanties de TCP, avec chiffrement intégré. Wireshark sait suivre ces échanges et regroupe d'ailleurs les datagrammes UDP en flux selon leur quintuplet, avec le champ `udp.stream`.
+
+@@schema udp_entete | En-tête UDP : quatre champs de 16 bits
+
+## Les services d'infrastructure : ARP, DHCP, DNS et ICMP
+
+Quatre protocoles d'infrastructure apparaissent dans presque toutes les captures, avant même que l'utilisateur n'ait ouvert une application. Les reconnaître permet de lire le début d'une capture comme un récit cohérent.
+
+### ARP
+
+ARP (Address Resolution Protocol, RFC 826) fait le lien entre une adresse IPv4 et l'adresse MAC correspondante sur le segment local. Avant d'envoyer un paquet à la passerelle 10.10.20.1, le poste diffuse la question « qui possède 10.10.20.1 ? » à toutes les machines du segment ; la passerelle répond directement avec son adresse MAC. Les trames 1 et 2 de la capture 01 montrent exactement cet échange. La réponse est conservée quelques dizaines de secondes à quelques minutes dans le cache ARP du système. ARP n'authentifie rien : n'importe quelle machine peut envoyer une réponse, même non sollicitée, ce qui fonde l'attaque par usurpation étudiée au module 7.
+
+### DHCP
+
+DHCP (Dynamic Host Configuration Protocol, RFC 2131) attribue automatiquement aux postes leur adresse IP et leurs paramètres réseau. L'échange classique comporte quatre messages, résumés par l'acronyme DORA : Discover, Offer, Request, Acknowledge. Le client, qui n'a pas encore d'adresse, émet depuis 0.0.0.0 vers l'adresse de diffusion 255.255.255.255, du port UDP 68 vers le port 67. Les trames 4 à 7 de la capture 01 en sont l'illustration, précédées en trame 3 d'un message Release par lequel le poste a rendu son bail précédent.
+
+@@schema dhcp_dora | Échange DHCP en quatre temps observé dans les trames 4 à 7 de la capture 01
+
+### DNS
+
+DNS (Domain Name System, RFC 1034 et 1035) traduit les noms en adresses et fournit de nombreuses autres informations : serveurs de messagerie (MX), alias (CNAME), textes libres (TXT), serveurs de noms (NS). Le poste interroge un résolveur récursif, en général sur le port UDP 53, qui interroge à son tour les serveurs faisant autorité si la réponse n'est pas déjà dans son cache. Dans la capture 01, la trame 12 demande l'adresse IPv4 de `intranet.corp.example` et la trame 14 apporte la réponse 10.10.30.20. DNS est à la fois indispensable et très instructif pour l'analyste : presque toute activité commence par une résolution de nom, ce qui en fait une source de premier ordre pour repérer des destinations inhabituelles.
+
+@@schema dns_resolution | Résolution récursive et itérative d'un nom de domaine
+
+### ICMP
+
+ICMP (Internet Control Message Protocol, RFC 792) transporte des messages de contrôle et d'erreur pour IP. Le plus connu est la paire Echo Request et Echo Reply, utilisée par la commande ping. Les messages d'erreur sont tout aussi importants : Destination Unreachable signale qu'un réseau, une machine ou un port n'est pas joignable, et Time Exceeded signale qu'un paquet a épuisé son TTL. La commande traceroute exploite ce dernier mécanisme en envoyant des paquets dont le TTL augmente progressivement. Un message ICMP d'erreur contient toujours le début du paquet qui l'a provoqué, ce qui permet à Wireshark d'afficher l'en-tête du paquet d'origine à l'intérieur du message ICMP.
+
+## Routage et commutation
+
+Un commutateur (switch) est un équipement de niveau 2. Il apprend sur quel port se trouve chaque adresse MAC en observant les adresses sources des trames qu'il reçoit, et ne transmet ensuite une trame que sur le port où se trouve son destinataire. Les trames de diffusion et celles dont le destinataire est encore inconnu sont envoyées sur tous les ports. Cette sélectivité est la raison pour laquelle un poste branché sur un commutateur ne voit pas le trafic de ses voisins, et pourquoi il faut un port miroir ou un dispositif d'interception pour capturer un segment entier.
+
+Un routeur est un équipement de niveau 3. Il relie des réseaux IP différents et choisit, pour chaque paquet, l'interface de sortie en consultant sa table de routage. À chaque saut, le routeur reconstruit une nouvelle trame : les adresses MAC changent, alors que les adresses IP source et destination restent identiques, sauf en cas de traduction d'adresses. Le TTL est décrémenté. Ce comportement est fondamental pour interpréter une capture. Dans la capture 01, les paquets que le poste envoie au serveur 10.10.30.20 portent comme adresse MAC de destination celle de la passerelle, `00:1b:54:3c:4d:01`, et non celle du serveur, que le poste n'a d'ailleurs jamais besoin de connaître.
+
+::: note À retenir sur le chemin d'un paquet
+Dans une capture, l'adresse IP indique le destinataire final et l'adresse MAC indique le prochain saut. Si vous voyez sur un segment local un paquet destiné à une adresse IP lointaine, l'adresse MAC de destination doit être celle d'un routeur légitime. Une adresse MAC inattendue à cet endroit est l'un des signes d'une interception de type homme du milieu.
+:::
+
+## Exercices du module 1
+
+::: exercice Exercice 1.1 : décomposer une trame
+La trame 31 de la capture 01_premiere_capture.pcapng mesure 247 octets et contient une requête HTTP GET. Sachant que l'en-tête TCP de cette connexion comporte l'option d'horodatage, calculez la taille des données HTTP. Indiquez ensuite la valeur attendue du champ EtherType et du champ Protocol de l'en-tête IPv4.
+:::
+
+::: exercice Exercice 1.2 : lire un TTL
+Une réponse ping arrive avec un TTL de 116. En vous appuyant sur les valeurs initiales usuelles, proposez une hypothèse sur le système d'exploitation de la machine qui répond et sur le nombre de routeurs traversés. Expliquez pourquoi cette hypothèse ne constitue pas une certitude.
+:::
+
+::: exercice Exercice 1.3 : client ou serveur
+Une capture montre un paquet de 10.10.20.15, port 50676, vers 10.10.30.20, port 80, avec le seul indicateur SYN, suivi d'un paquet en sens inverse avec les indicateurs SYN et ACK. Identifiez le client, le serveur, le service visé et le quintuplet de la connexion.
+:::
+
+::: exercice Exercice 1.4 : adresses et sauts
+Le poste 10.10.20.15 envoie un paquet au serveur 10.10.30.20. Quelles adresses MAC source et destination ce paquet porte-t-il sur le segment 10.10.20.0/24 ? Et sur le segment 10.10.30.0/24 ? Quelles adresses IP portent-ils dans les deux cas ?
+:::
+
+::: exercice Exercice 1.5 : TCP ou UDP
+Pour chacun des usages suivants, indiquez le protocole de transport le plus probable et justifiez : résolution d'un nom, téléchargement d'un fichier, appel téléphonique sur IP, synchronisation de l'heure, session d'administration à distance, navigation en HTTP/3.
+:::

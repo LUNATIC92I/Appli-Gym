@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="166" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 166" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="166"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-166)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="52.0" y="132" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="87.364" y="147.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,294) scale(1,-1)">Client DHCP</text>
+			<text x="94.699" y="137.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,274) scale(1,-1)">0.0.0.0:68</text>
+			<path d="M 110,132 L 110,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<rect x="308.2204724409449" y="132" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="340.01247244094486" y="147.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,294) scale(1,-1)">Serveur DHCP</text>
+			<text x="345.0694724409449" y="137.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,274) scale(1,-1)">10.10.20.1:67</text>
+			<path d="M 366.220472,132 L 366.220472,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<path d="M 110,110 L 366.220472,110 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 110, 361.655 112.0388, 361.655 107.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="192.73063622047243" y="114" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,228) scale(1,-1)">DHCP Discover (diffusion)</text>
+			<text x="170.79023622047245" y="101" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,202) scale(1,-1)">dst 255.255.255.255, option 53 = 1</text>
+			<path d="M 366.220472,83 L 110,83 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 83, 114.5654 80.9612, 114.5654 85.0388" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="218.00823622047244" y="87" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,174) scale(1,-1)">DHCP Offer</text>
+			<text x="172.77023622047244" y="74" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,148) scale(1,-1)">yiaddr 10.10.20.15, option 53 = 2</text>
+			<path d="M 110,56 L 366.220472,56 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 56, 361.655 58.0388, 361.655 53.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="193.39183622047244" y="60" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,120) scale(1,-1)">DHCP Request (diffusion)</text>
+			<text x="150.99023622047244" y="47" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,94) scale(1,-1)">option 50 = 10.10.20.15, option 54 = serveur</text>
+			<path d="M 366.220472,29 L 110,29 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 29, 114.5654 26.9612, 114.5654 31.0388" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="219.41803622047246" y="33" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,66) scale(1,-1)">DHCP ACK</text>
+			<text x="174.75023622047246" y="20" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,40) scale(1,-1)">bail 12 h, routeur, DNS, domaine</text>
+		</g>
+	</g>
+</svg>

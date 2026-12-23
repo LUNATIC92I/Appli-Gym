@@ -1,0 +1,282 @@
+# Module 5 : L'analyse des protocoles
+
+>> Reconnaître une anomalie suppose de connaître la normalité. Ce module passe en revue les protocoles que l'on rencontre dans presque toutes les captures d'entreprise. Pour chacun, il présente les champs à connaître, le déroulement normal d'un échange, les anomalies techniques fréquentes et les indicateurs qui doivent éveiller l'attention d'un analyste de sécurité.
+
+## Méthode d'analyse d'un protocole
+
+Face à un protocole, la même série de questions s'applique. Qui parle à qui, depuis quel port et vers quel port ? Le déroulement de l'échange correspond-il à la spécification ou à l'usage habituel : ordre des messages, codes de retour, durées, volumes ? Les valeurs des champs sont-elles plausibles pour l'environnement : versions, noms, agents logiciels, options ? Le protocole est-il utilisé là où on l'attend : bonne direction, bons serveurs, bonnes heures ? Enfin, que révèle-t-il qui ne devrait pas circuler : identifiants en clair, données sensibles, informations de configuration ?
+
+Pour chacun des protocoles qui suivent, nous distinguons trois niveaux d'observation. Le **comportement normal** est ce que l'on doit s'attendre à voir. Une **anomalie** est un écart technique, qui peut avoir une cause parfaitement bénigne : mauvaise configuration, logiciel ancien, panne. Un **indicateur suspect** est un écart qui correspond à une technique d'attaque connue et justifie une investigation, sans constituer à lui seul la preuve d'une compromission. Cette distinction sera formalisée au module 7.
+
+## Ethernet et ARP
+
+Sur un segment Ethernet sain, chaque adresse MAC correspond à une machine connue, et chaque adresse IP du segment est associée de manière stable à une seule adresse MAC. Le trafic ARP se compose de requêtes diffusées et de réponses unicast, avec quelques ARP gratuits émis par une machine qui démarre, change d'adresse ou bascule dans un cluster. Un volume ARP de quelques paquets par minute et par machine est habituel.
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `eth.src`, `eth.dst` | Adresses MAC source et destination de la trame |
+| `arp.opcode` | 1 pour une requête, 2 pour une réponse |
+| `arp.src.hw_mac`, `arp.src.proto_ipv4` | Couple MAC et IP annoncé par l'émetteur |
+| `arp.dst.proto_ipv4` | Adresse IP recherchée ou visée |
+| `arp.isgratuitous` | ARP gratuit : l'émetteur annonce sa propre adresse |
+| `arp.duplicate-address-detected` | Diagnostic de Wireshark : deux MAC revendiquent la même IP |
+
+Les anomalies courantes sont les conflits d'adresses dus à une double configuration statique et les tempêtes de requêtes provoquées par une boucle ou un équipement défaillant. Les indicateurs suspects sont des réponses ARP non sollicitées répétées pour l'adresse de la passerelle, une adresse IP associée successivement à deux adresses MAC, des balayages ARP séquentiels de toute une plage, révélateurs d'une découverte du réseau par un outil comme Nmap, et un très grand nombre d'adresses MAC sources différentes sur un même port, typique d'une saturation de la table du commutateur. La capture 08_scan.pcapng commence ainsi par une série de requêtes ARP pour 10.10.20.2, 10.10.20.3, 10.10.20.4, émises en quelques microsecondes par le poste attaquant.
+
+## IPv4 et IPv6
+
+En fonctionnement normal, les adresses sources d'un segment appartiennent au plan d'adressage de ce segment, les TTL observés pour une même machine sont constants, et la fragmentation est rare. En IPv6, on observe régulièrement des sollicitations et annonces de voisins, des annonces de routeur émises par les routeurs légitimes et du trafic multicast vers ff02::1, ff02::2 ou ff02::fb.
+
+Les anomalies se manifestent par des adresses hors plan (machine mal configurée, adresse APIPA en 169.254.0.0/16 indiquant un échec DHCP), des TTL incohérents ou des fragments en grand nombre. Côté sécurité, on surveille l'usurpation d'adresses (paquets entrant depuis Internet avec une adresse source privée), les TTL qui varient pour une même source, signe possible d'injection de paquets par un tiers, les fragments très petits ou qui se chevauchent, utilisés pour tromper des équipements d'inspection, et les tunnels qui encapsulent IPv6 dans IPv4 (protocole IP 41, ou Teredo sur le port UDP 3544), capables de contourner des politiques de filtrage conçues pour IPv4. Une annonce de routeur IPv6 émise par une machine qui n'est pas un routeur (`icmpv6.type == 134`) permet à un attaquant de se placer en homme du milieu sur un réseau qui ne surveille qu'IPv4.
+
+## TCP et UDP
+
+TCP est étudié en détail au module 6. Rappelons ici ce qui relève de la sécurité. Une connexion normale commence par la poignée de main en trois temps et se termine par un échange de FIN ou, de plus en plus souvent, par un RST envoyé par une application qui ferme brutalement sa connexion. Un client utilise des ports éphémères successifs. Un serveur répond par un SYN-ACK si le port est ouvert, par un RST si le port est fermé, et ne répond pas si un pare-feu filtre le port.
+
+Les indicateurs suspects sont des SYN vers de nombreux ports ou de nombreuses machines en peu de temps, des combinaisons d'indicateurs impossibles comme SYN et FIN ensemble ou aucun indicateur (balayages furtifs de type NULL, FIN ou Xmas), des connexions de longue durée avec des échanges réguliers de petite taille, et des services qui écoutent sur des ports inattendus. Pour UDP, on surveille les flux vers des ports inhabituels, les datagrammes volumineux vers l'extérieur et les réponses beaucoup plus grandes que les requêtes, qui caractérisent les attaques par amplification.
+
+## ICMP
+
+ICMP est indispensable au bon fonctionnement d'IP, mais beaucoup d'organisations en filtrent une partie. Le comportement normal comprend des requêtes et réponses Echo de taille fixe, des messages Destination Unreachable en réponse à des ports UDP fermés, et des Time Exceeded lors d'un traceroute. Les systèmes ont des signatures de ping reconnaissables : un ping Linux porte par défaut 56 octets de données commençant par un horodatage, d'où les trames de 98 octets de la capture 07_icmp.pcapng, tandis qu'un ping Windows porte 32 octets formés de l'alphabet de a à w répété.
+
+![Capture 07_icmp.pcapng filtrée sur ICMP : ping, traceroute (Time-to-live exceeded puis Port unreachable), hôte silencieux et port UDP fermé](captures/icmp.png){100}
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `icmp.type`, `icmp.code` | Type et code du message : 8 requête Echo, 0 réponse, 3 destination injoignable, 11 délai dépassé, 5 redirection |
+| `icmp.ident`, `icmp.seq` | Identifiant et numéro de séquence qui apparient requêtes et réponses |
+| `icmp.no_resp` | Requête Echo pour laquelle aucune réponse n'a été vue |
+| `data.len` | Taille de la charge utile des messages Echo |
+
+Dans la capture 07, le traceroute vers 203.0.113.10 provoque d'abord, trame 10, un message Time-to-live exceeded émis par la passerelle 10.10.20.1, puis des messages Port unreachable émis par la destination, preuve que le deuxième saut atteint déjà la cible. Le ping vers 10.10.30.99, trames 17 et 18, reste sans réponse, et la requête DNS envoyée par erreur à 10.10.30.20, trame 19, provoque un Port unreachable, car ce serveur n'offre pas de service DNS.
+
+Les indicateurs suspects sont des balayages de type ping sweep (requêtes Echo vers toutes les adresses d'un réseau), des messages Echo dont la charge utile est variable, volumineuse ou contient du texte lisible, signe possible d'un tunnel ICMP servant à faire sortir des données, et des messages Redirect sur un réseau d'entreprise où ils n'ont aucune raison d'exister.
+
+## DNS
+
+DNS est probablement le protocole le plus riche en informations pour l'analyste de sécurité. En fonctionnement normal, les postes interrogent les résolveurs internes, désignés par DHCP, principalement pour des enregistrements A et AAAA, parfois pour des enregistrements CNAME, MX, SRV ou PTR. Chaque requête reçoit une réponse portant le même identifiant de transaction en quelques millisecondes à quelques dizaines de millisecondes. Les noms interrogés correspondent aux applications utilisées.
+
+![Capture 02_dns.pcapng : réponse MX développée dans le volet Packet Details](captures/dns.png){100}
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `dns.id` | Identifiant de transaction qui relie requête et réponse |
+| `dns.flags.response` | 0 pour une requête, 1 pour une réponse |
+| `dns.qry.name`, `dns.qry.type` | Nom demandé et type d'enregistrement (1 A, 28 AAAA, 15 MX, 16 TXT, 5 CNAME, 12 PTR) |
+| `dns.flags.rcode` | Code de retour : 0 succès, 2 échec serveur, 3 nom inexistant (NXDOMAIN), 5 refus |
+| `dns.a`, `dns.aaaa`, `dns.cname` | Valeurs renvoyées dans les réponses |
+| `dns.resp.ttl` | Durée de validité des réponses en secondes |
+| `dns.time` | Délai de réponse calculé par Wireshark |
+
+La capture 02 illustre les principaux cas : une résolution A réussie (trames 1 et 2), une demande AAAA sans résultat (trames 5 et 6), une réponse MX qui désigne `mail.example.com` avec la priorité 10 (trames 7 et 8), une réponse TXT (trames 9 et 10), une réponse NXDOMAIN pour un nom qui n'existe pas (trames 11 et 12), puis une requête transportée par TCP, précédée de sa poignée de main (trames 13 à 22). DNS bascule sur TCP lorsque la réponse est trop grande pour UDP ou lorsque le client le demande.
+
+Les anomalies classiques sont les erreurs SERVFAIL d'un résolveur défaillant, les délais de réponse élevés et les NXDOMAIN répétés pour un nom mal configuré. Les indicateurs suspects sont nombreux : un poste qui interroge directement un résolveur externe au lieu du résolveur de l'entreprise ; une rafale de NXDOMAIN pour des noms aléatoires, caractéristique des algorithmes de génération de domaines (DGA) utilisés par certains logiciels malveillants pour trouver leur serveur ; des noms très longs ou composés de labels qui ressemblent à de l'encodage base32 ou base64 ; un volume élevé de requêtes TXT ou NULL vers un même domaine, typique d'un tunnel DNS ; des TTL très courts associés à des adresses qui changent sans cesse ; ou des requêtes à intervalle régulier vers un même nom. La capture 13_exfiltration.pcapng montre des requêtes TXT dont le premier label de 48 caractères est encodé en base32, suivi d'un compteur.
+
+::: attention DNS chiffré
+DNS over HTTPS (DoH, RFC 8484) et DNS over TLS (DoT, RFC 7858, port 853) chiffrent les requêtes DNS. Un navigateur configuré en DoH envoie ses résolutions dans des connexions HTTPS vers un résolveur public, et elles disparaissent de l'analyse DNS classique. Repérer des connexions TLS vers des résolveurs publics connus, ou vers le port 853, permet au moins de savoir que la résolution échappe à la supervision.
+:::
+
+## DHCP
+
+Un échange DHCP normal suit la séquence DORA vue au module 1, ou une séquence réduite Request et ACK lors d'un renouvellement de bail. Le serveur fournit l'adresse, le masque, la passerelle, les serveurs DNS, le nom de domaine et la durée du bail. Le client annonce souvent son nom d'hôte et une classe de fournisseur qui révèle son système : les postes Windows annoncent par exemple la valeur `MSFT 5.0` dans l'option 60.
+
+![Capture 01_premiere_capture.pcapng : message DHCP Discover et ses options](captures/dhcp.png){100}
+
+@@colonnes 40 60
+| Champ | Signification |
+|---|---|
+| `dhcp.option.dhcp` | Type de message (option 53) : 1 Discover, 2 Offer, 3 Request, 5 ACK, 6 NAK, 7 Release |
+| `dhcp.hw.mac_addr` | Adresse MAC du client |
+| `dhcp.ip.your` | Adresse attribuée par le serveur |
+| `dhcp.option.hostname` | Nom d'hôte annoncé (option 12) |
+| `dhcp.option.vendor_class_id` | Classe du fournisseur (option 60) |
+| `dhcp.option.request_list_item` | Paramètres demandés (option 55), utilisés pour l'empreinte du système |
+| `dhcp.option.dhcp_server_id` | Serveur qui a émis l'offre (option 54) |
+
+Les anomalies fréquentes sont des NAK répétés, signe qu'un client demande une adresse qui n'appartient pas au réseau, et des Discover sans réponse, signe d'un serveur indisponible ou d'un relais mal configuré. Les indicateurs suspects sont des offres émises par un serveur non autorisé, qui peut distribuer une fausse passerelle ou de faux serveurs DNS, et une rafale de Discover provenant d'adresses MAC différentes, caractéristique d'une attaque par épuisement du pool d'adresses (DHCP starvation). Pour l'investigation, DHCP est précieux : il relie à un instant donné une adresse IP, une adresse MAC et un nom de machine.
+
+## HTTP
+
+HTTP/1.1 est un protocole texte de requêtes et de réponses. La requête comprend une méthode (GET, POST, PUT, DELETE, HEAD, OPTIONS), une ressource et des en-têtes, dont le plus important est `Host`, qui désigne le site visé. La réponse commence par un code d'état : 2xx pour un succès, 3xx pour une redirection, 4xx pour une erreur du client, 5xx pour une erreur du serveur. Dans un environnement moderne, l'essentiel du trafic web est chiffré, et le HTTP en clair se limite à des applications internes anciennes, à des mises à jour de logiciels et à des équipements embarqués.
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `http.request.method`, `http.request.uri` | Méthode et ressource demandée |
+| `http.host`, `http.user_agent` | Site visé et logiciel client déclaré |
+| `http.response.code` | Code d'état de la réponse |
+| `http.content_type`, `http.content_length` | Type et taille du contenu |
+| `http.cookie`, `http.set_cookie` | Cookies envoyés par le client et déposés par le serveur |
+| `http.location` | Cible d'une redirection |
+| `http.time`, `http.response_in` | Délai de la réponse et lien vers la trame de réponse |
+
+La capture 03_http.pcapng montre une navigation complète : page d'accueil, page de connexion, envoi du formulaire en POST avec les identifiants en clair, redirection 302 vers la page d'accueil de l'application avec dépôt d'un cookie de session, redirection permanente 301, erreur 404 et téléchargement d'un document PDF. La fonction **Statistics > HTTP > Requests** liste toutes les ressources demandées par site, et **File > Export Objects > HTTP** permet d'extraire les fichiers.
+
+Les anomalies sont des taux élevés d'erreurs 5xx, des temps de réponse longs ou des redirections en boucle. Les indicateurs suspects sont des requêtes vers une adresse IP plutôt qu'un nom, des téléchargements de fichiers exécutables, d'archives ou de scripts depuis des sites inconnus, des User-Agent absents, rares ou caractéristiques d'outils (curl, python-requests, PowerShell), des requêtes POST régulières vers un même hôte, des URI qui contiennent de longues chaînes encodées, des rafales d'erreurs 404 traduisant une exploration de répertoires, et du HTTP sur un port non standard. Un en-tête `Host` qui ne correspond pas à l'adresse visée peut aussi trahir l'utilisation de techniques de dissimulation derrière un réseau de diffusion de contenu.
+
+## HTTPS, TLS et certificats
+
+TLS chiffre le contenu des échanges, mais la négociation initiale reste en partie visible, et c'est elle que l'analyste exploite. Le client envoie un message Client Hello qui contient les versions et suites cryptographiques qu'il accepte, des extensions et, dans la grande majorité des cas, le nom du serveur visé dans l'extension SNI (Server Name Indication). Le serveur répond par un Server Hello qui fixe la version et la suite retenues. En TLS 1.2, le certificat du serveur circule ensuite en clair ; en TLS 1.3 (RFC 8446), il est chiffré, si bien que seuls le Client Hello et le Server Hello restent lisibles.
+
+@@schema tls13_handshake | Négociation TLS 1.3 : seuls les deux premiers messages sont lisibles sans les clés de session
+
+![Capture 04_tls.pcapng : deux Client Hello. Le premier annonce le nom portal.example.com (2), le second, envoyé directement à une adresse IP, n'en a pas (3). Le champ de version hérité indique TLS 1.2 (4) même pour TLS 1.3, et le nom apparaît en clair dans les octets (5).](captures/tls_client_hello.png){100}
+
+@@colonnes 42 58
+| Champ | Signification |
+|---|---|
+| `tls.handshake.type` | 1 Client Hello, 2 Server Hello, 11 Certificate, 16 Client Key Exchange |
+| `tls.handshake.extensions_server_name` | Nom de serveur demandé (SNI) |
+| `tls.handshake.extensions.supported_version` | Versions proposées ; 0x0304 désigne TLS 1.3 |
+| `tls.handshake.ciphersuite` | Suites proposées ou retenue |
+| `tls.handshake.extensions_alpn_str` | Protocoles applicatifs proposés (h2, http/1.1) |
+| `tls.handshake.ja3`, `tls.handshake.ja4` | Empreintes du client calculées par Wireshark |
+| `x509sat.uTF8String`, `x509ce.dNSName` | Attributs et noms des certificats visibles en TLS 1.2 |
+| `tls.alert_message.desc` | Motif d'une alerte TLS |
+
+Un piège attend le débutant : en TLS 1.3, le champ de version du Client Hello indique toujours TLS 1.2 (0x0303) pour des raisons de compatibilité avec les équipements intermédiaires. La version réellement négociée se lit dans l'extension `supported_versions` du Server Hello. De même, Wireshark affiche les échanges chiffrés de TLS 1.3 comme des enregistrements Application Data, y compris ceux qui contiennent en réalité la fin de la négociation.
+
+Les empreintes JA3 et JA4 résument les paramètres du Client Hello sous forme d'une chaîne ou d'un condensat. Deux clients identiques produisent la même empreinte, ce qui permet de reconnaître une famille d'outils même lorsque l'adresse de destination change. Wireshark 4.2 calcule les deux. Dans la capture 04, le navigateur simulé qui contacte le portail et l'outil qui contacte directement l'adresse 198.51.100.23 sont deux exécutions du même client, curl, et produisent donc des empreintes JA4 presque identiques : `t13d3112h2_e8f1e7e78f70_b26ce05bbdd6` pour la première, `t13i3111h2_e8f1e7e78f70_b26ce05bbdd6` pour la seconde. Seuls diffèrent la lettre qui indique si la connexion vise un nom de domaine (`d`) ou une adresse IP (`i`), et le nombre d'extensions, puisque l'extension SNI est absente. Les empreintes JA3, qui intègrent la liste exacte des extensions, sont en revanche entièrement différentes. Les empreintes sont des indices de corrélation et non des signatures infaillibles : elles changent avec les versions des bibliothèques et peuvent être imitées.
+
+Dans la capture 04b_tls12.pcapng, le certificat est lisible. On y trouve l'émetteur (Example Lab Root CA), le sujet (portal.example.com), la période de validité et les noms alternatifs. Les indicateurs suspects liés à TLS sont des certificats auto-signés ou émis pour `localhost` sur des services exposés, des certificats très récents ou de durée inhabituelle, des noms de sujet sans rapport avec le SNI demandé, des Client Hello sans SNI vers des adresses IP externes, des empreintes JA3 ou JA4 connues pour appartenir à des outils offensifs, et des versions obsolètes (SSL 3.0, TLS 1.0, TLS 1.1) encore négociées.
+
+## SSH
+
+Une session SSH commence par l'échange des bannières de version en clair, par exemple `SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20` dans la trame 4 de la capture 06_ssh.pcapng, puis par les messages Key Exchange Init qui listent les algorithmes proposés par chaque partie. Tout ce qui suit l'échange de clés est chiffré : on ne voit ni le nom d'utilisateur, ni les commandes. La capture montre que le client OpenSSH 9.6 propose en premier l'échange de clés hybride post-quantique `sntrup761x25519-sha512@openssh.com`.
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `ssh.protocol` | Bannière de version du client ou du serveur |
+| `ssh.message_code` | Type de message ; 20 pour Key Exchange Init |
+| `ssh.kex_algorithms` | Algorithmes d'échange de clés proposés |
+| `ssh.kex.hassh`, `ssh.kex.hasshserver` | Empreintes HASSH du client et du serveur |
+
+L'analyse d'un trafic SSH repose donc sur les métadonnées. Des sessions courtes et nombreuses depuis une même adresse traduisent une tentative de force brute. Une bannière rare (bibliothèques Paramiko, libssh, implémentations en Go) pour un client censé être OpenSSH peut indiquer un outil automatisé. Une session de longue durée avec un volume sortant important vers une adresse externe peut correspondre à une exfiltration ou à un tunnel. SSH sur un port non standard, ou un port 22 sortant depuis un poste utilisateur, mérite toujours une vérification.
+
+## FTP
+
+FTP (RFC 959) utilise deux connexions : un canal de commande sur le port 21, en texte clair, et un canal de données ouvert pour chaque transfert ou listing. En mode passif, le plus courant aujourd'hui, le serveur indique au client un port sur lequel se connecter, par la réponse 227 à la commande PASV ou par la réponse 229 à la commande EPSV (RFC 2428). Wireshark suit ces annonces et décode automatiquement le canal de données sous le nom FTP-DATA.
+
+![Capture 05_ftp.pcapng : authentification, listing et téléchargement, canal de commande et canal de données](captures/ftp_liste.png){100}
+
+![Follow TCP Stream sur le canal de commande FTP : le mot de passe apparaît en clair](captures/follow_ftp.png){84}
+
+La capture 05 montre deux sessions successives : une authentification avec le compte `compta` et son mot de passe en clair, une commande LIST, puis une seconde session qui télécharge le fichier `export_clients.csv` de 15 722 octets avec la commande RETR, en mode binaire. Les anomalies sont les échecs d'authentification (code 530) et les problèmes de mode actif à travers un pare-feu. Les indicateurs suspects sont l'usage même de FTP pour des données sensibles, les connexions anonymes, les commandes STOR vers un serveur externe et les connexions FTP sortantes vers Internet depuis des postes ou des serveurs qui n'en ont pas besoin.
+
+## SMB
+
+SMB (Server Message Block) est le protocole de partage de fichiers de Windows, utilisé sur le port TCP 445. Les versions 2 et 3, décrites dans la spécification MS-SMB2 publiée par Microsoft, ont remplacé la version 1, obsolète et désactivée par défaut dans les versions récentes de Windows. Une session commence par une négociation de dialecte (Negotiate), une authentification (Session Setup) qui transporte NTLMSSP ou Kerberos, puis une connexion à un partage (Tree Connect), suivie d'opérations sur les fichiers : Create, Read, Write, Close. SMB 3 peut chiffrer intégralement les échanges ; dans ce cas, seules la négociation et l'authentification restent lisibles.
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `smb2.cmd` | Commande : 0 Negotiate, 1 Session Setup, 3 Tree Connect, 5 Create, 8 Read, 9 Write |
+| `smb2.tree` | Chemin du partage, par exemple `\\SRV01\ADMIN$` |
+| `smb2.filename` | Nom du fichier ouvert ou créé |
+| `smb2.nt_status` | Code de retour ; 0xc000006d signale un échec d'authentification |
+| `ntlmssp.auth.username`, `ntlmssp.auth.domain` | Compte et domaine utilisés en NTLM |
+
+Les indicateurs suspects sont l'usage de SMB 1, les connexions aux partages administratifs `ADMIN$`, `C$` et `IPC$` depuis des postes de travail, l'écriture de fichiers exécutables suivie d'appels au service de contrôle des services Windows (interface DCE/RPC `svcctl`), schéma caractéristique d'outils d'exécution à distance comme PsExec, une rafale d'échecs d'authentification sur plusieurs machines, typique d'une pulvérisation de mots de passe, et tout trafic SMB à destination d'Internet. Le menu **File > Export Objects > SMB** permet d'extraire les fichiers transférés lorsque le trafic n'est pas chiffré.
+
+## LDAP
+
+LDAP est le protocole d'accès à l'annuaire, utilisé par Active Directory sur les ports 389 (LDAP), 636 (LDAP sur TLS) et 3268 (catalogue global). Un client s'authentifie par une opération Bind, simple avec un mot de passe ou SASL avec Kerberos ou NTLM, puis effectue des recherches (Search) avec une base, une portée et un filtre. Les postes Windows interrogent régulièrement les contrôleurs de domaine en LDAP et en CLDAP (LDAP sur UDP) pour localiser les services et appliquer les stratégies de groupe.
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `ldap.protocolOp` | Opération : 0 bindRequest, 1 bindResponse, 3 searchRequest, 4 searchResEntry |
+| `ldap.simple` | Mot de passe d'une authentification simple, lisible en clair |
+| `ldap.baseObject` | Base de la recherche dans l'annuaire |
+| `ldap.resultCode` | Résultat ; 49 signale des identifiants invalides |
+
+Les indicateurs suspects sont les authentifications simples en clair sur le port 389, qui exposent des mots de passe de comptes de service, les recherches massives depuis un poste de travail, caractéristiques des outils de cartographie de l'annuaire comme BloodHound, les recherches portant sur l'attribut `servicePrincipalName` en préparation d'une attaque Kerberoasting, et les échecs d'authentification répétés.
+
+## Kerberos
+
+Kerberos (RFC 4120) est le protocole d'authentification par défaut d'Active Directory, sur le port 88 en UDP et en TCP. Le client obtient d'abord un ticket d'octroi de tickets (TGT) auprès du service d'authentification du contrôleur de domaine, par l'échange AS-REQ et AS-REP, puis demande des tickets de service au service d'octroi de tickets, par l'échange TGS-REQ et TGS-REP, et présente enfin ce ticket au serveur visé dans un message AP-REQ, généralement encapsulé dans SMB, HTTP ou LDAP.
+
+@@schema kerberos | Échanges Kerberos entre le client, le contrôleur de domaine et le serveur de service
+
+@@colonnes 36 64
+| Champ | Signification |
+|---|---|
+| `kerberos.msg_type` | 10 AS-REQ, 11 AS-REP, 12 TGS-REQ, 13 TGS-REP, 14 AP-REQ, 30 KRB-ERROR |
+| `kerberos.CNameString` | Nom du compte client |
+| `kerberos.SNameString` | Nom du service demandé |
+| `kerberos.etype` | Type de chiffrement : 17 et 18 pour AES, 23 pour RC4-HMAC |
+| `kerberos.error_code` | 6 principal inconnu, 24 pré-authentification échouée, 25 pré-authentification requise |
+
+Un premier AS-REQ sans pré-authentification suivi d'une erreur 25 est normal : le client découvre ainsi les paramètres attendus. Les indicateurs suspects sont des rafales d'erreurs 24 sur de nombreux comptes (pulvérisation de mots de passe), des erreurs 6 en série (énumération de comptes), des AS-REP obtenus sans pré-authentification pour des comptes configurés ainsi (AS-REP roasting), et une série de TGS-REQ pour de nombreux services avec un chiffrement RC4 demandé, schéma typique du Kerberoasting, qui permet de tenter de casser hors ligne le mot de passe des comptes de service.
+
+## RDP
+
+RDP (Remote Desktop Protocol) permet de prendre le contrôle d'un bureau Windows, sur le port TCP 3389 et, pour les flux multimédias, sur le port UDP 3389. La connexion commence par un message de requête de connexion qui contient souvent un cookie `mstshash=` portant le nom d'utilisateur, puis bascule vers TLS et, si l'authentification au niveau du réseau (NLA) est active, vers CredSSP. La suite est chiffrée.
+
+Les indicateurs suspects sont des connexions RDP depuis Internet, des connexions d'un poste de travail vers de nombreuses machines internes en peu de temps, signe d'un mouvement latéral, RDP sur un port non standard, des connexions sortantes vers des serveurs RDP externes, et des tentatives nombreuses et courtes, typiques de la force brute. Dans la capture 15_incident_complet.pcapng, le poste compromis tente des connexions vers le port 3389 de onze serveurs internes en moins de deux secondes.
+
+## SMTP et IMAP
+
+SMTP (RFC 5321) achemine le courrier électronique, entre serveurs sur le port 25 et des clients vers leur serveur sur le port 587 avec authentification, ou 465 avec TLS implicite. La session suit une séquence lisible lorsqu'elle n'est pas chiffrée : EHLO, éventuellement STARTTLS, AUTH, MAIL FROM, RCPT TO, DATA, puis QUIT. IMAP (RFC 9051) permet de consulter une boîte aux lettres, sur le port 143 avec STARTTLS ou 993 avec TLS implicite.
+
+Une session SMTP en clair expose les adresses, le contenu des messages et, avec `AUTH LOGIN` ou `AUTH PLAIN`, des identifiants simplement encodés en base64. Le filtre `smtp.auth.username` les fait apparaître. Les indicateurs suspects sont un poste de travail qui envoie du SMTP directement vers Internet, ce qui évoque un robot d'envoi de pourriel, un grand nombre de destinataires par message, des connexions IMAP depuis des emplacements inhabituels et des téléchargements massifs de messages. Le menu **File > Export Objects > IMF** permet d'extraire les messages au format Internet Message Format lorsqu'ils circulent en clair.
+
+## SNMP et NTP
+
+SNMP (Simple Network Management Protocol) supervise les équipements réseau, sur le port UDP 161 pour les requêtes et 162 pour les alertes (traps). Les versions 1 et 2c s'authentifient par une chaîne de communauté transmise en clair, souvent laissée aux valeurs par défaut `public` ou `private`. SNMPv3 apporte authentification et chiffrement. Le filtre `snmp.community` révèle les communautés utilisées. Les indicateurs suspects sont des requêtes SNMP provenant de machines qui ne sont pas des serveurs de supervision, des requêtes SET qui modifient la configuration, et des balayages SNMP. La capture 08_scan.pcapng montre ainsi une requête SNMP `get-request` envoyée par Nmap lors d'un balayage UDP.
+
+NTP (Network Time Protocol, RFC 5905) synchronise les horloges sur le port UDP 123. Un client envoie des requêtes en mode 3 et reçoit des réponses en mode 4, typiquement toutes les quelques minutes. Les anomalies sont des postes qui interrogent des serveurs externes au lieu du serveur de temps interne et des écarts d'horloge importants. Les indicateurs suspects sont les requêtes de mode 7, en particulier la commande `monlist`, historiquement utilisée pour des attaques par amplification, et les réponses de taille disproportionnée. Pour l'analyste, NTP a aussi une importance indirecte : sans horloges synchronisées, la corrélation des journaux et des captures devient incertaine.
+
+## QUIC et HTTP/3
+
+QUIC (RFC 9000) est un protocole de transport chiffré qui fonctionne au-dessus d'UDP, principalement sur le port 443, et qui sert de base à HTTP/3 (RFC 9114). Il intègre TLS 1.3 : tout est chiffré, y compris la plupart des en-têtes de transport. Seuls les premiers paquets, de type Initial, sont protégés par des clés dérivées d'informations visibles dans le paquet lui-même. Wireshark sait les déchiffrer et affiche donc le Client Hello et son SNI, ce qui permet d'identifier la destination d'une connexion QUIC comme pour TLS sur TCP.
+
+Les navigateurs utilisent QUIC dès que le serveur l'annonce, ce qui produit une part croissante de trafic UDP vers le port 443. Pour l'analyste, QUIC présente deux difficultés : les équipements d'inspection TLS ne le traitent pas toujours, et l'analyse du transport (pertes, délais) est beaucoup moins accessible qu'avec TCP. Les organisations qui inspectent le trafic web bloquent souvent le port UDP 443 pour forcer le repli des navigateurs vers TCP. Un flux QUIC vers une destination inhabituelle, ou émis par un logiciel qui n'est pas un navigateur, mérite la même attention qu'une connexion TLS.
+
+## La voix sur IP
+
+La téléphonie sur IP repose sur deux familles de protocoles. La signalisation, le plus souvent assurée par SIP (Session Initiation Protocol, RFC 3261) sur le port 5060 en UDP ou TCP, ou 5061 avec TLS, établit, modifie et termine les appels par des requêtes INVITE, ACK, BYE, REGISTER et OPTIONS. La description des médias, au format SDP, indique les adresses, les ports et les codecs. Le flux audio est ensuite transporté par RTP (RFC 3550) sur des ports UDP dynamiques, accompagné de RTCP pour les statistiques de qualité.
+
+Wireshark offre un menu dédié, **Telephony**, avec la liste des appels (**VoIP Calls**), un diagramme de flux de signalisation, l'analyse des flux RTP (gigue, pertes, séquence) et même un lecteur qui permet d'écouter les flux non chiffrés. Les indicateurs suspects sont les balayages SIP, souvent reconnaissables à des rafales de requêtes OPTIONS ou REGISTER et à des User-Agent d'outils d'audit, les tentatives d'enregistrement répétées avec des mots de passe différents, et les appels vers des destinations internationales coûteuses en dehors des heures ouvrées, typiques de la fraude téléphonique. Un flux RTP non chiffré permet la reconstitution des conversations : SRTP et SIP sur TLS doivent être la norme.
+
+## Synthèse
+
+@@colonnes 16 42 42
+| Protocole | Comportement normal | Indicateurs à investiguer |
+|---|---|---|
+| ARP | Requêtes diffusées, réponses unicast, associations stables | Réponses non sollicitées pour la passerelle, adresse IP revendiquée par deux MAC |
+| DNS | Résolveurs internes, réponses rapides, noms connus | Résolveurs externes, NXDOMAIN en rafale, noms longs encodés, TXT nombreux |
+| DHCP | DORA ou renouvellement, serveur autorisé | Serveur non autorisé, rafales de Discover |
+| HTTP | Navigateurs, sites connus, codes 2xx et 3xx | Outils en User-Agent, IP en guise d'hôte, exécutables, POST périodiques |
+| TLS | SNI cohérent, certificats d'autorités reconnues | Pas de SNI, auto-signé, empreinte d'outil connu, version obsolète |
+| SSH | Administrateurs vers serveurs, port 22 | Force brute, bannière rare, gros volume sortant, poste utilisateur source |
+| SMB | Postes vers serveurs de fichiers, SMB 3 | SMB 1, ADMIN$ depuis un poste, svcctl, SMB vers Internet |
+| Kerberos | AS et TGS en AES, erreur 25 initiale | Erreurs 24 ou 6 en série, TGS en RC4 pour de nombreux services |
+| RDP | Administrateurs vers serveurs | Depuis Internet, balayage interne, port non standard |
+| SMTP | Serveurs de messagerie entre eux | Poste de travail émettant du SMTP vers Internet |
+
+## Exercices du module 5
+
+::: exercice Exercice 5.1 : lire une négociation TLS
+Dans la capture 04_tls.pcapng, identifiez les deux sessions TLS. Pour chacune, relevez l'adresse de destination, le SNI s'il existe, la version réellement négociée et la suite cryptographique retenue. Comparez ensuite les empreintes JA3 et JA4 des deux Client Hello et expliquez les différences observées.
+:::
+
+::: exercice Exercice 5.2 : certificats
+Dans la capture 04b_tls12.pcapng, retrouvez le message Certificate. Relevez l'émetteur, le sujet, les noms alternatifs et la période de validité du certificat du serveur. Expliquez pourquoi ce même exercice est impossible sur la capture 04_tls.pcapng sans les clés de session.
+:::
+
+::: exercice Exercice 5.3 : protocoles en clair
+Dans les captures 03_http.pcapng et 05_ftp.pcapng, écrivez un filtre unique qui affiche toutes les trames contenant des identifiants transmis en clair. Rédigez en trois phrases la recommandation que vous adresseriez au responsable de ces applications.
+:::
+
+::: exercice Exercice 5.4 : DNS
+Dans la capture 02_dns.pcapng, calculez le délai de réponse de chaque requête à l'aide du champ `dns.time` ajouté en colonne. Expliquez pourquoi la requête des trames 13 à 22 utilise TCP et pourquoi elle a nécessité davantage de paquets.
+:::
+
+::: exercice Exercice 5.5 : indicateurs Kerberos
+Sans capture, décrivez les filtres que vous utiliseriez pour détecter une pulvérisation de mots de passe et une tentative de Kerberoasting sur un réseau Active Directory, et indiquez pour chacun les causes bénignes qui pourraient produire un résultat similaire.
+:::

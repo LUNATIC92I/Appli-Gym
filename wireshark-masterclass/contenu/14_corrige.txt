@@ -1,0 +1,244 @@
+#* Corrigé de l'examen final
+
+>> Ce corrigé détaille la réponse attendue pour chaque question et indique, lorsque c'est utile, la raison pour laquelle les autres propositions sont fausses et le module à revoir en cas d'erreur. Pour les parties C et D, il donne les éléments qui doivent figurer dans la réponse pour obtenir la totalité des points.
+
+## Partie A : grille de réponses
+
+@@colonnes 10 10 10 10 10 10 10 10 10 10
+| Q | Rép. | Q | Rép. | Q | Rép. | Q | Rép. | Q | Rép. |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | B | 11 | D | 21 | A | 31 | B | 41 | D |
+| 2 | D | 12 | D | 22 | A | 32 | B | 42 | D |
+| 3 | B | 13 | B | 23 | C | 33 | B | 43 | C |
+| 4 | A | 14 | C | 24 | B | 34 | A | 44 | C |
+| 5 | C | 15 | B | 25 | C | 35 | D | 45 | C |
+| 6 | B | 16 | C | 26 | B | 36 | A | 46 | B |
+| 7 | A | 17 | A | 27 | B | 37 | D | 47 | D |
+| 8 | C | 18 | C | 28 | D | 38 | A | 48 | A |
+| 9 | C | 19 | D | 29 | D | 39 | A | 49 | A |
+| 10 | A | 20 | A | 30 | B | 40 | C | 50 | D |
+
+## Partie A : explications
+
+**Questions 1 à 10 (modules 1 à 4).** ARP résout une adresse IP en adresse MAC : il sert d'interface entre la couche réseau et la couche liaison (Q1). La capture est réalisée par dumpcap, que Wireshark et TShark appellent (Q2), et s'appuie sous Windows sur Npcap (Q3). Le filtre de capture décide de ce qui est enregistré, le filtre d'affichage de ce qui est montré (Q4) ; seul `host 10.10.20.15 and port 53` est en syntaxe BPF, les autres propositions sont des filtres d'affichage (Q5). Une barre rouge signale une erreur de syntaxe, une barre jaune un avertissement (Q6). Le filtre `!tcp.flags.ack` teste l'absence du champ, toujours présent dans un segment TCP : seule la comparaison explicite `tcp.flags.ack == 0` est correcte (Q7). La négation explicite exclut sans ambiguïté et conserve les paquets sans champ IP (Q8). Seule l'expression régulière avec un quantificateur `{40,}` et un point échappé répond à la question ; `contains` ne connaît pas les expressions régulières (Q9). Un nom de champ seul teste sa présence (Q10).
+
+**Questions 11 à 18 (module 6).** Le facteur d'échelle n'est annoncé que dans le SYN et le SYN-ACK (Q11), et 63 × 1024 = 64 512 (Q12). La retransmission rapide est déclenchée par le troisième acquittement dupliqué (Q13). « Previous segment not captured » signale un trou dans les numéros de séquence vus par Wireshark, sans préjuger de la cause (Q14). Une fenêtre nulle traduit un récepteur saturé (Q15). Un port fermé répond par un RST-ACK, un port filtré ne répond pas (Q16). La valeur 31 additionne SYN (1), SYN-ACK (2), ACK (4), données (8) et FIN (16) (Q17). Le délai initial de retransmission recommandé est d'une seconde (Q18).
+
+**Questions 19 à 28 (module 5).** En TLS 1.3, seuls le Client Hello et le Server Hello sont lisibles ; le certificat est chiffré (Q19). Le nom du serveur est porté par l'extension SNI (Q20), et le champ de version hérité vaut 0x0303 (Q21). Avec l'échange de clés éphémère, seules les clés de session permettent le déchiffrement (Q22). JA3 et JA4 résument les paramètres du Client Hello (Q23). NXDOMAIN est le code 3 (Q24) ; les enregistrements TXT sont le support habituel des tunnels DNS (Q25). Le serveur DHCP confirme le bail par un ACK (Q26). En mode passif étendu, le port de données est indiqué dans la réponse 229 (Q27). Les fichiers HTTP s'extraient par **File > Export Objects > HTTP** (Q28).
+
+**Questions 29 à 37 (module 7).** L'empoisonnement ARP se voit à une adresse IP revendiquée par deux adresses MAC (Q29), et les paquets relayés par l'attaquant apparaissent deux fois, avec un TTL décrémenté (Q30). Les SYN de 58 octets, avec une fenêtre de 1024 et un port source unique, signent un balayage SYN de Nmap (Q31). Les messages ICMP Port unreachable en série trahissent un balayage UDP (Q32). Le beaconing se caractérise par sa régularité, souvent tempérée par une gigue (Q33), que l'I/O Graph rend visible (Q34). Le comportement est l'indicateur le plus coûteux à modifier (Q35). Le balayage de ports correspond à T1046 (Q36) et le beaconing HTTP à T1071.001 (Q37).
+
+**Questions 38 à 50 (modules 8 à 10).** Sentinel s'interroge en KQL (Q38) et les événements réseau de Defender for Endpoint sont dans la table `DeviceNetworkEvents` (Q39). Le niveau 1 surveille, trie et escalade (Q40). L'empreinte calculée à la collecte permet de démontrer l'intégrité (Q41), et la RFC 3227 décrit l'ordre de volatilité (Q42). `editcap -A` et `-B` bornent une extraction dans le temps (Q43). L'option `-2` de TShark effectue une analyse en deux passes (Q44), `-T fields -e` extrait des champs (Q45) et `-z io,phs` donne la hiérarchie des protocoles (Q46). Un profil est un ensemble nommé de préférences (Q47). Expert Information présente les diagnostics des dissecteurs (Q48). La géolocalisation est indicative et ne permet aucune attribution (Q49). La seule conclusion acceptable est factuelle, précise et assortie d'un niveau de confiance (Q50).
+
+## Partie B : réponses attendues
+
+1. Un commutateur n'envoie à un port que les trames destinées à la machine qui y est raccordée, plus les diffusions. Pour voir le trafic d'autres postes, on utilise un port miroir (SPAN) configuré sur le commutateur, un TAP réseau placé en coupure du lien, ou une capture directement sur la machine concernée. (Module 3)
+2. `host 10.10.20.15 and (port 53 or tcp port 80)`. Les parenthèses sont indispensables ; on peut écrire `udp port 53 or tcp port 53` pour être exhaustif sur DNS. (Module 3)
+3. `ip.src == 10.10.20.15 && http.request && !(http.host == "intranet.corp.example")`. (Module 4)
+4. Discover : client (0.0.0.0) vers diffusion (255.255.255.255). Offer : serveur vers l'adresse proposée ou en diffusion selon l'indicateur de diffusion du client. Request : client (0.0.0.0) vers diffusion, pour informer tous les serveurs du choix. ACK : serveur vers le client, en unicast ou en diffusion. (Module 1)
+5. Le numéro d'acquittement indique le prochain octet attendu, c'est-à-dire que tous les octets précédents ont été reçus. Après un segment Seq=182 de 141 octets, l'acquittement attendu vaut 182 + 141 = 323. (Module 6)
+6. La retransmission sur expiration de délai intervient lorsque aucun acquittement n'est arrivé dans le délai RTO ; la retransmission rapide intervient après trois acquittements dupliqués, sans attendre ce délai. Wireshark étiquette « TCP Fast Retransmission » un segment retransmis qui suit des acquittements dupliqués, et « TCP Retransmission » les autres. (Module 6)
+7. Le SYN-ACK est émis par le système d'exploitation du serveur, sans traitement applicatif : le délai SYN, SYN-ACK mesure donc le temps aller-retour réseau. En le comparant au délai entre la requête applicative et la réponse, on distingue la part du réseau de celle du serveur. (Module 6)
+8. Le SNI, l'adresse et le port du serveur, les versions et suites proposées et retenues, les extensions dont ALPN, les empreintes JA3 et JA4, ainsi que les tailles, les durées et la chronologie des enregistrements. Trois de ces éléments suffisent. (Modules 5 et 7)
+9. Le poste n'envoie pas ses requêtes directement vers Internet : il les envoie au résolveur interne, autorisé à sortir, qui les relaie jusqu'au serveur faisant autorité sur le domaine de l'attaquant. La donnée, encodée dans le nom demandé, traverse ainsi le pare-feu avec la requête. (Module 7)
+10. Le balayage SYN envoie des SYN construits par l'outil (port source fixe, fenêtre et options réduites) et répond par un RST aux SYN-ACK, sans terminer la poignée de main. Le balayage par connexion complète utilise la pile du système : ses SYN sont ordinaires et les ports ouverts donnent lieu à une poignée de main complète suivie d'une fermeture. (Module 7)
+11. L'attaquant envoie des réponses ARP non sollicitées qui associent l'adresse IP de la passerelle à sa propre adresse MAC ; la victime lui envoie alors son trafic, qu'il relaie. Prévention : inspection ARP dynamique associée à la surveillance DHCP, sécurité des ports, entrées ARP statiques sur les machines critiques. (Module 7)
+12. La gigue évite qu'une détection fondée sur un intervalle strictement constant ne repère l'implant. On la prend en compte en mesurant la dispersion relative des intervalles, par exemple le coefficient de variation, avec un seuil de l'ordre de 0,1 à 0,2, plutôt qu'en cherchant des intervalles identiques. (Modules 7 et 8)
+13. Un agent de mise à jour ou un antivirus qui interroge son serveur, un client de synchronisation de fichiers, une sonde de supervision, un client NTP, une application qui actualise des données. (Module 7)
+14. Que dit l'alerte ? Qui est concerné ? Le comportement est-il attendu ? Que montrent les données réseau ? Quelle décision prendre ? (Module 8)
+15. Les captures sont horodatées en UTC mais Wireshark les affiche par défaut dans le fuseau du poste d'analyse, alors que le SIEM et les équipements peuvent utiliser d'autres fuseaux. Un décalage non corrigé fausse l'ordre des événements et empêche de rapprocher les sources. (Module 8)
+16. C'est le registre qui retrace, pour chaque élément de preuve, sa collecte, son stockage, ses transferts et les accès dont il a fait l'objet, pour démontrer qu'il n'a pas été altéré. Elle contient au minimum l'identifiant, la description, l'empreinte, et pour chaque événement la date, l'heure, la personne et le motif. (Module 9)
+17. `editcap -D` supprime les paquets identiques à des paquets récents. Dans une capture d'attaque, des paquets répétés à l'identique peuvent être des preuves, comme les réponses ARP usurpées de la capture 14, dont six disparaissent avec cette commande. (Module 9)
+18. TLS 1.3 n'utilise que des échanges de clés éphémères (Diffie-Hellman) : les clés de session ne sont pas dérivées de la clé privée du serveur, qui ne sert qu'à signer la négociation. Seules les clés de session, exportées au moment de la connexion, permettent le déchiffrement. (Modules 5 et 9)
+19. `tshark -r 15_incident_complet.pcapng -Y "http.request" -T fields -e frame.time_utc -e http.host -e http.request.uri`. (Module 10)
+20. Une activité suspecte est un ensemble d'observations compatible avec une technique d'attaque, sans explication légitime identifiée : par exemple un beaconing vers une adresse inconnue. Une compromission avérée suppose la preuve qu'un attaquant a obtenu un accès ou atteint un objectif : par exemple le fichier du serveur FTP retrouvé, avec la même empreinte, dans un envoi vers un serveur externe. (Module 7)
+
+## Partie C : corrigé des exercices
+
+::: corrige Exercice C1
+a) Le DHCP ACK de la trame 7 attribue 10.10.20.15, émis par le serveur 10.10.20.1, avec un bail de 43 200 secondes (12 heures). Filtre `dhcp.option.dhcp == 5`.
+
+b) Six requêtes DNS (trames 10, 12, 13, 18, 20 et 26), filtre `dns.flags.response == 0`. La requête AAAA de la trame 13 reçoit NXDOMAIN (trame 15) et les deux requêtes PTR de 10.10.30.20 reçoivent un refus (trames 19 et 21).
+
+c) Le SYN-ACK de la trame 29 arrive environ 22 microsecondes après le SYN de la trame 28 (champ `tcp.analysis.ack_rtt` de la trame 29), ce qui est normal sur un réseau local virtuel.
+
+d) La réponse de la trame 35 porte l'en-tête `Server: Apache/2.4.58`.
+:::
+
+::: corrige Exercice C2
+a) `/` 200, `/login` 200, `/login` en POST 302, `/accueil` 200, `/ancien` 301, `/admin/config.php` 404, `/docs/rapport_trimestriel.pdf` 200.
+
+b) Trame 36, formulaire `utilisateur=m.durand&motdepasse=Hiver2026%21`, soit le mot de passe `Hiver2026!`. Filtre `urlencoded-form`.
+
+c) Le document `rapport_trimestriel.pdf` mesure 1825 octets, conformément à l'en-tête Content-Length de la trame 93. Son empreinte SHA-256 est `f7ce3006b0214e38a3ef1bb2c8d741af6b80f1e68a77598eeabfaba253904413`.
+
+d) Passer l'application en HTTPS avec redirection systématique, marquer le cookie de session `Secure` et `HttpOnly`, masquer la version du serveur, et à terme ajouter une authentification multifacteur.
+:::
+
+::: corrige Exercice C3
+a) 18 retransmissions, dont 6 retransmissions rapides (filtres `tcp.analysis.retransmission` et `tcp.analysis.fast_retransmission`).
+
+b) La trame 47 révèle un trou dans la séquence : le segment des octets 32 002 à 33 449 n'a pas été vu. Le client émet des acquittements dupliqués Ack=32002 avec des blocs SACK croissants (trames 57 à 66). Le serveur retransmet le segment manquant en trame 83 (Fast Retransmission), et l'acquittement cumulatif de la trame 90 (Ack=71098) confirme la réception de tout ce qui précède.
+
+c) De la trame 11 (0,085 s) à la mise à jour de fenêtre de la trame 17 (3,252 s), soit environ 3,17 secondes.
+
+d) Le réseau n'est pas en cause : c'est l'application serveur qui ne lit pas les données reçues, d'où une fenêtre nulle pendant plus de trois secondes. Il faut examiner la charge et le fonctionnement de l'application sur le serveur 10.10.30.20 et non le réseau.
+:::
+
+::: corrige Exercice C4
+a) La machine 10.10.20.66 (00:0c:29:9b:42:66). Elle découvre le port 80 ouvert sur 10.10.30.20 (SYN-ACK en trame 40) et le port 21 ouvert sur 10.10.30.25 (trame 249).
+
+b) `arp.opcode == 2 && arp.src.proto_ipv4 == 10.10.20.1 && arp.src.hw_mac == 00:0c:29:9b:42:66`, ou toute variante qui exclut l'adresse MAC légitime de la passerelle.
+
+c) La trame 19 part du poste vers l'adresse MAC de l'attaquant avec un TTL de 64 ; la trame 22, identique au niveau IP, part de l'attaquant vers l'adresse MAC de la passerelle avec un TTL de 63.
+
+d) Capture 08 : T1046 Network Service Discovery et T1018 Remote System Discovery. Capture 14 : T1557.002 ARP Cache Poisoning.
+:::
+
+::: corrige Exercice C5
+a) 24 requêtes, filtre `http.request`, avec un intervalle moyen de 4,95 secondes (écart type 0,23 seconde).
+
+b) La destination 198.51.100.23, l'hôte `cdn-update.example.net`, l'URI `/api/v1/status` avec le paramètre `id=PC-COMPTA-015`, et le User-Agent `Mozilla/4.0 (compatible; UpdateAgent 2.1)`.
+
+c) Un document JSON, `{"status": "ok", "next": 60, "task": "none"}`, qui indique au client qu'aucune tâche n'est en attente.
+
+d) Par exemple :
+
+```kql
+DnsEvents
+| where TimeGenerated > ago(30d)
+| where Name has "cdn-update.example.net"
+| summarize Requetes = count(), Premiere = min(TimeGenerated), Derniere = max(TimeGenerated) by ClientIP
+```
+:::
+
+## Partie D : éléments attendus de l'étude de cas
+
+**Synthèse (1 point).** Le poste PC-COMPTA-015 a téléchargé le 23 décembre 2026 à 15:56 UTC un programme depuis `cdn-update.example.net` (198.51.100.23), qui a aussitôt établi un canal de commande HTTP périodique. Le poste a ensuite balayé le réseau des serveurs, s'est connecté au serveur FTP interne avec le compte `compta` et a téléchargé le fichier `export_clients.csv`. Ce fichier a été envoyé à 15:57:13 vers `files-share.example.org` (203.0.113.77). Il s'agit d'une compromission avérée avec exfiltration de données personnelles ; le poste doit être isolé et l'incident escaladé.
+
+**Chronologie (3 points).** Elle doit comporter au minimum les événements suivants, avec leurs trames : consultation de l'intranet (8, 15:56:34.128), résolution de `cdn-update.example.net` (17), téléchargement de `facture_novembre.zip` (22), téléchargement de `maj_agent.bin` (36, 15:56:37.160), premier beacon (58), balayage interne (137 à 254, de 15:57:00.759 à 15:57:02.16), connexion FTP avec le compte `compta` (263), téléchargement de `export_clients.csv` (279), résolution de `files-share.example.org` (361) et envoi POST (389, 15:57:13.709). Un point par tranche de trois événements exacts, dans la limite de trois points.
+
+**Indicateurs (2 points).** Adresses : 198.51.100.23, 203.0.113.77. Domaines : `cdn-update.example.net`, `files-share.example.org`. URI : `/dl/maj_agent.bin`, `/api/v1/status?id=`, `/upload`. User-Agent : `Mozilla/4.0 (compatible; UpdateAgent 2.1)`. Fichier : `maj_agent.bin`, SHA-256 commençant par `3c05e732`. Comportement : beaconing HTTP de 4 secondes environ. Compte : `compta` sur `ftp.corp.example`.
+
+**Preuve de l'exfiltration (2 points).** Reconstitution du fichier depuis le canal FTP-DATA (flux 106) et extraction du formulaire POST de la trame 389 ; les deux fichiers mesurent 15 722 octets et partagent l'empreinte SHA-256 `f1b87bdc37ac0439f8555eeec8694d985a789fa0f545ee19784abbf1a4bdcd3d`. Une réponse qui se limite à comparer des tailles ou des volumes obtient 1 point.
+
+**ATT&CK et recommandations (2 points).** T1105, T1071.001, T1046, T1078, T1048.003 ; T1566 en hypothèse. Recommandations immédiates : isoler le poste, bloquer les indicateurs, réinitialiser le mot de passe du compte `compta`, rechercher les indicateurs sur le parc, préserver les preuves, saisir le délégué à la protection des données au titre de l'article 33 du RGPD, escalader en incident majeur.
+
+#* Corrigés des exercices des modules
+
+>> Cette partie donne les réponses aux exercices placés à la fin des modules 1 à 10. Les exercices des modules 11 et 12 sont corrigés directement dans les laboratoires et les études de cas.
+
+## Module 1 : les fondamentaux des réseaux
+
+**Exercice 1.1.** La trame de 247 octets comprend 14 octets d'en-tête Ethernet, 20 octets d'en-tête IPv4 et 32 octets d'en-tête TCP (20 octets fixes et 12 octets d'options, dont l'horodatage). Les en-têtes totalisent 66 octets, et les données HTTP mesurent donc 181 octets, ce que confirme le champ `tcp.len`. L'EtherType vaut 0x0800 (IPv4) et le champ Protocol de l'en-tête IPv4 vaut 6 (TCP).
+
+**Exercice 1.2.** Les valeurs initiales usuelles sont 64 (Linux, macOS, la plupart des Unix), 128 (Windows) et 255 (nombreux équipements réseau). Un TTL de 116 suggère une valeur initiale de 128, donc un système Windows, et 12 routeurs traversés. Ce n'est qu'une hypothèse : la valeur initiale est configurable, certains équipements intermédiaires réécrivent le TTL, et un attaquant peut le choisir librement.
+
+**Exercice 1.3.** Le client est 10.10.20.15, qui envoie le SYN depuis un port éphémère ; le serveur est 10.10.30.20, qui répond par SYN-ACK depuis le port 80, celui du service HTTP. Le quintuplet est (TCP, 10.10.20.15, 50676, 10.10.30.20, 80).
+
+**Exercice 1.4.** Sur le segment 10.10.20.0/24, la trame porte l'adresse MAC du poste en source et celle de l'interface de la passerelle (00:1b:54:3c:4d:01) en destination. Sur le segment 10.10.30.0/24, elle porte l'adresse MAC de l'interface de la passerelle de ce réseau en source et celle du serveur en destination. Les adresses IP restent 10.10.20.15 en source et 10.10.30.20 en destination dans les deux cas : seules les adresses MAC changent à chaque saut.
+
+**Exercice 1.5.** Résolution de nom : UDP, pour une requête courte et rapide, avec repli sur TCP pour les grandes réponses. Téléchargement de fichier : TCP, qui garantit l'intégrité et l'ordre. Appel téléphonique : UDP (RTP), car une donnée en retard est inutile et ne doit pas être retransmise. Synchronisation de l'heure : UDP (NTP). Administration à distance : TCP (SSH, RDP), avec pour RDP un canal UDP complémentaire. HTTP/3 : UDP, au travers de QUIC, qui réimplémente la fiabilité au-dessus d'UDP.
+
+## Module 2 : découverte et installation
+
+**Exercice 2.1.** La commande `dumpcap -D` doit lister les interfaces sans `sudo` ; sous Linux, l'utilisateur doit appartenir au groupe `wireshark`. La sortie de `tshark --version` indique la version, puis une ligne « Compiled » qui liste les bibliothèques intégrées, parmi lesquelles `with GLib`, `with libpcap`, `with Gcrypt` et `with zlib` ou `with zlib-ng` pour la décompression. Les réponses varient selon le système.
+
+**Exercice 2.2.** La ligne « Form item: "utilisateur" = "m.durand" » se trouve sous « HTML Form URL Encoded ». Le champ affiché dans la barre d'état est `urlencoded-form.value` pour la valeur, ou `urlencoded-form.key` pour le nom. Les octets correspondants, `m.durand`, sont surlignés à la fin du volet Packet Bytes.
+
+**Exercice 2.3.** Les colonnes se créent par **Edit > Preferences > Appearance > Columns** ou par **Apply as Column** ; la colonne d'heure UTC utilise le type « UTC date, as YYYY-MM-DD, and time ». La résolution se désactive dans **Name Resolution**. Le profil est stocké dans le sous-répertoire `profiles/Analyse-SOC` du répertoire de configuration personnelle, par exemple `~/.config/wireshark/profiles/Analyse-SOC` sous Linux et `%APPDATA%\Wireshark\profiles\Analyse-SOC` sous Windows.
+
+**Exercice 2.4.** Dans l'interface, on applique le filtre `ip.addr == 198.51.100.23` puis **File > Export Specified Packets** avec l'option « All packets, Displayed ». En ligne de commande : `tshark -r 15_incident_complet.pcapng -Y "ip.addr == 198.51.100.23" -w extrait.pcapng`. Les deux fichiers contiennent 140 paquets identiques, mais leurs empreintes peuvent différer, car le format pcapng enregistre dans son en-tête de section le nom et la version de l'application qui a écrit le fichier, et peut conserver des blocs de statistiques et des commentaires différents.
+
+## Module 3 : la capture du trafic
+
+**Exercice 3.1.** `host 10.10.20.15 and not port 22` ; `port 53` ; `tcp[tcpflags] & tcp-syn != 0` ; `dst net 10.10.30.0/24` ; `arp or icmp`. Chaque filtre se vérifie avec `dumpcap -f "filtre" -d`, qui affiche le code BPF compilé ou une erreur.
+
+**Exercice 3.2.** Serveur de fichiers lent pour tous : sur le port du serveur (port miroir) ou sur le serveur lui-même, puisque le problème est commun à tous les clients. Poste qui envoie des données la nuit : en sortie du réseau (TAP ou port miroir du lien Internet) ou sur le port d'accès du poste, avec une capture longue en tampon circulaire. Deux serveurs du même VLAN : sur chacun des deux serveurs ou sur leurs deux ports, pour voir ce qui part et ce qui arrive. Lien saturé : aux deux extrémités du lien, ou au moins côté site central, pour mesurer la répartition du trafic.
+
+**Exercice 3.3.** Le port SPAN perd des paquets, parce que le commutateur abandonne la recopie lorsqu'il est chargé ou que le débit cumulé des ports surveillés dépasse celui du port de destination. Les segments sont bien reçus par les machines, d'où l'absence de plainte. Pour le vérifier : comparer avec une capture sur l'une des machines, consulter les compteurs de pertes du port miroir sur le commutateur, ou utiliser un TAP.
+
+**Exercice 3.4.** `dumpcap -i eth1 -f "not host 10.10.40.10" -a duration:86400 -b filesize:200000 -b files:50 -w /captures/eth1.pcapng`. Les 50 fichiers de 200 Mo représentent 10 Go, soit 80 000 Mbit ; à 20 Mbit/s, la profondeur d'historique est de 4000 secondes, environ 1 heure et 7 minutes. Pour couvrir 24 heures à ce débit, il faudrait environ 216 Go, donc réduire le volume par un filtre plus strict ou une longueur de capture réduite.
+
+## Module 4 : les filtres d'affichage
+
+**Exercice 4.1.** `ip.address` n'existe pas : le champ est `ip.addr`. `host 10.10.20.15` est un filtre de capture BPF ; en filtre d'affichage, on écrit `ip.addr == 10.10.20.15`. `http.host == portal.example.com` est accepté par Wireshark 4.2, qui interprète la valeur comme une chaîne littérale, mais cette écriture est fragile : si la valeur coïncide avec un nom de champ ou de protocole, comme dans `http.host == dns`, le filtre compare deux champs et échoue. Il faut écrire `http.host == "portal.example.com"`. `tcp.flags.syn == 1 && !tcp.flags.ack` ne renvoie rien, car `!tcp.flags.ack` teste l'absence du champ : il faut `tcp.flags.ack == 0`. Enfin, `tcp.port == 80 || tcp.port == 443 && ip.src == 10.10.20.15` est lu comme `tcp.port == 80 || (tcp.port == 443 && ip.src == 10.10.20.15)` ; si l'intention était de limiter les deux ports au poste, il faut des parenthèses autour de l'alternative.
+
+**Exercice 4.2.** Noms résolus : `dns.flags.response == 0` avec une colonne `dns.qry.name` donne `intranet.corp.example`, `cdn-update.example.net` (onze fois), `ftp.corp.example` et `files-share.example.org`. Requêtes HTTP vers 198.51.100.23 : `http.request && ip.dst == 198.51.100.23` affiche 11 requêtes. Machines visées sur le port 445 : `tcp.dstport == 445 && tcp.flags.syn == 1 && tcp.flags.ack == 0` montre les onze adresses de 10.10.30.20 à 10.10.30.30. Mot de passe FTP : `ftp.request.command == "PASS"` donne `Printemps2026!` en trame 266.
+
+**Exercice 4.3.** `http.request.uri matches "id=PC-[A-Z]+-[0-9]{3}"` sélectionne les 24 requêtes de la capture 12. `dns.qry.name matches "^[a-z0-9]{30,}\\."` sélectionne les 26 messages DNS (13 requêtes et 13 réponses) de la capture 13 dont le premier label est long. Dans la barre de filtre de Wireshark, on peut écrire `\.` au lieu de `\\.` si l'on utilise une chaîne brute `r"..."`.
+
+**Exercice 4.4.** Exemples de boutons : « Sortant » `tcp.flags.syn == 1 && tcp.flags.ack == 0 && !(ip.dst == 10.10.0.0/16)` ; « DNS » `dns.flags.response == 0` ; « HTTP » `http.request` ; « TLS » `tls.handshake.type == 1` ; « Anomalies » `tcp.analysis.flags && !tcp.analysis.window_update`. Sur la capture 15, le bouton « TLS » n'affiche rien, puisqu'elle ne contient pas de TLS.
+
+## Module 5 : l'analyse des protocoles
+
+**Exercice 5.1.** Session 1 : 203.0.113.10, SNI `portal.example.com`, TLS 1.3, suite 0x1302 (TLS_AES_256_GCM_SHA384), Server Hello en trame 8. Session 2 : 198.51.100.23, sans SNI, TLS 1.3, suite 0x1302, Server Hello en trame 27. Les JA3 diffèrent totalement (0149f47e… et 78f0dc5a…), parce qu'ils intègrent la liste exacte des extensions ; les JA4 ne diffèrent que par l'indicateur `d` ou `i` et le nombre d'extensions, car JA4 trie et résume les éléments.
+
+**Exercice 5.2.** Émetteur `CN=Example Lab Root CA, O=Example Trust Lab, C=FR` ; sujet `CN=portal.example.com, O=Example Corp, C=FR` ; noms alternatifs `portal.example.com` et `www.example.com` ; validité du 23 décembre 2026 à 15:40:38 UTC au 27 mars 2029 à 15:40:38 UTC. En TLS 1.3, le message Certificate est chiffré.
+
+**Exercice 5.3.** Filtre unique : `urlencoded-form.key == "motdepasse" || ftp.request.command == "PASS"`, éventuellement complété par `|| ftp.request.command == "USER"`. Recommandation : l'application intranet et le serveur FTP transmettent des identifiants en clair, lisibles par toute personne capable d'observer le réseau ; il faut les migrer vers HTTPS et SFTP, puis renouveler les mots de passe exposés. Dans l'intervalle, l'accès à ces services doit être limité aux seuls postes qui en ont besoin.
+
+**Exercice 5.4.** Les réponses UDP arrivent en 0,18 à 0,25 ms, la réponse TCP en 0,83 ms. La requête des trames 13 à 22 utilise TCP parce que le client l'a demandé, comme il le ferait après une réponse tronquée ; il a fallu ouvrir la connexion (trois paquets), échanger la requête et la réponse précédées de leur longueur, acquitter, puis fermer la connexion, soit dix paquets au lieu de deux.
+
+**Exercice 5.5.** Pulvérisation : `kerberos.error_code == 24` ou `smb2.nt_status == 0xc000006d`, en comptant les comptes distincts par source ; causes bénignes : mot de passe expiré encore enregistré sur un appareil ou dans un service. Kerberoasting : `kerberos.msg_type == 12 && kerberos.etype == 23`, en comptant les noms de services distincts demandés par un même compte ; causes bénignes : applications anciennes ou comptes de service configurés pour RC4.
+
+## Module 6 : TCP en profondeur
+
+**Exercice 6.1.** Les valeurs réelles sont : SYN 664 787 368 ; SYN-ACK 2 686 243 959 avec Ack 664 787 369 ; requête Seq 664 787 369, 181 octets, acquittée par 664 787 550 ; réponses du serveur Seq 2 686 243 960 (141 octets) puis 2 686 244 101 (166 octets), acquittées par 2 686 244 101 et 2 686 244 267 ; les FIN consomment chacun un numéro, d'où les acquittements finaux 664 787 551 et 2 686 244 268. Chaque acquittement est bien égal au numéro de séquence du segment reçu augmenté de sa longueur.
+
+**Exercice 6.2.** La fenêtre Expert Information présente les retransmissions, les acquittements dupliqués, les segments non capturés et les segments hors séquence. Première retransmission rapide : trame 83, segment Seq=32002 de 1448 octets, perdu avant la trame 47 ; acquittements dupliqués des trames 57 à 66 ; acquittement cumulatif en trame 90. Sur le graphe Stevens, les retransmissions apparaissent comme des points sous la courbe principale.
+
+**Exercice 6.3.** La fenêtre nulle dure de 0,085 s (trame 11) à 3,252 s (trame 17), soit 3,17 secondes. Les sondes ont la forme d'un keep-alive, ce qui explique leur étiquette. Pour le responsable du serveur : le service à l'écoute sur le port 9000 ne lit pas les données qu'il reçoit et bloque l'émetteur ; le problème est applicatif.
+
+**Exercice 6.4.** Avec une analyse en deux passes : 105 connexions valent 37 (SYN, RST-ACK : ports fermés), une vaut 35 (SYN, SYN-ACK, RST : le port 80 de 10.10.30.20, ouvert, lors du balayage SYN), une vaut 39 (poignée de main complète puis RST : le port 21 de 10.10.30.25 lors du balayage par connexion complète). Aucune connexion ne vaut 1 : tous les ports visés ont répondu.
+
+## Module 7 : l'analyse de sécurité
+
+**Exercice 7.1.** Balayage par 10.10.20.66 : découverte ARP de 10.10.20.0/28 ; balayage SYN de 100 ports de 10.10.30.20 en 0,7 ms (port 80 ouvert) ; balayage par connexion complète de 7 ports de 10.10.30.25 (port 21 ouvert) ; balayage UDP des ports 53, 123 et 161 de 10.10.30.20 (fermés). Les signatures d'outil sont le port source unique, la fenêtre de 1024, l'option MSS seule, la cadence et les sondes UDP spécifiques.
+
+**Exercice 7.2.** Filtre : `arp.opcode == 2 && arp.src.hw_mac == 00:0c:29:9b:42:66 && arp.src.proto_ipv4 == 10.10.20.1`. Les réponses usurpées se succèdent à environ 1,02 seconde d'intervalle. La trame 22 est le même paquet IP que la trame 19, relayé par l'attaquant : ce n'est pas une retransmission du poste. Protection : inspection ARP dynamique, surveillance DHCP, sécurité des ports, chiffrement des protocoles applicatifs.
+
+**Exercice 7.3.** `tshark -r 12_beaconing.pcapng -Y "http.request" -T fields -e frame.time_relative` produit les 24 instants ; on obtient une moyenne de 4,95 s et un écart type de 0,23 s. Le champ `next` de la réponse (60) peut indiquer l'intervalle demandé par le serveur pour la prochaine connexion, que l'implant ne semble pas appliquer pendant la capture, ou un autre paramètre interne : il faut rester prudent. Pour confirmer : identifier le processus par l'EDR, vérifier la réputation de la destination et du domaine, rechercher le fichier exécutable et son origine.
+
+**Exercice 7.4.** Les treize premiers labels décodés donnent l'en-tête `id;nom;ville;solde` répété. Par DNS sont sortis environ 380 octets (douze labels de 30 octets et un dernier de 20), par HTTP 400 215 octets. Le canal DNS est lent mais discret, car il passe par le résolveur interne ; le canal HTTP est efficace mais très visible dans les statistiques de volumes et de conversations.
+
+## Module 8 : Wireshark au service du SOC
+
+**Exercice 8.1.** Lire la règle et le domaine signalé ; identifier le poste, son utilisateur et son rôle ; vérifier si le domaine correspond à un service utilisé par le service commercial (nouvel outil, prestataire) ; examiner dans les journaux DNS, proxy et EDR le volume, la répétition, les autres machines concernées, le processus à l'origine des requêtes et les connexions qui ont suivi. Clôture si le domaine appartient à un fournisseur connu et que le processus est légitime ; escalade si le processus est inconnu, si le trafic est périodique, ou si d'autres indicateurs apparaissent.
+
+**Exercice 8.2.** Par exemple :
+
+```kql
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where ipv4_is_private(SourceIP) and not(ipv4_is_private(DestinationIP))
+| summarize Envoye = sum(SentBytes) by SourceIP, DestinationIP, bin(TimeGenerated, 1h)
+| where Envoye > 100 * 1024 * 1024
+| order by Envoye desc
+```
+
+Sources légitimes attendues : sauvegardes externalisées, synchronisation de stockage en ligne autorisé, visioconférence, envoi de journaux vers un service externe, mises à jour publiées par des serveurs.
+
+**Exercice 8.3.** Capture 08 : T1046 et T1018 (balayages et découverte ARP). Capture 12 : T1071.001 (beaconing HTTP avec identifiant de machine). Capture 13 : T1071.004 et T1132.001 (requêtes DNS encodées en base32), T1048.003 (envoi HTTP vers un serveur distinct). Capture 14 : T1557.002 (réponses ARP usurpées et relais du trafic).
+
+**Exercice 8.4.** Exemple : « Escalade N1 vers N2. Poste PC-COMPTA-015 (10.10.20.15). Le 23/12/2026, 13 requêtes DNS TXT encodées en base32 vers des sous-domaines de cdn-update.example.net, puis requête POST de 400 Ko vers files-share.example.org (203.0.113.77) avec le client curl. Le décodage des requêtes DNS révèle l'en-tête d'un fichier de clients. Exfiltration de données probable. Capture jointe avec son empreinte. Demande : isolement du poste et qualification de la fuite. »
+
+## Module 9 : la forensique réseau
+
+**Exercice 9.1.** `sha256sum pcaps/*.pcapng` donne les empreintes. La copie a la même empreinte que l'original ; le fichier enregistré après ajout d'un commentaire a une empreinte différente, parce que son contenu a changé (bloc de commentaire, et éventuellement en-tête de section réécrit). C'est pourquoi on travaille sur des copies et on calcule l'empreinte de chaque fichier produit.
+
+**Exercice 9.2.** `tshark -r 03_http.pcapng -q --export-objects http,objets` produit notamment `rapport_trimestriel.pdf`, de 1825 octets, conformément à l'en-tête Content-Length de la trame 93, et d'empreinte SHA-256 `f7ce3006b0214e38a3ef1bb2c8d741af6b80f1e68a77598eeabfaba253904413`.
+
+**Exercice 9.3.** Dans la capture 05, le canal de données du téléchargement porte l'index 3. Le suivi au format Raw et la méthode TShark (`-Y "tcp.stream eq 3 && tcp.len > 0" -T fields -e tcp.payload`, puis conversion) donnent tous deux un fichier de 15 722 octets d'empreinte `f1b87bdc37ac0439f8555eeec8694d985a789fa0f545ee19784abbf1a4bdcd3d`.
+
+**Exercice 9.4.** `tshark -r 13_exfiltration.pcapng -Y "dns.flags.response == 0 || http.request" -T fields -E header=y -E separator=, -e frame.number -e frame.time_utc -e ip.dst -e dns.qry.name -e http.host -e http.request.method -e http.request.uri`. Le paragraphe doit décrire les treize requêtes TXT encodées, la résolution de `files-share.example.org`, puis la requête POST vers `/upload`, le tout en moins de trois secondes.
+
+## Module 10 : fonctions avancées et automatisation
+
+**Exercice 10.1.** La capture dure 2,96 secondes et contient 414 paquets. La hiérarchie montre DNS sur UDP (28 paquets) et HTTP sur TCP avec un formulaire multipart et une réponse JSON. Deux conversations IPv4 seulement : avec le résolveur 10.10.20.1 (28 paquets) et avec 203.0.113.77 (386 paquets, 419 Ko envoyés par le poste contre 6,8 Ko reçus). On en déduit un envoi massif de données vers une destination externe, précédé d'une série de requêtes DNS ; l'examen détaillé confirme l'exfiltration.
+
+**Exercice 10.2.** Les colonnes s'ajoutent par **Apply as Column**, la règle de coloration par **View > Coloring Rules** avec un filtre comme `ftp.request.command == "PASS" || urlencoded-form.key == "motdepasse" || http.authorization`, déplacée en tête de liste. L'export se fait depuis **Edit > Configuration Profiles** au format ZIP.
+
+**Exercice 10.3.** `tshark -r 15_incident_complet.pcapng -Y "dns.qry.name || http.host || tls.handshake.extensions_server_name" -T fields -E header=y -E separator=, -e frame.time_utc -e ip.src -e ip.dst -e dns.qry.name -e http.host -e tls.handshake.extensions_server_name > noms.csv`.
+
+**Exercice 10.4.** Il suffit d'extraire `http.request` avec les champs `frame.time_epoch`, `ip.src`, `http.host` et `http.request.uri`, et de grouper par source, hôte et URI. Sur la capture 15, le script détecte alors 9 requêtes vers `cdn-update.example.net/api/v1/status?id=PC-COMPTA-015`, avec un intervalle moyen de 4,10 s, un écart type de 0,51 s et un coefficient de variation de 0,12, sous le seuil de 0,15. Sur la capture 12, le résultat reste de 24 requêtes à 4,95 s.

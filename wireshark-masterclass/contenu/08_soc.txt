@@ -1,0 +1,226 @@
+# Module 8 : Wireshark au service du SOC
+
+>> Dans un centre opérationnel de sécurité, Wireshark n'est pas l'outil de première ligne : les alertes naissent dans le SIEM, l'EDR ou la sonde de détection d'intrusion. Il intervient lorsqu'il faut comprendre ce qui s'est réellement passé sur le réseau, confirmer ou infirmer une alerte, et apporter des éléments factuels à une investigation. Ce module décrit cette articulation, du triage d'une alerte par un analyste de niveau 1 jusqu'à l'investigation approfondie et au rapport.
+
+## L'organisation d'un SOC
+
+Un SOC (Security Operations Center) surveille en continu le système d'information pour détecter, analyser et traiter les incidents de sécurité. La plupart des SOC organisent leurs analystes en trois niveaux, dont les frontières varient d'une organisation à l'autre mais dont la logique est constante : traiter rapidement le volume au premier niveau, réserver l'expertise aux cas qui le justifient.
+
+@@schema soc_niveaux | Les trois niveaux d'analyse d'un SOC et le chemin d'escalade
+
+@@colonnes 14 43 43
+| Niveau | Missions principales | Usage de l'analyse réseau |
+|---|---|---|
+| N1 | Surveillance des alertes, triage, qualification initiale, traitement des cas simples selon les procédures, escalade | Consultation des métadonnées réseau dans le SIEM, lecture de captures fournies, filtres simples sur les adresses et les domaines |
+| N2 | Investigation des incidents escaladés, corrélation entre sources, définition du périmètre, recommandations de confinement | Analyse complète d'une capture : conversations, flux, objets, chronologie, extraction d'indicateurs |
+| N3 | Incidents majeurs, chasse aux menaces, analyse de logiciels malveillants, forensique, amélioration des détections | Reconstitution détaillée, analyse de protocoles inconnus ou chiffrés, création de signatures et de règles de détection |
+
+## Le triage d'une alerte
+
+Le triage consiste à décider, pour chaque alerte, s'il s'agit d'un faux positif, d'une activité bénigne mais réelle, ou d'une activité qui mérite une investigation. C'est la mission centrale du niveau 1, et elle doit être menée vite et de façon reproductible. Une méthode simple consiste à répondre à cinq questions dans l'ordre.
+
+1. **Que dit l'alerte ?** Règle déclenchée, logique de détection, sévérité, entités concernées (machines, comptes, adresses, domaines).
+2. **Qui est concerné ?** Rôle et criticité de la machine, propriétaire, comptes utilisés. Un serveur de domaine n'a pas la même importance qu'un poste de test.
+3. **Le comportement est-il attendu ?** Activité planifiée, outil d'administration connu, test d'intrusion annoncé, changement récent documenté.
+4. **Que montrent les données réseau ?** Destination, réputation, protocole, volume, durée, répétition dans le temps, autres machines concernées.
+5. **Quelle décision ?** Clôture comme faux positif avec justification, clôture comme activité bénigne confirmée, ou escalade avec un résumé des éléments recueillis.
+
+La qualité du triage tient moins à la rapidité qu'à la traçabilité : chaque clôture doit être justifiée par des éléments vérifiables, afin qu'un autre analyste puisse comprendre la décision et, au besoin, la remettre en cause.
+
+## Partir d'une alerte Microsoft Sentinel
+
+Microsoft Sentinel est le SIEM de Microsoft, hébergé dans Azure. Les données y sont stockées dans un espace de travail Log Analytics et interrogées avec le langage KQL (Kusto Query Language). Les règles d'analyse produisent des alertes, regroupées en incidents, que les analystes traitent depuis la page Incidents. Chaque incident liste ses entités : comptes, hôtes, adresses IP, URL, empreintes de fichiers.
+
+Prenons l'exemple d'un incident généré par une règle qui détecte des connexions répétées vers une adresse externe peu fréquente. L'analyste commence par la page de l'incident, puis interroge les journaux. Les requêtes suivantes s'appuient sur des tables standard : `CommonSecurityLog` pour les journaux de pare-feu au format CEF, `DeviceNetworkEvents` pour les événements réseau collectés par Microsoft Defender for Endpoint, et `DnsEvents` pour les journaux des serveurs DNS Windows. Les noms des tables disponibles dépendent des connecteurs activés dans l'espace de travail.
+
+```kql
+// Connexions du poste vers l'adresse signalée, vues par le pare-feu
+CommonSecurityLog
+| where TimeGenerated between (datetime(2026-12-23 15:50) .. datetime(2026-12-23 16:10))
+| where SourceIP == "10.10.20.15" and DestinationIP == "198.51.100.23"
+| project TimeGenerated, SourceIP, SourcePort, DestinationIP, DestinationPort,
+          DeviceAction, SentBytes, ReceivedBytes, RequestURL
+| order by TimeGenerated asc
+```
+
+```kql
+// Processus à l'origine des connexions, vu par l'EDR
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where RemoteIP == "198.51.100.23"
+| summarize Connexions = count(), Premiere = min(Timestamp), Derniere = max(Timestamp)
+    by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemotePort
+| order by Connexions desc
+```
+
+```kql
+// Autres machines ayant résolu le même domaine
+DnsEvents
+| where TimeGenerated > ago(30d)
+| where Name has "cdn-update.example.net"
+| summarize Requetes = count(), Premiere = min(TimeGenerated) by ClientIP
+| order by Premiere asc
+```
+
+La première requête établit la chronologie vue par le pare-feu. La deuxième identifie le processus responsable, information que la capture réseau ne peut pas fournir. La troisième étend le périmètre à d'autres machines. C'est souvent à ce stade que la capture devient nécessaire : le SIEM indique qu'il y a eu des échanges, la capture indique ce qu'ils contenaient.
+
+### Détecter un beaconing dans les journaux
+
+La périodicité observée au module 7 peut aussi être recherchée dans les journaux, sur de longues périodes et pour tout le parc. La requête suivante calcule, pour chaque couple source et destination, l'intervalle entre connexions successives, puis retient les couples dont les intervalles sont nombreux et réguliers.
+
+```kql
+CommonSecurityLog
+| where TimeGenerated > ago(1d)
+| where DeviceAction == "allow" and not(ipv4_is_private(DestinationIP))
+| project TimeGenerated, SourceIP, DestinationIP, DestinationPort
+| sort by SourceIP asc, DestinationIP asc, TimeGenerated asc
+| extend Intervalle = iff(prev(SourceIP) == SourceIP and prev(DestinationIP) == DestinationIP,
+                         datetime_diff('second', TimeGenerated, prev(TimeGenerated)), long(null))
+| where isnotnull(Intervalle)
+| summarize Nombre = count(), Moyenne = avg(Intervalle), EcartType = stdev(Intervalle)
+    by SourceIP, DestinationIP, DestinationPort
+| where Nombre > 50 and Moyenne > 0 and EcartType / Moyenne < 0.1
+| order by Nombre desc
+```
+
+Le rapport entre l'écart type et la moyenne, appelé coefficient de variation, mesure la régularité indépendamment de l'intervalle. Pour la capture 12, il vaut 0,23 / 4,95, soit environ 0,05. Une telle requête produit inévitablement des résultats légitimes (supervision, mises à jour, synchronisation) qu'il faut écarter par une liste d'exclusions maintenue dans le temps.
+
+## La corrélation des journaux et des captures
+
+Aucune source ne suffit seule. Le pare-feu voit les flux mais pas leur contenu chiffré, l'EDR voit les processus mais pas toujours le détail des échanges, le proxy voit les URL mais pas le trafic qui le contourne, et la capture voit tout ce qui passe à son point d'observation, mais seulement pendant la période enregistrée. L'analyste croise ces sources en s'appuyant sur des clés communes : horodatage, adresses IP et ports, noms de domaine, noms de machines et comptes.
+
+@@colonnes 22 39 39
+| Source | Apporte | Limites |
+|---|---|---|
+| Capture réseau | Contenu exact des échanges, chronologie précise, preuves | Période et point de capture limités, chiffrement |
+| Pare-feu | Flux autorisés et bloqués sur de longues périodes | Pas de contenu, traduction d'adresses à prendre en compte |
+| Proxy web | URL, User-Agent, catégories, volumes | Trafic qui ne passe pas par le proxy |
+| DNS | Noms demandés par chaque client | Résolutions faites par d'autres résolveurs, DoH |
+| EDR | Processus, fichiers, comptes, lignes de commande | Machines non équipées, contournements |
+| Journaux Windows | Ouvertures de session, services, tâches planifiées | Volume, configuration de l'audit |
+
+::: attention Horloges et fuseaux horaires
+La corrélation repose sur les horodatages, et c'est là que se glissent les erreurs. Les captures enregistrent le temps en UTC, et Wireshark l'affiche par défaut dans le fuseau du poste d'analyse. Sentinel stocke en UTC et affiche selon les préférences de l'utilisateur. Les équipements réseau peuvent être réglés en heure locale. Avant toute corrélation, vérifiez les fuseaux, et dans Wireshark choisissez **View > Time Display Format > UTC Date and Time of Day** pour travailler en UTC comme le SIEM.
+:::
+
+La traduction d'adresses complique aussi la corrélation. Une capture prise à l'extérieur du pare-feu montre l'adresse publique de l'entreprise et non celle du poste ; il faut alors retrouver le poste par les journaux de traduction du pare-feu, en s'appuyant sur le port source et l'horodatage. De même, un proxy explicite masque la destination réelle dans les captures internes : on y voit seulement des connexions vers le proxy, avec la méthode CONNECT pour HTTPS.
+
+## Enquêter sur une adresse IP suspecte
+
+Lorsqu'une adresse externe est signalée, la démarche suit trois axes. Le premier est la réputation et le contexte de l'adresse : propriétaire du bloc d'adresses et pays par les bases RIR et WHOIS, historique dans les sources de renseignement sur les menaces, noms de domaine qui y ont pointé (DNS passif), certificats observés sur ses services. Ces recherches se font avec des services externes ; elles exigent de la prudence, car interroger certains services publics révèle votre intérêt pour l'adresse, voire la transmet à des tiers.
+
+Le deuxième axe est l'activité interne vers cette adresse : quelles machines l'ont contactée, depuis quand, avec quels protocoles et quels volumes. Dans une capture, la fenêtre **Statistics > Endpoints** et le filtre `ip.addr == 198.51.100.23` donnent la réponse en quelques secondes. Dans le SIEM, les requêtes présentées plus haut l'étendent à tout le parc.
+
+Le troisième axe est la nature des échanges : contenu lisible, noms de domaine utilisés pour la joindre, SNI, certificats, empreintes JA3 ou JA4 des clients, périodicité. Ces éléments permettent souvent de trancher entre un service légitime peu connu et une infrastructure malveillante.
+
+## Analyser un poste potentiellement compromis
+
+Lorsqu'un poste est soupçonné d'être compromis, l'analyse réseau cherche à répondre à quatre questions : comment l'attaquant est-il entré, avec quoi communique le poste, qu'a fait l'attaquant à partir de ce poste, et quelles données sont sorties ? La capture 15_incident_complet.pcapng, utilisée dans le cas pratique du module 12 et dans l'examen, permet de suivre cette démarche de bout en bout.
+
+On commence par l'inventaire des communications du poste, par la fenêtre **Statistics > Conversations**, onglet IPv4, filtrée sur l'adresse du poste. On distingue les destinations internes, attendues ou non, et les destinations externes. Pour chaque destination externe, on identifie le nom résolu, le protocole et le volume. On examine ensuite les flux entrants vers le poste, rares pour un poste de travail et donc significatifs, puis les flux du poste vers les autres machines internes, qui révèlent un éventuel mouvement latéral. On termine par les flux sortants volumineux.
+
+![Capture 15_incident_complet.pcapng : onglet IPv4 de la fenêtre Conversations : une ligne par couple d'adresses, avec paquets, octets et durée](captures/conversations.png){100}
+
+## Les flux entrants et sortants
+
+Le sens des connexions est une information de premier ordre. Un flux entrant depuis Internet vers une machine interne ne devrait exister que vers des services exposés volontairement, en principe placés dans une zone démilitarisée. Un flux entrant vers un poste de travail révèle une exposition anormale, une règle de pare-feu trop permissive ou une connexion de prise de main à distance. À l'inverse, la plupart des implants établissent des connexions sortantes, que les pare-feu laissent passer plus facilement : c'est le principe des canaux de commande et de contrôle par connexion inverse.
+
+Dans Wireshark, le sens d'une connexion TCP se lit sur le SYN : l'émetteur du SYN est l'initiateur. La fenêtre Conversations présente toujours l'adresse A comme la première vue dans la capture, ce qui ne correspond pas forcément à l'initiateur. Pour une analyse rigoureuse des sens de connexion, le filtre `tcp.flags.syn == 1 && tcp.flags.ack == 0` combiné à des colonnes `ip.src`, `ip.dst` et `tcp.dstport` donne la liste exacte des ouvertures.
+
+```filtre
+tcp.flags.syn == 1 && tcp.flags.ack == 0 && !(ip.src == 10.10.0.0/16)
+tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.src == 10.10.0.0/16 && !(ip.dst == 10.10.0.0/16)
+tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.src == 10.10.20.0/24 && ip.dst == 10.10.20.0/24
+```
+
+Ces trois filtres isolent respectivement les connexions entrantes depuis l'extérieur, les connexions sortantes vers l'extérieur, et les connexions entre postes de travail du même réseau, qui sont rares dans un environnement sain et caractéristiques d'une propagation.
+
+## Les indicateurs de compromission réseau
+
+Les IOC réseau se classent selon la facilité avec laquelle un attaquant peut les changer, ce que David Bianco a résumé dans sa « pyramide de la douleur ». Les empreintes de fichiers et les adresses IP sont triviales à changer, les noms de domaine un peu moins, les artefacts réseau (motifs d'URI, User-Agent, empreintes JA3 ou JA4, certificats) demandent de modifier l'outil, et les comportements (périodicité, technique d'exfiltration, enchaînement des actions) sont les plus coûteux à modifier. Une détection fondée sur des comportements est donc plus durable qu'une liste d'adresses.
+
+@@colonnes 26 38 36
+| Type d'indicateur | Exemple tiré des captures | Filtre Wireshark |
+|---|---|---|
+| Adresse IP | 198.51.100.23 | `ip.addr == 198.51.100.23` |
+| Nom de domaine | cdn-update.example.net | `dns.qry.name contains "cdn-update.example.net"` |
+| URI | /api/v1/status?id= | `http.request.uri contains "/api/v1/status"` |
+| User-Agent | UpdateAgent 2.1 | `http.user_agent contains "UpdateAgent"` |
+| Empreinte JA3 | 78f0dc5ac5b19daf131a133cfdee9691 | `tls.handshake.ja3 == "78f0dc5ac5b19daf131a133cfdee9691"` |
+| Fichier téléchargé | maj_agent.bin | `http.request.uri contains "maj_agent"` |
+| Comportement | Requêtes périodiques de 5 s environ | I/O Graph et colonne de délai |
+
+Les IOC extraits d'une analyse doivent être documentés avec leur contexte : où et quand ils ont été observés, avec quel niveau de confiance, et pour combien de temps ils restent pertinents. Ils sont ensuite partagés avec l'équipe de détection pour être recherchés dans l'historique et ajoutés aux listes de surveillance, par exemple sous forme de watchlist dans Sentinel ou d'indicateurs dans la plateforme de renseignement sur les menaces.
+
+## Relier l'analyse à MITRE ATT&CK
+
+MITRE ATT&CK est une base de connaissances publique, maintenue par l'organisation MITRE, qui décrit les tactiques et techniques observées dans des attaques réelles. Les tactiques représentent les objectifs de l'attaquant (reconnaissance, accès initial, découverte, mouvement latéral, commande et contrôle, exfiltration) et portent des identifiants de la forme TA0007. Les techniques décrivent les moyens employés et portent des identifiants de la forme T1046, avec des sous-techniques comme T1071.001. Rapporter ses observations à ATT&CK donne un vocabulaire commun avec les autres équipes et permet de mesurer la couverture des détections.
+
+@@colonnes 30 30 40
+| Observation réseau | Tactique | Technique |
+|---|---|---|
+| Balayage de ports internes | Découverte (TA0007) | T1046 Network Service Discovery |
+| Balayage ARP du réseau local | Découverte (TA0007) | T1018 Remote System Discovery |
+| Empoisonnement ARP | Accès aux identifiants (TA0006), Collecte (TA0009) | T1557.002 ARP Cache Poisoning |
+| Capture d'identifiants en clair | Accès aux identifiants (TA0006) | T1040 Network Sniffing |
+| Téléchargement d'un outil depuis l'extérieur | Commande et contrôle (TA0011) | T1105 Ingress Tool Transfer |
+| Beaconing HTTP | Commande et contrôle (TA0011) | T1071.001 Application Layer Protocol: Web Protocols |
+| Tunnel ou exfiltration par DNS | Commande et contrôle (TA0011), Exfiltration (TA0010) | T1071.004 DNS, T1048 Exfiltration Over Alternative Protocol |
+| Données encodées en base32 | Commande et contrôle (TA0011) | T1132.001 Data Encoding: Standard Encoding |
+| Envoi de fichier par HTTP vers un serveur externe | Exfiltration (TA0010) | T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol |
+| Utilisation d'un compte légitime volé | Accès initial, Persistance (TA0001, TA0003) | T1078 Valid Accounts |
+| Connexions RDP internes | Mouvement latéral (TA0008) | T1021.001 Remote Desktop Protocol |
+| Accès aux partages administratifs | Mouvement latéral (TA0008) | T1021.002 SMB/Windows Admin Shares |
+| Pulvérisation de mots de passe | Accès aux identifiants (TA0006) | T1110.003 Password Spraying |
+| Kerberoasting | Accès aux identifiants (TA0006) | T1558.003 Kerberoasting |
+
+::: pratique Rester factuel avec ATT&CK
+Ne rattachez une observation à une technique que si elle en présente réellement les caractéristiques. Un beaconing confirmé justifie T1071.001 ; une simple connexion HTTP vers une adresse inconnue ne le justifie pas. La matrice est un outil de description et de mesure, pas une liste de cases à remplir.
+:::
+
+## Le rapport d'investigation
+
+Le rapport d'investigation est le produit final du travail d'analyse. Il sert à décider (confinement, éradication, communication), à transmettre (escalade, passation entre équipes) et à garder une trace (retour d'expérience, éventuelles suites judiciaires). Il doit être compréhensible par un lecteur qui n'a pas suivi l'investigation, et chaque affirmation doit pouvoir être vérifiée.
+
+@@colonnes 28 72
+| Section | Contenu attendu |
+|---|---|
+| Synthèse | Trois à cinq phrases : ce qui s'est passé, l'impact, le niveau de confiance, les actions recommandées |
+| Contexte | Origine de l'alerte, périmètre analysé, sources de données, période, point de capture |
+| Chronologie | Événements horodatés en UTC, avec la source de chaque événement (trame, journal) |
+| Constats techniques | Observations détaillées, filtres utilisés, captures d'écran, extraits |
+| Indicateurs | IOC et comportements, avec leur contexte et leur niveau de confiance |
+| Correspondance ATT&CK | Tactiques et techniques observées |
+| Analyse et conclusion | Interprétation, hypothèses écartées, niveau de confiance, zones d'ombre |
+| Recommandations | Confinement, corrections, détections à créer, vérifications complémentaires |
+| Annexes | Empreintes SHA-256 des captures et fichiers, commandes exécutées, références |
+
+Le style d'un rapport d'investigation est sobre et précis. On écrit « le poste 10.10.20.15 a envoyé 24 requêtes » plutôt que « le poste a beaucoup communiqué », « une requête POST de 400 215 octets » plutôt que « un gros envoi ». On distingue explicitement les faits (« la trame 335 contient »), les déductions (« ce qui indique ») et les hypothèses (« il est possible que »). On évite les jugements non étayés et les termes alarmistes.
+
+## L'escalade
+
+L'escalade transmet un cas à un niveau ou à une équipe plus apte à le traiter. Elle doit être déclenchée sans hésitation lorsque certains critères sont réunis, et elle doit être accompagnée d'un résumé qui évite au destinataire de refaire le travail déjà accompli.
+
+Les critères d'escalade usuels sont les suivants : une activité malveillante probable ou avérée ; une machine ou un compte à privilèges concerné, comme un contrôleur de domaine, un serveur de production ou un compte d'administration ; plusieurs machines touchées ; une exfiltration possible de données sensibles ou personnelles, qui peut entraîner des obligations de notification, notamment au titre de l'article 33 du RGPD, qui impose de notifier l'autorité de contrôle dans les 72 heures après avoir pris connaissance d'une violation de données personnelles présentant un risque ; un comportement qui ne correspond à aucune procédure connue ; enfin, un doute persistant après le temps d'analyse alloué.
+
+::: soc Modèle de message d'escalade
+« Escalade N1 vers N2, incident 4721. Poste PC-COMPTA-015 (10.10.20.15), utilisateur du service comptable. Requêtes HTTP périodiques toutes les 5 s environ vers 198.51.100.23 (cdn-update.example.net) depuis 15 h 56 UTC, User-Agent non standard, téléchargement d'un fichier `maj_agent.bin` depuis la même adresse à 15 h 56 min 37 s. Aucun logiciel légitime connu ne correspond. Capture jointe (SHA-256 20f1f04d…), requêtes KQL en annexe. Poste non isolé à ce stade. Demande : confirmation de la compromission et décision d'isolement. »
+:::
+
+## Exercices du module 8
+
+::: exercice Exercice 8.1 : triage
+Un incident Sentinel signale des requêtes DNS vers un domaine récemment enregistré depuis un poste du service commercial. En suivant les cinq questions du triage, décrivez les vérifications que vous effectueriez et les éléments qui vous feraient clore l'incident ou l'escalader.
+:::
+
+::: exercice Exercice 8.2 : KQL
+Écrivez une requête KQL qui liste, sur les sept derniers jours, les machines internes ayant envoyé plus de 100 Mo vers une même destination externe en une heure, à partir de la table `CommonSecurityLog`. Indiquez les sources légitimes que vous vous attendez à trouver dans le résultat.
+:::
+
+::: exercice Exercice 8.3 : correspondance ATT&CK
+Pour chacune des captures 08, 12, 13 et 14, identifiez la ou les techniques ATT&CK correspondantes et justifiez votre choix par des observations précises.
+:::
+
+::: exercice Exercice 8.4 : message d'escalade
+À partir de la capture 13_exfiltration.pcapng, rédigez un message d'escalade de moins de 120 mots en suivant le modèle présenté dans ce module.
+:::

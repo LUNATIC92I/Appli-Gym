@@ -1,0 +1,202 @@
+# Module 2 : Découverte et installation de Wireshark
+
+>> Ce module présente Wireshark, son architecture et son installation sur Windows, Linux et macOS, puis décrit l'interface en détail. Vous apprendrez à lire les trois volets de la fenêtre principale, à configurer les préférences qui comptent vraiment, à organiser votre travail en profils et à enregistrer ou exporter correctement vos captures.
+
+## Présentation de Wireshark
+
+Wireshark est un analyseur de protocoles libre, distribué sous licence GNU GPL version 2. Le projet a été lancé en 1998 par Gerald Combs sous le nom d'Ethereal, puis renommé Wireshark en 2006. Depuis la version 2.0 de 2015, son interface repose sur la bibliothèque Qt, qui a remplacé l'ancienne interface GTK, définitivement retirée avec la version 3.0. Le projet est aujourd'hui soutenu par la Wireshark Foundation, une organisation à but non lucratif qui organise notamment les conférences SharkFest. Le logiciel est disponible pour Windows, macOS et la plupart des distributions Linux et Unix.
+
+Sa force tient à trois éléments. Le premier est l'étendue de sa bibliothèque de dissecteurs, ces modules qui savent décoder un protocole donné : plusieurs milliers de protocoles et de variantes sont reconnus, des plus courants comme HTTP ou DNS aux plus spécialisés comme les protocoles industriels ou de télécommunications. Le second est le langage des filtres d'affichage, qui permet d'interroger n'importe quel champ décodé avec une grande précision. Le troisième est l'ensemble des outils d'analyse qui transforment une liste de paquets en information exploitable : statistiques de conversations, graphiques, suivi de flux, extraction d'objets, analyse experte de TCP.
+
+Wireshark n'est en revanche ni un système de détection d'intrusion, ni un outil de supervision permanente. Il ne génère pas d'alertes, ne conserve pas d'historique au-delà de ce que vous enregistrez et n'est pas conçu pour capturer des jours de trafic sur un lien à 10 Gbit/s. Pour ces usages, on lui associe des sondes spécialisées comme Zeek ou Suricata, ou des solutions de capture continue, et l'on réserve Wireshark à l'analyse approfondie des extraits pertinents.
+
+## Architecture du logiciel
+
+Comprendre l'architecture de Wireshark aide à diagnostiquer les problèmes d'installation et de performance. La capture proprement dite n'est pas réalisée par l'interface graphique, mais par un petit programme distinct, **dumpcap**, qui dialogue avec le pilote de capture du système et écrit les paquets dans un fichier. Sous Windows, ce pilote est **Npcap**, fourni avec l'installateur ; sous Linux, macOS et les systèmes BSD, c'est la bibliothèque **libpcap** associée au filtre de paquets du noyau. Cette séparation a une raison de sécurité : seul dumpcap a besoin de privilèges élevés pour ouvrir l'interface réseau, tandis que les milliers de dissecteurs, qui analysent des données potentiellement hostiles, s'exécutent avec les droits d'un utilisateur ordinaire.
+
+@@schema wireshark_architecture | Architecture de Wireshark : capture par dumpcap, dissection par libwireshark, présentation par Wireshark ou TShark
+
+La dissection est assurée par la bibliothèque **libwireshark**, dont le cœur est appelé epan (Enhanced Packet ANalyzer). Elle lit les paquets, sélectionne le dissecteur approprié à chaque couche, construit l'arbre des champs affiché dans le volet Packet Details et évalue les filtres d'affichage. La lecture des différents formats de fichiers de capture est confiée à une autre bibliothèque, wiretap. Au-dessus de ce socle commun, deux programmes offrent une interface : **Wireshark**, l'application graphique, et **TShark**, son équivalent en ligne de commande, que le module 10 étudie en détail. Les deux partagent exactement les mêmes dissecteurs et le même langage de filtres, ce qui permet de mettre au point un filtre dans l'interface graphique puis de l'utiliser tel quel dans un script.
+
+Plusieurs utilitaires accompagnent Wireshark : **capinfos** affiche les caractéristiques d'un fichier de capture, **editcap** le découpe, le convertit ou en modifie les horodatages, **mergecap** fusionne plusieurs fichiers, **text2pcap** reconstruit un fichier de capture à partir d'un vidage hexadécimal et **reordercap** remet les paquets dans l'ordre chronologique.
+
+::: attention Ne lancez jamais Wireshark en tant qu'administrateur
+Exécuter l'interface graphique avec les droits root ou administrateur expose tout le système si un dissecteur contient une vulnérabilité exploitable par un paquet piégé, ce qui s'est déjà produit à plusieurs reprises dans l'histoire du projet. La bonne pratique consiste à accorder les privilèges de capture au seul programme dumpcap, ce que font les procédures d'installation décrites ci-dessous.
+:::
+
+## Installation sous Windows
+
+Téléchargez l'installateur depuis la page officielle `https://www.wireshark.org/download.html`, en choisissant la version stable correspondant à votre architecture (x64 ou Arm64). Évitez les sites de téléchargement tiers : un analyseur de paquets est un outil à forts privilèges et une version modifiée serait particulièrement dangereuse. La page de téléchargement publie les empreintes SHA-256 des fichiers, que vous pouvez vérifier avec PowerShell.
+
+```powershell
+Get-FileHash .\Wireshark-<version>-x64.exe -Algorithm SHA256
+```
+
+L'installation demande les droits d'administrateur. L'assistant propose de choisir les composants : l'interface Wireshark, TShark, les plugins et les outils en ligne de commande, que vous pouvez tous conserver. Il propose ensuite d'installer **Npcap**, indispensable pour capturer en direct ; sans lui, Wireshark peut seulement ouvrir des fichiers existants. L'assistant d'installation de Npcap présente plusieurs options. L'option qui restreint l'accès au pilote aux seuls administrateurs renforce la sécurité sur un poste partagé, mais impose alors de lancer Wireshark avec élévation pour capturer ; sur un poste personnel d'analyste, on la laisse en général décochée. L'option de prise en charge du trafic 802.11 brut n'est utile que pour la capture Wi-Fi en mode moniteur, avec une carte compatible. L'installateur propose enfin USBPcap, qui permet de capturer le trafic des bus USB et n'a pas d'intérêt pour l'analyse réseau.
+
+Une fois l'installation terminée, lancez Wireshark depuis le menu Démarrer. L'écran d'accueil doit afficher la liste des interfaces réseau ; si elle est vide ou si un message indique que Npcap n'est pas chargé, réinstallez Npcap ou redémarrez la machine. Vous pouvez vérifier l'installation des outils en ligne de commande depuis un terminal, le répertoire d'installation par défaut étant `C:\Program Files\Wireshark`.
+
+```powershell
+& "C:\Program Files\Wireshark\tshark.exe" -D
+```
+
+## Installation sous Linux
+
+Sur Debian, Ubuntu et leurs dérivés, Wireshark est disponible dans les dépôts officiels. Le paquet `wireshark` installe l'interface graphique et le paquet `tshark` la version en ligne de commande. Pendant l'installation, l'outil de configuration debconf pose une question importante : faut-il autoriser les utilisateurs non privilégiés à capturer des paquets ? Répondez oui. L'installateur crée alors un groupe système `wireshark` et donne au programme dumpcap les capacités Linux strictement nécessaires (`cap_net_raw` et `cap_net_admin`) en restreignant son exécution aux membres de ce groupe. Il reste à y ajouter votre compte, puis à fermer et rouvrir votre session pour que l'appartenance au groupe soit prise en compte.
+
+```bash
+sudo apt update
+sudo apt install wireshark tshark
+sudo dpkg-reconfigure wireshark-common      # si vous avez répondu non à la question
+sudo usermod -aG wireshark "$USER"
+getcap /usr/bin/dumpcap                     # doit afficher cap_net_admin,cap_net_raw
+```
+
+Sur Fedora, le paquet `wireshark` installe l'interface graphique et le paquet `wireshark-cli` les outils en ligne de commande ; le groupe `wireshark` est également créé et vous devez y ajouter votre compte de la même façon. Sur Arch Linux, le paquet de l'interface graphique s'appelle `wireshark-qt`. Les versions des dépôts des distributions à support long peuvent avoir plusieurs versions de retard sur la branche stable du projet. Pour bénéficier des derniers dissecteurs, Ubuntu dispose d'un dépôt PPA maintenu par l'équipe Wireshark, et la documentation officielle décrit la compilation depuis les sources.
+
+```bash
+sudo dnf install wireshark wireshark-cli    # Fedora
+sudo usermod -aG wireshark "$USER"
+```
+
+::: pratique Vérifier l'installation
+Après avoir rouvert votre session, la commande `id` doit faire apparaître le groupe `wireshark`, et la commande `dumpcap -D` doit lister les interfaces sans erreur de permission. La commande `tshark --version` affiche la version exacte et les bibliothèques prises en charge, ce qui est utile pour savoir si le déchiffrement TLS ou la décompression sont disponibles.
+:::
+
+## Installation sous macOS
+
+Le projet publie des images disque pour les Mac à processeur Apple et pour les Mac à processeur Intel. Après avoir glissé l'application Wireshark dans le dossier Applications, il faut installer le composant **ChmodBPF**, fourni dans l'image disque sous la forme d'un paquet d'installation. Sous macOS, la capture passe par les périphériques BPF du noyau, dont l'accès est par défaut réservé à l'administrateur ; ChmodBPF crée un groupe `access_bpf` et ajuste les permissions de ces périphériques à chaque démarrage. Un second paquet, également fourni, ajoute les outils en ligne de commande au chemin d'exécution. Au premier lancement, macOS peut demander de confirmer l'ouverture d'une application téléchargée ; vérifiez alors que l'éditeur affiché est bien la Wireshark Foundation.
+
+Sur macOS, le menu des préférences se trouve dans le menu de l'application (Wireshark > Settings ou Preferences selon la version du système), et non dans le menu Edit comme sous Windows et Linux. Les raccourcis clavier utilisent la touche Commande à la place de Ctrl.
+
+## Premier lancement et écran d'accueil
+
+Au lancement, Wireshark affiche un écran d'accueil organisé en deux zones. La zone **Capture** liste les interfaces disponibles, chacune accompagnée d'une petite courbe d'activité (sparkline) qui montre en temps réel si du trafic y circule. C'est le moyen le plus rapide d'identifier la bonne interface lorsque le système en propose une dizaine. Au-dessus de la liste, un champ permet de saisir un filtre de capture qui s'appliquera à la prochaine capture. La zone **Learn** donne accès à la documentation. Lorsque vous avez déjà ouvert des fichiers, la liste des fichiers récents apparaît également.
+
+![Écran d'accueil de Wireshark 4.2 sur la machine du laboratoire. Les interfaces du laboratoire (br0, vposte, vatt, vgw) apparaissent avec leur activité.](captures/accueil.png){86}
+
+La liste des interfaces dépend du système. Sous Linux, on trouve les interfaces physiques (`eth0`, `wlan0` ou des noms prévisibles comme `enp0s3`), l'interface de boucle locale `lo`, les ponts et interfaces virtuelles, et une pseudo-interface `any` qui capture sur toutes les interfaces à la fois. Sous Windows, les interfaces apparaissent sous leur nom convivial, par exemple Ethernet ou Wi-Fi, et Npcap ajoute une interface de bouclage (Adapter for loopback traffic capture). Les entrées précédées d'un symbole de réglage en bas de liste sont des interfaces de capture distante ou de capture spéciale fournies par des modules externes, appelés extcap, comme sshdump qui capture sur une machine distante via SSH.
+
+## La fenêtre principale
+
+Ouvrez la capture 03_http.pcapng avec **File > Open**. La fenêtre principale s'organise en sept zones, que la figure suivante numérote. La disposition présentée ici empile les trois volets de haut en bas ; c'est la disposition par défaut sur un écran de taille courante, modifiable dans les préférences.
+
+![Les sept zones de la fenêtre principale, capture 03_http.pcapng, trame 36 sélectionnée](captures/fenetre_principale.png){100}
+
+@@colonnes 6 24 70
+| N° | Zone | Rôle |
+|---|---|---|
+| 1 | Barre de menus | Accès à toutes les fonctions : fichiers, édition, affichage, capture, analyse, statistiques, téléphonie, outils |
+| 2 | Barre d'outils principale | Démarrer, arrêter et redémarrer une capture, ouvrir et enregistrer, naviguer entre les paquets, coloriser, zoomer, redimensionner les colonnes |
+| 3 | Barre de filtre d'affichage | Saisie du filtre ; fond vert si la syntaxe est valide, rouge si elle est invalide, jaune en cas d'avertissement |
+| 4 | Volet Packet List | Un paquet par ligne avec ses colonnes ; la sélection d'une ligne met à jour les deux autres volets |
+| 5 | Volet Packet Details | Arbre des protocoles et des champs du paquet sélectionné, une ligne par couche |
+| 6 | Volet Packet Bytes | Octets bruts en hexadécimal et en ASCII ; la sélection d'un champ y surligne les octets correspondants |
+| 7 | Barre d'état | Informations sur le fichier, le champ sélectionné, le nombre de paquets affichés et le profil actif |
+
+### Le volet Packet List
+
+Chaque ligne du volet Packet List résume un paquet. Les colonnes par défaut sont le numéro (No.), l'horodatage (Time), la source, la destination, le protocole de plus haut niveau reconnu, la longueur et une colonne Info qui donne le résumé produit par le dissecteur. Par défaut, la colonne Time affiche le nombre de secondes écoulées depuis le premier paquet de la capture ; le menu **View > Time Display Format** permet d'afficher plutôt l'heure du jour, la date complète, l'heure UTC ou le délai depuis le paquet précédent. En investigation, l'heure absolue en UTC est souvent le format le plus utile, car elle permet la corrélation avec les journaux d'autres systèmes.
+
+Le volet utilise des couleurs définies par des règles de coloration : vert clair pour TCP, bleu clair pour UDP, noir pour les paquets présentant une anomalie TCP. Une marge à gauche des numéros dessine des liens entre les paquets apparentés au paquet sélectionné : dans la figure, on voit ainsi la poignée de main TCP et la réponse 302 rattachées à la requête POST de la trame 36. Une colonne étroite à droite, la minimap, représente l'ensemble de la capture en miniature avec ses couleurs, ce qui permet de repérer d'un coup d'œil une zone riche en anomalies.
+
+### Le volet Packet Details
+
+Le volet Packet Details présente l'arbre de dissection du paquet sélectionné. Chaque ligne de premier niveau correspond à une couche : Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol, puis le protocole applicatif. Un clic sur le triangle déploie la couche ; le menu **View > Expand Subtrees** déploie une branche entière et **View > Expand All** l'arbre complet. Les champs entre crochets, comme `[Stream index: 2]` ou les lignes `[Expert Info]`, ne figurent pas dans le paquet : ce sont des informations calculées par Wireshark, par exemple des liens vers d'autres trames, des durées ou des diagnostics.
+
+Ce volet est aussi le meilleur outil pour apprendre les noms de champs des filtres. Lorsque vous sélectionnez une ligne, la barre d'état affiche le nom du champ correspondant, par exemple `http.request.method`. Un clic droit sur une ligne ouvre un menu contextuel avec les commandes **Apply as Filter** et **Prepare as Filter**, qui construisent automatiquement le filtre correspondant à la valeur sélectionnée, et **Apply as Column**, qui ajoute ce champ comme colonne dans la liste des paquets.
+
+### Le volet Packet Bytes
+
+Le volet Packet Bytes affiche le contenu brut de la trame : à gauche le décalage en hexadécimal, au centre les octets en hexadécimal, à droite leur représentation ASCII, les caractères non imprimables étant remplacés par un point. Sélectionner un champ dans le volet Details surligne ses octets ici, et inversement. Ce volet sert à vérifier ce que le dissecteur affirme, à examiner des données qu'aucun dissecteur ne reconnaît, ou à repérer une chaîne de caractères dans une charge utile. Lorsque Wireshark a réassemblé plusieurs segments TCP ou décompressé un contenu, des onglets supplémentaires apparaissent en bas du volet pour montrer les données reconstituées.
+
+::: note À retenir sur les trois volets
+La liste répond à la question « que s'est-il passé et dans quel ordre ? », les détails à « que contient exactement ce paquet ? », et les octets à « qu'y a-t-il réellement sur le fil ? ». Une analyse rigoureuse passe sans cesse de l'un à l'autre.
+:::
+
+## La barre d'outils et la barre d'état
+
+La barre d'outils principale regroupe les actions les plus fréquentes. L'aileron bleu démarre une capture, le carré rouge l'arrête, l'aileron vert la redémarre avec les mêmes paramètres et l'engrenage ouvre les options de capture. Viennent ensuite l'ouverture, l'enregistrement et la fermeture des fichiers, puis la recherche d'un paquet, la navigation (paquet précédent, suivant, aller à un numéro, premier, dernier), le défilement automatique pendant une capture en direct, l'activation de la colorisation, le zoom de la police et le redimensionnement des colonnes.
+
+La barre d'état mérite une attention particulière. Sa partie gauche comporte un indicateur d'informations expertes, dont la couleur reflète le niveau de gravité le plus élevé rencontré dans la capture, et une icône d'annotation qui permet d'ajouter un commentaire au fichier. Sa partie centrale indique le nom du champ sélectionné ou, à défaut, le nom du fichier. Sa partie droite affiche le nombre de paquets capturés, affichés et marqués, puis le nom du profil actif : un clic sur ce dernier permet de changer de profil instantanément.
+
+## Configurer les préférences
+
+Les préférences s'ouvrent par **Edit > Preferences**. Elles sont organisées en sections : apparence, capture, informations expertes, boutons de filtre, résolution de noms, protocoles, clés RSA, statistiques et un onglet avancé qui donne accès à toutes les préférences sous forme de liste filtrable. Toute modification est enregistrée dans le profil actif.
+
+![La fenêtre des préférences, section Appearance](captures/preferences.png){80}
+
+Quelques réglages méritent d'être examinés dès le départ. Dans **Appearance > Layout**, vous choisissez la disposition des trois volets ; sur un écran large, la disposition qui place Packet Details et Packet Bytes côte à côte sous la liste est souvent plus confortable. Dans **Appearance > Columns**, vous pouvez ajouter, retirer et réordonner les colonnes du volet Packet List. Dans **Capture**, le mode promiscuité est activé par défaut et le format pcapng est le format d'écriture par défaut ; il n'y a pas de raison de changer ces valeurs.
+
+La section **Name Resolution** demande davantage de réflexion. Par défaut, Wireshark 4.2 résout les adresses MAC en noms de constructeurs, mais ne résout ni les adresses IP en noms d'hôtes ni les numéros de ports en noms de services. Activer la résolution des adresses IP provoque l'envoi de requêtes DNS inverses pendant l'analyse, ce qui pose deux problèmes : cela ralentit l'affichage et, surtout, cela peut alerter un attaquant qui surveille les requêtes vers son propre serveur DNS. Pour une analyse de sécurité, laissez cette option désactivée. Wireshark sait par ailleurs utiliser les noms présents dans les réponses DNS de la capture elle-même, sans aucune requête externe, grâce à l'option qui exploite les adresses vues dans les paquets DNS ; c'est un compromis souvent suffisant.
+
+::: attention La résolution de noms modifie ce que vous voyez
+Un nom affiché dans la colonne Source n'est pas une donnée du paquet. Il provient d'une résolution effectuée par Wireshark, au moment de l'analyse, à partir de sources qui ont pu changer depuis la capture. Dans un rapport, citez toujours les adresses IP et précisez l'origine d'un nom de domaine : requête DNS observée dans la capture, en-tête Host HTTP, extension SNI de TLS ou résolution réalisée après coup.
+:::
+
+La section **Protocols** contient les préférences propres à chaque dissecteur. Elles influencent fortement l'analyse : par exemple, les préférences TCP contrôlent l'analyse des numéros de séquence, l'affichage de numéros relatifs plutôt qu'absolus et le réassemblage des messages applicatifs répartis sur plusieurs segments. Les valeurs par défaut sont adaptées à la plupart des cas. Le module 6 explique quand et pourquoi les modifier, et le module 9 montre comment indiquer à Wireshark le fichier de clés qui permet de déchiffrer TLS.
+
+## Les profils de configuration
+
+Un profil regroupe l'ensemble des préférences, des colonnes, des règles de coloration, des filtres enregistrés et des boutons de filtre. Travailler avec plusieurs profils permet d'adapter Wireshark à chaque type de mission sans tout reconfigurer : un profil pour le dépannage de performances avec des colonnes de délai et de fenêtre TCP, un profil pour l'analyse de sécurité avec des colonnes DNS, HTTP et TLS et une résolution de noms désactivée, un profil pour la voix sur IP. La boîte de dialogue **Edit > Configuration Profiles** crée, copie, importe et exporte des profils.
+
+![Gestion des profils de configuration. Wireshark fournit quelques profils globaux prêts à l'emploi.](captures/profils.png){76}
+
+Les profils personnels sont stockés dans le répertoire de configuration de l'utilisateur : `%APPDATA%\Wireshark\profiles` sous Windows, `~/.config/wireshark/profiles` sous Linux et macOS. Chaque profil est un répertoire contenant des fichiers texte comme `preferences`, `recent`, `colorfilters` ou `dfilter_buttons`, ce qui permet de les versionner et de les partager au sein d'une équipe. Le chemin exact est affiché dans la fenêtre **Help > About Wireshark**, onglet Folders.
+
+::: pratique Un profil d'équipe pour le SOC
+Dans un centre opérationnel de sécurité, préparez un profil commun et distribuez-le sous forme d'archive. Tous les analystes disposent alors des mêmes colonnes, des mêmes boutons de filtre et des mêmes règles de coloration, ce qui facilite les échanges : une capture d'écran jointe à un ticket est immédiatement lisible par un collègue, et les procédures peuvent faire référence à des boutons précis.
+:::
+
+## Les formats PCAP et PCAPNG
+
+Wireshark enregistre par défaut ses captures au format **pcapng** (PCAP Next Generation), décrit dans un document de travail de l'IETF. Ce format succède au format **pcap** historique de la bibliothèque libpcap, toujours très répandu et lu par tous les outils. La différence n'est pas qu'une question de version : pcap ne connaît qu'un type de lien par fichier et ne stocke que les paquets et leur horodatage, alors que pcapng est structuré en blocs capables de décrire plusieurs interfaces dans un même fichier, de mémoriser le système et l'application de capture, d'enregistrer des statistiques de pertes, de conserver des commentaires au niveau du fichier et de chaque paquet, d'embarquer des résolutions de noms et même les secrets de déchiffrement TLS.
+
+@@colonnes 30 35 35
+| Caractéristique | pcap | pcapng |
+|---|---|---|
+| Interfaces par fichier | Une seule | Plusieurs, chacune avec ses paramètres |
+| Commentaires | Non | Sur le fichier et sur chaque paquet |
+| Métadonnées de capture | Non | Système, application, filtre utilisé, pertes |
+| Secrets de déchiffrement | Non | Oui, bloc dédié (Decryption Secrets Block) |
+| Résolution d'horodatage | Microseconde, ou nanoseconde dans une variante | Configurable par interface |
+| Compatibilité | Universelle | Wireshark, TShark, tcpdump récents, Zeek, nombreux outils |
+
+La fenêtre **Statistics > Capture File Properties** affiche ces métadonnées : format, taille, empreintes SHA-256 et SHA-1 du fichier, dates du premier et du dernier paquet, durée, matériel et système de capture, interfaces avec leur filtre de capture et le nombre de paquets perdus, statistiques globales et commentaires. C'est la première fenêtre à consulter lorsqu'on reçoit une capture d'un tiers.
+
+![Propriétés de la capture 15_incident_complet.pcapng : empreintes, horodatages, interface et statistiques](captures/proprietes_fichier.png){74}
+
+## Enregistrer et exporter
+
+Une capture en direct est écrite dans un fichier temporaire. Il faut l'enregistrer explicitement avec **File > Save As** pour la conserver ; Wireshark le rappelle à la fermeture si l'option correspondante est active. Le menu **File > Export Specified Packets** permet d'enregistrer seulement une partie des paquets : tous les paquets affichés par le filtre courant, les paquets marqués, une plage de numéros, ou le seul paquet sélectionné. C'est la méthode à privilégier pour transmettre à un collègue un extrait ciblé plutôt qu'une capture complète, qui contient souvent des données personnelles sans rapport avec l'incident.
+
+Le menu **File > Export Packet Dissections** exporte non pas les paquets mais leur dissection, dans un format texte lisible, en CSV, en JSON, en PSML ou en PDML, ces deux derniers étant des formats XML. Le format CSV reprend les colonnes du volet Packet List et s'ouvre directement dans un tableur ; le format JSON reprend l'arbre complet et se prête au traitement par script. Enfin, **File > Export Objects** extrait les fichiers transportés par HTTP, SMB, FTP-DATA, TFTP, IMF ou DICOM, et **File > Export TLS Session Keys** enregistre les clés de session connues de Wireshark. Ces deux fonctions sont détaillées au module 9.
+
+```bash
+capinfos 15_incident_complet.pcapng                  # résumé du fichier
+editcap -F pcap 03_http.pcapng 03_http.pcap          # conversion vers le format pcap
+editcap -r 03_http.pcapng extrait.pcapng 30-45       # conserver les trames 30 à 45
+mergecap -w fusion.pcapng 01_premiere_capture.pcapng 02_dns.pcapng
+```
+
+::: pratique Nommer et documenter ses captures
+Adoptez une convention de nommage qui contient la date en UTC, le point de capture et l'objet, par exemple `20261223T1556Z_span-compta_incident-4521.pcapng`. Ajoutez un commentaire au fichier (**Statistics > Capture File Properties**, champ de commentaire) indiquant qui a réalisé la capture, où, pourquoi et avec quel filtre. Ces informations, triviales sur le moment, deviennent précieuses plusieurs semaines plus tard ou devant un tiers.
+:::
+
+## Exercices du module 2
+
+::: exercice Exercice 2.1 : vérifier une installation
+Sur votre machine, vérifiez que dumpcap peut lister les interfaces sans privilèges d'administrateur. Notez la version exacte de Wireshark et indiquez, à partir de la sortie de `tshark --version`, si la bibliothèque de déchiffrement Gcrypt et la prise en charge de la décompression sont présentes.
+:::
+
+::: exercice Exercice 2.2 : naviguer entre les volets
+Ouvrez 03_http.pcapng et sélectionnez la trame 36. Retrouvez dans le volet Packet Details la ligne qui contient le nom d'utilisateur saisi dans le formulaire, notez le nom du champ affiché dans la barre d'état, puis repérez les octets correspondants dans le volet Packet Bytes.
+:::
+
+::: exercice Exercice 2.3 : préparer un profil d'analyse
+Créez un profil nommé « Analyse-SOC ». Ajoutez une colonne affichant l'heure en UTC, une colonne pour `http.host`, une colonne pour `dns.qry.name` et une colonne pour `tls.handshake.extensions_server_name`. Désactivez la résolution des adresses IP. Exportez ce profil et indiquez dans quel répertoire il est stocké.
+:::
+
+::: exercice Exercice 2.4 : extraire un sous-ensemble
+À partir de 15_incident_complet.pcapng, produisez un fichier ne contenant que les paquets échangés avec l'adresse 198.51.100.23, d'abord avec l'interface graphique, puis avec la ligne de commande. Comparez les empreintes SHA-256 des deux fichiers et expliquez pourquoi elles peuvent différer alors que les paquets sont identiques.
+:::

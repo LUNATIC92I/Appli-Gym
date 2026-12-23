@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="274" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 274" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="274"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-274)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="52.0" y="240" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="99.072" y="255.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,510) scale(1,-1)">Client</text>
+			<text x="81.04899999999999" y="245.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,490) scale(1,-1)">10.10.20.15:57730</text>
+			<path d="M 110,240 L 110,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<rect x="308.2204724409449" y="240" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="351.7204724409449" y="255.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,510) scale(1,-1)">Serveur</text>
+			<text x="343.1194724409449" y="245.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,490) scale(1,-1)">10.10.30.20:80</text>
+			<path d="M 366.220472,240 L 366.220472,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<path d="M 110,218 L 366.220472,218 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 218, 361.655 220.0388, 361.655 215.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="217.57883622047245" y="222" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,444) scale(1,-1)">SYN  Seq=0</text>
+			<text x="186.63023622047245" y="209" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,418) scale(1,-1)">MSS=1460 SACK_PERM WS=1024</text>
+			<path d="M 366.220472,194 L 110,194 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 194, 114.5654 191.9612, 114.5654 196.0388" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="195.88463622047243" y="198" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,396) scale(1,-1)">SYN, ACK  Seq=0 Ack=1</text>
+			<text x="156.93023622047247" y="185" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,370) scale(1,-1)">le serveur accepte et annonce ses options</text>
+			<path d="M 110,170 L 366.220472,170 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 170, 361.655 172.0388, 361.655 167.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="205.36943622047244" y="174" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,348) scale(1,-1)">ACK  Seq=1 Ack=1</text>
+			<text x="176.73023622047245" y="161" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,322) scale(1,-1)">connexion établie (ESTABLISHED)</text>
+			<path d="M 110,146 L 366.220472,146 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 146, 361.655 148.0388, 361.655 143.9612" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="179.48003622047244" y="150" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,300) scale(1,-1)">PSH, ACK  Len=300 (POST /login)</text>
+			<path d="M 366.220472,122 L 110,122 Z" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 122, 114.5654 119.9612, 114.5654 124.0388" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(35%,39%,45%); fill-rule: evenodd;"/>
+			<text x="212.98843622047244" y="126" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,252) scale(1,-1)">ACK  Ack=301</text>
+			<path d="M 366.220472,98 L 110,98 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 98, 114.5654 95.9612, 114.5654 100.0388" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="183.00263622047245" y="102" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,204) scale(1,-1)">PSH, ACK  Len=208 (HTTP 302)</text>
+			<path d="M 110,74 L 366.220472,74 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 74, 361.655 76.0388, 361.655 71.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="221.97923622047244" y="78" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,156) scale(1,-1)">FIN, ACK</text>
+			<text x="170.79023622047245" y="65" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,130) scale(1,-1)">fermeture ordonnée en quatre temps</text>
+			<path d="M 366.220472,50 L 110,50 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 50, 114.5654 47.9612, 114.5654 52.0388" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="221.97923622047244" y="54" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,108) scale(1,-1)">FIN, ACK</text>
+			<path d="M 110,26 L 366.220472,26 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 26, 361.655 28.0388, 361.655 23.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="230.54063622047244" y="30" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,60) scale(1,-1)">ACK</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,174 @@
+# Module 9 : La forensique réseau
+
+>> La forensique réseau consiste à collecter, préserver et analyser le trafic réseau pour établir des faits, de façon suffisamment rigoureuse pour que les conclusions résistent à un examen contradictoire. Ce module présente la chaîne de traitement d'une capture utilisée comme élément de preuve, de son acquisition à sa documentation, et les techniques qui permettent de reconstituer des sessions, d'extraire des fichiers et d'établir une chronologie.
+
+## Principes de la forensique réseau
+
+La différence entre une analyse ordinaire et une analyse forensique tient moins aux outils qu'à la méthode. Une analyse forensique doit pouvoir être reproduite par un tiers et aboutir aux mêmes résultats. Cela suppose que les données originales soient conservées intactes, que chaque opération soit documentée, que les résultats soient rattachés aux données sources par des références précises, et que les limites de l'analyse soient explicitement exposées.
+
+Plusieurs documents de référence encadrent ces pratiques. La RFC 3227 donne des lignes directrices pour la collecte et l'archivage des preuves, en insistant sur l'ordre de volatilité : on collecte d'abord ce qui disparaît le plus vite. Le guide NIST SP 800-86 décrit l'intégration des techniques forensiques dans la réponse aux incidents, et la norme ISO/IEC 27037 traite de l'identification, de la collecte, de l'acquisition et de la préservation des preuves numériques. Le trafic réseau est l'une des données les plus volatiles qui soient : s'il n'est pas capturé au moment où il circule, il est perdu, et seules en restent des traces indirectes dans les journaux.
+
+@@schema chaine_forensique | Les étapes de la chaîne de traitement forensique d'une capture
+
+## L'acquisition
+
+L'acquisition doit être planifiée autant que possible. Le choix du point de capture détermine ce qui sera visible, comme l'a montré le module 3 : un port miroir sur le commutateur d'accès d'un poste suspect, un TAP en coupure d'un lien Internet ou une capture sur le serveur concerné ne répondent pas aux mêmes questions. Le volume attendu détermine la stratégie d'enregistrement : pour une surveillance de plusieurs jours, un tampon circulaire avec des fichiers de taille fixe évite de saturer le disque, et un filtre de capture limite le volume aux échanges utiles.
+
+Il faut noter, au moment de l'acquisition, toutes les informations qui ne figurent pas dans le fichier ou qui pourraient être contestées : identité de l'opérateur, machine et interface de capture, emplacement physique ou logique du point de capture, commande exacte utilisée, filtre appliqué, heure de début et de fin, et état de synchronisation de l'horloge de la machine de capture. Une capture dont l'horloge n'était pas synchronisée reste exploitable, mais son décalage doit être mesuré et consigné.
+
+```bash
+dumpcap -i eth1 -b filesize:500000 -b files:200 -w /preuves/incident4721/lien_internet.pcapng
+```
+
+Cette commande enregistre sur l'interface `eth1` dans un tampon circulaire de 200 fichiers de 500 Mo environ, l'option `filesize` étant exprimée en kilooctets. Le format pcapng est préférable au format pcap, car il conserve la description de l'interface, le système et l'application de capture, et permet d'ajouter des commentaires.
+
+## La préservation et l'intégrité
+
+Dès la fin de l'acquisition, on calcule une empreinte cryptographique de chaque fichier, on la consigne, et l'on travaille ensuite exclusivement sur des copies. L'algorithme SHA-256 est aujourd'hui la référence ; MD5 et SHA-1, dont des collisions ont été démontrées, ne doivent plus être utilisés seuls. L'outil `capinfos`, livré avec Wireshark, calcule les empreintes en même temps qu'il résume le fichier.
+
+```bash
+sha256sum 15_incident_complet.pcapng
+capinfos -H 15_incident_complet.pcapng
+capinfos 15_incident_complet.pcapng
+```
+
+Pour la capture d'incident du laboratoire, l'empreinte SHA-256 vaut `20f1f04d975ccf7ab17cfc72e2656d5328d3fb4ab39b0ef6198960fb4289f19b`. Toute copie dont l'empreinte diffère n'est plus la même donnée. La commande `capinfos` sans option donne aussi la date du premier et du dernier paquet (15:56:34.127 et 15:57:13.710 en UTC), le nombre de paquets (398), l'interface (br0) et l'application de capture (Dumpcap 4.2.2), informations à reporter dans le rapport.
+
+::: definition Chaîne de possession
+La chaîne de possession (chain of custody) est le registre qui retrace, pour chaque élément de preuve, qui l'a collecté, quand, comment, où il a été stocké et qui y a accédé, jusqu'à sa présentation. Elle permet de démontrer que l'élément n'a pas pu être altéré. Elle comprend au minimum l'identifiant de l'élément, sa description, son empreinte, et une ligne par transfert ou accès avec la date, l'heure, la personne et le motif.
+:::
+
+Les copies de travail peuvent être protégées en écriture au niveau du système de fichiers. Wireshark n'écrit jamais dans un fichier ouvert : les commentaires de paquets et les modifications ne sont enregistrés que si l'on choisit explicitement **File > Save As**, ce qui crée un nouveau fichier. L'original reste intact, mais il faut veiller à ne pas l'écraser en enregistrant sous le même nom.
+
+## Préparer les données
+
+Une capture d'incident est souvent volumineuse ou découpée en plusieurs fichiers. Les outils en ligne de commande livrés avec Wireshark permettent de la préparer sans modifier les originaux. `editcap` extrait une plage de temps ou de paquets, découpe un fichier, supprime les doublons ou convertit le format. `mergecap` fusionne plusieurs fichiers en respectant l'ordre chronologique des paquets.
+
+```bash
+editcap -A "2026-12-23 15:56:50" -B "2026-12-23 15:57:05" \
+    15_incident_complet.pcapng extrait_balayage.pcapng
+editcap -r 15_incident_complet.pcapng extrait_debut.pcapng 1-100
+editcap -D 5 14_arp_spoofing.pcapng sans_doublons.pcapng
+mergecap -w fusion.pcapng 12_beaconing.pcapng 13_exfiltration.pcapng
+```
+
+La première commande extrait les 224 paquets compris entre 15:56:50 et 15:57:05, heure locale de la machine d'analyse, qui est ici en UTC. La deuxième conserve les paquets 1 à 100. La troisième supprime les paquets identiques à l'un des cinq précédents, ce qui est utile lorsqu'un port miroir a dupliqué le trafic ; appliquée à la capture 14, elle supprime pourtant 6 paquets sur 51. Ce ne sont pas des doublons de capture, mais des réponses ARP usurpées strictement identiques, que l'attaquant répète chaque seconde. Les paquets relayés par l'attaquant, eux, sont conservés, car ils diffèrent de l'original par leurs adresses MAC et leur TTL. La déduplication détruit donc ici une information utile à l'enquête : elle ne doit être appliquée qu'à une copie de travail, et seulement lorsqu'une duplication par l'équipement de capture est établie. La quatrième fusionne deux captures. Chaque fichier produit doit recevoir sa propre empreinte et être mentionné dans le journal d'analyse.
+
+## Analyser le contenu d'une capture
+
+L'analyse forensique d'une capture commence par la même vue d'ensemble que l'analyse de sécurité : propriétés du fichier, hiérarchie des protocoles, conversations et points terminaux. Elle s'en distingue par la systématique. Chaque conversation significative est examinée et documentée, et chaque conclusion est rattachée aux numéros de trames qui la fondent. Les numéros de trames sont stables tant que l'on travaille sur le même fichier : ils constituent la meilleure référence pour un rapport.
+
+Les commentaires pcapng sont un excellent outil de documentation. Un clic droit sur un paquet puis **Packet Comment** permet d'y associer un texte, qui sera enregistré dans un nouveau fichier par **File > Save As**. Le filtre `frame.comment` affiche ensuite tous les paquets commentés, et la fenêtre **Statistics > Capture File Properties** les liste. Un fichier annoté de cette façon devient un support de transmission précieux entre analystes.
+
+## Reconstituer les sessions TCP
+
+La fonction **Follow > TCP Stream** reconstitue le contenu d'une connexion TCP dans l'ordre des numéros de séquence, en éliminant les retransmissions et en signalant les données manquantes. Les données du client apparaissent par défaut en rouge, celles du serveur en bleu. Le menu déroulant du bas permet de n'afficher qu'un sens, et l'option **Show data as** propose plusieurs représentations : ASCII, EBCDIC, vidage hexadécimal, tableau C, YAML ou données brutes (Raw). Le format brut, enregistré avec le bouton **Save as**, produit un fichier qui contient exactement les octets échangés.
+
+![Follow TCP Stream sur la capture 03_http.pcapng : requête du client (1) avec les identifiants du formulaire (2), réponse du serveur avec le cookie de session (3), choix du sens (4), format d'affichage (5), index du flux (6) et bouton qui exclut ce flux du filtre (7)](captures/follow_http.png){84}
+
+Des fonctions équivalentes existent pour UDP, TLS (après déchiffrement), HTTP, HTTP/2, QUIC et SIP. Le suivi HTTP présente le contenu après décompression et réassemblage, ce qui facilite la lecture des pages compressées. En ligne de commande, TShark offre la même fonction avec l'option `-z follow`, suivie du protocole, du format et de l'index du flux.
+
+```bash
+tshark -r 03_http.pcapng -q -z follow,tcp,ascii,2
+tshark -r 05_ftp.pcapng -q -z follow,tcp,ascii,0
+```
+
+## Extraire des fichiers
+
+Lorsqu'un fichier a circulé dans un protocole non chiffré, il peut être extrait de la capture. Le menu **File > Export Objects** propose des extracteurs pour HTTP, SMB, IMF (messages électroniques), TFTP, DICOM et FTP-DATA. La fenêtre liste les objets reconnus avec le numéro de paquet, le nom d'hôte, le type de contenu, la taille et le nom de fichier ; on peut enregistrer un objet ou tous à la fois. Un champ de recherche permet de filtrer la liste.
+
+![Capture 15_incident_complet.pcapng : liste des objets HTTP, dont l'archive facture_novembre.zip, le fichier maj_agent.bin, les réponses du serveur de commande et le formulaire d'envoi](captures/export_objets.png){90}
+
+En ligne de commande, l'option `--export-objects` de TShark extrait tous les objets d'un type dans un répertoire. On calcule ensuite l'empreinte de chaque fichier extrait, qui permettra de le rechercher dans les bases de réputation ou dans les autres machines du parc, sans jamais l'exécuter.
+
+```bash
+mkdir objets_http
+tshark -r 15_incident_complet.pcapng -q --export-objects http,objets_http
+sha256sum objets_http/maj_agent.bin objets_http/facture_novembre.zip
+```
+
+Pour la capture 15, TShark extrait notamment `facture_novembre.zip` (204 octets) et `maj_agent.bin` (6091 octets), dont les empreintes SHA-256 commencent respectivement par `8e8276e0` et `3c05e732`. Il extrait aussi le corps de la requête POST d'envoi, enregistré sous le nom `upload`, qui contient le formulaire multipart avec le fichier transmis.
+
+::: attention Manipuler les fichiers extraits
+Un fichier extrait d'une capture d'incident doit être considéré comme potentiellement malveillant. Enregistrez-le dans un répertoire dédié sur une machine d'analyse isolée, idéalement dans une archive protégée par mot de passe pour éviter une exécution accidentelle ou une suppression par l'antivirus, et ne l'ouvrez qu'avec des outils d'analyse statique. Les fichiers du laboratoire sont inoffensifs, mais prenez dès maintenant les bonnes habitudes.
+:::
+
+### Le cas des protocoles sans extracteur
+
+Quand aucun extracteur ne convient, ou quand il échoue, il reste la reconstitution manuelle. Pour un transfert FTP, le fichier circule seul dans le canal de données : il suffit de suivre ce flux, de choisir le format Raw et d'enregistrer le résultat. En ligne de commande, on peut exporter la charge utile des segments du flux en hexadécimal, puis la reconvertir en binaire. Dans la capture 15, le canal de données du téléchargement FTP porte l'index 106.
+
+```bash
+tshark -r 15_incident_complet.pcapng -Y "tcp.stream eq 106 && tcp.len > 0" \
+    -T fields -e tcp.payload > charge_utile.hex
+python3 -c "import sys; d = open(sys.argv[1]).read().split(); \
+sys.stdout.buffer.write(bytes.fromhex(''.join(d)))" charge_utile.hex > export_clients.csv
+sha256sum export_clients.csv
+```
+
+Le fichier reconstitué mesure 15 722 octets, la taille annoncée par la réponse du serveur à la commande SIZE. Son empreinte SHA-256, `f1b87bdc37ac0439f8555eeec8694d985a789fa0f545ee19784abbf1a4bdcd3d`, est identique à celle du fichier contenu dans le formulaire envoyé à 203.0.113.77 en fin de capture. Cette identité d'empreinte démontre que le fichier téléchargé depuis le serveur FTP interne est exactement celui qui a été envoyé vers l'extérieur. C'est le type de preuve que la forensique réseau sait produire, et qu'aucune observation de volumes ne permettrait d'établir.
+
+## Établir une chronologie
+
+La chronologie est la colonne vertébrale de toute investigation. Elle ordonne les événements dans le temps, met en évidence les enchaînements et permet de les rapprocher des journaux d'autres sources. Pour la construire, on affiche les temps en UTC absolu (**View > Time Display Format > UTC Date and Time of Day**), on applique successivement des filtres qui isolent chaque type d'événement, et l'on note pour chacun l'heure, la trame, la nature de l'événement et les entités concernées.
+
+TShark permet d'automatiser l'extraction des événements dans un format directement exploitable par un tableur, grâce à l'option `-T fields`, qui produit une ligne par paquet avec les champs choisis, et à l'option `-E` qui règle le séparateur et l'en-tête.
+
+```bash
+tshark -r 15_incident_complet.pcapng \
+    -Y "http.request || dns.flags.response == 0 || ftp.request" \
+    -T fields -E header=y -E separator=, \
+    -e frame.number -e frame.time_utc -e ip.src -e ip.dst -e dns.qry.name \
+    -e http.host -e http.request.method -e http.request.uri \
+    -e ftp.request.command -e ftp.request.arg
+```
+
+Le tableau suivant présente la chronologie de l'incident de la capture 15 ainsi obtenue, complétée par la lecture des échanges.
+
+@@colonnes 17 9 74
+| Heure UTC | Trame | Événement |
+|---|---|---|
+| 15:56:34.128 | 8 | Le poste 10.10.20.15 consulte la page d'accueil de l'intranet 10.10.30.20 |
+| 15:56:35.142 | 17 | Résolution DNS de cdn-update.example.net, réponse 198.51.100.23 |
+| 15:56:35.143 | 22 | Téléchargement de /dl/facture_novembre.zip depuis 198.51.100.23 |
+| 15:56:37.160 | 36 | Téléchargement de /dl/maj_agent.bin (6091 octets, application/octet-stream) |
+| 15:56:37.174 | 58 | Première requête périodique /api/v1/status?id=PC-COMPTA-015, répétée toutes les 4 s environ |
+| 15:57:00.759 | 137 | Début du balayage TCP des ports 21, 22, 80, 445 et 3389 de 10.10.30.20 à 10.10.30.30 |
+| 15:57:02.183 | 263 | Connexion FTP à 10.10.30.25 avec le compte compta |
+| 15:57:02.185 | 279 | Téléchargement de export_clients.csv (15 722 octets) |
+| 15:57:13.709 | 389 | Envoi du fichier par POST /upload vers files-share.example.org (203.0.113.77) |
+
+## Documenter l'analyse
+
+Le journal d'analyse consigne, au fil de l'eau, chaque action réalisée : date et heure, fichier concerné avec son empreinte, outil et version, commande ou manipulation, résultat obtenu. Il permet de reproduire l'analyse et de répondre aux questions sur la méthode. Les captures d'écran insérées dans le rapport doivent montrer le filtre appliqué et les numéros de trames, et leur légende doit indiquer le fichier source.
+
+La version de Wireshark utilisée doit figurer dans le rapport, car les dissecteurs évoluent : un champ peut être renommé, un diagnostic ajouté, un protocole mieux décodé. Les préférences utilisées, notamment le fichier de clés TLS, la résolution de noms ou les décodages forcés par **Decode As**, doivent aussi être documentées. La meilleure pratique consiste à utiliser un profil dédié à l'investigation, exporté avec le dossier.
+
+## Les limites de l'analyse forensique réseau
+
+La capture ne montre que ce qui est passé par le point de capture pendant la période d'enregistrement. Elle ne dit rien des échanges qui ont emprunté un autre chemin : connexions entre machines du même segment lorsque la capture est prise en amont, trafic passé par un réseau mobile ou un autre accès Internet. Elle ne dit rien non plus de ce qui s'est passé à l'intérieur des machines : processus, fichiers, comptes. La corrélation avec l'EDR et les journaux système reste indispensable.
+
+Le chiffrement est la limite la plus importante. Avec TLS 1.3 et l'échange de clés éphémère, même la clé privée du serveur ne permet pas de déchiffrer une capture a posteriori : seules les clés de session, exportées au moment de la connexion par le client ou le serveur, le permettent. Les analyses portent donc de plus en plus sur les métadonnées : adresses, noms, SNI, certificats, empreintes, tailles, durées, chronologie. Ces métadonnées sont souvent suffisantes pour établir un faisceau d'indices solide, mais elles ne prouvent pas le contenu des échanges.
+
+D'autres limites tiennent à la capture elle-même : paquets perdus par l'équipement de capture, tronqués par une longueur de capture réduite, horodatés de façon imprécise, ou dupliqués par un port miroir. Chaque limite pertinente doit être mentionnée dans le rapport, avec son incidence sur les conclusions.
+
+::: soc Formuler les limites dans un rapport
+« La capture analysée a été réalisée sur le port miroir du commutateur d'accès du poste, du 23/12/2026 15:56:34 au 15:57:13 UTC. Elle ne contient pas les échanges antérieurs, notamment la façon dont le fichier maj_agent.bin a été exécuté. Les échanges TLS n'ont pas pu être déchiffrés. Aucune perte de paquets n'a été signalée par l'outil de capture. Les conclusions relatives à l'exécution du code sur le poste reposent sur les données de l'EDR et non sur la capture. »
+:::
+
+## Exercices du module 9
+
+::: exercice Exercice 9.1 : intégrité
+Calculez l'empreinte SHA-256 de toutes les captures du dossier `pcaps` et consignez-les dans un tableau. Copiez ensuite une capture, ouvrez la copie dans Wireshark, ajoutez un commentaire à un paquet et enregistrez sous un autre nom. Comparez les empreintes et expliquez le résultat.
+:::
+
+::: exercice Exercice 9.2 : extraction de fichiers
+Extrayez tous les objets HTTP de la capture 03_http.pcapng, identifiez le document PDF et calculez son empreinte. Vérifiez que sa taille correspond à l'en-tête Content-Length de la réponse.
+:::
+
+::: exercice Exercice 9.3 : reconstitution FTP
+Dans la capture 05_ftp.pcapng, reconstituez le fichier `export_clients.csv` par la fonction Follow TCP Stream au format Raw, puis par la méthode TShark présentée dans ce module. Comparez les deux empreintes.
+:::
+
+::: exercice Exercice 9.4 : chronologie
+Construisez la chronologie complète de la capture 13_exfiltration.pcapng avec TShark, en une seule commande, au format CSV. Ouvrez le résultat dans un tableur et rédigez un paragraphe qui décrit les événements dans l'ordre.
+:::

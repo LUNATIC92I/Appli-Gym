@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="130" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 130" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="130"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-130)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0.0" y="40" width="84.0" height="56" rx="4" ry="4" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="30.967" y="73.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,147) scale(1,-1)">PCAP</text>
+			<text x="25.144" y="63.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,126) scale(1,-1)">capture ou</text>
+			<text x="14.787499999999998" y="54.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">anneau dumpcap</text>
+			<path d="M 84,68 L 98.055118,68 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="98.05512 68, 93.48967 70.0388, 93.48967 65.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<rect x="98.05511811023622" y="40" width="83.99999999999999" height="56" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="126.05986811023621" y="73.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,147) scale(1,-1)">TShark</text>
+			<text x="128.3616181102362" y="63.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,126) scale(1,-1)">-Y filtre</text>
+			<text x="117.6936181102362" y="54.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,108) scale(1,-1)">-T fields / json</text>
+			<path d="M 182.055118,68 L 196.110236,68 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="196.1102 68, 191.5448 70.0388, 191.5448 65.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<rect x="196.11023622047244" y="40" width="83.99999999999997" height="56" rx="4" ry="4" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="215.21548622047243" y="73.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,147) scale(1,-1)">CSV / JSON</text>
+			<text x="216.20723622047245" y="63.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,126) scale(1,-1)">champs utiles</text>
+			<text x="220.79573622047243" y="54.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">normalisés</text>
+			<path d="M 280.110236,68 L 294.165354,68 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="294.1654 68, 289.5999 70.0388, 289.5999 65.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<rect x="294.1653543307087" y="40" width="84.0" height="56" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="322.23385433070865" y="73.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,147) scale(1,-1)">Python</text>
+			<text x="319.08185433070867" y="63.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,126) scale(1,-1)">corrélation</text>
+			<text x="319.19035433070866" y="54.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,108) scale(1,-1)">IOC, seuils</text>
+			<path d="M 378.165354,68 L 392.220472,68 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="392.2205 68, 387.655 70.0388, 387.655 65.9612" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<rect x="392.2204724409449" y="40" width="84.0" height="56" rx="4" ry="4" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="418.2702224409449" y="73.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,147) scale(1,-1)">Rapport</text>
+			<text x="409.7029724409449" y="63.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,126) scale(1,-1)">alertes, tableau</text>
+			<text x="414.1164724409449" y="54.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">pour le SIEM</text>
+			<text x="108.50293622047244" y="16" style="font-family: Plex-Italic; font-size: 7.4px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,32) scale(1,-1)">Une chaîne reproductible : mêmes entrées, mêmes résultats, traces conservées.</text>
+		</g>
+	</g>
+</svg>

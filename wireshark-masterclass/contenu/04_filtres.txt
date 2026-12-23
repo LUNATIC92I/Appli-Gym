@@ -1,0 +1,359 @@
+# Module 4 : Les filtres d'affichage
+
+>> Les filtres d'affichage sont l'outil central de l'analyste. Ils permettent d'isoler en une ligne, parmi des centaines de milliers de paquets, ceux qui répondent précisément à une question. Ce module décrit leur syntaxe complète, les opérateurs et fonctions disponibles, les pièges logiques les plus fréquents, puis présente plus de cent vingt filtres opérationnels classés par protocole, tous vérifiés sur les captures du manuel avec Wireshark 4.2.
+
+## Filtres de capture et filtres d'affichage
+
+Le module 3 a présenté les filtres de capture, qui décident de ce qui est enregistré. Les filtres d'affichage décident de ce qui est montré. Ils s'appliquent après la dissection, sur l'arbre complet des champs que Wireshark a décodés, et peuvent donc porter sur n'importe quelle information connue d'un dissecteur : le nom d'hôte demandé dans une requête DNS, le code de réponse HTTP, le nom de serveur annoncé dans une négociation TLS, ou un diagnostic calculé comme une retransmission TCP. Ils sont réversibles : changer ou effacer le filtre ne modifie pas la capture.
+
+@@colonnes 22 39 39
+| Critère | Filtre de capture | Filtre d'affichage |
+|---|---|---|
+| Moment | Avant l'enregistrement | Après la dissection |
+| Syntaxe | BPF (libpcap) | Langage propre à Wireshark |
+| Champs accessibles | En-têtes de bas niveau, octets à position fixe | Tous les champs de tous les dissecteurs |
+| Effet | Irréversible, réduit le volume | Réversible, ne change pas le fichier |
+| Exemple | `host 10.10.20.15 and port 80` | `ip.addr == 10.10.20.15 && tcp.port == 80` |
+| Outil de vérification | `dumpcap -d` | Barre de filtre verte, ou `tshark -Y` |
+
+Le filtre d'affichage se saisit dans la barre située au-dessus de la liste des paquets et s'applique avec la touche Entrée ou le bouton fléché à droite du champ. La barre se colore en vert lorsque l'expression est valide et en rouge dans le cas contraire, et une infobulle indique alors la cause de l'erreur. Une couleur jaune signale une expression valide mais dont le sens risque de ne pas être celui attendu, ou une syntaxe dépréciée. Le nombre de paquets affichés apparaît dans la barre d'état.
+
+![Barre de filtre verte : expression valide, une seule trame correspond](captures/filtre_vert.png){100}
+
+![Barre de filtre rouge : `ip.adr` n'est pas un nom de champ connu](captures/filtre_rouge.png){100}
+
+## La syntaxe des filtres d'affichage
+
+### Champs et protocoles
+
+Un filtre d'affichage s'écrit à partir des noms de champs définis par les dissecteurs. Un nom de champ commence par l'abréviation du protocole, suivie d'un point et du nom du champ, éventuellement de sous-champs : `ip.src`, `tcp.dstport`, `dns.qry.name`, `tls.handshake.extensions_server_name`. Le nom du protocole seul, comme `dns`, `http` ou `arp`, est aussi un filtre valide : il sélectionne les paquets dans lesquels ce protocole est présent. De même, un nom de champ seul teste l'existence du champ : `http.authorization` affiche les requêtes HTTP qui portent un en-tête d'authentification, quelle que soit sa valeur.
+
+Wireshark connaît plusieurs centaines de milliers de champs. Pour trouver le bon nom, trois méthodes se complètent. La plus simple consiste à sélectionner le champ dans le volet Packet Details et à lire son nom dans la barre d'état. La deuxième consiste à utiliser la boîte de dialogue **Analyze > Display Filter Expression**, qui liste tous les protocoles et leurs champs avec leur type et permet de construire une expression. La troisième est la référence en ligne des filtres d'affichage, `https://www.wireshark.org/docs/dfref/`, qui documente chaque champ par protocole et par version.
+
+![La boîte de dialogue Display Filter Expression liste les protocoles, leurs champs et les opérateurs applicables](captures/expression_filtre.png){78}
+
+Certains champs ont une forme générique qui couvre la source et la destination. `ip.addr` correspond à `ip.src` ou à `ip.dst`, `tcp.port` à `tcp.srcport` ou à `tcp.dstport`, `eth.addr` à `eth.src` ou à `eth.dst`. Ces champs génériques sont très pratiques, mais ils sont à l'origine de l'un des pièges logiques les plus connus, présenté plus loin.
+
+### Opérateurs de comparaison
+
+Les comparaisons s'écrivent indifféremment avec des symboles inspirés du langage C ou avec des mots-clés en anglais. Les deux formes sont équivalentes et peuvent être mélangées.
+
+@@colonnes 16 14 70
+| Symbole | Mot-clé | Signification et exemple |
+|---|---|---|
+| `==` | `eq` | Égal : `ip.src == 10.10.20.15` |
+| `!=` | `ne` | Différent : `http.response.code != 200` (voir la mise en garde ci-dessous) |
+| `>` | `gt` | Supérieur : `frame.len > 1000` |
+| `<` | `lt` | Inférieur : `ip.ttl < 10` |
+| `>=` | `ge` | Supérieur ou égal : `http.response.code >= 400` |
+| `<=` | `le` | Inférieur ou égal : `tcp.window_size_value <= 1000` |
+| | `contains` | Contient une chaîne ou une suite d'octets : `http.host contains "example"` |
+| `~` | `matches` | Correspond à une expression régulière PCRE2 : `dns.qry.name matches "^[a-z2-7]{40,}\\."` |
+| | `in` | Appartient à un ensemble : `tcp.port in {80, 443, 8080}` |
+
+Les valeurs s'écrivent selon le type du champ. Les adresses IPv4 et IPv6 s'écrivent normalement et acceptent la notation CIDR, ce qui permet de tester l'appartenance à un réseau : `ip.dst == 10.10.30.0/24`. Les adresses MAC s'écrivent avec des deux-points. Les chaînes de caractères se placent entre guillemets doubles, et les comparaisons de chaînes sont sensibles à la casse. Les nombres peuvent être écrits en décimal, en hexadécimal avec le préfixe `0x` ou en octal avec le préfixe `0`. Les suites d'octets s'écrivent en hexadécimal séparé par des deux-points : `tcp contains 50:41:53:53` recherche les octets correspondant à la chaîne « PASS ». Les champs booléens et les indicateurs se comparent à 0 ou 1.
+
+Les ensembles utilisés avec `in` s'écrivent entre accolades, avec des éléments séparés par des virgules, et acceptent des intervalles : `tcp.dstport in {1..1024}` sélectionne les ports de destination de 1 à 1024. Séparez toujours les éléments par des virgules : la forme sans virgule, acceptée par d'anciennes versions, ne produit pas le résultat attendu avec Wireshark 4.2.
+
+### Opérateurs logiques
+
+@@colonnes 16 14 70
+| Symbole | Mot-clé | Signification et exemple |
+|---|---|---|
+| `&&` | `and` | Les deux conditions sont vraies : `ip.src == 10.10.20.15 && dns` |
+| `\|\|` | `or` | Au moins une condition est vraie : `tcp.port == 80 \|\| tcp.port == 443` |
+| `!` | `not` | Négation : `!arp` |
+| `^^` | `xor` | Une seule des deux conditions est vraie |
+| `( )` | | Regroupement : `ip.addr == 10.10.20.15 && (dns \|\| http)` |
+
+Comme en langage C, `and` est prioritaire sur `or`, et Wireshark 4.2 accepte leur mélange sans parenthèses ni avertissement. Le filtre `tcp.port == 80 || tcp.port == 443 && ip.src == 10.10.20.15` est donc compris comme `tcp.port == 80 || (tcp.port == 443 && ip.src == 10.10.20.15)` : sur la capture 03_http.pcapng, il affiche 82 paquets, tous ceux du port 80 dans les deux sens. Si l'intention était de ne garder que les paquets émis par le poste, il fallait écrire `(tcp.port == 80 || tcp.port == 443) && ip.src == 10.10.20.15`, qui en affiche 48. Ajoutez systématiquement des parenthèses dès que les deux opérateurs se côtoient : elles rendent l'intention explicite et évitent ce type d'erreur silencieuse.
+
+### Fonctions, tranches et arithmétique
+
+Le langage propose plusieurs fonctions. `len()` renvoie la longueur d'un champ en octets ou en caractères : `len(dns.qry.name) > 50` repère des noms de domaine anormalement longs. `lower()` et `upper()` convertissent une chaîne, ce qui permet des comparaisons insensibles à la casse : `lower(http.user_agent) contains "curl"`. `count()` compte le nombre d'occurrences d'un champ dans un paquet : `count(dns.answer) >= 5`. `string()` convertit un champ non textuel en chaîne pour lui appliquer `contains` ou `matches` : `string(tcp.dstport) matches "^33"`.
+
+L'opérateur de tranche, noté entre crochets, extrait une partie d'un champ : `eth.src[0:3] == 00:0c:29` compare les trois premiers octets de l'adresse MAC source, c'est-à-dire l'OUI du constructeur. La notation `[début:longueur]` part de l'octet de rang indiqué ; `[début-fin]` désigne un intervalle inclusif. Depuis la version 4.0, les filtres acceptent aussi les opérations arithmétiques sur les champs numériques, comme `tcp.srcport + 1 == 81`, d'un usage plus rare.
+
+### Recherche de chaînes et expressions régulières
+
+L'opérateur `contains` est le moyen le plus direct de rechercher du texte. Appliqué à un protocole entier, il recherche dans tous les octets de ce protocole : `frame contains "Printemps"` parcourt chaque trame entière, `tcp contains "PASS"` les données des segments TCP. Appliqué à un champ, il se limite à la valeur de ce champ. La recherche dans `frame` est la plus large, mais elle ne voit que les octets d'une trame : une chaîne coupée entre deux segments TCP ne sera pas trouvée, alors qu'un filtre sur un champ applicatif réassemblé, comme `http.file_data`, la trouvera.
+
+L'opérateur `matches` applique une expression régulière compatible PCRE2. Il est sensible à la casse par défaut ; le préfixe `(?i)` rend la recherche insensible à la casse. Attention à la barre oblique inverse : dans une chaîne entre guillemets, le langage des filtres interprète lui-même les séquences d'échappement, et `"\."` est refusé avec le message « \. is not a valid character escape sequence ». Pour transmettre à l'expression régulière un point littéral, on double la barre oblique inverse, `"\\."`, ou l'on utilise une chaîne brute préfixée par `r`, dans laquelle les barres obliques inverses sont transmises telles quelles : `r"\.(zip|exe)$"`.
+
+```filtre
+http.request.uri matches "\\.(zip|exe|bin|ps1)$"
+lower(http.user_agent) contains "updateagent"
+dns.qry.name matches "^[a-z2-7]{40,}\\."
+```
+
+## Les pièges logiques
+
+### L'inégalité sur un champ générique
+
+Considérons le filtre `ip.addr != 10.10.20.15`. Intuitivement, on s'attend à ce qu'il masque tous les paquets impliquant cette adresse. Dans les versions anciennes de Wireshark, il affichait au contraire presque tout : un paquet de 10.10.20.15 vers 10.10.30.20 possède deux valeurs de `ip.addr`, et l'une d'elles est bien différente de 10.10.20.15. Depuis la version 3.6, l'opérateur `!=` signifie « toutes les valeurs sont différentes », ce qui correspond à l'intuition. Il reste cependant une différence avec la négation : `!(ip.addr == 10.10.20.15)` affiche aussi les paquets qui n'ont pas de champ `ip.addr` du tout, comme les trames ARP, alors que `ip.addr != 10.10.20.15` ne les affiche pas. Sur la capture 15_incident_complet.pcapng, le premier filtre affiche 2 trames ARP et le second aucune.
+
+```filtre
+!(ip.addr == 10.10.20.15)
+ip.addr != 10.10.20.15
+```
+
+::: pratique Préférer la négation explicite
+Pour exclure une adresse, écrivez `!(ip.addr == 10.10.20.15)`. Le sens est sans ambiguïté, quelle que soit la version de Wireshark utilisée par le collègue qui reprendra votre filtre.
+:::
+
+### Tester un indicateur ou tester l'existence d'un champ
+
+Le second piège concerne les champs toujours présents. Le filtre `tcp.flags.syn == 1 && !tcp.flags.ack` semble rechercher les SYN sans ACK. Sur la capture 15, il n'affiche pourtant rien. La raison est que `!tcp.flags.ack` ne teste pas la valeur de l'indicateur, mais l'absence du champ ; or ce champ existe dans tous les paquets TCP, qu'il vaille 0 ou 1. La forme correcte compare explicitement la valeur, et affiche les 118 paquets SYN de la capture.
+
+```filtre
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+```
+
+### Les noms affichés ne sont pas des champs
+
+Les noms de constructeurs dans les colonnes Source et Destination, les noms de services sur les ports ou les noms d'hôtes résolus sont des embellissements de l'affichage. On ne peut pas les filtrer comme des chaînes : le filtre `eth.src == "VMware_3a:1f:15"` est invalide. Pour filtrer sur un constructeur, on compare l'OUI avec une tranche, `eth.src[0:3] == 00:0c:29`. Pour filtrer sur un nom de domaine, on utilise les champs qui le transportent réellement : `dns.qry.name`, `http.host`, `tls.handshake.extensions_server_name`.
+
+### Un protocole n'est pas un port
+
+Le filtre `http` sélectionne les paquets que le dissecteur HTTP a reconnus. Par défaut, ce dissecteur s'applique aux ports TCP habituels de HTTP. Un serveur web sur le port 8888 ne sera pas décodé comme HTTP et le filtre `http` ne l'affichera pas ; un trafic chiffré par TLS sur le port 443 ne sera pas non plus visible avec ce filtre, puisque son contenu n'est pas lisible. À l'inverse, `tcp.port == 80` affiche tout ce qui utilise le port 80, y compris un trafic qui ne serait pas du HTTP. Pour forcer le décodage d'un port non standard, utilisez **Analyze > Decode As**, puis choisissez le port et le protocole.
+
+## Construire des filtres depuis l'interface
+
+L'interface offre plusieurs raccourcis pour construire des filtres sans les écrire. Un clic droit sur un champ du volet Packet Details, ou sur une cellule du volet Packet List, propose **Apply as Filter** et **Prepare as Filter**. Le premier applique immédiatement le filtre, le second l'écrit seulement dans la barre pour que vous puissiez le compléter. Chacun propose six variantes : Selected, Not Selected, puis « ... and Selected », « ... or Selected », « ... and not Selected » et « ... or not Selected », qui combinent le nouveau critère avec le filtre déjà présent. Cette méthode a l'avantage de produire toujours un nom de champ et une syntaxe exacts.
+
+Le menu **Analyze > Conversation Filter** construit en un clic le filtre qui isole la conversation du paquet sélectionné au niveau Ethernet, IP, TCP ou UDP. Les fonctions de suivi de flux, comme **Follow > TCP Stream**, appliquent automatiquement un filtre de la forme `tcp.stream eq 3`, qui désigne une connexion TCP par son index. Ce champ `tcp.stream` est l'un des plus utiles en analyse, car il permet de revenir instantanément sur une connexion précise.
+
+Les filtres fréquemment utilisés peuvent être enregistrés de trois manières. Le bouton en forme de signet à gauche de la barre de filtre donne accès aux filtres enregistrés et permet d'enregistrer le filtre courant. Le bouton « + » à droite de la barre crée un **bouton de filtre**, qui apparaît dans la barre d'outils et applique le filtre d'un clic. Enfin, **Analyze > Display Filter Macros** permet de définir des macros paramétrées, appelées sous la forme `${nom:valeur1;valeur2}`, utiles pour des filtres longs que l'on réutilise avec des valeurs différentes.
+
+## Isoler des flux et des conversations
+
+Analyser une capture consiste souvent à passer d'une vue d'ensemble à une conversation particulière. Le filtre `tcp.stream eq N` isole une connexion TCP, et `udp.stream eq N` un échange UDP identifié par son quintuplet. Pour isoler tous les échanges entre deux machines, on combine les adresses : `ip.addr == 10.10.20.15 && ip.addr == 198.51.100.23`. Ce filtre fonctionne dans les deux sens, car chaque paquet entre ces machines possède les deux adresses dans son champ générique `ip.addr`.
+
+Une autre approche consiste à partir des statistiques. La fenêtre **Statistics > Conversations**, étudiée au module 10, liste toutes les conversations avec leurs volumes et leurs durées ; un clic droit sur une ligne permet d'appliquer le filtre correspondant. La démarche habituelle consiste à repérer dans les statistiques la conversation qui attire l'attention, à l'isoler par un filtre, puis à en suivre le contenu.
+
+```filtre
+tcp.stream eq 3
+ip.addr == 10.10.20.15 && ip.addr == 198.51.100.23
+ip.addr == 10.10.20.15 && !(ip.addr == 10.10.0.0/16)
+tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.src == 10.10.20.15
+```
+
+## Bibliothèque de filtres opérationnels
+
+Les tableaux qui suivent rassemblent des filtres prêts à l'emploi, classés par protocole. Chacun a été compilé avec Wireshark 4.2.2 ; ceux qui portent sur des protocoles présents dans les captures du manuel ont été testés sur ces fichiers. Les valeurs d'adresses et de noms sont celles du laboratoire et doivent être adaptées à votre contexte.
+
+::: filtres Adressage IP et trames
+ip.addr == 10.10.20.15 @@ Tout le trafic d'une machine, dans les deux sens @@ Point de départ de toute investigation sur un poste
+ip.src == 10.10.20.15 @@ Trafic émis par une machine @@ Mesurer ce qu'un poste envoie
+ip.dst == 10.10.30.0/24 @@ Trafic à destination d'un réseau @@ Accès au segment des serveurs
+!(ip.addr == 10.10.0.0/16) @@ Trafic sans aucune adresse interne @@ Repérer des flux qui transitent sans rapport avec le site
+ip.src == 10.10.20.15 && !(ip.dst == 10.10.0.0/16) @@ Trafic sortant d'un poste vers l'extérieur @@ Destinations externes d'une machine suspecte
+ip.ttl < 10 @@ Paquets dont le TTL est très bas @@ Traceroute, boucles de routage, paquets forgés
+ip.flags.mf == 1 || ip.frag_offset > 0 @@ Paquets fragmentés @@ Fragmentation anormale ou tentative d'évasion
+ip.proto == 17 @@ Paquets IPv4 transportant UDP @@ Équivalent bas niveau du filtre udp
+ip.len > 1400 @@ Gros paquets IP @@ Transferts de données volumineux
+ip.dsfield.dscp == 46 @@ Paquets marqués pour la voix (Expedited Forwarding) @@ Vérifier la qualité de service VoIP
+ipv6 @@ Tout le trafic IPv6 @@ Repérer de l'IPv6 sur un réseau supposé IPv4
+ipv6.src == fe80::/10 @@ Adresses IPv6 lien-local @@ Découverte de voisins, annonces de routeur
+frame.len > 1000 @@ Trames de plus de 1000 octets @@ Isoler les transferts de données
+frame.number >= 100 && frame.number <= 200 @@ Plage de numéros de trames @@ Travailler sur un extrait précis
+frame.time >= "2026-12-23 15:56:40" @@ Paquets postérieurs à une date @@ Borner l'analyse à la fenêtre d'un incident
+frame.time_relative > 30 @@ Paquets après les 30 premières secondes @@ Ignorer le début d'une capture
+eth.dst == ff:ff:ff:ff:ff:ff @@ Trames de diffusion Ethernet @@ Bruit de diffusion, ARP, DHCP
+eth.src[0:3] == 00:0c:29 @@ Trames émises par une carte d'un constructeur donné @@ Repérer les machines virtuelles VMware
+vlan.id == 20 @@ Trames étiquetées dans le VLAN 20 @@ Analyse sur un port miroir multi-VLAN
+frame contains "Printemps" @@ Recherche d'une chaîne dans toute la trame @@ Retrouver un mot de passe ou un identifiant connu
+frame.comment @@ Paquets portant un commentaire @@ Retrouver les annotations d'un collègue
+:::
+
+::: filtres TCP
+tcp.port == 443 @@ Trafic TCP sur le port 443, dans les deux sens @@ HTTPS et autres usages du port
+tcp.dstport == 3389 @@ Connexions vers le service RDP @@ Accès bureau à distance
+tcp.port in {21, 22, 23, 3389, 5900} @@ Services d'administration à distance @@ Accès interactifs à surveiller
+tcp.flags.syn == 1 && tcp.flags.ack == 0 @@ Ouvertures de connexion (SYN seul) @@ Compter les tentatives, repérer un balayage
+tcp.flags.syn == 1 && tcp.flags.ack == 1 @@ Réponses SYN-ACK @@ Lister les ports réellement ouverts
+tcp.flags.reset == 1 @@ Segments RST @@ Refus de connexion, ports fermés, coupures brutales
+tcp.flags.fin == 1 @@ Segments FIN @@ Fermetures ordonnées
+tcp.flags == 0x002 @@ Segments dont seul SYN est positionné @@ Variante compacte du filtre SYN seul
+tcp.stream eq 3 @@ Une connexion TCP désignée par son index @@ Isoler une connexion pour l'analyser
+tcp.len > 0 @@ Segments portant des données @@ Masquer les acquittements purs
+tcp.payload contains "PASS" @@ Données TCP contenant une chaîne @@ Recherche dans les protocoles en clair
+tcp.analysis.flags && !tcp.analysis.window_update @@ Toutes les anomalies TCP sauf les mises à jour de fenêtre @@ Diagnostic rapide de performance
+tcp.analysis.retransmission @@ Retransmissions @@ Pertes de paquets
+tcp.analysis.fast_retransmission @@ Retransmissions rapides déclenchées par des ACK dupliqués @@ Pertes ponctuelles récupérées rapidement
+tcp.analysis.duplicate_ack @@ Acquittements dupliqués @@ Le récepteur signale un trou dans la séquence
+tcp.analysis.lost_segment @@ Segment précédent non capturé @@ Pertes réseau ou pertes de capture
+tcp.analysis.zero_window @@ Fenêtre de réception nulle @@ Récepteur saturé
+tcp.window_size_value < 1000 @@ Fenêtre annoncée très petite @@ Récepteur proche de la saturation
+tcp.analysis.ack_rtt > 0.2 @@ Acquittements arrivés plus de 200 ms après les données @@ Latence élevée
+tcp.analysis.initial_rtt > 0.1 @@ Temps aller-retour initial supérieur à 100 ms @@ Serveur lointain ou lien lent
+tcp.time_delta > 1 @@ Plus d'une seconde depuis le segment précédent du même flux @@ Pauses applicatives ou réseau
+tcp.analysis.bytes_in_flight > 50000 @@ Plus de 50 000 octets non acquittés @@ Étudier le débit et la fenêtre
+tcp.completeness == 31 @@ Connexions complètes : SYN, SYN-ACK, ACK, données et FIN @@ Distinguer les sessions abouties des tentatives
+:::
+
+::: filtres UDP et ICMP
+udp @@ Tout le trafic UDP @@ Vue d'ensemble des échanges sans connexion
+udp.port == 53 @@ DNS sur UDP @@ Résolutions de noms classiques
+udp.stream eq 2 @@ Un échange UDP désigné par son index @@ Isoler un flux UDP
+udp && !dns && !dhcp && !ntp @@ UDP hors services d'infrastructure courants @@ Repérer des flux UDP inhabituels
+udp.length > 512 @@ Gros datagrammes UDP @@ DNS volumineux, tunnels, amplification
+udp.dstport >= 33434 && udp.dstport <= 33534 @@ Sondes traceroute UDP @@ Traceroute Unix et Linux
+icmp @@ Tout ICMP pour IPv4 @@ Diagnostic et messages d'erreur
+icmp.type == 8 @@ Requêtes ping @@ Balayages de découverte, supervision
+icmp.type == 0 @@ Réponses ping @@ Machines actives
+icmp.type == 3 && icmp.code == 3 @@ Port injoignable @@ Port UDP fermé, balayage UDP
+icmp.type == 11 @@ Délai dépassé (TTL nul) @@ Traceroute, boucles de routage
+icmp.type == 5 @@ Redirection ICMP @@ Redirection potentiellement malveillante
+icmp.no_resp @@ Requêtes ping sans réponse dans la capture @@ Machines absentes ou filtrées
+icmpv6.type == 135 @@ Sollicitations de voisin IPv6 @@ Équivalent IPv6 des requêtes ARP
+icmpv6.type == 134 @@ Annonces de routeur IPv6 @@ Détection d'un faux routeur IPv6
+:::
+
+::: filtres ARP et DHCP
+arp @@ Tout le trafic ARP @@ Activité du segment local
+arp.opcode == 1 @@ Requêtes ARP @@ Découverte de machines
+arp.opcode == 2 @@ Réponses ARP @@ Associations IP et MAC annoncées
+arp.duplicate-address-detected @@ Même adresse IP annoncée par deux adresses MAC @@ Usurpation ARP, conflit d'adresses
+arp.isgratuitous @@ ARP gratuits @@ Changement d'adresse, basculement, usurpation
+arp.src.proto_ipv4 == 10.10.20.1 && arp.opcode == 2 @@ Réponses ARP concernant la passerelle @@ Vérifier qui prétend être la passerelle
+dhcp @@ Tout le trafic DHCP @@ Attribution d'adresses
+dhcp.option.dhcp == 1 @@ Messages DHCP Discover @@ Clients qui cherchent un serveur
+dhcp.option.dhcp == 5 @@ Messages DHCP ACK @@ Baux effectivement attribués
+dhcp.option.hostname contains "PC" @@ Nom d'hôte annoncé par le client @@ Relier une adresse à un nom de machine
+dhcp.hw.mac_addr == 00:0c:29:3a:1f:15 @@ Messages DHCP d'une carte donnée @@ Historique d'adressage d'une machine
+dhcp.option.dhcp_server_id == 10.10.20.1 @@ Messages d'un serveur DHCP précis @@ Détection d'un serveur DHCP non autorisé
+:::
+
+::: filtres DNS
+dns @@ Tout le trafic DNS @@ Activité de résolution de noms
+dns.flags.response == 0 @@ Requêtes DNS uniquement @@ Ce que les machines cherchent à joindre
+dns.qry.name == "portal.example.com" @@ Requêtes pour un nom exact @@ Vérifier qui résout un domaine
+dns.qry.name contains "cdn-update" @@ Requêtes dont le nom contient une chaîne @@ Recherche d'un indicateur de compromission
+dns.qry.type == 16 @@ Requêtes de type TXT @@ Tunnels DNS, vérifications SPF
+dns.qry.type == 28 @@ Requêtes de type AAAA @@ Activité IPv6
+dns.flags.rcode == 3 @@ Réponses NXDOMAIN (nom inexistant) @@ Fautes de frappe, DGA, configuration erronée
+dns.flags.rcode != 0 @@ Toutes les réponses en erreur @@ Diagnostic de résolution
+dns.a == 203.0.113.10 @@ Réponses contenant une adresse donnée @@ Quels noms pointent vers une adresse suspecte
+dns.count.answers == 0 && dns.flags.response == 1 @@ Réponses sans enregistrement @@ Noms inexistants ou types non disponibles
+len(dns.qry.name) > 50 @@ Noms de domaine très longs @@ Encodage de données dans les sous-domaines
+dns.qry.name matches "^[a-z2-7]{40,}\\." @@ Premier label long en alphabet base32 @@ Indice de tunnel ou d'exfiltration DNS
+dns.resp.ttl < 60 @@ Enregistrements à durée de vie très courte @@ Infrastructures changeantes (fast flux)
+dns.time > 0.5 @@ Réponses arrivées plus de 500 ms après la requête @@ Résolveur lent
+tcp.port == 53 @@ DNS sur TCP @@ Réponses volumineuses, transferts de zone
+:::
+
+::: filtres HTTP
+http @@ Tout le trafic HTTP décodé @@ Navigation en clair
+http.request @@ Requêtes HTTP uniquement @@ Inventaire des ressources demandées
+http.request.method == "POST" @@ Requêtes POST @@ Envois de formulaires, téléversements
+http.request.method in {"PUT", "POST"} @@ Requêtes qui envoient des données @@ Repérer des envois vers l'extérieur
+http.response.code == 404 @@ Réponses « ressource introuvable » @@ Balayage de répertoires, liens cassés
+http.response.code >= 400 @@ Toutes les réponses en erreur @@ Diagnostic applicatif
+http.host == "intranet.corp.example" @@ Requêtes vers un site précis @@ Isoler une application
+http.host contains "cdn" @@ Hôte contenant une chaîne @@ Recherche d'un domaine suspect
+http.request.uri contains "login" @@ Ressources contenant une chaîne @@ Pages d'authentification
+http.request.uri matches "\\.(zip|exe|bin|ps1)$" @@ Téléchargements de types de fichiers à risque @@ Recherche de charges téléchargées
+http.request.full_uri contains "status" @@ URL complète contenant une chaîne @@ Recherche dans l'URL reconstituée
+http.user_agent contains "curl" @@ User-Agent d'un outil en ligne de commande @@ Scripts et outils automatisés
+http.cookie @@ Requêtes portant des cookies @@ Sessions applicatives
+http.authorization @@ Requêtes avec en-tête d'authentification @@ Authentification Basic ou jetons en clair
+urlencoded-form.key == "motdepasse" @@ Formulaires contenant un champ précis @@ Identifiants transmis en clair
+http.file_data contains "motdepasse" @@ Corps HTTP contenant une chaîne @@ Recherche dans les contenus réassemblés
+http.content_type contains "application/octet-stream" @@ Réponses binaires génériques @@ Téléchargements d'exécutables ou d'archives
+http.content_length > 100000 @@ Corps HTTP de plus de 100 000 octets @@ Gros transferts, téléversements
+http.server contains "Apache" @@ Réponses d'un serveur annonçant Apache @@ Inventaire des serveurs web
+http.time > 1 @@ Réponses arrivées plus d'une seconde après la requête @@ Serveur applicatif lent
+http.location @@ Réponses de redirection @@ Suivre les chaînes de redirection
+:::
+
+::: filtres TLS et HTTPS
+tls @@ Tout le trafic TLS reconnu @@ Vue d'ensemble des sessions chiffrées
+tls.handshake.type == 1 @@ Messages Client Hello @@ Début de chaque session TLS
+tls.handshake.type == 2 @@ Messages Server Hello @@ Paramètres choisis par le serveur
+tls.handshake.type == 11 @@ Messages Certificate (visibles en TLS 1.2) @@ Examiner les certificats présentés
+tls.handshake.extensions_server_name == "portal.example.com" @@ Sessions vers un nom de serveur précis @@ Identifier la destination d'un flux chiffré
+tls.handshake.extensions_server_name contains "example" @@ SNI contenant une chaîne @@ Recherche d'un domaine suspect en HTTPS
+tls.handshake.type == 1 && !tls.handshake.extensions_server_name @@ Client Hello sans SNI @@ Connexion directe à une adresse IP, outil inhabituel
+tls.handshake.extensions.supported_version == 0x0304 @@ Clients proposant TLS 1.3 @@ Inventaire des versions
+tls.handshake.version == 0x0303 @@ Messages de négociation en TLS 1.2 (champ hérité) @@ Repérer les négociations TLS 1.2
+tls.record.version == 0x0301 @@ Enregistrements annoncés en TLS 1.0 @@ Compatibilité ou client ancien
+tls.handshake.ciphersuite == 0x1302 @@ Suite TLS_AES_256_GCM_SHA384 @@ Inventaire cryptographique
+tls.handshake.extensions_alpn_str == "h2" @@ Clients proposant HTTP/2 @@ Identifier le protocole applicatif
+tls.alert_message @@ Alertes TLS @@ Échecs de négociation, certificats refusés
+tls.handshake.ja3 == "78f0dc5ac5b19daf131a133cfdee9691" @@ Empreinte JA3 d'un client @@ Retrouver un outil client précis
+tls.handshake.ja4 contains "t13" @@ Empreintes JA4 de clients TLS 1.3 sur TCP @@ Classer les clients par leur empreinte
+x509sat.uTF8String == "localhost" @@ Certificat dont un attribut vaut « localhost » @@ Certificats auto-signés génériques
+x509ce.dNSName == "portal.example.com" @@ Certificat couvrant un nom donné @@ Vérifier le nom porté par un certificat
+:::
+
+::: filtres SMB, LDAP et Kerberos
+smb2 @@ Trafic SMB version 2 et 3 @@ Partages de fichiers Windows
+smb @@ Trafic SMB version 1 @@ Protocole obsolète à éliminer
+smb2.cmd == 5 @@ Requêtes Create (ouverture de fichier) @@ Fichiers consultés ou créés
+smb2.filename contains ".exe" @@ Accès à des fichiers exécutables @@ Dépôt d'outils, propagation
+smb2.tree contains "ADMIN$" @@ Connexions au partage administratif @@ Mouvement latéral, administration à distance
+smb2.nt_status == 0xc000006d @@ Échecs d'authentification SMB @@ Mot de passe erroné, attaque par force brute
+ntlmssp.auth.username @@ Authentifications NTLM avec nom d'utilisateur @@ Comptes utilisés sur le réseau
+ldap @@ Trafic LDAP @@ Annuaire Active Directory
+ldap.protocolOp == 3 @@ Requêtes de recherche LDAP @@ Énumération de l'annuaire
+ldap.simple @@ Authentifications LDAP simples @@ Mot de passe transmis en clair
+ldap.resultCode != 0 @@ Réponses LDAP en erreur @@ Échecs d'authentification ou de requête
+ldap.baseObject contains "DC=" @@ Recherches avec une base précisée @@ Comprendre ce qui est interrogé
+kerberos @@ Trafic Kerberos @@ Authentification Active Directory
+kerberos.msg_type == 10 @@ Requêtes AS-REQ (demande de TGT) @@ Ouvertures de session
+kerberos.msg_type == 12 @@ Requêtes TGS-REQ (ticket de service) @@ Accès à des services
+kerberos.error_code == 24 @@ Échecs de pré-authentification @@ Mots de passe erronés, pulvérisation de mots de passe
+kerberos.etype == 23 @@ Chiffrement RC4-HMAC @@ Indice de Kerberoasting ou de configuration ancienne
+kerberos.CNameString contains "admin" @@ Demandes pour un compte donné @@ Activité d'un compte privilégié
+kerberos.SNameString == "krbtgt" @@ Demandes concernant le service krbtgt @@ Émission de tickets TGT
+:::
+
+::: filtres FTP, SSH et services d'administration
+ftp @@ Canal de commande FTP @@ Sessions FTP en clair
+ftp-data @@ Canal de données FTP @@ Contenu des fichiers transférés
+ftp.request.command == "USER" @@ Noms d'utilisateur FTP @@ Comptes utilisés
+ftp.request.command == "PASS" @@ Mots de passe FTP en clair @@ Exposition d'identifiants
+ftp.request.command == "RETR" @@ Téléchargements de fichiers @@ Fichiers récupérés depuis le serveur
+ftp.request.command == "STOR" @@ Dépôts de fichiers @@ Fichiers envoyés vers le serveur
+ftp.response.code == 530 @@ Échecs d'authentification FTP @@ Force brute
+ssh @@ Trafic SSH @@ Sessions d'administration chiffrées
+ssh.protocol contains "OpenSSH" @@ Bannières de version SSH @@ Inventaire des clients et serveurs
+ssh.message_code == 20 @@ Messages Key Exchange Init @@ Début de chaque négociation SSH
+ssh.kex_algorithms contains "sntrup" @@ Négociations proposant un échange de clés hybride post-quantique @@ Inventaire cryptographique
+tcp.dstport == 22 && tcp.flags.syn == 1 && tcp.flags.ack == 0 @@ Tentatives de connexion SSH @@ Force brute ou balayage SSH
+rdp @@ Trafic RDP décodé @@ Sessions de bureau à distance
+rdp.rt_cookie contains "mstshash" @@ Cookie de connexion RDP portant un nom d'utilisateur @@ Identifier le compte utilisé
+:::
+
+::: filtres Filtres composés pour l'analyse de sécurité
+ip.src == 10.10.20.15 && tcp.flags.syn == 1 && tcp.flags.ack == 0 && !(tcp.dstport in {80, 443}) @@ Connexions sortantes d'un poste hors navigation web @@ Repérer des services inattendus
+(http.request || tls.handshake.type == 1) && ip.src == 10.10.20.15 @@ Toutes les destinations web d'un poste, en clair et chiffrées @@ Reconstituer la navigation
+dns.flags.response == 0 && !(dns.qry.name contains "corp.example") @@ Requêtes DNS vers des domaines externes @@ Inventaire des destinations externes
+http.request && !(http.user_agent contains "Mozilla/5.0") @@ Requêtes HTTP sans navigateur moderne @@ Outils, scripts, logiciels malveillants
+ip.dst == 10.10.30.0/24 && tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.src == 10.10.20.0/24 @@ Connexions des postes vers les serveurs @@ Mouvement latéral
+tcp.flags.reset == 1 && ip.src == 10.10.30.20 @@ Refus de connexion émis par un serveur @@ Résultat d'un balayage de ports
+ftp.request.command == "PASS" || http.authorization || ldap.simple || urlencoded-form.key == "motdepasse" @@ Identifiants transmis en clair, tous protocoles @@ Audit d'exposition des secrets
+:::
+
+::: note Combien de filtres retenir ?
+Personne ne mémorise une telle bibliothèque. En pratique, une vingtaine de filtres couvrent l'essentiel du travail quotidien : adresses, ports, indicateurs SYN et RST, `tcp.stream`, `tcp.analysis.flags`, requêtes DNS, requêtes HTTP, Client Hello TLS avec son SNI, et quelques recherches par `contains`. Le reste se retrouve en quelques secondes grâce à la barre d'état, à la boîte de dialogue des expressions et à la référence en ligne.
+:::
+
+## Exercices du module 4
+
+::: exercice Exercice 4.1 : corriger des filtres
+Chacun des filtres suivants est invalide ou ne fait pas ce que son auteur souhaitait. Expliquez le problème et proposez une correction : `ip.address == 10.10.20.15` ; `host 10.10.20.15` dans la barre de filtre d'affichage ; `http.host == portal.example.com` ; `tcp.flags.syn == 1 && !tcp.flags.ack` ; `tcp.port == 80 || tcp.port == 443 && ip.src == 10.10.20.15`.
+:::
+
+::: exercice Exercice 4.2 : interroger la capture d'incident
+Avec la capture 15_incident_complet.pcapng, écrivez et appliquez les filtres qui répondent aux questions suivantes : quels noms de domaine le poste a-t-il résolus ? Combien de requêtes HTTP ont été envoyées vers 198.51.100.23 ? Quelles machines du réseau 10.10.30.0/24 ont reçu une tentative de connexion sur le port 445 ? Quel mot de passe a été utilisé pour le service FTP ?
+:::
+
+::: exercice Exercice 4.3 : expressions régulières
+Écrivez un filtre qui sélectionne les requêtes HTTP dont l'URI contient le paramètre `id=` suivi d'un nom de poste au format `PC-XXXX-NNN`, puis un filtre qui sélectionne les requêtes DNS dont le premier label comporte au moins 30 caractères alphanumériques. Testez-les sur les captures 12 et 13.
+:::
+
+::: exercice Exercice 4.4 : créer des boutons de filtre
+Dans votre profil « Analyse-SOC », créez cinq boutons de filtre : connexions sortantes, requêtes DNS, requêtes HTTP, Client Hello TLS et anomalies TCP. Vérifiez qu'ils fonctionnent sur la capture 15.
+:::

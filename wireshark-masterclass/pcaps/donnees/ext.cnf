@@ -1,0 +1,2 @@
+subjectAltName=DNS:portal.example.com,DNS:www.example.com
+extendedKeyUsage=serverAuth

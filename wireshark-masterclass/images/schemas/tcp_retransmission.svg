@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="258" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 258" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="258"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-258)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="52.0" y="224" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="92.668" y="239.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,478) scale(1,-1)">Émetteur</text>
+			<text x="86.899" y="229.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,458) scale(1,-1)">10.10.30.20:80</text>
+			<path d="M 110,224 L 110,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<rect x="308.2204724409449" y="224" width="116.0" height="28" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="346.9964724409449" y="239.25" style="font-family: Plex-SemiBold; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,478) scale(1,-1)">Récepteur</text>
+			<text x="347.9684724409449" y="229.25" style="font-family: Plex; font-size: 6.5px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,458) scale(1,-1)">10.10.20.15</text>
+			<path d="M 366.220472,224 L 366.220472,6 Z" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 1.2; stroke-dasharray: 3, 2;"/>
+			<path d="M 110,202 L 366.220472,202 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 202, 361.655 204.0388, 361.655 199.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="201.35663622047244" y="206" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,412) scale(1,-1)">Seq=1001 Len=1448</text>
+			<path d="M 110,177 L 366.220472,177 Z" style="stroke: rgb(70%,13%,9%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 177, 361.655 179.0388, 361.655 174.9612" style="stroke: rgb(70%,13%,9%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(70%,13%,9%); fill-rule: evenodd;"/>
+			<text x="186.59363622047243" y="181" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(70%,13%,9%); stroke:none;" transform="translate(0,362) scale(1,-1)">Seq=2449 Len=1448  (perdu)</text>
+			<text x="186.63023622047245" y="168" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,336) scale(1,-1)">le segment n'arrive jamais</text>
+			<path d="M 110,152 L 366.220472,152 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 152, 361.655 154.0388, 361.655 149.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="201.35663622047244" y="156" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,312) scale(1,-1)">Seq=3897 Len=1448</text>
+			<text x="168.81023622047246" y="143" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,286) scale(1,-1)">[TCP Previous segment not captured]</text>
+			<path d="M 366.220472,127 L 110,127 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 127, 114.5654 124.9612, 114.5654 129.0388" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="179.94363622047246" y="131" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,262) scale(1,-1)">ACK=2449  SLE=3897 SRE=5345</text>
+			<text x="176.73023622047245" y="118" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,236) scale(1,-1)">[TCP Dup ACK #1] avec bloc SACK</text>
+			<path d="M 110,102 L 366.220472,102 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 102, 361.655 104.0388, 361.655 99.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<text x="201.35663622047244" y="106" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(7%,37%,90%); stroke:none;" transform="translate(0,212) scale(1,-1)">Seq=5345 Len=1448</text>
+			<path d="M 366.220472,77 L 110,77 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 77, 114.5654 74.9612, 114.5654 79.0388" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="219.14063622047246" y="81" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(90%,44%,3%); stroke:none;" transform="translate(0,162) scale(1,-1)">ACK=2449</text>
+			<text x="206.43023622047244" y="68" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,136) scale(1,-1)">[TCP Dup ACK #2]</text>
+			<path d="M 110,52 L 366.220472,52 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="366.2205 52, 361.655 54.0388, 361.655 49.9612" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="201.35663622047244" y="56" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,112) scale(1,-1)">Seq=2449 Len=1448</text>
+			<text x="188.61023622047244" y="43" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,86) scale(1,-1)">[TCP Fast Retransmission]</text>
+			<path d="M 366.220472,27 L 110,27 Z" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="110 27, 114.5654 24.9612, 114.5654 29.0388" style="stroke: rgb(11%,49%,30%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(11%,49%,30%); fill-rule: evenodd;"/>
+			<text x="219.14063622047246" y="31" style="font-family: Plex-SemiBold; font-size: 7.6px;fill: rgb(11%,49%,30%); stroke:none;" transform="translate(0,62) scale(1,-1)">ACK=6793</text>
+			<text x="168.81023622047246" y="18" style="font-family: Mono; font-size: 6.6px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,36) scale(1,-1)">trou comblé, acquittement cumulatif</text>
+		</g>
+	</g>
+</svg>

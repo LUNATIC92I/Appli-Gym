@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# Données volumineuses régénérées par scripts/captures.py
+pcaps/donnees/archive_2026.bin
+# Clés privées de l'autorité de certification du laboratoire (régénérées)
+pcaps/donnees/*.key
+pcaps/donnees/*.srl
+sortie/elements_a_verifier.json

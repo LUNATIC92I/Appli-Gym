@@ -1,0 +1,586 @@
+# Module 11 : Laboratoires pratiques
+
+>> Ce module rassemble dix laboratoires progressifs. Chacun s'appuie sur une ou plusieurs captures du dossier `pcaps`, enregistrées dans le laboratoire décrit en introduction du manuel, et peut donc être réalisé sans aucun équipement réseau. Les lecteurs qui disposent d'une machine Linux peuvent aussi reconstruire le laboratoire avec le script `scripts/lab_reseau.sh` et produire leurs propres captures. Chaque laboratoire précise son objectif, l'environnement, l'architecture, les étapes, les commandes et filtres utiles, les résultats attendus, des questions et leur corrigé, ainsi que les compétences travaillées.
+
+## Organisation des laboratoires
+
+Les laboratoires suivent la progression du manuel. Les quatre premiers consolident la lecture des protocoles, les deux suivants l'analyse de transferts et de performance, et les quatre derniers l'analyse de sécurité, jusqu'à la conduite d'une investigation complète. Prévoyez entre trente minutes et deux heures par laboratoire. Essayez de répondre aux questions avant de lire le corrigé : c'est en cherchant que l'on apprend à chercher.
+
+@@colonnes 10 34 30 26
+| Lab | Thème | Captures | Modules associés |
+|---|---|---|---|
+| 1 | Première capture et lecture d'un échange complet | 01_premiere_capture | 1, 2, 3 |
+| 2 | Résolution de noms DNS | 02_dns | 5 |
+| 3 | HTTP et identifiants en clair | 03_http | 4, 5 |
+| 4 | TLS : SNI, empreintes et déchiffrement | 04_tls, 04b_tls12 | 5, 7 |
+| 5 | Reconstitution d'un transfert FTP | 05_ftp | 5, 9 |
+| 6 | Diagnostic de performance TCP | 09, 10, 11 | 6 |
+| 7 | Détection d'un balayage réseau | 08_scan | 7 |
+| 8 | Attaque de l'homme du milieu par ARP | 14_arp_spoofing | 7 |
+| 9 | Commande et contrôle et exfiltration | 12_beaconing, 13_exfiltration | 7, 8 |
+| 10 | Incident complet en conditions SOC | 15_incident_complet | 7, 8, 9, 10 |
+
+L'architecture commune à tous les laboratoires est celle du schéma présenté en introduction : un réseau de postes 10.10.20.0/24, un réseau de serveurs 10.10.30.0/24, une passerelle 10.10.20.1 qui assure aussi les services DHCP et DNS, et des serveurs « Internet » dans les plages de documentation 198.51.100.0/24, 203.0.113.0/24 et 192.0.2.0/24. Toutes les captures ont été prises sur le pont qui relie les machines du réseau des postes, ce qui équivaut à un port miroir sur le commutateur d'accès.
+
+@@page
+
+## LAB 1 : Première capture et lecture d'un échange complet
+
+#### Objectif
+
+Identifier dans une capture réelle toutes les étapes qui permettent à un poste qui démarre d'afficher une page web : obtention d'une adresse, découverte de la passerelle, résolution de nom, vérification de la connectivité, connexion TCP et échange HTTP.
+
+#### Environnement et architecture
+
+Wireshark 4.2 ou ultérieur, capture `01_premiere_capture.pcapng` (39 paquets). Le poste PC-COMPTA-015 (00:0c:29:3a:1f:15) libère son bail, en obtient un nouveau, puis consulte la page d'accueil de l'intranet 10.10.30.20.
+
+#### Étapes
+
+1. Ouvrez la capture et consultez **Statistics > Capture File Properties** : notez la durée, le nombre de paquets et l'interface.
+2. Ouvrez **Statistics > Protocol Hierarchy** et notez les protocoles présents.
+3. Appliquez successivement les filtres `dhcp`, `arp`, `dns`, `icmp` et `tcp`, et décrivez en une phrase ce que montre chaque groupe de paquets.
+4. Ouvrez **Statistics > Flow Graph** pour visualiser l'ensemble de l'échange.
+5. Suivez la connexion HTTP avec **Follow > TCP Stream**.
+
+#### Commandes et filtres
+
+```filtre
+dhcp
+dhcp.option.dhcp == 5
+arp
+dns.flags.response == 0
+icmp
+tcp.stream eq 0
+```
+
+```bash
+tshark -r 01_premiere_capture.pcapng -q -z io,phs
+tshark -r 01_premiere_capture.pcapng -Y "dhcp.option.dhcp == 5" -V
+```
+
+#### Résultats attendus
+
+La capture se décompose en six phases : libération du bail (trame 3), échange DORA (trames 4 à 7), résolution ARP de la passerelle et du serveur DNS, résolutions DNS (trames 10 à 15 et 26 à 27), trois pings vers l'intranet (trames 16 et 17, puis 22 à 25), requêtes PTR refusées (trames 18 à 21), puis la connexion HTTP des trames 28 à 39.
+
+#### Questions
+
+1. Quels paramètres le serveur DHCP a-t-il fournis au poste ? Quelle est la durée du bail ?
+2. Pourquoi la requête DNS de type AAAA reçoit-elle une réponse sans adresse ?
+3. Le TTL de la réponse au ping vaut 63 alors que celui de la requête vaut 64. Que peut-on en déduire ?
+4. Combien d'octets de données HTTP le client a-t-il envoyés, et combien en a-t-il reçus ?
+5. Qui a pris l'initiative de fermer la connexion TCP ?
+
+::: corrige Corrigé du LAB 1
+1. Le message DHCP ACK de la trame 7 attribue l'adresse 10.10.20.15 avec le masque 255.255.255.0, la passerelle et le serveur DNS 10.10.20.1, le domaine `corp.example`, et un bail de 43 200 secondes, soit 12 heures. Le client a annoncé le nom d'hôte `pc-compta-015`.
+2. Le nom `intranet.corp.example` n'a pas d'adresse IPv6 : le serveur répond NXDOMAIN à la requête AAAA (trame 15), car il ne connaît ce nom que par une entrée locale de type A.
+3. Le serveur 10.10.30.20 se trouve sur un autre réseau, à un routeur de distance : son système envoie la réponse avec un TTL de 64, que la passerelle décrémente à 63. Un TTL de 64 à l'origine suggère un système Linux ou Unix.
+4. Le client a envoyé 181 octets de données TCP (la requête GET de la trame 31) ; le serveur a renvoyé 307 octets en deux segments de 141 et 166 octets (trames 33 et 35), l'en-tête puis le corps de la réponse 200.
+5. Le client : il envoie le premier FIN en trame 37, le serveur répond par son propre FIN en trame 38, et le client acquitte en trame 39.
+:::
+
+**Compétences travaillées** : navigation dans l'interface, statistiques de base, lecture de DHCP, ARP, DNS, ICMP, TCP et HTTP, raisonnement sur le TTL.
+
+@@page
+
+## LAB 2 : Résolution de noms DNS
+
+#### Objectif
+
+Analyser les différents types de requêtes et de réponses DNS, mesurer les délais de résolution et comprendre le basculement de DNS sur TCP.
+
+#### Environnement et architecture
+
+Capture `02_dns.pcapng` (22 paquets). Le poste 10.10.20.15 interroge le résolveur 10.10.20.1 pour plusieurs noms et types d'enregistrements.
+
+#### Étapes
+
+1. Appliquez le filtre `dns` et ajoutez en colonnes les champs `dns.qry.name`, `dns.qry.type`, `dns.flags.rcode` et `dns.time`.
+2. Pour chaque couple requête et réponse, relevez le type demandé, le code de retour et le contenu de la réponse.
+3. Examinez les trames 13 à 22 et expliquez leur rôle.
+4. Ouvrez **Statistics > DNS** et comparez avec vos relevés.
+
+#### Commandes et filtres
+
+```filtre
+dns.flags.response == 1 && dns.flags.rcode != 0
+dns.qry.type == 15
+tcp.port == 53
+```
+
+```bash
+tshark -r 02_dns.pcapng -Y "dns.flags.response == 1" -T fields -e dns.qry.name -e dns.qry.type -e dns.flags.rcode -e dns.time
+tshark -r 02_dns.pcapng -q -z dns,tree
+```
+
+#### Résultats attendus
+
+Sept réponses : quatre réponses positives (A pour l'intranet et pour le portail, MX et TXT pour `example.com`), deux NXDOMAIN (AAAA pour le portail, A pour `serveur-inconnu.corp.example`) et une réponse A transportée par TCP.
+
+#### Questions
+
+1. Quel serveur de messagerie est désigné pour le domaine `example.com`, et avec quelle priorité ?
+2. Que contient l'enregistrement TXT ? À quoi sert-il ?
+3. Quel est le délai de réponse le plus long, et pour quelle requête ?
+4. Pourquoi les trames 13 à 22 comportent-elles une poignée de main TCP ?
+5. Les réponses portent un TTL de 0. Quelle conséquence cela a-t-il pour le poste ?
+
+::: corrige Corrigé du LAB 2
+1. La réponse MX de la trame 8 désigne `mail.example.com` avec une préférence de 10.
+2. La réponse TXT de la trame 10 contient `v=spf1 -all`, un enregistrement SPF qui indique qu'aucun serveur n'est autorisé à envoyer du courrier pour ce domaine. Les enregistrements TXT servent aussi à la vérification de propriété des domaines et, détournés, aux tunnels DNS.
+3. La réponse transportée par TCP (trame 18) a pris environ 0,83 ms, contre 0,18 à 0,25 ms pour les réponses UDP : l'établissement de la connexion TCP ajoute un aller-retour.
+4. La requête a été envoyée en TCP, comme le fait un client lorsqu'une réponse UDP est tronquée ou lorsqu'il est configuré pour utiliser TCP. Chaque message DNS sur TCP est précédé de sa longueur sur deux octets.
+5. Un TTL nul interdit la mise en cache : le poste devra interroger de nouveau le résolveur à chaque utilisation du nom. Le résolveur du laboratoire renvoie ce TTL pour ses entrées locales ; sur Internet, les TTL vont généralement de quelques minutes à quelques jours.
+:::
+
+**Compétences travaillées** : lecture des messages DNS, types d'enregistrements, codes de retour, mesure de délai, DNS sur TCP.
+
+@@page
+
+## LAB 3 : HTTP et identifiants en clair
+
+#### Objectif
+
+Suivre une navigation HTTP complète, identifier les codes de réponse, repérer les identifiants transmis en clair et extraire un fichier.
+
+#### Environnement et architecture
+
+Capture `03_http.pcapng` (98 paquets). Le poste consulte l'intranet 10.10.30.20, se connecte à l'application et télécharge un document.
+
+#### Étapes
+
+1. Ouvrez **Statistics > HTTP > Requests** et notez les ressources demandées.
+2. Appliquez le filtre `http.request || http.response` et ajoutez en colonnes `http.response.code` et `http.location`.
+3. Retrouvez la requête POST et suivez son flux avec **Follow > HTTP Stream**.
+4. Ouvrez **File > Export Objects > HTTP** et enregistrez le document PDF.
+5. Utilisez **Tools > Credentials** pour vérifier ce que Wireshark détecte.
+
+#### Commandes et filtres
+
+```filtre
+http.request.method == "POST"
+urlencoded-form
+http.response.code >= 300 && http.response.code < 400
+http.set_cookie
+```
+
+```bash
+tshark -r 03_http.pcapng -Y "http.response" -T fields -e frame.number -e http.response.code -e http.content_type -e http.location
+mkdir objets_lab3
+tshark -r 03_http.pcapng -q --export-objects http,objets_lab3
+```
+
+#### Résultats attendus
+
+Sept requêtes : `/`, `/login` en GET puis en POST, `/accueil`, `/ancien`, `/admin/config.php` et `/docs/rapport_trimestriel.pdf`. Les réponses comprennent une redirection 302 avec dépôt de cookie, une redirection 301, une erreur 404 et un document PDF de 1825 octets.
+
+#### Questions
+
+1. Quels identifiants l'utilisateur a-t-il saisis ? Sous quelle forme circulent-ils ?
+2. Quelle valeur de cookie de session le serveur a-t-il attribuée, et avec quel attribut ?
+3. Quelle différence de sens y a-t-il entre la réponse 302 et la réponse 301 ?
+4. Que révèle l'en-tête Server des réponses ?
+5. Quel risque présente la combinaison du formulaire et du cookie observés ?
+
+::: corrige Corrigé du LAB 3
+1. La requête POST de la trame 36 contient le formulaire `utilisateur=m.durand&motdepasse=Hiver2026%21`. Les valeurs sont simplement encodées pour l'URL (`%21` correspond au point d'exclamation) : le mot de passe circule en clair. Wireshark les présente sous la ligne « HTML Form URL Encoded ».
+2. La réponse 302 de la trame 38 dépose `SESSIONID=7f3c9a12e4b8` avec l'attribut `HttpOnly`, qui interdit l'accès au cookie par le JavaScript de la page, mais pas l'attribut `Secure`, sans objet ici puisque le site n'utilise pas HTTPS.
+3. La réponse 302 est une redirection temporaire, utilisée ici après l'authentification pour renvoyer vers `/accueil`. La réponse 301 de la trame 64 est une redirection permanente de `/ancien` vers `/` : les navigateurs et les moteurs de recherche peuvent la mémoriser.
+4. Le serveur annonce `Apache/2.4.58`, ce qui renseigne un attaquant sur le logiciel et sa version. Il est recommandé de réduire cette information.
+5. Toute personne qui capture le trafic, par exemple par empoisonnement ARP comme au LAB 8, obtient le mot de passe et peut aussi réutiliser le cookie pour usurper la session sans le connaître. L'application doit passer en HTTPS et marquer le cookie `Secure`.
+:::
+
+**Compétences travaillées** : statistiques HTTP, codes de réponse, formulaires, cookies, suivi de flux, extraction d'objets, évaluation d'un risque.
+
+@@page
+
+## LAB 4 : TLS, SNI, empreintes et déchiffrement
+
+#### Objectif
+
+Extraire d'une négociation TLS les informations visibles sans déchiffrement, comparer TLS 1.2 et TLS 1.3, puis déchiffrer une session à l'aide d'un fichier de clés.
+
+#### Environnement et architecture
+
+Captures `04_tls.pcapng` (TLS 1.3, 38 paquets) et `04b_tls12.pcapng` (TLS 1.2, 20 paquets), fichier de clés `04_tls_cles.log`. Le poste se connecte au portail `portal.example.com` (203.0.113.10), puis à l'adresse 198.51.100.23 sans nom de serveur.
+
+#### Étapes
+
+1. Dans `04_tls.pcapng`, appliquez le filtre `tls.handshake.type == 1` et ajoutez en colonnes le SNI, l'empreinte JA3 et l'empreinte JA4.
+2. Examinez les Server Hello et relevez la version et la suite retenues.
+3. Dans `04b_tls12.pcapng`, retrouvez le message Certificate et relevez les informations du certificat.
+4. Déclarez le fichier `04_tls_cles.log` dans **Edit > Preferences > Protocols > TLS > (Pre)-Master-Secret log filename** et observez la capture 04.
+
+#### Commandes et filtres
+
+```filtre
+tls.handshake.type == 1
+tls.handshake.type == 2
+tls.handshake.type == 11
+tls.handshake.type == 1 && !tls.handshake.extensions_server_name
+```
+
+```bash
+tshark -r 04_tls.pcapng -Y "tls.handshake.type == 1" -T fields -e ip.dst -e tls.handshake.extensions_server_name -e tls.handshake.ja3 -e tls.handshake.ja4
+tshark -r 04b_tls12.pcapng -Y "tls.handshake.type == 11" -T fields -e x509sat.uTF8String -e x509ce.dNSName
+tshark -r 04_tls.pcapng -o tls.keylog_file:04_tls_cles.log -Y http
+```
+
+#### Résultats attendus
+
+Deux Client Hello dans la capture 04 : vers `portal.example.com` (trame 6) et vers 198.51.100.23 sans SNI (trame 25). Les deux sessions négocient TLS 1.3 avec la suite 0x1302 (TLS_AES_256_GCM_SHA384). Après déclaration des clés, les requêtes HTTP des trames 13 et 16 apparaissent.
+
+#### Questions
+
+1. Pourquoi le champ Version du Client Hello indique-t-il TLS 1.2 alors que la session est en TLS 1.3 ?
+2. Comparez les empreintes JA4 des deux Client Hello. Que pouvez-vous conclure ?
+3. Quel est l'émetteur du certificat du portail dans la capture 04b, et quels noms couvre-t-il ?
+4. Pourquoi ne peut-on pas lire ce certificat dans la capture 04 sans les clés ?
+5. Pourquoi la seconde session de la capture 04 n'est-elle pas déchiffrée avec le fichier de clés ?
+
+::: corrige Corrigé du LAB 4
+1. Le champ `legacy_version` reste fixé à 0x0303 (TLS 1.2) pour la compatibilité avec les équipements intermédiaires ; les versions réellement proposées figurent dans l'extension `supported_versions`, et la version retenue (0x0304) dans le Server Hello.
+2. Les empreintes `t13d3112h2_e8f1e7e78f70_b26ce05bbdd6` et `t13i3111h2_e8f1e7e78f70_b26ce05bbdd6` ne diffèrent que par l'indicateur de destination (`d` pour un nom, `i` pour une adresse IP) et par le nombre d'extensions, l'extension SNI étant absente du second message. Les deux parties qui décrivent les suites et les extensions sont identiques : il s'agit très probablement du même logiciel client.
+3. Le certificat est émis par `Example Lab Root CA` (organisation Example Trust Lab) pour le sujet `portal.example.com`, et couvre les noms `portal.example.com` et `www.example.com` dans l'extension Subject Alternative Name.
+4. En TLS 1.3, le message Certificate est chiffré avec les clés de négociation dérivées après le Server Hello ; seuls le Client Hello et le Server Hello sont lisibles.
+5. Le fichier de clés n'a été produit que pour la première connexion : le client de la seconde n'avait pas la variable `SSLKEYLOGFILE` définie. Chaque session a ses propres clés éphémères.
+:::
+
+**Compétences travaillées** : lecture d'une négociation TLS, empreintes de clients, certificats X.509, déchiffrement par fichier de clés.
+
+@@page
+
+## LAB 5 : Reconstitution d'un transfert FTP
+
+#### Objectif
+
+Analyser une session FTP complète, comprendre la relation entre canal de commande et canal de données, et reconstituer un fichier transféré en vérifiant son intégrité.
+
+#### Environnement et architecture
+
+Capture `05_ftp.pcapng` (94 paquets). Le poste se connecte au serveur 10.10.30.25 (`ftp.corp.example`) avec le compte `compta`, liste le répertoire, puis télécharge un fichier dans une seconde session.
+
+#### Étapes
+
+1. Appliquez le filtre `ftp` et lisez l'ensemble des commandes et réponses.
+2. Appliquez le filtre `ftp-data` et identifiez les connexions de données.
+3. Suivez le flux de données du listing, puis celui du téléchargement.
+4. Enregistrez le fichier téléchargé au format Raw depuis la fenêtre Follow TCP Stream et calculez son empreinte.
+
+#### Commandes et filtres
+
+```filtre
+ftp.request.command
+ftp.response.code == 229
+ftp-data
+tcp.stream eq 3
+```
+
+```bash
+tshark -r 05_ftp.pcapng -Y "ftp" -T fields -e frame.number -e ftp.request.command -e ftp.request.arg -e ftp.response.code -e ftp.response.arg
+tshark -r 05_ftp.pcapng -q -z follow,tcp,ascii,1
+```
+
+#### Résultats attendus
+
+Deux sessions de commande (flux 0 et 2) et deux connexions de données (flux 1 et 3). Le listing montre deux fichiers, `export_clients.csv` (15 722 octets) et `lisezmoi.txt` (33 octets). Le fichier reconstitué a pour empreinte SHA-256 `f1b87bdc37ac0439f8555eeec8694d985a789fa0f545ee19784abbf1a4bdcd3d`.
+
+#### Questions
+
+1. Comment le client apprend-il le port à utiliser pour la connexion de données ?
+2. Pourquoi le client envoie-t-il `TYPE A` dans la première session et `TYPE I` dans la seconde ?
+3. Quelle commande permet au client de connaître la taille du fichier avant de le télécharger ?
+4. Combien de temps le téléchargement a-t-il pris ?
+5. Quelles recommandations formuleriez-vous pour ce service ?
+
+::: corrige Corrigé du LAB 5
+1. Le client envoie la commande EPSV ; le serveur répond par le code 229 en indiquant le port entre délimiteurs : `(|||50064|)` pour le listing, `(|||50060|)` pour le téléchargement. Le client ouvre alors une connexion vers ce port.
+2. Le mode ASCII (`TYPE A`) convient au listing, qui est du texte ; le mode binaire (`TYPE I`, pour image) transfère le fichier octet pour octet, sans conversion des fins de ligne, ce qui garantit l'intégrité du fichier.
+3. La commande SIZE, à laquelle le serveur répond par le code 213 et la valeur 15722.
+4. Entre la commande RETR (trame 60) et la réponse 226 Transfer complete (trame 86), soit quelques millisecondes dans ce laboratoire. La durée exacte se lit dans la colonne Time ou dans l'onglet TCP de la fenêtre Conversations.
+5. Remplacer FTP par un protocole chiffré (SFTP ou FTPS), supprimer le compte partagé `compta` au profit de comptes nominatifs, limiter l'accès au serveur aux seuls postes qui en ont besoin, et journaliser les téléchargements de fichiers sensibles.
+:::
+
+**Compétences travaillées** : protocoles à canaux multiples, mode passif, reconstitution de fichier, vérification d'intégrité.
+
+@@page
+
+## LAB 6 : Diagnostic de performance TCP
+
+#### Objectif
+
+Établir un diagnostic de performance à partir des indicateurs TCP : pertes et retransmissions, saturation du récepteur, maintien de connexion et réinitialisations.
+
+#### Environnement et architecture
+
+Captures `09_tcp_pertes.pcapng` (1732 paquets, téléchargement de 1,6 Mo avec perte aléatoire de paquets introduite sur la passerelle), `10_zero_window.pcapng` (99 paquets, serveur qui ne lit pas ses données) et `11_tcp_rst_keepalive.pcapng` (12 paquets).
+
+#### Étapes
+
+1. Dans la capture 09, ouvrez **Analyze > Expert Information** et notez les diagnostics.
+2. Ouvrez **Statistics > TCP Stream Graphs > Stevens** sur la connexion principale et repérez les retransmissions.
+3. Dans la capture 10, ajoutez la colonne `tcp.window_size` et décrivez l'évolution de la fenêtre du serveur.
+4. Dans la capture 11, identifiez la tentative de connexion refusée, les keep-alive et la fin de connexion.
+
+#### Commandes et filtres
+
+```filtre
+tcp.analysis.flags && !tcp.analysis.window_update
+tcp.analysis.retransmission
+tcp.analysis.zero_window || tcp.analysis.window_full || tcp.analysis.window_update
+tcp.analysis.keep_alive || tcp.analysis.keep_alive_ack
+tcp.flags.reset == 1
+```
+
+```bash
+tshark -r 09_tcp_pertes.pcapng -q -z expert
+tshark -r 10_zero_window.pcapng -Y "tcp.srcport == 9000" -T fields -e frame.time_relative -e tcp.window_size
+```
+
+#### Résultats attendus
+
+Capture 09 : 18 retransmissions dont 6 rapides, 43 acquittements dupliqués, 24 segments précédents non capturés, 7 segments hors séquence. Capture 10 : fenêtre pleine, fenêtre nulle à partir de la trame 11, sondes aux trames 12, 14 et 15, réouverture en trame 17 à 3,25 s. Capture 11 : RST-ACK en réponse à un SYN vers le port 8080, keep-alive toutes les deux secondes, RST-ACK du client à 7,04 s.
+
+#### Questions
+
+1. Dans la capture 09, pourquoi l'établissement de la connexion a-t-il pris plus d'une seconde ?
+2. Les pertes de la capture 09 ont-elles eu lieu avant ou après le point de capture ? Justifiez.
+3. Dans la capture 10, qui est responsable de la lenteur : le réseau, le client ou le serveur ?
+4. Pourquoi les sondes de fenêtre nulle sont-elles étiquetées « TCP Keep-Alive » ?
+5. Dans la capture 11, comment distinguez-vous un port fermé d'un port filtré ?
+
+::: corrige Corrigé du LAB 6
+1. Le premier SYN (trame 3) a été perdu ; le client l'a retransmis après le délai initial de retransmission d'une seconde (trame 6, à 1,028 s), et le serveur a répondu aussitôt.
+2. Les segments manquants signalés par « Previous segment not captured » sont absents de la capture et sont ensuite retransmis par le serveur : ils ont été perdus avant le point de capture, entre le serveur et le pont, c'est-à-dire sur la passerelle où la perte était introduite. Les acquittements dupliqués émis par le client confirment qu'il ne les a pas reçus.
+3. Le serveur : c'est lui qui annonce une fenêtre nulle, signe que son application ne lit pas les données reçues. Le réseau transmet sans perte notable et le client envoie dès que la fenêtre le permet.
+4. La pile TCP de Linux sonde une fenêtre nulle avec un segment sans données dont le numéro de séquence est inférieur d'une unité au prochain octet attendu, forme identique à celle d'un keep-alive. Wireshark les distingue par leur forme et non par le contexte.
+5. Un port fermé répond immédiatement par un RST-ACK, comme le port 8080 en trame 2. Un port filtré ne répond pas, ce qui provoque des retransmissions du SYN, ou fait répondre un équipement intermédiaire par un message ICMP d'interdiction.
+:::
+
+**Compétences travaillées** : diagnostics TCP, Expert Information, graphes de flux, fenêtre de réception, distinction entre problème réseau et problème applicatif.
+
+@@page
+
+## LAB 7 : Détection d'un balayage réseau
+
+#### Objectif
+
+Détecter et caractériser une activité de reconnaissance : découverte des machines, balayage TCP et balayage UDP.
+
+#### Environnement et architecture
+
+Capture `08_scan.pcapng` (265 paquets, 1,7 seconde). Le poste attaquant 10.10.20.66 exécute Nmap contre le réseau local et deux serveurs.
+
+#### Étapes
+
+1. Ouvrez **Statistics > Conversations**, onglet TCP, et observez le nombre de conversations et leur taille.
+2. Appliquez le filtre des SYN et ajoutez les colonnes `tcp.srcport`, `tcp.dstport` et `tcp.window_size_value`.
+3. Identifiez les ports ouverts par le filtre des SYN-ACK.
+4. Examinez la fin de la capture et identifiez le balayage UDP.
+
+#### Commandes et filtres
+
+```filtre
+arp.opcode == 1 && arp.src.proto_ipv4 == 10.10.20.66
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+tcp.flags.syn == 1 && tcp.flags.ack == 1
+icmp.type == 3 && icmp.code == 3
+```
+
+```bash
+tshark -r 08_scan.pcapng -Y "tcp.flags.syn == 1 && tcp.flags.ack == 0" -T fields -e ip.dst -e tcp.dstport
+tshark -r 08_scan.pcapng -q -z conv,tcp
+```
+
+#### Résultats attendus
+
+Une découverte ARP de 10.10.20.0/28, un balayage SYN de 100 ports sur 10.10.30.20 (seul le port 80 est ouvert), un balayage par connexion complète de 7 ports sur 10.10.30.25 (seul le port 21 est ouvert) et un balayage UDP des ports 53, 123 et 161 de 10.10.30.20, tous fermés.
+
+#### Questions
+
+1. Quelles caractéristiques des SYN du premier balayage révèlent un outil spécialisé ?
+2. Comment l'outil traite-t-il un port ouvert lors du balayage SYN ? Et lors du balayage par connexion complète ?
+3. Quelles sondes l'outil a-t-il envoyées pour le balayage UDP, et pourquoi ?
+4. À quelle technique MITRE ATT&CK rattachez-vous cette activité ?
+5. Quelle détection simple proposeriez-vous pour ce type d'activité dans un SIEM ?
+
+::: corrige Corrigé du LAB 7
+1. Les 100 SYN partent tous du même port source, 46478, annoncent une fenêtre de 1024 octets et ne portent que l'option MSS (trames de 58 octets). Ils sont émis en moins d'une milliseconde, dans un ordre de ports sans rapport avec une activité applicative.
+2. Lors du balayage SYN, le port 80 répond par un SYN-ACK (trame 40) auquel l'attaquant répond par un RST sans terminer la poignée de main. Lors du balayage par connexion complète, le port 21 de 10.10.30.25 accepte la connexion (trames 249 et 250), que l'outil ferme aussitôt par un RST-ACK (trame 253).
+3. Une requête DNS `version.bind` de type TXT et une requête de statut serveur pour le port 53, deux requêtes SNMP get-request pour le port 161 et deux requêtes NTP pour le port 123. Ces sondes spécifiques maximisent les chances d'obtenir une réponse d'un service UDP ouvert, qui ne répond pas à un datagramme vide. Les messages ICMP Port unreachable indiquent ici des ports fermés.
+4. T1046 Network Service Discovery pour le balayage de ports, et T1018 Remote System Discovery pour la découverte ARP, dans la tactique Découverte (TA0007).
+5. Compter, par adresse source et par fenêtre de quelques minutes, le nombre de couples destination et port distincts contactés, et alerter au-delà d'un seuil, par exemple 50, en excluant les scanners de vulnérabilités autorisés.
+:::
+
+**Compétences travaillées** : reconnaissance des balayages, signatures d'outils, statistiques de conversations, correspondance ATT&CK, conception de détection.
+
+@@page
+
+## LAB 8 : Attaque de l'homme du milieu par ARP
+
+#### Objectif
+
+Mettre en évidence un empoisonnement ARP et ses effets sur le trafic, puis proposer des mesures de détection et de prévention.
+
+#### Environnement et architecture
+
+Capture `14_arp_spoofing.pcapng` (51 paquets, 7,9 secondes). L'attaquant 10.10.20.66 (00:0c:29:9b:42:66) empoisonne le cache ARP du poste 10.10.20.15 pour se faire passer pour la passerelle 10.10.20.1 (00:1b:54:3c:4d:01).
+
+#### Étapes
+
+1. Appliquez le filtre `arp` et comparez les réponses concernant 10.10.20.1.
+2. Ouvrez **Analyze > Expert Information** et retrouvez le diagnostic correspondant.
+3. Supprimez le filtre et ajoutez en colonnes `eth.src`, `eth.dst` et `ip.ttl`. Observez les paquets du poste vers 10.10.30.20.
+4. Comparez le chemin des paquets dans les deux sens.
+
+#### Commandes et filtres
+
+```filtre
+arp.duplicate-address-detected
+arp.opcode == 2 && arp.src.proto_ipv4 == 10.10.20.1
+ip.src == 10.10.20.15 && eth.dst == 00:0c:29:9b:42:66
+ip.src == 10.10.20.15 && ip.ttl == 63
+```
+
+```bash
+tshark -r 14_arp_spoofing.pcapng -Y "arp.opcode == 2" -T fields -e frame.time_relative -e eth.src -e arp.src.proto_ipv4 -e arp.src.hw_mac
+tshark -r 14_arp_spoofing.pcapng -Y "ip.src == 10.10.20.15" -T fields -e frame.number -e eth.dst -e ip.ttl -e _ws.col.Info
+```
+
+#### Résultats attendus
+
+Une réponse légitime de la passerelle (trame 2), puis des réponses usurpées de l'attaquant environ toutes les secondes à partir de la trame 17. À partir de la trame 19, chaque paquet du poste apparaît deux fois, d'abord vers l'adresse MAC de l'attaquant avec un TTL de 64, puis relayé par l'attaquant vers la passerelle avec un TTL de 63.
+
+#### Questions
+
+1. Quelle preuve directe de l'usurpation trouve-t-on dans les paquets ARP ?
+2. Pourquoi Wireshark signale-t-il des retransmissions et des acquittements dupliqués ?
+3. Le trafic de retour du serveur passe-t-il par l'attaquant ? Pourquoi ?
+4. Quelles informations l'attaquant a-t-il pu lire dans cette capture ?
+5. Quelles mesures auraient empêché ou détecté cette attaque ?
+
+::: corrige Corrigé du LAB 8
+1. Deux adresses MAC différentes revendiquent l'adresse 10.10.20.1 : 00:1b:54:3c:4d:01 dans la réponse légitime de la trame 2, et 00:0c:29:9b:42:66 dans les réponses non sollicitées de l'attaquant (trames 17, 18, 43 et 47 à 51). Wireshark le signale par le diagnostic « Duplicate IP address configured (10.10.20.1) ».
+2. Le point de capture voit chaque paquet deux fois : à l'aller vers l'attaquant, puis au relais vers la passerelle. Les deux exemplaires ont les mêmes numéros de séquence, et Wireshark interprète le second comme une retransmission ou un acquittement dupliqué.
+3. Non. Les réponses du serveur arrivent directement de la passerelle avec l'adresse MAC du poste en destination (trame 23), car seul le cache du poste a été empoisonné. L'attaque est unidirectionnelle ; un attaquant qui voudrait voir les deux sens empoisonnerait aussi la passerelle.
+4. Le contenu des requêtes envoyées par le poste en clair : ici la requête `GET /login` vers l'intranet et des requêtes ICMP. Sur un réseau réel, il aurait pu lire des identifiants comme ceux du LAB 3.
+5. Prévention : inspection ARP dynamique (Dynamic ARP Inspection) et surveillance DHCP (DHCP snooping) sur les commutateurs, sécurité des ports, entrées ARP statiques pour la passerelle sur les machines sensibles, et chiffrement systématique des protocoles applicatifs. Détection : alertes sur les changements d'association IP et MAC de la passerelle (outils de type arpwatch, sondes de détection d'intrusion, journaux des commutateurs).
+:::
+
+**Compétences travaillées** : analyse ARP, diagnostics experts, lecture des adresses MAC et du TTL, compréhension de l'homme du milieu, mesures de protection.
+
+@@page
+
+## LAB 9 : Commande et contrôle et exfiltration
+
+#### Objectif
+
+Caractériser un canal de commande et de contrôle par beaconing, puis une exfiltration de données par DNS et par HTTP.
+
+#### Environnement et architecture
+
+Captures `12_beaconing.pcapng` (336 paquets, 114 secondes) et `13_exfiltration.pcapng` (414 paquets, 3 secondes). Le poste 10.10.20.15 communique avec 198.51.100.23 (`cdn-update.example.net`), puis envoie des données vers le domaine `cdn-update.example.net` par DNS et vers 203.0.113.77 (`files-share.example.org`) par HTTP.
+
+#### Étapes
+
+1. Dans la capture 12, appliquez le filtre `http.request` et ajoutez une colonne `frame.time_delta_displayed`.
+2. Ouvrez **Statistics > I/O Graphs**, réglez l'intervalle sur 1 s et le filtre sur `http.request`.
+3. Suivez une requête et sa réponse avec **Follow > HTTP Stream**.
+4. Dans la capture 13, examinez les requêtes DNS, puis la requête POST.
+5. Exécutez le script `beaconing.py` sur la capture 12.
+
+#### Commandes et filtres
+
+```filtre
+http.request && ip.dst == 198.51.100.23
+dns.qry.type == 16
+len(dns.qry.name) > 50
+http.request.method == "POST"
+```
+
+```bash
+tshark -r 12_beaconing.pcapng -Y "http.request" -T fields -e frame.time_relative -e http.request.uri -e http.user_agent
+tshark -r 13_exfiltration.pcapng -Y "dns.flags.response == 0" -T fields -e dns.qry.type -e dns.qry.name
+tshark -r 13_exfiltration.pcapng -q -z conv,ip
+```
+
+#### Résultats attendus
+
+Capture 12 : 24 requêtes `GET /api/v1/status?id=PC-COMPTA-015` à 4,95 s d'intervalle moyen (écart type 0,23 s). Capture 13 : 13 requêtes TXT avec un premier label de 48 caractères en base32, puis une requête POST multipart de 400 215 octets vers `/upload`.
+
+#### Questions
+
+1. Quels éléments, pris ensemble, rendent le trafic de la capture 12 suspect ?
+2. Que signifie la réponse du serveur ? Que pourrait signifier une réponse différente ?
+3. Décodez la donnée transportée par les requêtes DNS de la capture 13.
+4. Pourquoi les réponses NXDOMAIN n'empêchent-elles pas l'exfiltration ?
+5. Quel volume a été envoyé par chacun des deux canaux, et lequel est le plus discret ?
+
+::: corrige Corrigé du LAB 9
+1. La périodicité (coefficient de variation de 0,05), l'identifiant de machine dans l'URI, le User-Agent `Mozilla/4.0 (compatible; UpdateAgent 2.1)` qui imite un navigateur obsolète, la destination unique et sans réputation, et la taille constante des échanges. Pris isolément, chacun pourrait avoir une explication bénigne ; ensemble, ils dessinent un implant qui interroge son serveur.
+2. Le document JSON `{"status": "ok", "next": 60, "task": "none"}` indique qu'aucune tâche n'est en attente. Une réponse différente, plus volumineuse ou contenant un champ `task` renseigné, signalerait l'envoi d'un ordre, et devrait être suivie d'une activité nouvelle du poste.
+3. En concaténant les premiers labels dans l'ordre du compteur et en décodant le base32, on obtient la répétition de la ligne `id;nom;ville;solde`, c'est-à-dire l'en-tête d'un fichier CSV de clients.
+4. La donnée est contenue dans la question elle-même. Elle parvient au serveur qui fait autorité sur le domaine `cdn-update.example.net`, contrôlé par l'attaquant, quelle que soit la réponse qu'il renvoie.
+5. Par DNS, environ 13 × 30 octets de données utiles, soit moins de 400 octets ; par HTTP, plus de 400 000 octets en une seule requête. Le canal DNS est beaucoup plus lent mais plus discret, car il passe par le résolveur de l'entreprise ; le canal HTTP est efficace mais très visible dans les statistiques de volumes.
+:::
+
+**Compétences travaillées** : détection de beaconing, I/O Graphs, analyse DNS avancée, décodage, évaluation de volumes, automatisation.
+
+@@page
+
+## LAB 10 : Incident complet en conditions SOC
+
+#### Objectif
+
+Conduire de bout en bout l'analyse d'un incident à partir d'une alerte, comme un analyste de niveau 2 : qualification, chronologie, indicateurs, preuves, correspondance ATT&CK et rapport.
+
+#### Environnement et architecture
+
+Capture `15_incident_complet.pcapng` (398 paquets, 39,6 secondes, SHA-256 `20f1f04d…19b`). Contexte : le SIEM a généré une alerte de faible sévérité « Connexions répétées vers une destination rare » pour le poste PC-COMPTA-015 (10.10.20.15), le 23 décembre 2026 vers 15 h 57 UTC. Une capture du port miroir du poste a été déclenchée par l'équipe réseau.
+
+#### Étapes
+
+1. Vérifiez l'intégrité de la capture et notez ses caractéristiques.
+2. Faites l'inventaire : hiérarchie des protocoles, conversations, points terminaux.
+3. Identifiez les destinations externes, leurs noms et leurs protocoles.
+4. Établissez la chronologie complète avec TShark.
+5. Extrayez les objets HTTP et reconstituez le fichier transféré par FTP. Calculez les empreintes.
+6. Rédigez une synthèse d'une page selon le modèle du module 8.
+
+#### Commandes et filtres
+
+```filtre
+ip.src == 10.10.20.15 && !(ip.dst == 10.10.0.0/16)
+tcp.flags.syn == 1 && tcp.flags.ack == 0 && ip.dst == 10.10.30.0/24
+ftp.request.command in {"USER", "PASS", "RETR"}
+http.request.method == "POST"
+```
+
+```bash
+capinfos -H 15_incident_complet.pcapng
+tshark -r 15_incident_complet.pcapng -q -z http_req,tree
+tshark -2 -r 15_incident_complet.pcapng -Y "tcp.flags.syn == 1 && tcp.flags.ack == 1" -T fields -e ip.src -e tcp.srcport
+mkdir objets_lab10
+tshark -r 15_incident_complet.pcapng -q --export-objects http,objets_lab10
+```
+
+#### Résultats attendus
+
+Une chronologie en six temps : navigation sur l'intranet, téléchargement d'une archive puis d'un exécutable depuis 198.51.100.23, beaconing toutes les 4 secondes environ, balayage interne des ports 21, 22, 80, 445 et 3389 de 10.10.30.20 à 10.10.30.30, connexion FTP à 10.10.30.25 avec le compte `compta` et téléchargement de `export_clients.csv`, puis envoi de ce fichier vers 203.0.113.77.
+
+#### Questions
+
+1. Comment le poste a-t-il obtenu le fichier `maj_agent.bin`, et quel élément relie ce téléchargement au beaconing ?
+2. Quels services le balayage interne a-t-il découverts ?
+3. Comment démontrez-vous que le fichier envoyé vers l'extérieur est celui qui a été téléchargé depuis le serveur FTP ?
+4. Quelles techniques ATT&CK identifiez-vous ?
+5. Quelles actions immédiates recommandez-vous ?
+
+::: corrige Corrigé du LAB 10
+1. Après la consultation de l'intranet (trame 8), le poste résout `cdn-update.example.net` (trame 17) et télécharge `facture_novembre.zip` avec le User-Agent du navigateur (trame 22), puis `maj_agent.bin`, 6091 octets de type `application/octet-stream` (trame 36), avec le User-Agent `Mozilla/4.0 (compatible; UpdateAgent 2.1)`. C'est exactement ce User-Agent qu'utilisent ensuite les requêtes périodiques vers `/api/v1/status` dès la trame 58 : le programme téléchargé est très probablement l'implant. L'archive, présentée comme une facture, évoque un hameçonnage.
+2. Le balayage, de 15:57:00.759 à 15:57:02 environ, a obtenu des réponses SYN-ACK pour 10.10.30.20 sur le port 80, 10.10.30.25 sur le port 21 et 10.10.30.30 sur le port 22. Les adresses 10.10.30.21 à 10.10.30.24 et 10.10.30.26 à 10.10.30.29 ne répondent pas.
+3. Le fichier reconstitué depuis le canal de données FTP (flux 106) et le fichier contenu dans le formulaire envoyé par la requête POST de la trame 389 ont la même taille, 15 722 octets, et la même empreinte SHA-256, `f1b87bdc…bcd3d`. L'identité d'empreinte prouve qu'il s'agit du même contenu.
+4. T1105 Ingress Tool Transfer (téléchargement de l'outil), T1071.001 Web Protocols (beaconing HTTP), T1046 Network Service Discovery (balayage), T1078 Valid Accounts (compte `compta` réutilisé sur le serveur FTP), T1048.003 Exfiltration Over Unencrypted Non-C2 Protocol (envoi HTTP vers un serveur distinct du serveur de commande). L'hameçonnage initial (T1566) reste une hypothèse à vérifier sur la messagerie.
+5. Isoler le poste du réseau par l'EDR en conservant son état pour l'analyse, bloquer 198.51.100.23, 203.0.113.77 et les deux domaines sur le pare-feu, le proxy et le DNS, changer le mot de passe du compte `compta` et revoir son usage, rechercher les indicateurs sur l'ensemble du parc, évaluer avec le délégué à la protection des données la nécessité d'une notification, puisque des données de clients ont été exfiltrées, et escalader en incident majeur.
+:::
+
+**Compétences travaillées** : méthode d'investigation complète, corrélation des événements, preuves par empreintes, correspondance ATT&CK, recommandations de réponse.

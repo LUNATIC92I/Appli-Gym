@@ -1,0 +1,363 @@
+# Module 10 : Fonctions avancées et automatisation
+
+>> Les modules précédents ont utilisé ponctuellement plusieurs outils statistiques de Wireshark. Ce module les présente de façon systématique, puis aborde la personnalisation de l'interface par les profils et les règles de coloration, la géolocalisation des adresses, et enfin l'automatisation avec TShark et Python, indispensable dès que le volume de captures ou la répétition des analyses dépasse ce que l'on peut faire à la main.
+
+## Le menu Statistics
+
+Le menu **Statistics** rassemble des outils qui résument la capture entière, ou la partie qui correspond au filtre d'affichage lorsque l'option **Limit to display filter** est cochée. Ce sont eux qui permettent d'aborder une capture inconnue par le haut, avant de descendre au niveau des paquets.
+
+### Capture File Properties
+
+**Statistics > Capture File Properties** présente les caractéristiques du fichier : format, taille, empreintes, dates du premier et du dernier paquet, durée, interface, filtre de capture utilisé, paquets perdus par l'outil de capture, débits moyens et commentaires. C'est la première fenêtre à ouvrir face à une capture inconnue, comme l'a montré le module 2, et la source des informations à reporter dans un rapport.
+
+### Protocol Hierarchy
+
+**Statistics > Protocol Hierarchy** présente l'arbre des protocoles rencontrés, avec pour chacun le pourcentage de paquets et d'octets. Les protocoles imbriqués apparaissent sous leur protocole porteur. Cette vue répond en quelques secondes à la question « de quoi est faite cette capture ? ».
+
+![Capture 15_incident_complet.pcapng : hiérarchie des protocoles](captures/hierarchie.png){90}
+
+Deux éléments méritent l'attention. Une ligne « Data » sous TCP ou UDP regroupe le trafic que Wireshark n'a pas su attribuer à un protocole ; elle peut correspondre à un protocole propriétaire, à un service sur un port non standard ou à un canal dissimulé. Les protocoles inattendus pour le contexte, comme IRC, Tor ou un protocole de prise de main à distance, sautent aux yeux dans cette vue. Un clic droit sur une ligne permet d'appliquer le filtre correspondant.
+
+### Conversations et Endpoints
+
+**Statistics > Conversations** liste les échanges entre couples d'adresses, avec un onglet par couche : Ethernet, IPv4, IPv6, TCP, UDP. Pour chaque conversation, la fenêtre indique le nombre de paquets et d'octets dans chaque sens, le début relatif et la durée, et le débit. **Statistics > Endpoints** présente la même information du point de vue de chaque adresse : paquets et octets émis et reçus. Ces deux fenêtres sont les outils de base pour repérer les machines les plus actives, les transferts volumineux, les déséquilibres entre émission et réception et les balayages.
+
+![Capture 15_incident_complet.pcapng : onglet IPv4 de la fenêtre Endpoints](captures/endpoints.png){96}
+
+Dans la capture 15, l'onglet IPv4 des points terminaux fait apparaître d'emblée la structure de l'incident : 198.51.100.23 échange 140 paquets avec le poste, 10.10.30.25 en échange 67, 203.0.113.77 en reçoit 17 403 octets alors qu'il n'en émet que 1272, et une série d'adresses de 10.10.30.21 à 10.10.30.29 reçoivent des paquets sans jamais répondre : ce sont les cibles du balayage qui ne correspondent à aucune machine.
+
+### I/O Graphs
+
+**Statistics > I/O Graphs** trace l'évolution d'une ou plusieurs mesures au cours du temps. Chaque courbe est définie par un filtre d'affichage, une mesure (nombre de paquets, d'octets, ou fonction d'un champ comme SUM, MAX, AVG ou LOAD), un style et une couleur. L'intervalle se règle de la milliseconde à la minute. Ce graphe met en évidence les pics de trafic, les périodicités, les pauses et la corrélation entre plusieurs types d'événements. Le module 7 l'a utilisé pour révéler un beaconing ; il sert aussi à visualiser l'évolution des retransmissions (filtre `tcp.analysis.retransmission`) par rapport au trafic total.
+
+### Expert Information
+
+**Analyze > Expert Information** regroupe les diagnostics que les dissecteurs ont attachés aux paquets, classés par sévérité : Error pour les paquets malformés ou les erreurs graves, Warning pour les anomalies comme les segments perdus ou les réinitialisations, Note pour les événements notables comme les retransmissions, et Chat pour les informations de déroulement normal comme les ouvertures de connexion. Chaque entrée se déplie pour lister les paquets concernés.
+
+![Capture 09_tcp_pertes.pcapng : fenêtre Expert Information, diagnostics regroupés par sévérité](captures/expert.png){90}
+
+Cette fenêtre donne en quelques secondes un état de santé de la capture. Il faut toutefois se souvenir que ces diagnostics sont des déductions, et qu'un même diagnostic peut avoir des causes très différentes : les « retransmissions » de la capture 14 étaient en réalité les paquets relayés par un attaquant.
+
+### Flow Graph
+
+**Statistics > Flow Graph** représente les échanges sous la forme d'un diagramme de séquence, avec une colonne par machine et une flèche par paquet, annotée du résumé du paquet. On peut le limiter aux paquets affichés et choisir entre tous les flux et les seuls flux TCP, avec les numéros de séquence. Cette représentation rend lisible le déroulement d'un protocole et se prête bien à l'illustration d'un rapport.
+
+![Capture 01_premiere_capture.pcapng : Flow Graph de la séquence DHCP, ARP, DNS et HTTP](captures/flow_graph.png){92}
+
+### Les statistiques par protocole
+
+Le menu **Statistics** propose aussi des statistiques spécifiques à de nombreux protocoles. **HTTP > Requests** liste les ressources demandées par hôte, **HTTP > Packet Counter** les codes de réponse, **DNS** la répartition des types de requêtes et des codes de retour, et **Service Response Time** les temps de réponse de protocoles comme SMB2, LDAP ou DCE/RPC. Le menu **Telephony** contient les outils équivalents pour la voix sur IP.
+
+## La géolocalisation des adresses
+
+Wireshark peut associer aux adresses IP publiques leur pays, leur ville, leur numéro de système autonome (AS) et l'organisation qui l'exploite, à partir des bases au format MaxMind DB. Les bases GeoLite2 City, GeoLite2 Country et GeoLite2 ASN sont distribuées gratuitement par la société MaxMind après création d'un compte ; des bases commerciales plus précises existent. Une fois les fichiers `.mmdb` téléchargés, il suffit de déclarer leur répertoire dans **Edit > Preferences > Name Resolution > MaxMind database directories**.
+
+Wireshark ajoute alors à chaque paquet IP une branche GeoIP qui contient les champs `ip.geoip.src_country`, `ip.geoip.dst_country`, `ip.geoip.src_asnum`, `ip.geoip.dst_org` et leurs équivalents, et la fenêtre Endpoints affiche les colonnes correspondantes. Ces champs se filtrent comme les autres.
+
+```filtre
+ip.geoip.dst_country == "France"
+ip.geoip.country_iso == "FR"
+!(ip.geoip.dst_country_iso in {"FR", "DE", "BE"}) && ip.geoip.dst_country_iso
+ip.geoip.asnum == 15169
+```
+
+::: attention Une géolocalisation indicative
+La géolocalisation par adresse IP est approximative : la ville est souvent fausse, le pays l'est parfois, et les services hébergés dans le nuage ou derrière un réseau de diffusion de contenu apparaissent là où se trouve l'infrastructure du fournisseur. Un attaquant peut en outre utiliser des serveurs dans n'importe quel pays. La géolocalisation sert à orienter une analyse et à repérer des destinations incongrues, jamais à attribuer une attaque. Les adresses de documentation utilisées dans le laboratoire n'ont pas de géolocalisation.
+:::
+
+## Les profils de configuration
+
+Un profil regroupe l'ensemble des préférences de Wireshark : colonnes, règles de coloration, boutons de filtre, filtres enregistrés, disposition des volets, décodages forcés. Le module 2 a montré comment créer un profil. Pour un analyste, disposer de plusieurs profils adaptés à des tâches différentes est un gain de temps considérable : un profil « Analyse-SOC » avec des colonnes pour les noms DNS, l'hôte HTTP et le SNI TLS, un profil « Performance-TCP » avec les colonnes de délais et de fenêtres, un profil « Forensique » en temps UTC absolu sans résolution de noms.
+
+Les profils sont stockés dans un sous-répertoire `profiles` du répertoire de configuration personnelle, dont l'emplacement est indiqué dans **Help > About Wireshark > Folders**. Ils peuvent être exportés et importés sous forme d'archive ZIP depuis la boîte de dialogue **Edit > Configuration Profiles**, ce qui permet de partager une configuration commune au sein d'une équipe. Le profil actif s'affiche et se change d'un clic dans la barre d'état. Wireshark peut aussi basculer automatiquement de profil selon le contenu de la capture, grâce à un filtre d'affichage associé à chaque profil.
+
+## Les règles de coloration
+
+Les règles de coloration attribuent une couleur de fond et de texte aux paquets qui correspondent à un filtre d'affichage. Elles sont évaluées dans l'ordre, et la première règle satisfaite s'applique. La règle « Bad TCP », par exemple, colore en noir sur fond rouge les paquets qui portent un diagnostic TCP autre qu'une mise à jour de fenêtre ou un maintien de connexion. Le nom de la règle appliquée à un paquet figure dans le volet Packet Details, sous la ligne Frame, et dans le champ `frame.coloring_rule.name`.
+
+![Capture 03_http.pcapng : boîte de dialogue View > Coloring Rules avec les règles par défaut](captures/regles_couleur.png){86}
+
+La boîte de dialogue **View > Coloring Rules** permet de modifier, désactiver, réordonner et créer des règles. Une règle personnalisée placée en tête de liste fait ressortir instantanément les paquets qui intéressent l'analyste, par exemple les requêtes vers une liste d'adresses suspectes ou les authentifications en clair. Les règles se partagent par export et import de fichiers texte. Pour une coloration temporaire, le menu **View > Colorize Conversation** colore une conversation avec l'une des dix couleurs prédéfinies, sans créer de règle.
+
+```filtre
+ip.addr in {198.51.100.23, 203.0.113.77}
+ftp.request.command == "PASS" || urlencoded-form.key == "motdepasse" || http.authorization
+tls.handshake.type == 1 && !tls.handshake.extensions_server_name
+```
+
+::: pratique Une palette sobre
+Les règles par défaut colorent presque tous les paquets. Pour l'analyse de sécurité, certains analystes préfèrent désactiver la coloration générale (**View > Colorize Packet List**) et ne conserver que quelques règles personnalisées pour les événements qui comptent. Le regard se porte alors directement sur l'essentiel.
+:::
+
+## TShark, Wireshark en ligne de commande
+
+TShark est la version en ligne de commande de Wireshark. Il utilise les mêmes dissecteurs et le même langage de filtres, et produit des résultats identiques. Il permet de capturer, de lire, de filtrer, d'extraire des champs, de produire des statistiques et de convertir des captures, sur un serveur sans interface graphique ou dans un script. Le tableau suivant résume les options les plus utiles.
+
+@@colonnes 26 74
+| Option | Rôle |
+|---|---|
+| `-D` | Lister les interfaces de capture |
+| `-i interface` | Capturer sur une interface |
+| `-f "filtre"` | Appliquer un filtre de capture BPF |
+| `-c n`, `-a duration:s` | Arrêter après n paquets ou après s secondes |
+| `-w fichier` | Enregistrer les paquets dans un fichier pcapng |
+| `-r fichier` | Lire un fichier de capture |
+| `-Y "filtre"` | Appliquer un filtre d'affichage |
+| `-2` | Effectuer une analyse en deux passes, nécessaire pour certains champs calculés |
+| `-n` | Désactiver toute résolution de noms |
+| `-T fields -e champ` | Extraire des champs, une ligne par paquet |
+| `-E header=y -E separator=,` | Ajouter une ligne d'en-tête et choisir le séparateur |
+| `-T json`, `-T ek` | Produire du JSON, ou du JSON pour Elasticsearch |
+| `-V` | Afficher l'arbre complet de chaque paquet |
+| `-q -z statistique` | Produire une statistique sans afficher les paquets |
+| `-o préférence:valeur` | Modifier une préférence pour cette exécution |
+| `--export-objects type,répertoire` | Extraire les objets d'un protocole |
+
+### Capturer avec TShark
+
+La capture avec TShark suit la même logique qu'avec dumpcap, que TShark appelle d'ailleurs en interne. Pour une capture longue, dumpcap reste préférable, car il n'effectue aucune dissection et consomme moins de ressources ; TShark est utile lorsque l'on veut voir ou filtrer en direct.
+
+```bash
+tshark -D
+tshark -i eth0 -f "port 53" -a duration:60 -w dns_60s.pcapng
+tshark -i eth0 -Y "tls.handshake.type == 1" \
+    -T fields -e ip.dst -e tls.handshake.extensions_server_name
+```
+
+La dernière commande affiche en temps réel l'adresse et le nom de chaque serveur TLS contacté, une surveillance minimale mais très parlante.
+
+### Lire, filtrer et extraire
+
+```bash
+tshark -r 15_incident_complet.pcapng -Y "http.request" \
+    -T fields -e frame.time_utc -e ip.src -e http.host -e http.request.uri
+tshark -r 02_dns.pcapng -Y "dns.flags.response == 1" \
+    -T fields -e dns.qry.name -e dns.a -e dns.flags.rcode
+tshark -r 04_tls.pcapng -Y "tls.handshake.type == 1" \
+    -T fields -e ip.dst -e tls.handshake.extensions_server_name -e tls.handshake.ja4
+tshark -r 04_tls.pcapng -o tls.keylog_file:04_tls_cles.log -Y http
+tshark -r 02_dns.pcapng -Y "frame.number == 8" -V
+```
+
+La quatrième commande montre comment passer une préférence, ici le fichier de clés TLS, sans modifier la configuration. Lorsqu'un champ a plusieurs occurrences dans un même paquet, comme plusieurs réponses DNS, `-T fields` les sépare par une virgule ; l'option `-E occurrence=f` permet de ne garder que la première.
+
+### Produire des statistiques
+
+L'option `-z` donne accès à la plupart des statistiques de l'interface graphique. Combinée à `-q`, elle n'affiche que le résultat.
+
+```bash
+tshark -r 15_incident_complet.pcapng -q -z io,phs
+tshark -r 15_incident_complet.pcapng -q -z conv,ip
+tshark -r 15_incident_complet.pcapng -q -z endpoints,ip
+tshark -r 15_incident_complet.pcapng -q -z http_req,tree
+tshark -r 15_incident_complet.pcapng -q -z expert
+tshark -r 15_incident_complet.pcapng -q -z credentials
+tshark -r 12_beaconing.pcapng -q -z io,stat,5,"COUNT(http.request)http.request"
+```
+
+Sur la capture 15, la statistique `http_req,tree` résume l'incident en quelques lignes : onze requêtes vers `cdn-update.example.net`, dont neuf vers `/api/v1/status`, une requête vers l'intranet et une requête `/upload` vers `files-share.example.org`. La statistique `credentials` signale l'authentification FTP du compte `compta` en trame 266.
+
+## Automatiser l'analyse de captures
+
+Dès qu'une analyse doit être répétée, sur de nombreuses captures ou à intervalles réguliers, l'automatisation devient rentable. Le principe est toujours le même : une boucle sur les fichiers, une ou plusieurs commandes TShark qui extraient les éléments utiles, puis un traitement des résultats.
+
+@@schema pipeline_automatisation | Chaîne d'analyse automatisée : collecte, extraction par TShark, traitement, rapport
+
+Le script shell suivant produit, pour chaque capture d'un répertoire, un fichier CSV des requêtes DNS et un fichier CSV des négociations TLS, prêts à être importés dans un tableur ou un SIEM.
+
+```bash
+#!/bin/bash
+# extraction.sh : extrait DNS et TLS de toutes les captures d'un répertoire
+mkdir -p resultats
+for f in "$1"/*.pcapng; do
+    nom=$(basename "$f" .pcapng)
+    tshark -r "$f" -Y "dns.flags.response == 0" -T fields -E header=y -E separator=, \
+        -e frame.time_utc -e ip.src -e dns.qry.name -e dns.qry.type > "resultats/${nom}_dns.csv"
+    tshark -r "$f" -Y "tls.handshake.type == 1" -T fields -E header=y -E separator=, \
+        -e frame.time_utc -e ip.src -e ip.dst -e tls.handshake.extensions_server_name \
+        -e tls.handshake.ja3 -e tls.handshake.ja4 > "resultats/${nom}_tls.csv"
+done
+```
+
+Pour des volumes importants, chaque lecture d'une capture a un coût. Il vaut mieux limiter le nombre de passes en extrayant en une seule commande tous les champs nécessaires à plusieurs analyses, quitte à filtrer ensuite dans le script. Les outils spécialisés comme Zeek, qui produit en continu des journaux structurés par protocole, ou Suricata, qui combine détection par signatures et journalisation, sont mieux adaptés à l'analyse permanente de grands volumes ; TShark reste l'outil de choix pour les analyses ciblées et ponctuelles.
+
+## Intégrer Wireshark à Python
+
+Python est le langage le plus utilisé pour l'automatisation en sécurité. Trois approches permettent de l'associer à l'analyse de captures. La plus robuste consiste à appeler TShark depuis Python et à traiter sa sortie, au format `fields` ou `json` : on bénéficie ainsi de tous les dissecteurs de Wireshark. La bibliothèque PyShark encapsule cette approche dans une interface orientée objet. Enfin, la bibliothèque Scapy lit et écrit les captures et décode elle-même les protocoles courants ; elle permet aussi de forger des paquets, mais ses dissecteurs sont bien moins complets que ceux de Wireshark.
+
+Les scripts de cette section sont fournis dans le répertoire `scripts/exemples` du dossier du manuel et ont été testés sur les captures du laboratoire.
+
+### Détecter le beaconing
+
+Le premier script reprend l'analyse du module 7 de façon automatique. Il extrait les SYN de la capture avec TShark, regroupe les connexions par source, destination et port, puis calcule pour chaque groupe la moyenne et l'écart type des intervalles. Un coefficient de variation inférieur à 0,15 est signalé comme périodique.
+
+```python
+#!/usr/bin/env python3
+"""Détecte les communications périodiques dans une capture à l'aide de TShark."""
+import statistics
+import subprocess
+import sys
+from collections import defaultdict
+
+
+def connexions(fichier):
+    """Renvoie, pour chaque couple (source, destination, port), les instants des SYN."""
+    cmd = ["tshark", "-r", fichier, "-Y", "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+           "-T", "fields", "-e", "frame.time_epoch", "-e", "ip.src", "-e", "ip.dst",
+           "-e", "tcp.dstport"]
+    sortie = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+    flux = defaultdict(list)
+    for ligne in sortie.splitlines():
+        instant, src, dst, port = ligne.split("\t")
+        flux[(src, dst, port)].append(float(instant))
+    return flux
+
+
+def analyser(fichier, minimum=6, seuil_cv=0.15):
+    for (src, dst, port), instants in sorted(connexions(fichier).items()):
+        if len(instants) < minimum:
+            continue
+        ecarts = [b - a for a, b in zip(instants, instants[1:])]
+        moyenne = statistics.mean(ecarts)
+        ecart_type = statistics.pstdev(ecarts)
+        cv = ecart_type / moyenne if moyenne else 0
+        verdict = "PÉRIODIQUE" if cv < seuil_cv else "irrégulier"
+        print(f"{src} -> {dst}:{port} {len(instants)} connexions, moyenne {moyenne:.2f} s, "
+              f"écart type {ecart_type:.2f} s, CV {cv:.2f}, {verdict}")
+
+
+if __name__ == "__main__":
+    analyser(sys.argv[1])
+```
+
+```texte
+$ python3 beaconing.py 12_beaconing.pcapng
+10.10.20.15 -> 198.51.100.23:80 24 connexions, moyenne 4.95 s, écart type 0.23 s, CV 0.05, PÉRIODIQUE
+$ python3 beaconing.py 15_incident_complet.pcapng
+10.10.20.15 -> 198.51.100.23:80 11 connexions, moyenne 3.48 s, écart type 1.39 s, CV 0.40, irrégulier
+```
+
+Le second résultat est instructif. Dans la capture 15, les connexions vers 198.51.100.23 mêlent les deux téléchargements initiaux et les requêtes périodiques, et la pause pendant laquelle l'attaquant agit sur le réseau interne allonge un intervalle : le coefficient de variation dépasse le seuil. Un regroupement plus fin, par exemple par URI avec le champ `http.request.uri`, isolerait les requêtes périodiques. Les détections statistiques sont sensibles à ce type de mélange, et leurs seuils doivent être ajustés sur des données réelles.
+
+### Rechercher des indicateurs dans un ensemble de captures
+
+Le second script recherche une liste d'indicateurs dans toutes les captures d'un répertoire. Pour chaque indicateur, il choisit le filtre adapté : adresse IP, empreinte JA3 reconnue à sa longueur de 32 caractères hexadécimaux, ou nom de domaine recherché à la fois dans DNS, dans l'en-tête Host de HTTP et dans le SNI de TLS. Il produit un rapport CSV avec, pour chaque correspondance, le nombre de paquets et la première occurrence.
+
+```python
+#!/usr/bin/env python3
+"""Recherche une liste d'indicateurs de compromission dans un ensemble de captures."""
+import csv
+import ipaddress
+import pathlib
+import subprocess
+import sys
+
+
+def filtre_pour(ioc):
+    """Construit le filtre d'affichage adapté au type d'indicateur."""
+    try:
+        ipaddress.ip_address(ioc)
+        return f"ip.addr == {ioc}"
+    except ValueError:
+        pass
+    if len(ioc) == 32 and all(c in "0123456789abcdef" for c in ioc):
+        return f'tls.handshake.ja3 == "{ioc}"'
+    return (f'dns.qry.name contains "{ioc}" || http.host contains "{ioc}" '
+            f'|| tls.handshake.extensions_server_name contains "{ioc}"')
+
+
+def rechercher(repertoire, fichier_ioc, rapport):
+    iocs = [l.strip() for l in open(fichier_ioc, encoding="utf-8")
+            if l.strip() and not l.startswith("#")]
+    captures = sorted(pathlib.Path(repertoire).glob("*.pcapng"))
+    with open(rapport, "w", newline="", encoding="utf-8") as fh:
+        ecrivain = csv.writer(fh)
+        ecrivain.writerow(["indicateur", "capture", "paquets", "premiere_trame",
+                           "premier_instant_utc"])
+        for ioc in iocs:
+            for capture in captures:
+                cmd = ["tshark", "-r", str(capture), "-Y", filtre_pour(ioc),
+                       "-T", "fields", "-e", "frame.number", "-e", "frame.time_utc"]
+                lignes = subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()
+                if lignes:
+                    numero, instant = lignes[0].split("\t")
+                    ecrivain.writerow([ioc, capture.name, len(lignes), numero, instant])
+                    print(f"{ioc:<35} {capture.name:<28} {len(lignes):4} paquets, "
+                          f"dès la trame {numero}")
+
+
+if __name__ == "__main__":
+    rechercher(sys.argv[1], sys.argv[2], sys.argv[3])
+```
+
+```texte
+$ python3 recherche_ioc.py pcaps iocs.txt rapport_ioc.csv
+198.51.100.23                       04_tls.pcapng                  17 paquets, dès la trame 22
+198.51.100.23                       12_beaconing.pcapng           288 paquets, dès la trame 3
+198.51.100.23                       15_incident_complet.pcapng    140 paquets, dès la trame 19
+cdn-update.example.net              12_beaconing.pcapng            72 paquets, dès la trame 1
+cdn-update.example.net              13_exfiltration.pcapng         26 paquets, dès la trame 1
+cdn-update.example.net              15_incident_complet.pcapng     33 paquets, dès la trame 17
+files-share.example.org             13_exfiltration.pcapng          3 paquets, dès la trame 27
+files-share.example.org             15_incident_complet.pcapng      3 paquets, dès la trame 361
+78f0dc5ac5b19daf131a133cfdee9691    04_tls.pcapng                   1 paquets, dès la trame 25
+```
+
+Le résultat montre que l'adresse 198.51.100.23 apparaît dans trois captures, dont la capture TLS du module 5, où le client qui la contacte sans SNI possède l'empreinte JA3 recherchée. Ce rapprochement entre des captures prises à des moments différents est précisément ce que l'automatisation rend possible à grande échelle.
+
+### Lire une capture avec Scapy
+
+Scapy permet de parcourir les paquets d'une capture directement en Python, sans passer par TShark. Le script suivant compte, pour chaque source, les SYN émis et le nombre de couples adresse et port visés, une mesure simple de l'activité de balayage.
+
+```python
+#!/usr/bin/env python3
+"""Compte les ouvertures de connexion par source avec Scapy."""
+import sys
+from collections import Counter
+
+from scapy.all import IP, TCP, PcapNgReader
+
+compteur = Counter()
+ports = {}
+with PcapNgReader(sys.argv[1]) as lecteur:
+    for paquet in lecteur:
+        if IP in paquet and TCP in paquet and paquet[TCP].flags == "S":
+            source = paquet[IP].src
+            compteur[source] += 1
+            ports.setdefault(source, set()).add((paquet[IP].dst, paquet[TCP].dport))
+
+for source, nombre in compteur.most_common():
+    print(f"{source:>15} : {nombre:4} SYN vers {len(ports[source]):4} "
+          "couples adresse et port distincts")
+```
+
+```texte
+$ python3 syn_par_source.py 08_scan.pcapng
+    10.10.20.66 :  107 SYN vers  107 couples adresse et port distincts
+$ python3 syn_par_source.py 15_incident_complet.pcapng
+    10.10.20.15 :  112 SYN vers   58 couples adresse et port distincts
+```
+
+Dans la capture 15, le nombre de SYN est près du double du nombre de couples distincts, parce que les SYN vers les adresses où aucune machine ne répond sont retransmis. Sur une machine sans activité de balayage, le nombre de couples distincts reste faible et stable.
+
+## Exporter les résultats
+
+Wireshark propose plusieurs formats d'export pour transmettre des résultats. **File > Export Specified Packets** enregistre les seuls paquets affichés, ou une plage, dans un nouveau fichier de capture : c'est la façon propre de transmettre un extrait. **File > Export Packet Dissections** produit un fichier texte, CSV, JSON, PSML ou PDML, avec les colonnes ou l'arbre de détails des paquets choisis. **File > Export Packet Bytes** enregistre les octets bruts d'un champ sélectionné, par exemple une charge utile. **File > Export TLS Session Keys** enregistre les clés de session connues dans un fichier, qui pourra accompagner la capture. Enfin, les fenêtres statistiques disposent d'un bouton de copie ou d'enregistrement au format CSV ou YAML, et les graphes peuvent être enregistrés en image.
+
+## Exercices du module 10
+
+::: exercice Exercice 10.1 : vue d'ensemble statistique
+Sans regarder la liste des paquets, décrivez la capture 13_exfiltration.pcapng à partir des seules fenêtres Capture File Properties, Protocol Hierarchy, Conversations et Endpoints. Confrontez ensuite votre description au contenu détaillé.
+:::
+
+::: exercice Exercice 10.2 : profil d'analyse
+Créez un profil « Analyse-SOC » qui comporte les colonnes `dns.qry.name`, `http.host`, `tls.handshake.extensions_server_name` et `tcp.stream`, une règle de coloration en tête de liste pour les authentifications en clair, et les boutons de filtre de l'exercice 4.4. Exportez-le et importez-le sur une autre machine.
+:::
+
+::: exercice Exercice 10.3 : TShark
+Écrivez une seule commande TShark qui produit, pour la capture 15, un fichier CSV avec l'horodatage UTC, les adresses source et destination, le nom DNS demandé, l'hôte HTTP et le SNI TLS de chaque paquet qui contient au moins l'un de ces trois champs.
+:::
+
+::: exercice Exercice 10.4 : améliorer le détecteur de beaconing
+Modifiez le script `beaconing.py` pour qu'il regroupe les requêtes HTTP par hôte et URI plutôt que les SYN par destination. Vérifiez qu'il détecte alors le beaconing de la capture 15 et indiquez l'intervalle moyen mesuré.
+:::

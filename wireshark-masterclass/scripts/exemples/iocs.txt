@@ -1,0 +1,5 @@
+# Indicateurs issus de l'incident 4721
+198.51.100.23
+cdn-update.example.net
+files-share.example.org
+78f0dc5ac5b19daf131a133cfdee9691

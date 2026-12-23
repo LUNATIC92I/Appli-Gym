@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="170" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 170" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="170"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-170)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0.0" y="70" width="84.0" height="60" rx="4" ry="4" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="22.90475" y="105.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,211) scale(1,-1)">Détection</text>
+			<text x="17.717" y="95.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,190) scale(1,-1)">SIEM, EDR, IDS</text>
+			<text x="19.089" y="86.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,172) scale(1,-1)">alerte Sentinel</text>
+			<path d="M 84,100 L 98.055118,100 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="98.05512 100, 93.48967 102.0388, 93.48967 97.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<rect x="98.05511811023622" y="70" width="83.99999999999999" height="60" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="121.0746181102362" y="105.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,211) scale(1,-1)">Triage N1</text>
+			<text x="113.37111811023621" y="95.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,190) scale(1,-1)">qualifier, enrichir</text>
+			<text x="120.1611181102362" y="86.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,172) scale(1,-1)">faux positif ?</text>
+			<path d="M 182.055118,100 L 196.110236,100 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="196.1102 100, 191.5448 102.0388, 191.5448 97.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<rect x="196.11023622047244" y="70" width="83.99999999999997" height="60" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="205.37673622047245" y="105.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,211) scale(1,-1)">Investigation N2</text>
+			<text x="213.94623622047243" y="95.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,190) scale(1,-1)">PCAP, journaux</text>
+			<text x="207.48873622047245" y="86.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,172) scale(1,-1)">portée, chronologie</text>
+			<path d="M 280.110236,100 L 294.165354,100 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="294.1654 100, 289.5999 102.0388, 289.5999 97.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<rect x="294.1653543307087" y="70" width="84.0" height="60" rx="4" ry="4" style="stroke: rgb(4%,12%,22%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(4%,12%,22%); fill-rule: evenodd;"/>
+			<text x="312.4291043307087" y="105.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,211) scale(1,-1)">Réponse N3</text>
+			<text x="316.3448543307087" y="95.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,190) scale(1,-1)">confinement</text>
+			<text x="308.7778543307087" y="86.25" style="font-family: Plex; font-size: 7px;fill: rgb(78%,83%,91%); stroke:none;" transform="translate(0,172) scale(1,-1)">chasse, expertise</text>
+			<path d="M 378.165354,100 L 392.220472,100 Z" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="392.2205 100, 387.655 102.0388, 387.655 97.9612" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(7%,37%,90%); fill-rule: evenodd;"/>
+			<rect x="392.2204724409449" y="70" width="84.0" height="60" rx="4" ry="4" style="stroke: rgb(35%,39%,45%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="419.7194724409449" y="105.75" style="font-family: Plex-SemiBold; font-size: 8.5px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,211) scale(1,-1)">Clôture</text>
+			<text x="410.4694724409449" y="95.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,190) scale(1,-1)">rapport, leçons</text>
+			<text x="403.9244724409449" y="86.25" style="font-family: Plex; font-size: 7px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,172) scale(1,-1)">amélioration règles</text>
+			<path d="M 238.110236,70 L 140.055118,40 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.9; stroke-dasharray: 2, 2;"/>
+			<polygon points="140.0551 40, 145.0173 39.38609, 143.8243 43.28528" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<path d="M 140.055118,40 L 140.055118,70 Z" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<polygon points="140.0551 70, 138.0163 65.43456, 142.0939 65.43456" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.5; fill: rgb(90%,44%,3%); fill-rule: evenodd;"/>
+			<text x="96.62963622047243" y="24" style="font-family: Plex-Italic; font-size: 7.4px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,48) scale(1,-1)">Escalade : chaque niveau transmet un dossier documenté, jamais une simple intuition.</text>
+			<text x="94.20243622047244" y="148" style="font-family: Plex-Italic; font-size: 7.4px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">Wireshark intervient surtout aux étapes 2 et 3 pour confirmer ou infirmer une hypothèse.</text>
+		</g>
+	</g>
+</svg>

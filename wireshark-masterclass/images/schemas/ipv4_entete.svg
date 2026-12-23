@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="476.2204724409449" height="158" preserveAspectRatio="xMinYMin meet" viewBox="0 0 476 158" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="476.2204724409449" height="158"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-158)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="28.05" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">0</text>
+			<text x="138.60511811023622" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">8</text>
+			<text x="247.21023622047244" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">16</text>
+			<text x="357.7653543307087" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">24</text>
+			<text x="468.3204724409449" y="148" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,296) scale(1,-1)">32</text>
+			<text x="20.1" y="126.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,252) scale(1,-1)">0</text>
+			<rect x="30" y="118" width="55.277559055118104" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="46.96027952755905" y="126.5" style="font-family: Plex; font-size: 6.3px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">Version</text>
+			<rect x="85.2775590551181" y="118" width="55.277559055118104" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="107.85113858267715" y="126.5" style="font-family: Plex; font-size: 6.3px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">IHL</text>
+			<rect x="140.5551181102362" y="118" width="110.55511811023621" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="176.9506771653543" y="126.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">DSCP / ECN</text>
+			<rect x="251.11023622047242" y="118" width="221.11023622047242" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="336.2421543307086" y="126.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,253) scale(1,-1)">Longueur totale</text>
+			<text x="20.1" y="104.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,208) scale(1,-1)">4</text>
+			<rect x="30" y="96" width="221.11023622047244" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="118.8183181102362" y="104.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,209) scale(1,-1)">Identification</text>
+			<rect x="251.11023622047244" y="96" width="41.45816929133858" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="264.34232086614173" y="104.5" style="font-family: Plex; font-size: 6.3px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,209) scale(1,-1)">Flags</text>
+			<rect x="292.568405511811" y="96" width="179.65206692913387" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="346.98843897637795" y="104.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,209) scale(1,-1)">Décalage de fragment</text>
+			<text x="20.1" y="82.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,164) scale(1,-1)">8</text>
+			<rect x="30" y="74" width="110.55511811023621" height="22" style="stroke: rgb(90%,44%,3%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,95%,90%); fill-rule: evenodd;"/>
+			<text x="79.2259590551181" y="82.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,165) scale(1,-1)">TTL</text>
+			<rect x="140.5551181102362" y="74" width="110.55511811023621" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="179.76947716535432" y="82.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,165) scale(1,-1)">Protocole</text>
+			<rect x="251.11023622047242" y="74" width="221.11023622047242" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="310.55255433070863" y="82.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,165) scale(1,-1)">Somme de contrôle de l'en-tête</text>
+			<text x="16.2" y="60.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,120) scale(1,-1)">12</text>
+			<rect x="30" y="52" width="442.2204724409449" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="220.76583622047244" y="60.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,121) scale(1,-1)">Adresse IP source</text>
+			<text x="16.2" y="38.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,76) scale(1,-1)">16</text>
+			<rect x="30" y="30" width="442.2204724409449" height="22" style="stroke: rgb(7%,37%,90%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(90%,94%,99%); fill-rule: evenodd;"/>
+			<text x="213.05823622047245" y="38.5" style="font-family: Plex-SemiBold; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,77) scale(1,-1)">Adresse IP destination</text>
+			<text x="16.2" y="16.0" style="font-family: Mono; font-size: 6.5px;fill: rgb(35%,39%,45%); stroke:none;" transform="translate(0,32) scale(1,-1)">20</text>
+			<rect x="30" y="8" width="442.2204724409449" height="22" style="stroke: rgb(83%,85%,89%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="209.80023622047244" y="16.5" style="font-family: Plex; font-size: 7.2px;fill: rgb(4%,12%,22%); stroke:none;" transform="translate(0,33) scale(1,-1)">Options (rares, si IHL &gt; 5)</text>
+		</g>
+	</g>
+</svg>
