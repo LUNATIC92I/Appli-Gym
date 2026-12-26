@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" width="148" height="148" role="img" aria-label="LUNATIC-IT">
+  <title>LUNATIC-IT</title>
+  <rect id="background" width="148" height="148" fill="#080B12"/>
+  <path id="monogramme" transform="translate(26 26) scale(1)" fill="#FFFFFF" fill-rule="evenodd" d="M2.83 0L13.83 11L32 11L11 85L11 13.83L0 2.83L0 96L96 96L96 2.83L85 13.83L85 85L64 11L82.17 11L93.17 0ZM38 32.14L38 11L42 11L42 76L54 76L54 11L58 11L58 32.14L73 85L23 85Z"/>
+</svg>

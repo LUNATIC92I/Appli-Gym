@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="LUNATIC-IT">
+  <title>LUNATIC-IT</title>
+  <g fill="#080B12" fill-rule="evenodd">
+    <path d="M48 0A48 48 0 1 1 48 96A48 48 0 1 1 48 0ZM48 10A38 38 0 1 0 48 86A38 38 0 1 0 48 10Z"/>
+    <path d="M20 85V46A28 28 0 0 1 76 46V85H66V46A18 18 0 0 0 30 46V85Z"/>
+    <path d="M25 48H71V58H25Z"/>
+    <path d="M43 53H53V90H43Z"/>
+  </g>
+</svg>
