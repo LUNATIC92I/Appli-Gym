@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:900}});
+for(const n of['presentation','brand-guidelines']){await p.goto('file://'+path.join(__dirname,n+'.html'));await p.evaluate(()=>document.fonts.ready);await p.pdf({path:path.join(__dirname,'..',n+'.pdf'),width:'1600px',height:'900px',printBackground:true,preferCSSPageSize:true})}await b.close()})()

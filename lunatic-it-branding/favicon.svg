@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 124" width="124" height="124" role="img" aria-label="LUNATIC-IT">
+  <title>LUNATIC-IT</title>
+  <rect id="background" rx="22" width="124" height="124" fill="#080B12"/>
+  <g id="symbol" transform="translate(14 14) scale(1)">
+    <path id="shell" fill="#FFFFFF" d="M0 0H36V16.287A32 32 0 1 0 79.713 60H96V96H32L0 64Z"/>
+    <path id="light" fill="#1677FF" d="M44 1.842A40 40 0 0 1 94.158 52H82.984A32 32 0 0 0 44 13.016Z"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 479.29 96" width="479.29" height="96" role="img" aria-label="LUNATIC-IT">
+  <title>LUNATIC-IT</title>
+  <g id="symbol" transform="translate(0 0) scale(1)">
+    <path id="shell" fill="#080B12" d="M0 0H36V16.287A32 32 0 1 0 79.713 60H96V96H32L0 64Z"/>
+    <path id="light" fill="#080B12" d="M44 1.842A40 40 0 0 1 94.158 52H82.984A32 32 0 0 0 44 13.016Z"/>
+  </g>
+  <g id="wordmark" transform="translate(126 27) scale(0.42)">
+    <g id="lunatic" fill="#080B12" fill-rule="evenodd">
+      <path transform="translate(0)" d="M0 0H18V84H58V100H0Z"/>
+      <path transform="translate(82)" d="M0 0H18V61.5A22 23.5 0 0 0 62 61.5V0H80V61.5A40 40 0 0 1 0 61.5Z"/>
+      <path transform="translate(196)" d="M0 0H19L64 71.43V0H82V100H63L18 28.57V100H0Z"/>
+      <path transform="translate(299)" d="M39 0H59L98 100H78.5L69.53 77H28.47L19.5 100H0ZM49 24.4L34.32 62H63.68Z"/>
+      <path transform="translate(406)" d="M0 0H74V16H46V100H28V16H0Z"/>
+      <path transform="translate(505)" d="M0 0H18V100H0Z"/>
+      <path transform="translate(551)" d="M89.16 14.88A51.5 51.5 0 1 0 89.16 85.12L76 73.87A33.5 35 0 1 1 76 26.13Z"/>
+    </g>
+    <g id="it" fill="#080B12" fill-rule="evenodd">
+      <path transform="translate(662.16)" d="M0 43H36V59H0Z"/>
+      <path transform="translate(724.16)" d="M0 0H18V100H0Z"/>
+      <path transform="translate(767.16)" d="M0 0H74V16H46V100H28V16H0Z"/>
+    </g>
+  </g>
+</svg>
