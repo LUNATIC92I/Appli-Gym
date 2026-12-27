@@ -99,7 +99,7 @@ Kevin R. Fall et W. Richard Stevens, *TCP/IP Illustrated, Volume 1: The Protocol
 
 ## Ressources du manuel
 
-Le dossier qui accompagne ce manuel contient les éléments suivants, qui permettent de reproduire toutes les manipulations.
+L'archive `Wireshark_Masterclass_Fichiers.zip`, distribuée sur `https://www.cybersecurity-soc.com`, contient les éléments suivants, qui permettent de reproduire toutes les manipulations.
 
 @@colonnes 30 70
 | Élément | Contenu |

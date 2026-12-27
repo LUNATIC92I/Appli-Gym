@@ -92,6 +92,8 @@ Toutes les captures du manuel proviennent d'un laboratoire construit avec les es
 | inet | 198.51.100.23 | Serveur suspect `cdn-update.example.net` (HTTP et TLS auto-signé) |
 | inet | 203.0.113.77 | Service de dépôt `files-share.example.org` |
 
+Les captures et les scripts sont réunis dans l'archive `Wireshark_Masterclass_Fichiers.zip`, distribuée par SOC Academy sur `https://www.cybersecurity-soc.com`. Décompressez-la, puis ouvrez un terminal dans le dossier `pcaps` pour lancer les commandes du manuel.
+
 Les scripts qui construisent ce laboratoire et rejouent les scénarios sont fournis avec le manuel, dans le dossier `scripts` : `lab_reseau.sh` crée la topologie, `services.py` lance les serveurs et `captures.py` produit les seize fichiers PCAPNG. Ils doivent être exécutés avec les droits d'administrateur sur une machine virtuelle Linux dédiée. Aucun paquet ne quitte la machine hôte.
 
 ```bash
