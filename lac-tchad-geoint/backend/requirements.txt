@@ -1,0 +1,12 @@
+fastapi==0.169.1
+httpx==0.29.0
+mercantile==1.2.1
+numpy==2.5.5
+pillow==13.0.0
+psycopg[binary,pool]==3.3.11
+pydantic-settings==2.16.4
+pyproj==3.8.0
+rasterio==1.5.2
+reportlab==5.2.0
+shapely==2.2.0
+uvicorn[standard]==0.58.0

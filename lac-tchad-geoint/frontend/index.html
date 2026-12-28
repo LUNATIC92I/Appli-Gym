@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lac Tchad, consultation satellitaire</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Lac Tchad</h1><p id="window-label"></p>
+  <span class="grow"></span>
+  <span id="pg" class="mono"></span>
+  <button id="report" class="primary">Exporter le rapport PDF</button>
+</header>
+<aside aria-label="Filtres">
+  <form id="filters">
+    <fieldset><legend>Zone d'étude</legend>
+      <select id="preset" aria-label="Zones prédéfinies"></select>
+      <div class="coords"><label>Nord<input id="n" inputmode="decimal"></label><label>Ouest<input id="w" inputmode="decimal"></label><label>Est<input id="e" inputmode="decimal"></label><label>Sud<input id="s" inputmode="decimal"></label></div>
+      <button type="button" id="draw">Tracer la zone sur la carte</button>
+    </fieldset>
+    <fieldset><legend>Fenêtre de capture (UTC)</legend>
+      <label class="full">Date<input type="date" id="date" value="2026-12-24" required></label>
+      <div class="two"><label>Début<input id="t0" value="06:00" inputmode="numeric" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Heure UTC au format 06:00" required></label><label>Fin<input id="t1" value="11:00" inputmode="numeric" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Heure UTC au format 11:00" required></label></div>
+    </fieldset>
+    <fieldset><legend>Capteur</legend>
+      <div class="checks" id="sensors"><label><input type="checkbox" value="optique" checked>Optique</label><label><input type="checkbox" value="radar" checked>Radar</label><label><input type="checkbox" value="thermique" checked>Thermique</label></div>
+      <label class="full">Satellite<select id="platform"><option value="">Tous</option></select></label>
+      <div class="two"><label>Résolution<select id="res"><option value="">Toutes</option><option value="1">1 m ou mieux</option><option value="10">10 m ou mieux</option><option value="30">30 m ou mieux</option><option value="300">300 m ou mieux</option></select></label>
+      <label>Nuages<select id="cloud"><option value="">Tous</option><option value="10">10 % au plus</option><option value="30">30 % au plus</option><option value="60">60 % au plus</option></select></label></div>
+    </fieldset>
+    <button class="primary" id="go">Rechercher</button>
+    <label class="switch"><input type="checkbox" id="ctx">Ajouter les images voisines, hors fenêtre (4 jours avant et après, 30 m ou mieux)</label>
+  </form>
+  <section><h2>Sources</h2><ul id="sources"></ul></section>
+</aside>
+<main>
+  <div id="map"></div>
+  <div id="verdict" role="status" aria-live="polite"></div>
+  <div id="stamp" hidden></div>
+  <div id="layers"><label><input type="checkbox" id="l-img" checked>Image</label><label><input type="checkbox" id="l-foot" checked>Emprises</label><label><input type="checkbox" id="l-base" checked>Fond de carte</label>
+    <label class="range">Opacité<input type="range" id="opacity" min="0" max="100" value="100"></label><div id="variants"></div></div>
+  <div id="cursor" class="mono"></div>
+  <div id="swipe" hidden></div>
+</main>
+<section id="dock">
+  <div id="timeline"></div>
+  <div id="gallery" aria-label="Images disponibles"></div>
+  <div id="panel"><nav role="tablist"><button role="tab" data-tab="meta">Métadonnées</button><button role="tab" data-tab="verif">Vérification</button><button role="tab" data-tab="comp">Comparaison</button></nav><div id="tab"></div></div>
+</section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
