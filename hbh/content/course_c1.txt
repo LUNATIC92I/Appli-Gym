@@ -1,0 +1,284 @@
+=== c1-01 | Executive communication | Communiquer avec la direction
+goal: Livrer l'essentiel en une minute.
+fr: Un dirigeant attend d'abord la conclusion : recommandation, raison, coût ou risque, décision demandée. Les détails viennent sur demande. Évitez l'accumulation de réserves : une seule, précise, inspire davantage confiance.
+en: Lead with the answer. Then the reason, the risk and the decision you need.
+say: Terminez vos phrases sur une intonation descendante, signe d'assurance.
+eg: My recommendation is to delay the launch by two weeks. | Je recommande de reporter le lancement de deux semaines.
+eg: The bottom line is that we cannot meet demand. | En définitive, nous ne pouvons pas répondre à la demande.
+eg: What I need from you today is a decision on the budget. | J'attends de vous aujourd'hui une décision sur le budget.
+w: bottom line | /ˌbɒtəm ˈlaɪn/ | l'essentiel, le résultat
+w: trade-off | /ˈtreɪd ɒf/ | arbitrage
+w: concise | /kənˈsaɪs/ | concis
+w: leverage | /ˈliːvərɪdʒ/ | tirer parti de
+mcq: Le meilleur début face à un comité pressé : | *I recommend option B, for two reasons. | Let me start with the history. | There are many slides. | La conclusion d'abord.
+gap: The ___ line is that we need more staff. | bottom | Bottom line : l'essentiel.
+fix: I recommend you to approve the plan. | I recommend that you approve the plan. / I recommend you approve the plan. / I recommend approving the plan. | Recommend that + sujet + verbe.
+gap: There is a trade-___ between speed and quality. | off | Trade-off : arbitrage.
+order: What I need from you today is a decision. | Structure de mise en relief.
+speak: My recommendation is to delay the launch by two weeks. The risk of failure is simply too high.
+
+=== c1-02 | Complex negotiations | Négociations complexes
+goal: Gérer l'impasse et les intérêts multiples.
+fr: Distinguez la position (ce qui est demandé) de l'intérêt (ce qui le motive). Dans l'impasse, élargissez la discussion : "Let's set price aside for a moment." L'inversion formelle après une négation renforce l'engagement : Under no circumstances can we accept this.
+en: Probe interests: What would that allow you to do?
+say: Baissez le débit lorsque la tension monte.
+eg: Under no circumstances can we waive this clause. | Nous ne pouvons en aucun cas renoncer à cette clause.
+eg: Let's set the price aside and look at the timeline. | Laissons le prix de côté et regardons le calendrier.
+eg: What would it take for you to agree? | Que faudrait-il pour que vous acceptiez ?
+w: deadlock | /ˈdedlɒk/ | impasse
+w: waive | /weɪv/ | renoncer à
+w: binding | /ˈbaɪndɪŋ/ | contraignant
+w: underlying | /ˌʌndəˈlaɪɪŋ/ | sous-jacent
+fix: Under no circumstances we can accept this. | Under no circumstances can we accept this. | Inversion après une locution négative en tête.
+gap: The talks have reached a ___ . (impasse) | deadlock / stalemate / impasse | Deadlock ou stalemate.
+mcq: Quelle question explore l'intérêt ? | *What would that allow you to do? | Is that your final offer? | Why are you so difficult? | Elle fait apparaître la motivation.
+gap: The agreement is legally ___ . (contraignant) | binding | Legally binding.
+mcq: To waive a fee : | *y renoncer | l'augmenter | la percevoir | Waive : renoncer à un droit ou à une somme.
+speak: Let's set the price aside for a moment and look at the timeline.
+
+=== c1-03 | Strategic presentations | Présentations stratégiques
+goal: Construire un récit qui mène à une décision.
+fr: Situation, tension, résolution : le public doit sentir le problème avant d'entendre la solution. La phrase clivée met en relief : What matters is speed. It is trust that we lack. Limitez-vous à trois messages.
+en: Where we are, why it cannot last, what we propose.
+say: Groupez les mots par unités de sens et respirez entre elles.
+eg: What sets us apart is our local network. | Ce qui nous distingue, c'est notre réseau local.
+eg: It is not technology that we lack, but skills. | Ce ne sont pas les technologies qui nous manquent, mais les compétences.
+eg: This brings me to our proposal. | Cela m'amène à notre proposition.
+w: compelling | /kəmˈpelɪŋ/ | convaincant
+w: roadmap | /ˈrəʊdmæp/ | feuille de route
+w: shift | /ʃɪft/ | évolution, basculement
+w: set apart | /ˌset əˈpɑːt/ | distinguer
+gap: ___ sets us apart is our local network. | What | Clivée en what.
+order: It is trust that we lack. | It is + élément + that.
+fix: What we need it is more time. | What we need is more time. | Pas de reprise par it.
+mcq: Transition vers la solution : | *This brings me to our proposal. | Anyway. | As I forgot to say, ... | Lien explicite.
+gap: She made a ___ case for reform. (convaincant) | compelling / convincing / persuasive | Make a compelling case for.
+speak: It is not technology that we lack, but skills.
+
+=== c1-04 | Advanced academic writing | Écrits académiques
+goal: Nuancer, citer et relier les idées.
+fr: L'écriture académique module la certitude (hedging) : may, appears to, is likely to. Elle attribue chaque idée : According to, As Smith argues. La nominalisation condense : They decided devient Their decision, à employer avec mesure.
+en: The results appear to support the hypothesis.
+say: Hypothesis au singulier, hypotheses /haɪˈpɒθəsiːz/ au pluriel.
+eg: The results appear to support this hypothesis. | Les résultats semblent étayer cette hypothèse.
+eg: This paper examines the impact of mobile banking. | Cet article étudie l'effet de la banque mobile.
+eg: Further research is needed to confirm these findings. | Des recherches complémentaires sont nécessaires pour confirmer ces constats.
+w: hypothesis | /haɪˈpɒθəsɪs/ | hypothèse
+w: likely | /ˈlaɪkli/ | probable
+w: moreover | /mɔːrˈəʊvə/ | en outre
+w: scholar | /ˈskɒlə/ | universitaire
+mcq: La formulation la plus prudente : | *The data may indicate a trend. | The data proves the trend. | Obviously, there is a trend. | May module l'affirmation.
+fix: According to me, the theory is weak. | In my view, the theory is weak. / In my opinion, the theory is weak. | According to s'emploie pour une source extérieure.
+gap: The two ___ (hypothesis) were tested separately. | hypotheses | Pluriel grec en -es.
+gap: Further research is ___ to confirm this. | needed / required / necessary | Formule d'ouverture.
+fix: The datas are clear. | The data are clear. / The data is clear. | Data ne prend pas de s.
+speak: The results appear to support this hypothesis, although further research is needed.
+
+=== c1-05 | Institutional communication | Communication institutionnelle
+goal: Rédiger et comprendre un texte d'organisation internationale.
+fr: Les verbes des résolutions ont une force graduée : notes, encourages, urges, calls upon, decides. Shall crée une obligation, should une recommandation. Le subjonctif apparaît après des verbes de demande : requests that the Secretariat submit.
+en: requests that the Secretariat submit a report (not submits)
+say: Secretariat se dit /ˌsekrəˈteəriət/.
+eg: The Council requests that the Secretariat submit a report. | Le Conseil demande au Secrétariat de présenter un rapport.
+eg: Member States are encouraged to share good practices. | Les États membres sont encouragés à partager leurs bonnes pratiques.
+eg: The mandate was extended for twelve months. | Le mandat a été prorogé de douze mois.
+w: mandate | /ˈmændeɪt/ | mandat
+w: Member State | /ˌmembə ˈsteɪt/ | État membre
+w: implement | /ˈɪmplɪment/ | mettre en œuvre
+w: accountability | /əˌkaʊntəˈbɪləti/ | redevabilité
+gap: The Council requests that he ___ (submit) a report. | submit | Subjonctif : base verbale.
+mcq: Le terme le plus contraignant : | *shall | should | may | Shall crée l'obligation.
+mcq: To urge est, par rapport à to encourage : | *plus fort | plus faible | identique | Urge : exhorter.
+gap: The project will be ___ (mettre en œuvre) in three phases. | implemented | Implement a project.
+fix: The mandate has been prolongated. | The mandate has been extended. / The mandate has been prolonged. | Pour un mandat : extended.
+speak: The Council requests that the Secretariat submit a report by December.
+
+=== c1-06 | Public speaking | Prendre la parole en public
+goal: Employer les procédés oratoires avec sobriété.
+fr: Trois outils suffisent : la règle de trois, l'anaphore (reprise d'un même début) et la question rhétorique. Écrivez pour l'oreille : phrases courtes, verbes d'action. Le trac se gère par la préparation des deux premières phrases, apprises par cœur.
+en: We listened. We learned. We changed.
+say: Le silence avant la phrase clé vaut mieux que le volume.
+eg: We listened. We learned. We changed. | Nous avons écouté. Nous avons appris. Nous avons changé.
+eg: What kind of institution do we want to be? | Quelle institution voulons-nous être ?
+eg: Let me leave you with one thought. | Permettez-moi de conclure sur une idée.
+w: audience | /ˈɔːdiəns/ | auditoire
+w: delivery | /dɪˈlɪvəri/ | élocution
+w: rehearse | /rɪˈhɜːs/ | répéter
+w: engage | /ɪnˈɡeɪdʒ/ | captiver
+mcq: L'anaphore consiste à : | *répéter un même début | exagérer | poser une question | We will act. We will act now.
+gap: Let me ___ you with one final thought. | leave | Formule de clôture.
+mcq: Répéter un discours se dit : | *rehearse | repeat again | assist | Rehearse : s'exercer avant.
+fix: The public was very attentive during my speech. | The audience was very attentive during my speech. | Le public d'un discours : audience.
+order: Let me leave you with one thought. | Clôture classique.
+speak: We listened. We learned. We changed.
+
+=== c1-07 | Advanced idiomatic expressions | Expressions idiomatiques avancées
+goal: Comprendre et employer les idiomes à bon escient.
+fr: Un idiome bien choisi rapproche, un idiome approximatif gêne. En contexte international, préférez les plus répandus et évitez-les dans un texte juridique. Les verbes à particule peuvent être séparables : call it off, et non call off it.
+en: get the ball rolling, a level playing field, call it a day
+say: Dans un idiome, l'accent principal tombe souvent sur le dernier mot plein.
+eg: Let's get the ball rolling. | Lançons-nous.
+eg: We need a level playing field. | Il nous faut des règles équitables pour tous.
+eg: The deal fell through at the last minute. | L'accord a échoué à la dernière minute.
+w: fall through | /ˌfɔːl ˈθruː/ | échouer, tomber à l'eau
+w: call off | /ˌkɔːl ˈɒf/ | annuler
+w: level playing field | /ˌlevl ˈpleɪɪŋ fiːld/ | conditions équitables
+w: touch base | /ˌtʌtʃ ˈbeɪs/ | faire le point
+mcq: "Let's call it a day" : | *arrêtons-nous là | appelons demain | fixons un jour | On cesse le travail.
+fix: They called off it. | They called it off. | Le pronom se place entre le verbe et la particule.
+gap: The deal fell ___ at the last minute. | through | Fall through : échouer.
+mcq: A level playing field : | *des conditions équitables | un terrain de sport | un accord secret | Sens figuré.
+gap: Let's get the ball ___ . | rolling | Démarrer une activité.
+speak: Let's touch base on Monday and get the ball rolling.
+
+=== c1-08 | Critical analysis | Analyse critique
+goal: Évaluer un raisonnement et ses preuves.
+fr: Corrélation n'est pas causalité. Interrogez la source, l'échantillon, l'explication concurrente. Le vocabulaire : flaw, bias, overlook, account for. "Fail to" souligne une omission : The study fails to consider rural users.
+en: The study fails to account for seasonal variation.
+say: Bias se dit /ˈbaɪəs/, en deux syllabes.
+eg: The study fails to account for seasonal variation. | L'étude ne tient pas compte des variations saisonnières.
+eg: The argument rests on a questionable assumption. | L'argument repose sur un présupposé discutable.
+eg: Correlation does not imply causation. | Corrélation n'est pas causalité.
+w: flaw | /flɔː/ | faille
+w: bias | /ˈbaɪəs/ | biais
+w: overlook | /ˌəʊvəˈlʊk/ | négliger
+w: account for | /əˈkaʊnt fɔː/ | tenir compte de
+gap: The study fails to ___ for inflation. | account | Account for : tenir compte de.
+mcq: To overlook : | *négliger | surveiller | regarder de haut | À ne pas confondre avec oversee, superviser.
+fix: The argument relies in a false premise. | The argument relies on a false premise. / The argument rests on a false premise. | Rely on.
+mcq: "Sales rose after the campaign, so the campaign caused the rise." La faille : | *confondre succession et cause | échantillon trop grand | absence de chiffres | La chronologie ne prouve pas la cause.
+gap: There is a serious ___ in this reasoning. (faille) | flaw | A flaw in.
+speak: The argument rests on a questionable assumption.
+
+=== c1-09 | Professional persuasion | Persuader
+goal: Convaincre en restant honnête.
+fr: Partez de l'intérêt de l'interlocuteur, apportez une preuve, traitez l'objection avant qu'elle ne vienne. "You may be wondering whether..." anticipe. Le conditionnel projette : Imagine what your team could do with two extra hours a day.
+en: Benefit, proof, objection, next step.
+say: Accentuez you et your, pas we.
+eg: You may be wondering whether this is worth the cost. | Vous vous demandez peut-être si cela en vaut le coût.
+eg: The benefits far outweigh the risks. | Les avantages l'emportent largement sur les risques.
+eg: I would urge you to consider the long-term picture. | Je vous invite vivement à considérer le long terme.
+w: outweigh | /ˌaʊtˈweɪ/ | l'emporter sur
+w: worth | /wɜːθ/ | qui vaut
+w: persuade | /pəˈsweɪd/ | persuader
+w: credible | /ˈkredəbl/ | crédible
+gap: The benefits ___ the risks. (l'emporter sur) | outweigh | Outweigh.
+fix: This solution is worth to consider. | This solution is worth considering. | Worth + -ing.
+mcq: Anticiper une objection : | *You may be wondering whether it is safe. | Don't ask about safety. | It is safe, trust me. | On traite le doute ouvertement.
+fix: He persuaded me accept the offer. | He persuaded me to accept the offer. | Persuade someone to + verbe.
+gap: I would ___ you to act now. (exhorter) | urge / encourage | Urge someone to.
+speak: The benefits far outweigh the risks.
+
+=== c1-10 | Complex discussions | Discussions complexes
+goal: Synthétiser des positions divergentes et faire avancer l'échange.
+fr: L'animateur reformule, regroupe et teste l'accord : "If I understand correctly, we all agree on the goal but differ on the method." Insofar as signifie dans la mesure où, notwithstanding nonobstant.
+en: Summarise, separate, test for agreement.
+say: Détachez les deux termes d'un contraste : the GOAL, but not the METHod.
+eg: We agree on the goal but differ on the method. | Nous sommes d'accord sur l'objectif mais divergeons sur la méthode.
+eg: Can I play devil's advocate for a moment? | Puis-je me faire l'avocat du diable un instant ?
+eg: That is true insofar as the data is reliable. | C'est vrai dans la mesure où les données sont fiables.
+w: insofar as | /ˌɪnsəʊˈfɑːr æz/ | dans la mesure où
+w: consensus | /kənˈsensəs/ | consensus
+w: diverge | /daɪˈvɜːdʒ/ | diverger
+w: clarify | /ˈklærəfaɪ/ | clarifier
+gap: Let me play devil's ___ . | advocate | Avocat du diable.
+mcq: "Insofar as" signifie : | *dans la mesure où | jusqu'à présent | malgré | So far signifie jusqu'à présent.
+fix: We all agree with the date of the vote. | We all agree on the date of the vote. / We agree on the date of the vote. | Agree on un point à fixer, agree with une personne ou une opinion.
+mcq: Reformulation neutre : | *If I understand correctly, you favour a phased approach. | So you just want to waste time. | You are confused. | Vérifie sans juger.
+gap: Do we have a ___ on this point? | consensus | Attention à l'orthographe : consensus, avec un s.
+speak: We agree on the goal but differ on the method.
+
+=== c1-11 | Advanced pronunciation | Prononciation avancée
+goal: Maîtriser rythme, liaisons et accent contrastif.
+fr: L'anglais est rythmé par les accents : les syllabes accentuées reviennent à intervalles assez réguliers, les autres se réduisent souvent en schwa /ə/. L'accent déplace le sens : I didn't say HE stole it. Beaucoup de couples nom et verbe s'opposent : a REcord, to reCORD.
+en: Stress the noun first: an INcrease. Stress the verb last: to inCREASE.
+say: Entraînez-vous avec : a PREsent, to preSENT.
+eg: We need to record a new record. | Nous devons enregistrer un nouveau record.
+eg: I didn't say he stole it. | Je n'ai pas dit que c'était lui qui l'avait volé.
+eg: Exports are up, but imports are down. | Les exportations augmentent, mais les importations baissent.
+w: record | /ˈrekɔːd/ | enregistrement, record (nom)
+w: stress | /stres/ | accent tonique
+w: syllable | /ˈsɪləbl/ | syllabe
+w: rhythm | /ˈrɪðəm/ | rythme
+mcq: Dans "to present the results", l'accent est sur : | *la 2e syllabe | la 1re syllabe | les deux | Verbe : preSENT.
+mcq: Quel mot contient un schwa initial ? | *about | apple | after | /əˈbaʊt/.
+mcq: "I asked for the BLUE file" répond à : | *Which file did you ask for? | Who asked? | What did you do? | L'accent porte sur l'information demandée.
+mcq: Quelle lettre est muette dans "debt" ? | *b | d | t | /det/.
+listen: I thought the results were thorough. | Quel mot entendez-vous à la fin ? | *thorough | through | though | /ˈθʌrə/, deux syllabes.
+speak: Exports are up, but imports are down.
+
+=== c1-12 | International conference participation | Conférences internationales
+goal: Intervenir, questionner et réseauter.
+fr: Une bonne question se présente en trois temps : remerciement, contexte en une phrase, question unique. Pour une intervention en séance : "Thank you, Chair. My delegation would like to..." Panel, keynote et breakout session désignent la table ronde, le discours d'ouverture et l'atelier.
+en: Thank you for that insightful talk. My question concerns...
+say: Énoncez lentement votre nom et votre institution.
+eg: Thank you, Chair. My delegation supports the proposal. | Merci, Monsieur ou Madame le Président. Ma délégation soutient la proposition.
+eg: Could you elaborate on the funding model? | Pourriez-vous développer le modèle de financement ?
+eg: I'd like to build on the previous speaker's remarks. | Je souhaite prolonger les propos de l'orateur précédent.
+w: keynote | /ˈkiːnəʊt/ | discours principal
+w: elaborate | /ɪˈlæbəreɪt/ | développer
+w: insightful | /ˈɪnsaɪtfʊl/ | éclairant
+w: panel | /ˈpænl/ | table ronde
+gap: Could you ___ on the funding model? | elaborate / expand | Elaborate on.
+mcq: Prolonger une intervention : | *I'd like to build on that point. | I want to destroy that point. | I'd like to build it. | Build on : prendre appui sur.
+fix: I have a question who concerns the budget. | I have a question that concerns the budget. / I have a question which concerns the budget. / I have a question concerning the budget. / I have a question about the budget. | Who s'emploie pour des personnes.
+mcq: The floor is yours signifie : | *vous avez la parole | c'est à votre étage | asseyez-vous | Have the floor : avoir la parole.
+order: Thank you for that insightful talk. | Thank you for + nom.
+speak: Thank you, Chair. My delegation supports the proposal.
+
+=== c1-13 | Leadership communication | Communiquer en leader
+goal: Donner un cap, un retour difficile, une reconnaissance.
+fr: Un retour efficace décrit un comportement et son effet, puis ouvre une solution : "When the report arrives late, the team can't prepare. What would help?" Évitez always et never. Annoncez une mauvaise nouvelle sans détour, puis expliquez.
+en: Behaviour, effect, question.
+say: Un ton posé et un débit régulier rassurent plus que les mots.
+eg: When reports arrive late, the team can't prepare. | Quand les rapports arrivent en retard, l'équipe ne peut pas se préparer.
+eg: I take full responsibility for that decision. | J'assume pleinement cette décision.
+eg: I'd like to acknowledge the work of the night team. | Je tiens à saluer le travail de l'équipe de nuit.
+w: acknowledge | /əkˈnɒlɪdʒ/ | reconnaître, saluer
+w: empower | /ɪmˈpaʊə/ | donner les moyens d'agir
+w: trust | /trʌst/ | confiance
+w: setback | /ˈsetbæk/ | revers
+mcq: Le meilleur retour : | *The last two reports were late. What would help? | You are always late. | People say you are lazy. | Des faits et une ouverture.
+gap: I ___ full responsibility for the delay. | take / accept | Take responsibility for.
+fix: I trust in you to finish this. | I trust you to finish this. | Trust someone to + verbe.
+gap: Despite this ___ (revers), we remain on course. | setback | Setback.
+mcq: To empower a team : | *lui donner les moyens d'agir | la contrôler | la réduire | Déléguer l'autorité.
+speak: I take full responsibility for that decision, and here is what we will do next.
+
+=== c1-14 | Technical documentation | Documentation technique
+goal: Écrire une procédure sans ambiguïté.
+fr: Une étape, une action, un résultat attendu. Impératif et ordre chronologique, avertissement avant l'action concernée. Employez toujours le même terme pour le même objet. Must, should et may ont un sens précis dans les normes.
+en: Back up the database. Then run the script. Expected result: 0 errors.
+say: Backup (nom) s'accentue au début, back up (verbe) sur up.
+eg: Back up the database before running the script. | Sauvegardez la base avant de lancer le script.
+eg: If the service fails to start, check the log file. | Si le service ne démarre pas, consultez le journal.
+eg: This step cannot be undone. | Cette étape est irréversible.
+w: prerequisite | /ˌpriːˈrekwəzɪt/ | prérequis
+w: troubleshoot | /ˈtrʌblʃuːt/ | diagnostiquer, dépanner
+w: deploy | /dɪˈplɔɪ/ | déployer
+w: comply with | /kəmˈplaɪ wɪð/ | se conformer à
+mcq: L'instruction la plus claire : | *Restart the service. | The service could maybe be restarted. | It is good to restart. | Impératif, une action.
+gap: All systems must comply ___ the standard. | with | Comply with.
+mcq: Où placer un avertissement ? | *Avant l'action | Après l'action | En annexe | Le lecteur doit le voir à temps.
+fix: Allows to export the data. | It allows you to export the data. / This allows you to export the data. / This feature allows you to export the data. / It allows users to export the data. | Allow + personne + to, avec un sujet.
+gap: ___ the database before you upgrade. (sauvegarder) | Back up | Verbe en deux mots.
+speak: Back up the database before running the script. This step cannot be undone.
+
+=== c1-15 | Advanced professional interviews | Entretiens de haut niveau
+goal: Répondre à des questions de stratégie et de jugement.
+fr: Pour un poste de direction, on évalue le jugement : exposez les options envisagées, le critère de choix et ce que vous feriez autrement. "In hindsight" introduit ce recul. Une réponse nuancée ne doit pas être évasive : prenez position.
+en: Options, criterion, decision, hindsight.
+say: Ralentissez sur le critère de décision, c'est ce que le jury retient.
+eg: In hindsight, I would have consulted the field teams earlier. | Avec le recul, j'aurais consulté les équipes de terrain plus tôt.
+eg: I weighed two options and chose the less risky one. | J'ai pesé deux options et retenu la moins risquée.
+eg: My first priority would be to listen. | Ma première priorité serait d'écouter.
+w: in hindsight | /ɪn ˈhaɪndsaɪt/ | avec le recul
+w: weigh | /weɪ/ | peser
+w: track record | /ˈtræk ˌrekɔːd/ | bilan, antécédents
+w: vision | /ˈvɪʒn/ | vision
+gap: In ___, I would have acted sooner. | hindsight / retrospect | Avec le recul.
+gap: She has a strong track ___ in reform. | record | Track record.
+mcq: "What would you do in your first 90 days?" | *Listen, set two priorities, then report back. | Change everything. | It depends. | Structuré et mesuré.
+fix: In hindsight, I would had asked for help. | In hindsight, I would have asked for help. / In hindsight, I'd have asked for help. | Would have + participe.
+mcq: Une réponse évasive se reconnaît à : | *l'absence de position | la présence d'un exemple | un critère explicite | Il faut trancher.
+speak: In hindsight, I would have consulted the field teams earlier.

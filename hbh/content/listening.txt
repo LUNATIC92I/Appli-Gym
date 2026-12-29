@@ -1,0 +1,91 @@
+# Textes originaux écrits pour HBH. Personnes et organisations fictives. Lus par la synthèse vocale de l'appareil.
+=== l-01 | Everyday English | A1 | GB | At the café
+A: Good morning. What would you like?
+B: Good morning. A coffee and a cheese sandwich, please.
+A: Small or large coffee?
+B: Large, please. How much is that?
+A: That's six pounds fifty.
+answer: What size is the coffee? | *Large | Small | Medium | "Large, please."
+answer: How much does it cost? | *£6.50 | £6.15 | £5.60 | "Six pounds fifty."
+missing: A coffee and a cheese ___ , please. | sandwich | Un sandwich au fromage.
+
+=== l-02 | Travel conversations | A2 | US | A gate change
+A: Excuse me, is this the gate for the flight to Boston?
+B: It was, but there's been a gate change. You need gate twenty-two now.
+A: Oh no. Is it far?
+B: About ten minutes' walk. Boarding starts at a quarter to five, so you have time.
+A: Thank you so much.
+answer: Which gate does the traveller need? | *22 | 32 | 20 | "Gate twenty-two now."
+answer: When does boarding start? | *4.45 | 5.15 | 4.15 | A quarter to five : cinq heures moins le quart.
+intent: Why does B say "so you have time"? | *To reassure | To complain | To refuse help | L'intention est de rassurer.
+
+=== l-03 | Business meetings | B1 | GB | A late delivery
+A: Let's look at the delivery. Where are we?
+B: The first batch arrived on Monday. The second is stuck at customs.
+A: Any idea when it'll be released?
+B: Our agent says Thursday, but I wouldn't count on it.
+A: Then let's tell the client next Tuesday, to be safe.
+answer: Where is the second batch? | *At customs | At the client's office | On a ship | Stuck at customs.
+expression: "I wouldn't count on it" means: | *I am not sure it will happen | I cannot count | It is certain | Count on : compter sur.
+intent: Why does A suggest next Tuesday? | *To leave a margin | To please the agent | To cancel the order | "To be safe."
+missing: Our ___ says Thursday. | agent | Agent en douane.
+
+=== l-04 | Technical conferences | B2 | US | A question about backups
+A: Thanks for the talk. You said your backups are tested every week. Tested how, exactly?
+B: Good question. We don't just check that the file exists. We restore it to a separate machine and time how long it takes.
+A: And how often does it fail?
+B: More often than we'd like. That's precisely why we test.
+answer: What do they do to test backups? | *Restore them on another machine | Check the file name | Ask the vendor | "We restore it to a separate machine."
+intent: B's last remark shows that failures are: | *a reason to keep testing | a secret | unimportant | "That's precisely why we test."
+summary: Best summary: | *A backup is only useful if it has been restored in a test. | Backups never fail. | Backups should be stopped. | Idée centrale du dialogue.
+
+=== l-05 | Interviews | B1 | GB | A first question
+A: Could you walk me through your current role?
+B: Of course. I run a small support team. We handle about thirty requests a day, mostly by phone.
+A: And what do you enjoy most?
+B: Training new people, without a doubt.
+expression: "Walk me through" means: | *explain step by step | go for a walk | leave the room | Expliquer pas à pas.
+answer: What does B enjoy most? | *Training new people | Answering the phone | Writing reports | "Training new people, without a doubt."
+missing: We ___ about thirty requests a day. | handle | Handle : traiter.
+
+=== l-06 | News and current affairs | B2 | GB | Local radio (fictional)
+A: Residents of Harwick will be able to use the new footbridge from Saturday, four months later than planned. The council blamed bad weather and a shortage of steel. The bridge replaces one that was closed two years ago after engineers found cracks in its supports.
+answer: Why was the old bridge closed? | *Cracks were found | Bad weather | A lack of steel | "Engineers found cracks in its supports."
+answer: How late is the new bridge? | *Four months | Two years | One week | "Four months later than planned."
+similar: Which word did you hear? | *shortage | shortish | storage | Shortage : pénurie.
+
+=== l-07 | Diplomatic discussions | C1 | GB | Corridor talk
+A: How did you find the morning session?
+B: Frank, shall we say. The text on financing is a long way from agreed.
+A: Is there room for movement?
+B: On the timetable, perhaps. On the principle, I very much doubt it.
+A: Then we should concentrate on the timetable this afternoon.
+intent: "Frank, shall we say" suggests that the session was: | *tense | friendly | short | Euphémisme diplomatique.
+answer: Where might there be movement? | *On the timetable | On the principle | Nowhere | "On the timetable, perhaps."
+summary: Best summary: | *They will focus on timing, where compromise is possible. | They have agreed on financing. | They will leave. | Dernière réplique.
+
+=== l-08 | International accents | B2 | IN | A project call
+A: Hello everyone, can you hear me clearly? Good. The testing is almost complete. Two issues are remaining, and both are with the login page.
+B: Do they block the release?
+A: One of them does. The other one we can fix afterwards.
+answer: How many issues block the release? | *One | Two | None | "One of them does."
+answer: Where are the issues? | *On the login page | In the database | In the report | "Both are with the login page."
+missing: The testing is almost ___ . | complete | Presque terminé.
+
+=== l-09 | Business meetings | C1 | US | Reading between the lines
+A: So, are we all comfortable with the revised budget?
+B: I can live with it. I'd just want it on record that finance raised concerns.
+A: Noted. Anyone else?
+C: It's tight, but it's doable.
+intent: B's position is: | *reluctant acceptance | full support | refusal | "I can live with it" : je m'en accommode.
+expression: "On record" means: | *officially noted | on a music disc | cancelled | Consigné au compte rendu.
+summary: Best summary: | *The budget passes, with reservations. | The budget is rejected. | The budget is increased. | Accord réservé.
+
+=== l-10 | Everyday English | A2 | AU | Weekend plans
+A: Are you doing anything on Saturday?
+B: I'm visiting my parents in the morning, but I'm free after lunch.
+A: Great. Do you want to go to the market?
+B: Sure. Let's meet at three in front of the library.
+answer: Where will they meet? | *In front of the library | At the market | At lunch | "In front of the library."
+answer: What is B doing on Saturday morning? | *Visiting parents | Working | Going to the market | Présent continu pour un arrangement.
+similar: Which time did you hear? | *three | free | tree | Three /θriː/, free /friː/, tree /triː/.

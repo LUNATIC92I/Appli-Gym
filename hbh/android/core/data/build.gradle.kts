@@ -1,0 +1,32 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.room)
+}
+android {
+    namespace = "com.hbh.data"
+    compileSdk = 36
+    defaultConfig { minSdk = 26 }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+}
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+room { schemaDirectory("$projectDir/schemas") }
+dependencies {
+    api(project(":core:domain"))
+    api(libs.coroutines.android)
+    api(libs.room.runtime)
+    api(libs.work)
+    api(libs.retrofit)
+    api(libs.okhttp)
+    ksp(libs.room.compiler)
+    implementation(libs.core.ktx)
+    implementation(libs.datastore)
+    implementation(libs.retrofit.serialization)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.work)
+    ksp(libs.hilt.androidx.compiler)
+}

@@ -1,0 +1,25 @@
+Present simple | A1 | Habitudes, faits, états permanents. | sujet + verbe (s à la 3e personne) | She works in Geneva. | Oublier le s : she work.
+Present continuous | A2 | Action en cours ou temporaire. | am/is/are + -ing | I'm working from home this week. | L'employer avec know, want, need.
+Present perfect | B1 | Passé relié au présent : expérience, résultat, durée qui continue. | have/has + participe passé | I have lived here since 2020. | L'employer avec yesterday ou une date.
+Present perfect continuous | B1 | Durée d'une activité qui se poursuit ou vient de cesser. | have/has been + -ing | We have been waiting for an hour. | Utiliser le présent : we are waiting since an hour.
+Past simple | A2 | Action terminée à un moment donné. | verbe en -ed ou forme irrégulière ; did en question | They arrived last night. | Doubler le passé : did you went.
+Past continuous | B1 | Action en cours dans le passé, décor. | was/were + -ing | I was driving when he called. | L'employer pour un événement bref.
+Past perfect | B2 | Antériorité dans le passé. | had + participe passé | The train had left when we arrived. | L'employer sans second repère passé.
+Past perfect continuous | B2 | Durée d'une activité avant un point du passé. | had been + -ing | She had been working for ten hours. | Le confondre avec was working.
+Future simple | A2 | Décision immédiate, promesse, prévision. | will + verbe | I'll call you back. | Ajouter to après will.
+Future continuous | B2 | Action en cours à un moment futur. | will be + -ing | This time tomorrow, I'll be flying. | Oublier be.
+Future perfect | B2 | Action achevée avant un moment futur. | will have + participe passé | By June we will have finished. | Employer until au lieu de by.
+Future perfect continuous | C1 | Durée accomplie à un moment futur. | will have been + -ing | In May I will have been teaching for ten years. | L'employer avec un verbe d'état.
+Modal verbs | A2 | Capacité, conseil, obligation, probabilité. | modal + verbe nu | You should rest. | Ajouter to ou s : he musts to go.
+Conditionals | B1 | Conditions réelles, imaginaires, passées. | if + présent, will ; if + prétérit, would ; if + had, would have | If I had time, I would come. | Mettre will ou would après if.
+Passive voice | B1 | Mettre l'action au premier plan. | be + participe passé | The report was signed. | Oublier de conjuguer be.
+Reported speech | B2 | Rapporter des propos. | said that / told me that, recul des temps | He said he was ready. | He said me.
+Relative clauses | B1 | Préciser un nom. | who, which, that, whose, where | The man who called is my boss. | That entre virgules.
+Gerunds and infinitives | B1 | Verbe après un verbe. | enjoy + -ing, want + to, stop + les deux avec un sens différent | I enjoy reading. | I suggest to go.
+Articles | A1 | Indéfini a/an, défini the, absence d'article. | a + son consonne, an + son voyelle | An hour, a university. | The life is beautiful pour une généralité.
+Prepositions | A2 | Temps, lieu, dépendance. | at 9, on Monday, in May ; depend on, good at | It depends on you. | Depend of.
+Conjunctions | B1 | Relier des propositions. | because, although, whereas, unless | Although it rained, we went. | Although ... but.
+Determiners | A2 | Quantifier un nom. | much + indénombrable, many + pluriel, few, little | We have little time. | Many informations.
+Subject verb agreement | A2 | Accord du verbe avec le sujet. | Everyone is ; the news is ; the people are | Everyone is here. | People is.
+Question formation | A1 | Poser une question. | mot interrogatif + auxiliaire + sujet + verbe | Where do you live? | Where you live?
+Complex sentences | B2 | Emboîter les idées sans perdre la clarté. | principale + subordonnée, inversion, clivée | What matters is trust. | What matters it is trust.

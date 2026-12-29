@@ -1,0 +1,284 @@
+=== b1-01 | Professional introductions | Se présenter dans un cadre professionnel
+goal: Présenter son poste, son organisation et son rôle en trente secondes.
+fr: Une présentation professionnelle suit un ordre simple : nom, fonction, organisation, domaine de responsabilité. "I work for" indique l'employeur, "I work with" les collègues ou clients, "I'm in charge of" la responsabilité. Le titre de poste prend un article : I'm the project manager, I'm a data analyst.
+en: Name, role, organisation, one line on what you do for others. Then ask a question.
+say: Dans responsible, l'accent est sur la deuxième syllabe : reSPONsible.
+eg: I'm the regional coordinator for West Africa. | Je suis la coordinatrice régionale pour l'Afrique de l'Ouest.
+eg: I'm in charge of network security. | Je suis responsable de la sécurité réseau.
+eg: Let me introduce my colleague, Marc Dubois. | Permettez-moi de vous présenter mon collègue, Marc Dubois.
+w: in charge of | /ɪn ˈtʃɑːdʒ əv/ | responsable de
+w: colleague | /ˈkɒliːɡ/ | collègue
+w: department | /dɪˈpɑːtmənt/ | service, département
+w: introduce | /ˌɪntrəˈdjuːs/ | présenter
+gap: I'm responsible ___ the training programme. | for | Responsible for.
+fix: Let me present you my colleague. | Let me introduce my colleague. / Let me introduce you to my colleague. | Pour des personnes, on emploie introduce, pas present.
+mcq: I work ___ the Ministry of Health. (employeur) | *for | with | on | Work for introduit l'employeur.
+fix: I'm project manager at Orange. | I'm a project manager at Orange. / I'm the project manager at Orange. / I am a project manager at Orange. | Article devant la fonction.
+order: I'm in charge of network security. | In charge of + domaine.
+speak: I'm in charge of network security for West Africa.
+
+=== b1-02 | Describing responsibilities | Décrire ses responsabilités
+goal: Expliquer ce que l'on fait au quotidien.
+fr: Le présent simple décrit les tâches permanentes, le présent continu les dossiers du moment. Variez les verbes : manage, supervise, coordinate, handle, report to. "Report to" désigne le supérieur hiérarchique. Attention, "assist to a meeting" n'existe pas : on dit attend a meeting.
+en: Start with an action verb: I manage, I coordinate, I handle, I report to.
+say: Supervise porte l'accent sur la première syllabe : SUpervise.
+eg: I manage a team of six analysts. | Je dirige une équipe de six analystes.
+eg: I report to the head of operations. | Je rends compte au chef des opérations.
+eg: At the moment, I'm coordinating the audit. | En ce moment, je coordonne l'audit.
+w: manage | /ˈmænɪdʒ/ | diriger, gérer
+w: handle | /ˈhændl/ | traiter
+w: report to | /rɪˈpɔːt tuː/ | rendre compte à
+w: attend | /əˈtend/ | assister à
+fix: I assisted to the meeting yesterday. | I attended the meeting yesterday. | Assister à une réunion : attend, sans préposition.
+gap: I ___ to the finance director. | report | Report to indique le supérieur.
+mcq: Un dossier temporaire : | *I'm covering for a colleague this month. | I cover for a colleague always. | I covered for a colleague usually. | Situation temporaire : présent continu.
+gap: My job involves ___ (write) weekly reports. | writing | Involve est suivi de -ing.
+tr: Je dirige une équipe de six personnes. | I manage a team of six people. / I manage a team of 6 people. / I lead a team of six people. | Manage ou lead a team.
+speak: I manage a team of six analysts and report to the head of operations.
+
+=== b1-03 | Explaining processes | Expliquer un processus
+goal: Décrire des étapes de manière claire.
+fr: Structurez avec first, next, once, finally. "Once" signifie ici dès que, une fois que, et il est suivi du présent, pas du futur : Once you receive the form, check it. Le passif convient lorsque l'auteur importe peu : The form is then signed.
+en: First..., next..., once that is done..., finally...
+say: Process : PROcess en britannique /ˈprəʊses/, /ˈprɑːses/ en américain.
+eg: Once the request is approved, we issue the badge. | Une fois la demande approuvée, nous délivrons le badge.
+eg: Make sure you save the file before closing it. | Veillez à enregistrer le fichier avant de le fermer.
+eg: The whole process takes two days. | L'ensemble prend deux jours.
+w: step | /step/ | étape
+w: request | /rɪˈkwest/ | demande
+w: approve | /əˈpruːv/ | approuver
+w: ensure | /ɪnˈʃɔː/ | s'assurer
+fix: Once you will receive the form, sign it. | Once you receive the form, sign it. | Pas de will après once, when, as soon as.
+gap: The process ___ about two days. | takes | Durée : it takes.
+mcq: La dernière étape s'introduit par : | *finally | at the beginning | eventually not | Finally marque la dernière étape.
+gap: The form is then ___ (sign) by the manager. | signed | Passif : be + participe passé.
+order: Make sure you save the file. | Make sure + sujet + verbe.
+speak: Once the request is approved, we issue the badge.
+
+=== b1-04 | Discussing projects | Parler de projets
+goal: Présenter l'avancement, les délais et les obstacles.
+fr: On schedule signifie dans les temps, behind schedule en retard, ahead of schedule en avance. Deadline désigne la date limite, delay un retard. By fixe une limite, until une durée : Send it by Friday, I'm here until Friday.
+en: Status, next step, risk. Three sentences are enough.
+say: Schedule : /ˈʃedjuːl/ en britannique, /ˈskedʒuːl/ en américain.
+eg: We are slightly behind schedule. | Nous avons un léger retard.
+eg: The report must be ready by Friday. | Le rapport doit être prêt vendredi au plus tard.
+eg: The main risk is the delivery of equipment. | Le principal risque est la livraison du matériel.
+w: deadline | /ˈdedlaɪn/ | date limite
+w: milestone | /ˈmaɪlstəʊn/ | jalon
+w: budget | /ˈbʌdʒɪt/ | budget
+w: progress | /ˈprəʊɡres/ | avancement
+gap: Please send the file ___ Friday at the latest. | by | By fixe une échéance.
+mcq: "En retard sur le calendrier" : | *behind schedule | after schedule | late of schedule | Expression figée.
+fix: We made many progresses. | We made a lot of progress. / We made good progress. / We have made a lot of progress. | Progress est indénombrable.
+gap: I'll be in the office ___ six o'clock, then I'm leaving. | until / till | Until indique la fin d'une durée.
+listen: Phase one is complete, but phase two is two weeks behind schedule. | Quelle phase a du retard ? | *La phase 2 | La phase 1 | Les deux | Behind schedule porte sur la phase deux.
+speak: We are slightly behind schedule, but the budget is under control.
+
+=== b1-05 | Supporting an opinion | Argumenter un avis
+goal: Justifier, nuancer et répondre à une objection.
+fr: Un avis convainc lorsqu'il est suivi d'une raison et d'un exemple. Although introduit une concession et ne se combine pas avec but. Despite est suivi d'un nom ou d'un verbe en -ing.
+en: Opinion, reason, example, concession.
+say: Although se dit /ɔːlˈðəʊ/, avec le th sonore.
+eg: Although it is expensive, it is the safest option. | Bien que ce soit cher, c'est l'option la plus sûre.
+eg: Despite the delay, the client is satisfied. | Malgré le retard, le client est satisfait.
+eg: For example, last year we saved three weeks. | Par exemple, l'an dernier nous avons gagné trois semaines.
+w: although | /ɔːlˈðəʊ/ | bien que
+w: despite | /dɪˈspaɪt/ | malgré
+w: therefore | /ˈðeəfɔː/ | par conséquent
+w: reason | /ˈriːzn/ | raison
+fix: Although it was late, but we continued. | Although it was late, we continued. | Although et but ne se cumulent pas.
+gap: ___ the rain, the event was a success. | Despite | Despite + nom.
+fix: Despite of the cost, we agreed. | Despite the cost, we agreed. / In spite of the cost, we agreed. | Despite sans of, mais in spite of.
+mcq: Conséquence logique : | *therefore | although | despite | Therefore signifie par conséquent.
+gap: It is safer. For ___, no data leaves the building. | example / instance | For example ou for instance.
+speak: Although it is expensive, it is the safest option.
+
+=== b1-06 | The present perfect | Le present perfect
+goal: Relier un fait passé au présent.
+fr: Have + participe passé relie le passé au présent : expérience, résultat, situation qui dure. Avec une date précise, on emploie le prétérit. For introduit une durée, since un point de départ : for two years, since 2022. "Je travaille ici depuis 2022" se dit I have worked here since 2022.
+en: I have worked here since 2022. I started in 2022.
+say: Have se réduit : I've, we've, she's.
+eg: I have worked here for five years. | Je travaille ici depuis cinq ans.
+eg: Have you ever been to Geneva? | Êtes-vous déjà allé à Genève ?
+eg: She has just sent the file. | Elle vient d'envoyer le fichier.
+w: since | /sɪns/ | depuis (date)
+w: ever | /ˈevə/ | déjà (question)
+w: already | /ɔːlˈredi/ | déjà
+w: yet | /jet/ | encore, déjà
+fix: I work here since 2020. | I have worked here since 2020. / I've worked here since 2020. / I have been working here since 2020. / I've been working here since 2020. | Avec since, present perfect.
+gap: She has lived here ___ ten years. | for | For + durée.
+fix: I have seen him yesterday. | I saw him yesterday. | Yesterday est un moment terminé : prétérit.
+mcq: "Je n'ai pas encore fini." | *I haven't finished yet. | I didn't finished yet. | I haven't finished already. | Négation + yet en fin de phrase.
+gap: Have you ever ___ (be) to London? | been | Participe passé de be.
+speak: I have worked here for five years.
+
+=== b1-07 | The past continuous | Le prétérit continu
+goal: Décrire une action en cours dans le passé.
+fr: Was ou were + -ing plante le décor, le prétérit simple raconte l'événement qui survient : I was driving when he called. When introduit souvent l'événement bref, while l'action longue.
+en: While I was working, the power went out.
+say: Was et were se réduisent en /wəz/ et /wə/ au milieu d'une phrase.
+eg: I was driving when he called. | Je conduisais quand il a appelé.
+eg: While we were waiting, the system restarted. | Pendant que nous attendions, le système a redémarré.
+eg: What were you doing at ten? | Que faisiez-vous à dix heures ?
+w: while | /waɪl/ | pendant que
+w: suddenly | /ˈsʌdənli/ | soudain
+w: restart | /ˌriːˈstɑːt/ | redémarrer
+w: power cut | /ˈpaʊə kʌt/ | coupure de courant
+gap: I ___ (write) an email when the alarm rang. | was writing | Action en cours au moment de l'événement.
+gap: ___ we were waiting, the lights went out. | While / As | While introduit l'action longue.
+mcq: He was cooking when the phone ___ . | *rang | was ringing yesterday | has rung | Événement bref : prétérit simple.
+fix: What did you doing at noon? | What were you doing at noon? | Continu : were + -ing.
+order: I was driving when he called. | Décor puis événement.
+speak: While we were waiting, the system restarted.
+
+=== b1-08 | First and second conditionals | Les conditionnels 1 et 2
+goal: Distinguer le probable de l'imaginaire.
+fr: Type 1, probable : If + présent, will + verbe. Type 2, imaginaire : If + prétérit, would + verbe. On ne met ni will ni would dans la partie introduite par if. "Unless" équivaut à if not. À l'écrit soigné, on dit If I were you.
+en: If it rains, we will cancel. If I had more time, I would travel.
+say: Would se contracte : I'd, you'd, we'd.
+eg: If we leave now, we will arrive on time. | Si nous partons maintenant, nous arriverons à l'heure.
+eg: If I were you, I would accept. | À votre place, j'accepterais.
+eg: We will miss the deadline unless we get help. | Nous manquerons l'échéance si nous n'avons pas d'aide.
+w: unless | /ənˈles/ | à moins que
+w: otherwise | /ˈʌðəwaɪz/ | sinon
+w: accept | /əkˈsept/ | accepter
+w: afford | /əˈfɔːd/ | avoir les moyens de
+fix: If it will rain, we will stay inside. | If it rains, we will stay inside. / If it rains, we'll stay inside. | Pas de will après if.
+fix: If I would have money, I would buy it. | If I had money, I would buy it. / If I had money, I'd buy it. | If + prétérit.
+gap: If I ___ (be) you, I would wait. | were / was | If I were you : forme recommandée.
+mcq: Situation réelle et probable : | *If you send it today, I'll read it tonight. | If you sent it today, I'd read it. | If you had sent it, I'd have read it. | Type 1.
+gap: We can't start ___ everyone is here. | unless / until | Unless : sauf si.
+speak: If we leave now, we will arrive on time.
+
+=== b1-09 | The passive voice | La voix passive
+goal: Mettre l'accent sur l'action plutôt que sur l'auteur.
+fr: Be conjugué + participe passé. Le temps est porté par be : is checked, was checked, has been checked, will be checked. "On" français se rend souvent par un passif : On m'a dit devient I was told. By n'est utile que si l'auteur compte.
+en: The door is locked at eight. The door was locked. The door has been locked.
+say: Been se réduit à /bɪn/.
+eg: The report was approved by the board. | Le rapport a été approuvé par le conseil.
+eg: All devices are checked every month. | Tous les appareils sont vérifiés chaque mois.
+eg: I was told to wait here. | On m'a dit d'attendre ici.
+w: approved | /əˈpruːvd/ | approuvé
+w: device | /dɪˈvaɪs/ | appareil
+w: board | /bɔːd/ | conseil d'administration
+w: located | /ləʊˈkeɪtɪd/ | situé
+gap: The files ___ (delete) last night. | were deleted | Pluriel, passé : were + participe.
+fix: The meeting was cancel. | The meeting was cancelled. / The meeting was canceled. | Participe passé après be.
+tr: On m'a dit d'attendre. | I was told to wait. | "On" se rend par le passif.
+mcq: They repaired the server. Au passif : | *The server was repaired. | The server is repaired yesterday. | The server has repaired. | Prétérit actif devient was + participe.
+gap: The results will ___ published tomorrow. | be | Will be + participe.
+speak: The report was approved by the board.
+
+=== b1-10 | Business correspondence | Correspondance professionnelle
+goal: Écrire un courriel clair et courtois.
+fr: Objet précis, motif dès la première phrase, demande explicite, clôture. "I look forward to" est suivi de -ing ou d'un nom. Dear Ms Lopez appelle Yours sincerely, ou Kind regards dans un courriel. "Please find attached" annonce une pièce jointe.
+en: I am writing to confirm... Could you please...? I look forward to hearing from you.
+say: Le mot attached se termine par /tʃt/.
+eg: I am writing to confirm our meeting on 12 June. | Je vous écris pour confirmer notre réunion du 12 juin.
+eg: Please find attached the updated contract. | Veuillez trouver ci-joint le contrat mis à jour.
+eg: I look forward to hearing from you. | Dans l'attente de votre réponse.
+w: attached | /əˈtætʃt/ | joint
+w: regarding | /rɪˈɡɑːdɪŋ/ | concernant
+w: confirm | /kənˈfɜːm/ | confirmer
+w: enquiry | /ɪnˈkwaɪəri/ | demande de renseignements
+fix: I look forward to hear from you. | I look forward to hearing from you. / I'm looking forward to hearing from you. | To est ici une préposition : -ing.
+mcq: Clôture adaptée à un courriel professionnel : | *Kind regards | Big kisses | See ya | Neutre et courtois.
+gap: I am ___ to confirm your booking. | writing | I am writing to + verbe.
+fix: I send you the report in attachment. | Please find the report attached. / Please find attached the report. / I have attached the report. / I am attaching the report. | On n'écrit pas "in attachment".
+gap: Please let me know if you ___ any questions. | have | Formule courante de clôture.
+speak: I look forward to hearing from you.
+
+=== b1-11 | Travel communication | Communiquer en déplacement
+goal: Résoudre un incident de voyage professionnel.
+fr: Pour une réclamation, énoncez le fait, la conséquence, puis la demande. "I was supposed to" exprime ce qui était prévu et n'a pas eu lieu. Remain polite but firm : "I would appreciate it if you could..."
+en: Fact, consequence, request.
+say: Supposed to se dit /səˈpəʊst tuː/.
+eg: My connecting flight has been cancelled. | Ma correspondance a été annulée.
+eg: I was supposed to land at noon. | Je devais atterrir à midi.
+eg: Could you book me on the next flight? | Pourriez-vous me placer sur le prochain vol ?
+w: connecting flight | /kəˈnektɪŋ flaɪt/ | correspondance
+w: customs | /ˈkʌstəmz/ | douane
+w: accommodation | /əˌkɒməˈdeɪʃn/ | hébergement
+w: compensation | /ˌkɒmpenˈseɪʃn/ | indemnisation
+gap: I was ___ to arrive this morning, but the flight was cancelled. | supposed | Be supposed to.
+mcq: Demande ferme et polie : | *I would appreciate it if you could rebook me. | Rebook me now. | You must to help me. | Conditionnel de politesse.
+fix: I have missed my flight yesterday. | I missed my flight yesterday. | Moment passé précisé : prétérit.
+gap: Do I need to go through ___ here or in Paris? | customs | Customs, toujours au pluriel.
+listen: Passengers for Addis Ababa should proceed to gate B17 immediately. | Que faut-il faire ? | *Aller à la porte B17 | Attendre en salle | Aller à la porte D70 | Proceed to signifie se rendre à.
+speak: My connecting flight has been cancelled. Could you book me on the next one?
+
+=== b1-12 | Workplace conversations | Échanges au bureau
+goal: Demander de l'aide, déléguer, donner un retour.
+fr: "Would you mind + -ing" est une demande polie. Pour accepter, on répond "Not at all", car la question signifie littéralement cela vous dérangerait-il. Make et do : make a decision, make a mistake, do a task, do research.
+en: Would you mind checking this? Not at all.
+say: Le d de mind s'enchaîne avec le verbe suivant.
+eg: Would you mind checking these figures? | Cela vous dérangerait-il de vérifier ces chiffres ?
+eg: I could use some help with this file. | J'aurais besoin d'aide sur ce dossier.
+eg: Good work on the report. One suggestion: add a summary. | Bon travail sur le rapport. Une suggestion : ajoutez une synthèse.
+w: figures | /ˈfɪɡəz/ | chiffres
+w: suggestion | /səˈdʒestʃən/ | suggestion
+w: workload | /ˈwɜːkləʊd/ | charge de travail
+w: feedback | /ˈfiːdbæk/ | retour
+gap: Would you mind ___ (open) the window? | opening | Mind + -ing.
+mcq: Vous acceptez : "Would you mind helping me?" | *Not at all. | Yes, I would. | Yes, I mind. | Not at all : cela ne me dérange pas.
+fix: We must do a decision today. | We must make a decision today. | Make a decision.
+fix: She gave me a good feedback. | She gave me good feedback. / She gave me some good feedback. | Feedback est indénombrable.
+gap: I need to ___ some research before the meeting. | do | Do research.
+speak: Would you mind checking these figures?
+
+=== b1-13 | Reading professional documents | Lire des documents professionnels
+goal: Repérer rapidement l'information utile.
+fr: Lisez d'abord le titre, le résumé et les intertitres, puis cherchez la réponse à une question précise. Les connecteurs orientent : however annonce un contraste, as a result une conséquence, in addition un ajout. Shall et must marquent l'obligation, may la possibilité ou la permission.
+en: Skim for the main idea. Scan for a detail.
+say: However : accent sur la deuxième syllabe, howEVer.
+eg: Staff must submit claims within 30 days. | Le personnel doit soumettre ses demandes sous 30 jours.
+eg: However, exceptions may be granted. | Toutefois, des dérogations peuvent être accordées.
+eg: The policy applies to all contractors. | La politique s'applique à tous les prestataires.
+w: policy | /ˈpɒləsi/ | politique, règle
+w: submit | /səbˈmɪt/ | soumettre
+w: claim | /kleɪm/ | demande de remboursement
+w: within | /wɪˈðɪn/ | dans un délai de
+mcq: "Claims must be submitted within 30 days." Cela signifie : | *au plus tard 30 jours après | exactement au 30e jour | après 30 jours | Within fixe un délai maximal.
+mcq: However annonce : | *un contraste | une conséquence | un exemple | However équivaut à toutefois.
+gap: The rule ___ to all employees. (apply) | applies | Apply to, troisième personne.
+mcq: "Exceptions may be granted" signifie : | *des dérogations sont possibles | elles sont obligatoires | elles sont interdites | May exprime la possibilité.
+fix: The politics of the company forbids it. | The company's policy forbids it. / The policy of the company forbids it. / Company policy forbids it. | Policy est la règle, politics la vie politique.
+speak: Staff must submit claims within 30 days.
+
+=== b1-14 | Listening to discussions | Suivre une discussion
+goal: Repérer qui pense quoi.
+fr: Écoutez les mots accentués et les marqueurs : "Actually" annonce souvent une correction, "Right" passe à un autre point, "The thing is" introduit un problème. Pour vérifier : "So what you're saying is..."
+en: Listen for contrast words: but, actually, on the other hand.
+say: L'accent se déplace sur l'idée nouvelle : We need it by TUESday, not Monday.
+eg: Actually, the budget was approved last week. | En fait, le budget a été approuvé la semaine dernière.
+eg: The thing is, we don't have enough staff. | Le problème, c'est que nous manquons de personnel.
+eg: So what you're saying is that we should wait? | Vous dites donc que nous devrions attendre ?
+w: actually | /ˈæktʃuəli/ | en fait
+w: staff | /stɑːf/ | personnel
+w: point out | /ˌpɔɪnt ˈaʊt/ | signaler
+w: raise | /reɪz/ | soulever (un point)
+listen: I like the idea. The thing is, we don't have the staff to do it. | Quel est l'obstacle ? | *Le manque de personnel | Le manque d'argent | L'idée elle-même | "The thing is" introduit le vrai problème.
+listen: The launch isn't in May. Actually, it's been moved to July. | Quand a lieu le lancement ? | *En juillet | En mai | En juin | Actually corrige l'information.
+mcq: Actually signifie : | *en fait | actuellement | activement | Actuellement se dit currently.
+gap: So what you're ___ is that we should wait? | saying | Reformulation pour vérifier.
+fix: The staff are few. We need more staffs. | The staff are few. We need more staff. / We need more staff. | Staff est collectif, sans s ici.
+speak: So what you're saying is that we should wait?
+
+=== b1-15 | Short presentations | Présentations courtes
+goal: Ouvrir, structurer et conclure un exposé de trois minutes.
+fr: Annoncez le sujet, le plan, puis marquez les transitions : "Let's move on to". Concluez par une phrase à retenir et invitez aux questions. Une idée par diapositive et des pauses valent mieux qu'un débit rapide.
+en: Today I'd like to talk about... I'll start with... To sum up...
+say: Marquez une pause d'une seconde avant chaque idée importante.
+eg: Today I'd like to talk about data protection. | Aujourd'hui, je voudrais parler de la protection des données.
+eg: Let's move on to the second point. | Passons au deuxième point.
+eg: To sum up, prevention costs less than repair. | En résumé, prévenir coûte moins cher que réparer.
+w: slide | /slaɪd/ | diapositive
+w: audience | /ˈɔːdiəns/ | public
+w: sum up | /ˌsʌm ˈʌp/ | résumer
+w: overview | /ˈəʊvəvjuː/ | vue d'ensemble
+gap: Let's ___ on to the next point. | move | Move on to : passer à.
+mcq: Pour conclure : | *To sum up, ... | To begin with, ... | By the way, ... | To sum up annonce la synthèse.
+order: Today I'd like to talk about data protection. | Annonce du sujet.
+fix: I will speak you about our results. | I will speak to you about our results. / I will talk to you about our results. / I'll talk to you about our results. | Speak to someone about something.
+gap: Thank you for your attention. I'd be happy to ___ your questions. | answer / take | Answer questions, sans to.
+speak: Today I'd like to talk about data protection. I'll start with the main risks.

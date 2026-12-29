@@ -1,0 +1,227 @@
+=== c2-01 | Nuanced expression | Exprimer la nuance
+goal: Graduer précisément une affirmation.
+fr: Quite est ambigu : quite good est tiède en britannique, mais quite extraordinary signifie tout à fait. Rather teinte souvent de réserve ou de surprise. Hardly et scarcely sont déjà négatifs. Les adverbes d'intensité s'associent à certains adjectifs : deeply concerned, highly unlikely, utterly wrong.
+en: somewhat, fairly, highly, utterly: each has its own partners.
+say: L'accent sur quite change le sens : it's QUITE good (sans plus), it's quite GOOD (plutôt bien).
+eg: It is highly unlikely that they will withdraw. | Il est très peu probable qu'ils se retirent.
+eg: The reaction was somewhat muted. | La réaction a été assez discrète.
+eg: I can hardly blame them. | Je peux difficilement leur en vouloir.
+w: somewhat | /ˈsʌmwɒt/ | quelque peu
+w: hardly | /ˈhɑːdli/ | à peine
+w: utterly | /ˈʌtəli/ | totalement
+w: muted | /ˈmjuːtɪd/ | discret, atténué
+fix: I can't hardly hear you. | I can hardly hear you. | Hardly est déjà négatif.
+mcq: ___ unlikely | *highly | deeply | strongly | Association usuelle : highly unlikely.
+mcq: He works hardly signifie : | *forme fautive pour "he works hard" | il travaille dur | il travaille bien | L'adverbe de hard est hard. He hardly works : il travaille à peine.
+gap: We are ___ concerned by these reports. | deeply / gravely / seriously | Deeply concerned.
+gap: The response was ___ muted. (quelque peu) | somewhat | Atténuation mesurée.
+speak: It is highly unlikely that they will withdraw.
+
+=== c2-02 | Advanced rhetoric | Rhétorique avancée
+goal: Employer inversion, parallélisme et chiasme.
+fr: L'inversion après un adverbe négatif ou restrictif en tête dramatise : Never have we faced such a choice. Le parallélisme exige la même forme grammaticale. Le chiasme inverse les termes : We shape our tools, and our tools shape us.
+en: Not only did they agree, but they also offered help.
+say: Appuyez l'adverbe initial, puis laissez une brève suspension.
+eg: Never have we faced such a choice. | Jamais nous n'avons été confrontés à un tel choix.
+eg: Not only did they agree, but they also offered help. | Non seulement ils ont accepté, mais ils ont aussi proposé leur aide.
+eg: We came to listen, to learn and to act. | Nous sommes venus écouter, apprendre et agir.
+w: seldom | /ˈseldəm/ | rarement
+w: eloquent | /ˈeləkwənt/ | éloquent
+w: rhetoric | /ˈretərɪk/ | rhétorique
+w: resonate | /ˈrezəneɪt/ | trouver un écho
+fix: Never we have seen such a crisis. | Never have we seen such a crisis. | Inversion après never en tête.
+gap: Not only ___ they agree, but they also helped. | did | Inversion avec did.
+fix: We want to grow, innovating and to lead. | We want to grow, to innovate and to lead. / We want to grow, innovate and lead. | Parallélisme des formes.
+mcq: Seldom ___ such courage. | *have I seen | I have seen | I saw have | Inversion après seldom.
+order: Never have we faced such a choice. | Adverbe + auxiliaire + sujet.
+speak: Not only did they agree, but they also offered help.
+
+=== c2-03 | Complex argumentation | Argumentation complexe
+goal: Construire une thèse à plusieurs niveaux.
+fr: Présentez la version la plus forte de la thèse adverse avant d'y répondre (steelman). Were it not for et Had it not been for expriment l'hypothèse avec élégance. Notwithstanding et albeit servent la concession concise.
+en: Had it not been for the audit, the fraud would have gone unnoticed.
+say: Albeit se dit /ˌɔːlˈbiːɪt/, en trois syllabes.
+eg: Had it not been for the audit, the fraud would have gone unnoticed. | Sans l'audit, la fraude serait passée inaperçue.
+eg: Progress has been real, albeit slow. | Les progrès sont réels, quoique lents.
+eg: Critics may well object that the sample is small. | Les critiques pourraient objecter que l'échantillon est réduit.
+w: albeit | /ˌɔːlˈbiːɪt/ | quoique
+w: notwithstanding | /ˌnɒtwɪθˈstændɪŋ/ | nonobstant
+w: premise | /ˈpremɪs/ | prémisse
+w: rebut | /rɪˈbʌt/ | réfuter
+gap: ___ it not been for your help, we would have failed. | Had | Inversion remplaçant if it had not been.
+gap: The results are positive, ___ modest. (quoique) | albeit / though / although | Albeit + adjectif.
+mcq: To steelman an argument : | *en donner la version la plus forte | le caricaturer | l'ignorer | Inverse de straw man.
+fix: Notwithstanding of the delay, we proceeded. | Notwithstanding the delay, we proceeded. | Notwithstanding sans of.
+mcq: A premise est : | *une proposition de départ | une conclusion | un local | Premises, au pluriel, signifie aussi des locaux.
+speak: Progress has been real, albeit slow.
+
+=== c2-04 | Subtle differences in meaning | Différences subtiles de sens
+goal: Distinguer des mots proches.
+fr: Historic (marquant) diffère de historical (relatif à l'histoire), economic de economical (peu coûteux), disinterested (impartial) de uninterested (indifférent). Stop to do signifie s'arrêter pour faire, stop doing cesser de faire. Même logique avec remember et try.
+en: I stopped to smoke. I stopped smoking.
+say: Classic et classical, politic et political : l'accent reste stable, le sens change.
+eg: We need a disinterested mediator. | Il nous faut un médiateur impartial.
+eg: I remember locking the door. | Je me souviens d'avoir fermé la porte.
+eg: Remember to lock the door. | Pensez à fermer la porte.
+w: disinterested | /dɪsˈɪntrəstɪd/ | impartial
+w: economical | /ˌiːkəˈnɒmɪkl/ | économe
+w: historic | /hɪˈstɒrɪk/ | historique, marquant
+w: comprise | /kəmˈpraɪz/ | se composer de
+mcq: A small car that uses little fuel is : | *economical | economic | economy | Economic concerne l'économie.
+mcq: "He stopped to call his wife." | *Il s'est arrêté pour l'appeler | Il a cessé de l'appeler | Il a refusé | Stop to : but.
+gap: I clearly remember ___ (send) the letter last week. | sending | Souvenir d'un acte passé : -ing.
+fix: The committee is comprised in ten members. | The committee comprises ten members. / The committee is composed of ten members. / The committee consists of ten members. | Comprise s'emploie sans préposition.
+mcq: Un juge doit être : | *disinterested | uninterested | interesting | Impartial, non indifférent.
+speak: We need a disinterested mediator, not an uninterested one.
+
+=== c2-05 | Advanced stylistic writing | Style avancé
+goal: Donner du rythme et de la densité à un texte.
+fr: Alternez phrases longues et brèves. Remplacez les noms abstraits par des verbes : make a decision devient decide. Placez l'information nouvelle en fin de phrase, là où l'attention culmine. Supprimez very, really, in order to quand rien ne se perd.
+en: Cut, then cut again. End on the word that matters.
+say: Lisez à voix haute : là où le souffle manque, la phrase est trop longue.
+eg: The system failed. Nobody noticed. | Le système est tombé en panne. Personne ne l'a remarqué.
+eg: We decided to act. | Nous avons décidé d'agir.
+eg: What remained was silence. | Il ne restait que le silence.
+w: wordy | /ˈwɜːdi/ | verbeux
+w: succinct | /səkˈsɪŋkt/ | succinct
+w: vivid | /ˈvɪvɪd/ | saisissant
+w: tone | /təʊn/ | ton
+mcq: Version la plus dense de "due to the fact that" : | *because | owing to the fact that | for the reason that | Un mot suffit.
+mcq: Le meilleur équivalent de "make an assessment of" : | *assess | do an assessment about | be assessing of | Le verbe porte l'action.
+gap: "In order to win" can be shortened to "___ win". | to | In order est souvent superflu.
+fix: The reason is because we lacked time. | The reason is that we lacked time. / We lacked time. | The reason is that, sans redondance.
+mcq: Où placer l'information la plus forte ? | *en fin de phrase | au milieu | entre parenthèses | Position d'emphase.
+speak: The system failed. Nobody noticed.
+
+=== c2-06 | Diplomatic negotiations | Négociations diplomatiques
+goal: Manier l'ambiguïté constructive et le langage convenu.
+fr: "Frank and constructive talks" signale des désaccords réels. "We take note of" évite d'approuver. L'ambiguïté constructive laisse chaque partie signer un même texte. Without prejudice to protège une position juridique.
+en: takes note of, welcomes, regrets, deplores, condemns
+say: Un registre égal et sans emphase sied aux échanges officiels.
+eg: The parties held frank and constructive talks. | Les parties ont eu des entretiens francs et constructifs.
+eg: This is without prejudice to our legal position. | Ceci est sans préjudice de notre position juridique.
+eg: My government takes note of the proposal. | Mon gouvernement prend note de la proposition.
+w: without prejudice to | /wɪˌðaʊt ˈpredʒədɪs tuː/ | sans préjudice de
+w: envoy | /ˈenvɔɪ/ | émissaire
+w: ceasefire | /ˈsiːsfaɪə/ | cessez-le-feu
+w: deplore | /dɪˈplɔː/ | déplorer
+mcq: "We take note of the report" signifie : | *nous en avons connaissance sans l'approuver | nous l'approuvons | nous le rejetons | Formule neutre.
+mcq: "Frank talks" suggère : | *des désaccords exprimés | une entente totale | une réunion brève | Code diplomatique usuel.
+gap: This is without ___ to our position. | prejudice | Sans préjudice de.
+mcq: Du plus faible au plus fort : | *regrets, deplores, condemns | condemns, regrets, deplores | deplores, regrets, condemns | Gradation de la réprobation.
+fix: The government deplores about the violence. | The government deplores the violence. | Deplore est transitif direct.
+speak: My government takes note of the proposal, without prejudice to its legal position.
+
+=== c2-07 | Academic presentations | Communications académiques
+goal: Exposer une recherche et défendre une méthode.
+fr: Annoncez la question, la lacune comblée, la méthode, le résultat, la limite. Présenter soi-même ses limites renforce la crédibilité. Face à une critique : "That's a fair point. We controlled for it by..."
+en: Question, gap, method, finding, limitation.
+say: Marquez une vraie pause entre résultat et interprétation.
+eg: This study addresses a gap in the literature. | Cette étude comble une lacune dans la littérature.
+eg: We controlled for age and income. | Nous avons neutralisé l'effet de l'âge et du revenu.
+eg: One limitation of this study is its small sample. | L'une des limites de cette étude est la taille réduite de l'échantillon.
+w: sample | /ˈsɑːmpl/ | échantillon
+w: control for | /kənˈtrəʊl fɔː/ | neutraliser l'effet de
+w: limitation | /ˌlɪmɪˈteɪʃn/ | limite
+w: peer review | /ˌpɪə rɪˈvjuː/ | évaluation par les pairs
+gap: We controlled ___ age and income. | for | Control for a variable.
+mcq: "Significant" en statistique signifie : | *peu probable par le seul hasard | important | évident | Ne pas confondre avec l'importance pratique.
+fix: This study fills a lack in the literature. | This study fills a gap in the literature. / This study addresses a gap in the literature. | Fill a gap.
+mcq: Répondre à une critique fondée : | *That's a fair point, and it is a limitation we acknowledge. | You misunderstood. | Next question. | On reconnaît la limite.
+order: One limitation of this study is its small sample. | Énoncé de limite.
+speak: This study addresses a gap in the literature.
+
+=== c2-08 | Professional debates | Débats professionnels
+goal: Répondre à chaud sans perdre le fil.
+fr: Démasquez le glissement : "That's not quite what I said." Recentrez : "The question is not whether, but how." Concédez l'accessoire pour tenir l'essentiel. Beg the question désigne au sens strict une pétition de principe, même si l'usage courant l'emploie pour soulever la question.
+en: Concede the minor point, hold the major one.
+say: Reprenez plus bas et plus lentement que votre contradicteur.
+eg: That's not quite what I said. | Ce n'est pas tout à fait ce que j'ai dit.
+eg: The question is not whether to act, but how. | La question n'est pas de savoir s'il faut agir, mais comment.
+eg: Let me address that head-on. | Permettez-moi de répondre directement.
+w: head-on | /ˌhed ˈɒn/ | de front
+w: sidestep | /ˈsaɪdstep/ | esquiver
+w: misleading | /ˌmɪsˈliːdɪŋ/ | trompeur
+w: undermine | /ˌʌndəˈmaɪn/ | fragiliser
+mcq: On déforme vos propos : | *That's not quite what I said. | You're lying. | Whatever. | Rectification mesurée.
+gap: The question is not ___ to act, but how. | whether | Whether to + verbe.
+gap: This claim is ___ (trompeur): it omits half the data. | misleading | Misleading.
+mcq: To sidestep a question : | *l'esquiver | la répéter | y répondre | Avoid answering.
+fix: It undermines on our credibility. | It undermines our credibility. | Undermine est transitif direct.
+speak: The question is not whether to act, but how.
+
+=== c2-09 | Advanced interpretation | Interprétation avancée
+goal: Restituer un sens d'une langue à l'autre.
+fr: On traduit l'intention, pas les mots. Actuel se rend par current, évolution souvent par change ou trend, mettre en place par set up ou introduce. Le français juxtapose des noms avec de, l'anglais les empile à gauche : la politique de sécurité des données devient the data security policy.
+en: Translate the function, then check the register.
+say: En interprétation, une phrase courte et juste vaut mieux qu'une phrase complète et tardive.
+eg: the data security policy | la politique de sécurité des données
+eg: The measures have been in place since May. | Les mesures sont en vigueur depuis mai.
+eg: We are currently reviewing the file. | Nous examinons actuellement le dossier.
+w: render | /ˈrendə/ | restituer
+w: convey | /kənˈveɪ/ | transmettre
+w: gist | /dʒɪst/ | l'essentiel, la teneur
+w: verbatim | /vɜːˈbeɪtɪm/ | mot pour mot
+tr: la politique de sécurité des données | the data security policy / data security policy | Les noms s'empilent à gauche du nom principal.
+mcq: "Il a réalisé une étude" : | *He carried out a study. | He realised a study. | He made real a study. | Realise signifie prendre conscience.
+mcq: "L'évolution des prix" dans un rapport : | *price trends | the evolution of the species | price evolutions only | Trends est l'usage courant.
+gap: Just give me the ___ of it. (l'essentiel) | gist | The gist : la teneur générale.
+fix: We will discuss about the actual situation. | We will discuss the current situation. / We'll discuss the current situation. | Discuss sans about, actual signifie réel.
+speak: We are currently reviewing the data security policy.
+
+=== c2-10 | Complex native speech | Parole native complexe
+goal: Suivre un débit rapide, elliptique et allusif.
+fr: À l'oral rapide, les mots se réduisent et s'enchaînent : "What do you want to do?" devient presque /ˌwɒdʒə ˌwɒnə ˈduː/. Les ellipses sont constantes : "Any luck?", "Been there." Repérez les marqueurs : mind you (cela dit), as it were (pour ainsi dire).
+en: Reduced forms are for listening. You do not have to imitate them.
+say: Reconnaissez gonna, wanna, gotta, sans les écrire.
+eg: Any luck with the visa? | Du nouveau pour le visa ?
+eg: Mind you, it was not cheap. | Cela dit, ce n'était pas donné.
+eg: He's a walking encyclopedia, as it were. | C'est une encyclopédie vivante, pour ainsi dire.
+w: mind you | /ˈmaɪnd juː/ | cela dit
+w: as it were | /əz ɪt ˈwɜː/ | pour ainsi dire
+w: reckon | /ˈrekən/ | estimer, penser
+w: gobsmacked | /ˈɡɒbsmækt/ | stupéfait (familier, britannique)
+mcq: "Mind you" signifie ici : | *cela dit | faites attention à vous | dans votre esprit | Marqueur de nuance.
+mcq: "Any luck?" demande : | *si la démarche a abouti | si l'on joue | si l'on est superstitieux | Ellipse de Have you had any luck?
+listen: I'd have told you if I'd known, wouldn't I? | Savait-il l'information ? | *Non | Oui | On l'ignore | Hypothèse contraire au passé : if I had known.
+listen: Mind you, she did warn us it might not come off. | Que rappelle la personne ? | *Un avertissement avait été donné | Le projet a réussi | Personne n'avait prévenu | Did warn est une insistance, come off signifie réussir.
+gap: The reform is a safety net, as it ___ . | were | Formule figée : as it were.
+speak: Mind you, it was not cheap.
+
+=== c2-11 | Cultural and linguistic nuances | Nuances culturelles
+goal: Adapter son propos à la culture de l'interlocuteur.
+fr: Les usages varient selon les personnes autant que selon les pays : traitez toute généralité comme une hypothèse. "Quite good" peut être tiède à Londres et élogieux à New York. "To table a motion" signifie la mettre en discussion au Royaume-Uni et la reporter aux États-Unis.
+en: Ask, observe, adapt. Do not assume.
+say: Adoptez un anglais international clair plutôt que des tournures locales.
+eg: Let me check that we understand this the same way. | Vérifions que nous comprenons cela de la même façon.
+eg: How is this usually handled in your office? | Comment procède-t-on d'habitude chez vous ?
+eg: Should we table the motion or vote now? | Faut-il déposer (ou reporter) la motion, ou voter maintenant ?
+w: etiquette | /ˈetɪket/ | usages, savoir-vivre
+w: assume | /əˈsjuːm/ | supposer
+w: straightforward | /ˌstreɪtˈfɔːwəd/ | direct, simple
+w: table | /ˈteɪbl/ | déposer (GB), reporter (US)
+mcq: "To table a motion" aux États-Unis : | *la reporter | la mettre en discussion | l'approuver | Sens opposé à l'usage britannique.
+mcq: Face à une ambiguïté culturelle : | *vérifier la compréhension | supposer | éviter le sujet | On clarifie explicitement.
+gap: Let me ___ that we understand this the same way. | check / verify / confirm / ensure | Reformulation prudente.
+fix: I assume the responsibility of this error. | I take responsibility for this error. / I accept responsibility for this error. / I take the responsibility for this error. / I assume responsibility for this error. | Responsibility for. Take responsibility est plus naturel.
+mcq: "First floor" à Londres correspond à New York : | *au second floor | au ground floor | au first floor | Le rez-de-chaussée est le first floor américain.
+speak: Let me check that we understand this the same way.
+
+=== c2-12 | Executive-level communication | Communication de haut niveau
+goal: Porter une parole engageant une institution.
+fr: Une parole de direction pèse chaque engagement. We will engage, we intend to annonce une orientation, we aim to une ambition. En crise : faits établis, ce que l'on ignore, action, prochain rendez-vous. Ne spéculez jamais.
+en: What we know, what we do not know, what we are doing, when we will speak again.
+say: Une phrase, une respiration. Laissez les mots graves sans emphase.
+eg: Here is what we know at this stage. | Voici ce que nous savons à ce stade.
+eg: It would be premature to speculate on the cause. | Il serait prématuré de spéculer sur la cause.
+eg: We will provide a further update at 6 p.m. | Nous ferons un nouveau point à 18 heures.
+w: premature | /ˈpremətʃə/ | prématuré
+w: speculate | /ˈspekjuleɪt/ | spéculer
+w: commitment | /kəˈmɪtmənt/ | engagement
+w: stewardship | /ˈstjuːədʃɪp/ | gestion responsable
+mcq: L'engagement le plus ferme : | *We will publish the report. | We aim to publish the report. | We hope to publish the report. | Will engage.
+gap: It would be ___ to speculate on the cause. | premature / unwise | Prudence factuelle.
+mcq: En crise, que dire de ce que l'on ignore ? | *Le reconnaître clairement | Donner une hypothèse | Ne pas en parler | La transparence protège la crédibilité.
+fix: We will make a point at 6 p.m. | We will provide an update at 6 p.m. / We will give an update at 6 p.m. / We'll provide an update at 6 p.m. | Faire le point : provide an update.
+order: Here is what we know at this stage. | Pas d'inversion dans what we know.
+speak: Here is what we know at this stage. It would be premature to speculate on the cause.

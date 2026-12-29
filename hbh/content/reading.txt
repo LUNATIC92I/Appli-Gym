@@ -1,0 +1,45 @@
+# Textes originaux écrits pour HBH. Personnes, entreprises et chiffres fictifs.
+=== r-01 | Email | A2 | A change of room
+Dear all, The training on Thursday will take place in room 204, not room 210. Please arrive ten minutes early, as you will need to sign in. Coffee will be available from 8.30. If you cannot attend, let me know before Wednesday noon. Best regards, Paula
+gloss: take place = avoir lieu; sign in = émarger, s'enregistrer; attend = assister à
+q: Where is the training? | *Room 204 | Room 210 | Room 240 | "Room 204, not room 210."
+q: What should you do if you cannot come? | *Tell Paula before Wednesday noon | Sign in online | Arrive early | "Let me know before Wednesday noon."
+summary: Résumez ce message en une phrase de vingt mots au plus. | The training is in room 204 on Thursday; arrive early and tell Paula if you cannot attend.
+
+=== r-02 | Article | B1 | Why small breaks matter
+Many people believe that working without stopping is the best way to finish faster. In practice, attention falls after a long period of effort, and mistakes become more frequent. A short break, even five minutes, gives the mind time to recover. The quality of the break matters more than its length: a walk helps, while reading more messages on a screen does not. The hardest part is not finding the time, but accepting that stopping is part of the work.
+gloss: effort = effort; frequent = fréquent; recover = récupérer; matters = compte, importe
+q: What does the writer say about breaks? | *Quality matters more than length | They must be long | They are a waste of time | "The quality of the break matters more than its length."
+q: Which break is not helpful? | *Reading messages | Walking | Stopping for five minutes | "Reading more messages on a screen does not."
+summary: Résumez l'idée principale en deux phrases. | Short, real breaks help attention recover. Stopping is part of working well.
+
+=== r-03 | Policy | B2 | Remote access policy (extract, fictional)
+Employees may connect to internal systems from outside the office only through the approved gateway. Personal devices are permitted provided that they are encrypted and registered. Any loss or theft must be reported within four hours, regardless of the time of day. Failure to comply may result in access being withdrawn. Exceptions may be granted by the head of security for a period not exceeding thirty days.
+gloss: gateway = passerelle; provided that = à condition que; regardless of = quel que soit; withdrawn = retiré; granted = accordé
+q: Can staff use their own laptop? | *Yes, if it is encrypted and registered | No, never | Yes, without conditions | "Provided that they are encrypted and registered."
+q: A phone is stolen at 2 a.m. When must it be reported? | *By 6 a.m. | The next working day | Within thirty days | Quatre heures, à toute heure.
+q: Exceptions last at most: | *30 days | 4 hours | 1 year | "Not exceeding thirty days."
+summary: Résumez les obligations de l'employé en deux phrases. | Use the approved gateway and only registered, encrypted devices. Report any loss within four hours.
+
+=== r-04 | Report | B2 | Pilot evaluation (extract, fictional)
+The six-month pilot reached 420 participants, slightly below the target of 450. Attendance was highest in the morning sessions and fell sharply during the harvest. Participants valued the practical exercises but found the written material too dense. The evaluation team recommends shortening the manual, moving sessions to the morning, and suspending training during the harvest rather than extending the programme.
+gloss: pilot = projet pilote; target = cible; sharply = nettement; harvest = récolte; dense = dense
+q: Did the pilot reach its target? | *No, it was slightly below | Yes, exactly | It went far beyond | 420 pour une cible de 450.
+q: What was criticised? | *The written material | The exercises | The trainers | "Too dense."
+q: What is recommended during the harvest? | *Stopping the training | Extending it | Morning sessions only | "Suspending training during the harvest."
+summary: Rédigez une synthèse de trois phrases pour un décideur. | The pilot reached 420 people for a target of 450. Attendance fell during the harvest and the manual was too dense. We recommend a shorter manual, morning sessions and a break during the harvest.
+
+=== r-05 | Academic text | C1 | On measuring language ability
+To claim that a test measures ability is to make at least two assertions: that performance on the day reflects a stable competence, and that this competence is what matters outside the examination room. Neither can be taken for granted. A candidate may recognise a structure in a multiple-choice item yet fail to produce it under the pressure of conversation. It follows that a single score, however precise it appears, is best read as an estimate, whose value depends on the range of tasks from which it was drawn.
+gloss: assertion = affirmation; taken for granted = tenu pour acquis; yet = pourtant; it follows that = il s'ensuit que; drawn = tiré
+q: What is the author's main point? | *A score is an estimate that depends on varied tasks | Tests are useless | Multiple choice is the best format | Dernière phrase.
+q: "However precise it appears" suggests that the precision is: | *possibly misleading | proven | excessive | Concession.
+q: What may a candidate fail to do? | *Produce a structure in conversation | Recognise a structure | Attend the test | "Fail to produce it under the pressure of conversation."
+summary: Résumez l'argument en deux phrases nuancées. | A test score is only an estimate, because recognising a form is not the same as producing it. Its value depends on the variety of tasks assessed.
+
+=== r-06 | Business document | B2 | Notice of price change (fictional)
+Dear customer, Owing to a rise in transport costs, our delivery charges will increase from 1 March. Orders confirmed before that date will be honoured at the current rate. Customers on an annual contract are not affected until their contract is renewed. We remain committed to delivering within three working days. Should you have any questions, please contact your account manager.
+gloss: owing to = en raison de; honoured = respecté; renewed = renouvelé; working days = jours ouvrables; committed to = engagé à
+q: Who pays the old price after 1 March? | *Customers with a current annual contract | Everyone | New customers | "Not affected until their contract is renewed."
+q: Why are charges rising? | *Transport costs | Wages | Taxes | "Owing to a rise in transport costs."
+summary: Résumez l'avis en une phrase pour un collègue. | Delivery charges go up on 1 March, except for orders already confirmed and annual contracts until renewal.

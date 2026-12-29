@@ -1,0 +1,18 @@
+# type | question | ce que l'on cherche | conseil
+HR | Tell me about yourself. | Une synthèse pertinente | Présent, passé utile, motivation. Deux minutes au plus.
+HR | Why should we hire you? | Le lien entre vos atouts et le poste | Deux preuves réelles tirées de votre expérience.
+HR | What are your strengths and weaknesses? | La lucidité | Un point réel à améliorer et ce que vous faites déjà pour y remédier.
+Technical | Describe a technical problem you solved recently. | La méthode | Symptôme, hypothèses, test, résultat.
+Technical | How do you explain a complex issue to a non-specialist? | La pédagogie | Donnez un exemple et l'analogie employée.
+Cybersecurity | Walk me through how you would handle a suspected account compromise. | La rigueur et les priorités | Vérifier, contenir, analyser, éradiquer, documenter.
+Cybersecurity | How do you decide whether an alert is a false positive? | Le raisonnement | Contexte, corrélation, base de référence, décision tracée.
+Management | How do you deal with an underperforming team member? | L'équité | Faits, échange, plan, suivi.
+Management | Tell me about a project that did not go as planned. | La responsabilité | Assumez votre part et décrivez ce que vous avez changé.
+International Organization | Give an example of working with people from different backgrounds. | Le respect de la diversité | Situation, action, résultat, enseignement.
+International Organization | Describe a time when you had to plan with limited resources. | La planification | Expliquez vos critères de priorité.
+Leadership | Describe a difficult decision you made. | Le jugement | Options, critère, choix, recul.
+Leadership | How do you build trust in a new team? | L'écoute | Deux actions concrètes déjà menées.
+Academic | Why did you choose this field of study? | La motivation | Un fait précis plutôt qu'une généralité.
+Academic | What would you like to research, and why does it matter? | La clarté du projet | Question, enjeu, méthode envisagée.
+Situational | How do you work under pressure? | La méthode | Un exemple, pas une affirmation.
+Situational | What would you do if two managers gave you conflicting instructions? | La diplomatie | Clarifier, exposer les conséquences, faire arbitrer.

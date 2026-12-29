@@ -1,0 +1,61 @@
+# niveau | compétence | support | question | *bonne | autre | autre | explication
+A1 | grammar | | She ___ a teacher. | *is | are | am | She is.
+A1 | grammar | | ___ you like tea? | *Do | Does | Are | Do avec you.
+A1 | vocabulary | | The day after Monday is ___ . | *Tuesday | Thursday | Sunday | Mardi suit lundi.
+A1 | vocabulary | | You sleep in a ___ . | *bed | fork | shoe | Bed : lit.
+A1 | reading | My name is Lena. I'm from Spain and I live in Rome. | Where does Lena live? | *In Rome | In Spain | In Lena | Live : habiter.
+A1 | reading | The shop opens at 9 and closes at 5. | When does the shop close? | *At 5 | At 9 | At 7 | Close : fermer.
+A1 | listening | I'd like two coffees, please. | How many coffees? | *Two | Three | One | Two coffees.
+A1 | listening | The bank is next to the hotel. | Where is the bank? | *Next to the hotel | In the hotel | Behind the station | Next to : à côté de.
+A1 | construction | | Choose the correct sentence. | *I have a black car. | I have a car black. | I have car black. | Adjectif avant le nom.
+A1 | construction | | Choose the correct sentence. | *Where do you live? | Where you live? | Where live you? | Auxiliaire do.
+A2 | grammar | | We ___ to Paris last year. | *went | go | have gone | Prétérit avec last year.
+A2 | grammar | | This bag is ___ than that one. | *cheaper | more cheap | cheapest | Comparatif court.
+A2 | vocabulary | | I need to ___ an appointment with the dentist. | *make | do | put | Make an appointment.
+A2 | vocabulary | | My flight has a two-hour ___ . | *delay | appointment | luggage | Delay : retard.
+A2 | reading | Dear guest, breakfast is served from 7 to 10. On Sundays it starts one hour later. | When does breakfast start on Sunday? | *At 8 | At 7 | At 10 | Une heure plus tard que 7 h.
+A2 | reading | You don't have to book, but we recommend it at weekends. | Is booking required? | *No | Yes, always | Only online | Don't have to : pas obligatoire.
+A2 | listening | I can't come on Friday. How about Monday at half past two? | What time is proposed? | *2.30 | 2.00 | 1.30 | Half past two.
+A2 | listening | Turn left after the bridge and the museum is on your right. | Where is the museum? | *On the right after the bridge | On the bridge | On the left before the bridge | On your right.
+A2 | construction | | Choose the correct sentence. | *Did you see him? | Did you saw him? | You did see him? | Did + base verbale.
+A2 | construction | | Choose the correct sentence. | *She is always late. | She is late always. | Always she late is. | Adverbe après be.
+B1 | grammar | | I ___ here since 2020. | *have worked | work | worked | Since + present perfect.
+B1 | grammar | | If it ___ tomorrow, we will cancel. | *rains | will rain | would rain | Présent après if.
+B1 | vocabulary | | She is responsible ___ training. | *for | of | to | Responsible for.
+B1 | vocabulary | | We must finish today: the ___ is tonight. | *deadline | delay | milestone | Deadline : date limite.
+B1 | reading | Staff may work from home up to two days a week, provided their manager agrees in writing. | What is required? | *Written agreement from the manager | Two weeks' notice | Nothing | Agrees in writing.
+B1 | reading | The library will remain closed until further notice. | When will it reopen? | *The date is not known | Tomorrow | Next week | Until further notice.
+B1 | listening | The launch was planned for May. Actually, it's been moved to July. | When is the launch? | *July | May | June | Actually corrige.
+B1 | listening | I like the idea. The thing is, we don't have enough people. | What is the problem? | *Lack of staff | Lack of ideas | Lack of time | The thing is introduit l'obstacle.
+B1 | construction | | Choose the correct sentence. | *Could you tell me where the lift is? | Could you tell me where is the lift? | Could you tell me where does the lift? | Question indirecte.
+B1 | construction | | Choose the correct sentence. | *Although it was late, we continued. | Although it was late, but we continued. | Despite it was late, we continued. | Although sans but.
+B2 | grammar | | If we had tested it, we ___ the fault. | *would have found | would find | had found | Conditionnel passé.
+B2 | grammar | | By June, we ___ phase two. | *will have completed | will completed | have completed | Futur antérieur.
+B2 | vocabulary | | Eventually, they agreed. This means they agreed ___ . | *in the end | perhaps | quickly | Eventually : finalement.
+B2 | vocabulary | | We could lower the price, ___ that you order more. | *provided | although | despite | Provided that.
+B2 | reading | While the pilot was broadly welcomed, several participants questioned whether the savings would last once external support was withdrawn. | What was the concern? | *Whether savings would last | The cost of the pilot | The lack of participants | Questioned whether the savings would last.
+B2 | reading | The proposal is not without merit, yet it leaves the question of funding unresolved. | What is missing? | *A funding solution | Any merit | A proposal | Leaves the question of funding unresolved.
+B2 | listening | You might want to double-check those figures before the board sees them. | What does the speaker suggest? | *There may be a mistake | The figures are perfect | The board has seen them | Conseil indirect.
+B2 | listening | Sales peaked in March and have been falling ever since. | What has happened since March? | *Sales have dropped | Sales have risen | Nothing | Ever since : depuis.
+B2 | construction | | Choose the correct sentence. | *We had the network audited. | We had audited the network by a firm to do. | We had the network to audit us. | Causatif.
+B2 | construction | | Choose the correct sentence. | *The report, which I read yesterday, is excellent. | The report, that I read yesterday, is excellent. | The report, what I read yesterday, is excellent. | Which entre virgules.
+C1 | grammar | | Under no circumstances ___ accept this. | *can we | we can | we do can | Inversion.
+C1 | grammar | | The Council requests that he ___ a report. | *submit | submits | submitted | Subjonctif.
+C1 | vocabulary | | The benefits far ___ the risks. | *outweigh | overweight | overtake | Outweigh : l'emporter sur.
+C1 | vocabulary | | The deal fell ___ at the last minute. | *through | off | down | Fall through : échouer.
+C1 | reading | The author stops short of blaming the regulator, but the chronology she presents leaves little room for another reading. | What does the text imply? | *She suggests the regulator is at fault | She clears the regulator | She blames no one at all | Leaves little room for another reading.
+C1 | reading | Far from settling the dispute, the ruling has merely shifted its focus. | What did the ruling do? | *It moved the dispute elsewhere | It ended the dispute | It had no effect | Merely shifted its focus.
+C1 | listening | Well, it's certainly an interesting idea, but I'm not sure now is the time. | What is the speaker's attitude? | *Reluctant | Enthusiastic | Angry | Refus poli.
+C1 | listening | Had we been told earlier, none of this would have been necessary. | Were they told earlier? | *No | Yes | It is not known | Hypothèse contraire aux faits.
+C1 | construction | | Choose the best sentence. | *It is not technology that we lack, but skills. | It is not technology who we lack, but skills. | It is not technology what we lack, but skills. | Clivée avec that.
+C1 | construction | | Choose the best sentence. | *I recommend that she be informed. | I recommend that she is be informed. | I recommend her to being informed. | Subjonctif be.
+C2 | grammar | | ___ it not been for the audit, the fraud would have gone unnoticed. | *Had | If | Were | Inversion.
+C2 | grammar | | Seldom ___ such resolve. | *have I seen | I have seen | I did see | Inversion après seldom.
+C2 | vocabulary | | Progress has been real, ___ slow. | *albeit | despite | notwithstanding | Albeit + adjectif.
+C2 | vocabulary | | A judge must be ___, that is, impartial. | *disinterested | uninterested | interesting | Disinterested : impartial.
+C2 | reading | The communique "took note of" the plan, a formula whose studied neutrality was lost on no one. | What did readers understand? | *The plan was not endorsed | The plan was approved | The plan was unread | Take note of n'approuve pas.
+C2 | reading | His praise was so carefully hedged that it amounted to a reproach. | How was the praise received? | *As a criticism | As a compliment | As a joke | Amounted to a reproach.
+C2 | listening | Mind you, she did warn us it might not come off. | What had she done? | *Warned that it could fail | Promised success | Said nothing | Come off : réussir.
+C2 | listening | I can't say I was bowled over, but it had its moments. | What did the speaker think? | *It was partly good | It was superb | It was dreadful | Bowled over : enthousiasmé.
+C2 | construction | | Choose the best sentence. | *What matters is not whether we act but how. | What matters is not if act but how. | What matters it is not whether but how we act it. | Clivée et parallélisme.
+C2 | construction | | Choose the best sentence. | *We want to grow, to innovate and to lead. | We want to grow, innovating and to lead. | We want growing, to innovate and lead. | Parallélisme.

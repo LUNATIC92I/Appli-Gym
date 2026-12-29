@@ -1,0 +1,284 @@
+=== a2-01 | Daily routines | Les routines
+goal: Décrire l'enchaînement d'une journée.
+fr: Pour ordonner un récit : first, then, after that, finally. Before et after sont suivis d'un nom ou d'un verbe en -ing : before leaving. "How often" interroge sur la fréquence : once a week, twice a month.
+en: Use sequence words to make a routine easy to follow.
+say: Once se dit /wʌns/ et twice /twaɪs/.
+eg: First I check my email, then I plan my day. | D'abord je consulte mes messages, puis je planifie ma journée.
+eg: I have breakfast before leaving home. | Je déjeune avant de quitter la maison.
+eg: How often do you exercise? Twice a week. | À quelle fréquence faites-vous du sport ? Deux fois par semaine.
+w: twice | /twaɪs/ | deux fois
+w: before | /bɪˈfɔː/ | avant
+w: finally | /ˈfaɪnəli/ | enfin
+w: schedule | /ˈʃedjuːl/ | emploi du temps
+gap: I read before ___ (go) to bed. | going | Après une préposition, le verbe prend -ing.
+mcq: "Deux fois par mois" : | *twice a month | two times on month | twice the month | Twice a + période.
+gap: How ___ do you travel for work? | often | How often interroge sur la fréquence.
+fix: After to eat, I walk. | After eating, I walk. | After + verbe en -ing.
+order: How often do you go to the gym? | How often + do + sujet + verbe.
+speak: First I check my email, then I plan my day.
+
+=== a2-02 | Shopping | Faire des achats
+goal: Acheter, essayer, échanger.
+fr: Too signifie trop, enough signifie assez. Too se place avant l'adjectif, enough après : too small, not big enough. Avec un nom, enough passe devant : enough money. "Can I try it on?" sert à demander l'essayage.
+en: too + adjective, adjective + enough, enough + noun.
+say: Enough se termine par le son /f/ : /ɪˈnʌf/.
+eg: This jacket is too expensive. | Cette veste est trop chère.
+eg: Do you have it in a larger size? | L'avez-vous dans une taille plus grande ?
+eg: I'll take it. Can I pay by card? | Je le prends. Puis-je payer par carte ?
+w: expensive | /ɪkˈspensɪv/ | cher
+w: size | /saɪz/ | taille
+w: receipt | /rɪˈsiːt/ | reçu
+w: refund | /ˈriːfʌnd/ | remboursement
+order: These shoes are not big enough. | Enough suit l'adjectif.
+gap: We don't have ___ time. | enough | Enough précède le nom.
+fix: It is too much expensive. | It is too expensive. / It's too expensive. | Too much ne précède pas un adjectif.
+mcq: Vous voulez rendre un article : | *I'd like a refund, please. | I'd like a receipt back. | I'd like to try it on. | Refund est le remboursement, receipt le reçu.
+gap: Can I pay ___ card? | by | By card, mais in cash.
+speak: Do you have it in a larger size?
+
+=== a2-03 | Travel | Voyager
+goal: Se débrouiller à l'aéroport et à l'hôtel.
+fr: Trip est un voyage avec un but, journey le trajet, travel l'activité en général et un nom indénombrable. On dit "a business trip", jamais "a travel". On arrive "at" un lieu précis et "in" une ville ou un pays, jamais "to".
+en: arrive at the airport, arrive in London, get to the hotel.
+say: Journey se dit /ˈdʒɜːni/.
+eg: I have a reservation under the name Diallo. | J'ai une réservation au nom de Diallo.
+eg: What time do we arrive in Nairobi? | À quelle heure arrivons-nous à Nairobi ?
+eg: My luggage is missing. | Mes bagages ont disparu.
+w: luggage | /ˈlʌɡɪdʒ/ | bagages
+w: boarding pass | /ˈbɔːdɪŋ pɑːs/ | carte d'embarquement
+w: flight | /flaɪt/ | vol
+w: delay | /dɪˈleɪ/ | retard
+fix: We arrived to Paris at noon. | We arrived in Paris at noon. | Arrive in + ville.
+mcq: I'm going on a business ___ . | *trip | travel | voyage | Travel est indénombrable, on dit a trip.
+fix: My luggages are heavy. | My luggage is heavy. | Luggage est indénombrable.
+gap: The flight is late. There is a two-hour ___ . | delay | Delay désigne un retard, faux ami de délai.
+listen: Flight 208 to Cairo is now boarding at gate 14. | Quelle porte ? | *14 | 40 | 208 | FourTEEN : l'accent final indique 14.
+speak: I have a reservation under the name Diallo.
+
+=== a2-04 | At the restaurant | Au restaurant
+goal: Réserver, commander, régler un problème.
+fr: Could et would rendent la demande polie. Pour signaler un problème, on commence par "I'm afraid" ou "Excuse me", sans accuser : "I'm afraid this is not what I ordered." The bill est britannique, the check américain.
+en: Polite requests: Could we have...? I'd like... Would it be possible to...?
+say: Dessert a l'accent à la fin, desert (désert) au début.
+eg: Could we have the menu, please? | Pourrions-nous avoir la carte ?
+eg: I'm allergic to nuts. | Je suis allergique aux fruits à coque.
+eg: I'm afraid this is not what I ordered. | Je crains que ce ne soit pas ce que j'ai commandé.
+w: bill | /bɪl/ | addition
+w: order | /ˈɔːdə/ | commander
+w: starter | /ˈstɑːtə/ | entrée (plat)
+w: allergic | /əˈlɜːdʒɪk/ | allergique
+mcq: La demande la plus polie : | *Could we have the bill, please? | Give us the bill. | We want the bill. | Could + please adoucit la demande.
+gap: I'm allergic ___ milk. | to | Allergic to.
+mcq: En Angleterre, "entrée" se dit : | *starter | main course | dessert | Aux États-Unis, "entrée" désigne le plat principal.
+order: Could we have a table for four? | Could + sujet + verbe.
+fix: I would like to command the fish. | I would like to order the fish. / I'd like to order the fish. | Command signifie ordonner. Au restaurant : order.
+speak: Could we have the bill, please?
+
+=== a2-05 | Making appointments | Prendre rendez-vous
+goal: Fixer, déplacer et annuler un rendez-vous.
+fr: Un appointment est un rendez-vous formel, un date un rendez-vous amoureux. Pour proposer : "How about Tuesday?", "Are you available at three?". Bring forward avance une date, postpone la repousse, cancel l'annule.
+en: Propose, check, confirm: "So, that's Tuesday at three."
+say: Appointment : accent sur la deuxième syllabe.
+eg: Are you available on Tuesday at three? | Êtes-vous disponible mardi à quinze heures ?
+eg: I'm afraid I can't make it. | Je crains de ne pas pouvoir venir.
+eg: Could we postpone it to Friday? | Pourrions-nous le reporter à vendredi ?
+w: appointment | /əˈpɔɪntmənt/ | rendez-vous
+w: available | /əˈveɪləbl/ | disponible
+w: postpone | /pəʊˈspəʊn/ | reporter
+w: cancel | /ˈkænsl/ | annuler
+mcq: Vous ne pouvez pas venir : | *I'm afraid I can't make it. | I'm afraid of it. | I don't make it. | "Make it" signifie ici pouvoir venir.
+gap: How ___ Thursday morning? | about | How about + nom pour proposer.
+mcq: Postpone signifie : | *reporter | annuler | avancer | Annuler se dit cancel, avancer bring forward.
+fix: I have a rendezvous with the director at two. | I have an appointment with the director at two. / I have a meeting with the director at two. | Pour le travail : appointment ou meeting.
+order: Are you available on Monday? | Be s'inverse avec le sujet.
+speak: Are you available on Tuesday at three?
+
+=== a2-06 | Talking about past events | Parler du passé
+goal: Situer un événement passé.
+fr: Ago se place après la durée : two years ago. Last s'emploie sans article : last week. Used to décrit une habitude passée qui a cessé : I used to smoke.
+en: yesterday, last night, three days ago, in 2019.
+say: Used to se dit /ˈjuːs tuː/ : on n'entend pas le d.
+eg: I moved here three years ago. | J'ai emménagé ici il y a trois ans.
+eg: We met last month. | Nous nous sommes rencontrés le mois dernier.
+eg: I used to live in Lyon. | J'habitais à Lyon.
+w: ago | /əˈɡəʊ/ | il y a
+w: yesterday | /ˈjestədeɪ/ | hier
+w: move | /muːv/ | déménager
+w: happen | /ˈhæpən/ | se passer
+order: I moved here three years ago. | Ago suit la durée.
+fix: There is two years, I changed job. | Two years ago, I changed jobs. / I changed jobs two years ago. / Two years ago I changed jobs. | "Il y a" + durée se dit ago.
+fix: I saw him the last week. | I saw him last week. | Pas d'article avec last + période.
+gap: I ___ to work nights, but now I work days. | used | Used to pour une habitude révolue.
+mcq: What ___ yesterday? | *happened | did happen | was happen | What est sujet : pas d'auxiliaire.
+speak: I moved here three years ago.
+
+=== a2-07 | Describing experiences | Raconter une expérience
+goal: Donner ses impressions.
+fr: Les adjectifs en -ed décrivent ce que l'on ressent, ceux en -ing ce qui provoque le sentiment : I was bored because the film was boring. Pour réagir : That sounds great, How awful!
+en: -ed = the feeling. -ing = the cause.
+say: Interested se dit en trois syllabes : /ˈɪntrəstɪd/.
+eg: The course was really interesting. | Le cours était vraiment intéressant.
+eg: I was tired but satisfied. | J'étais fatigué mais satisfait.
+eg: What was it like? It was amazing. | C'était comment ? Formidable.
+w: exciting | /ɪkˈsaɪtɪŋ/ | passionnant
+w: disappointed | /ˌdɪsəˈpɔɪntɪd/ | déçu
+w: tiring | /ˈtaɪərɪŋ/ | fatigant
+w: enjoy | /ɪnˈdʒɔɪ/ | apprécier
+mcq: I was ___ by the result. | *surprised | surprising | surprise | On décrit le ressenti : -ed.
+fix: I am very boring in this class. | I am very bored in this class. / I'm very bored in this class. | "I am boring" signifie que vous êtes ennuyeux.
+gap: The journey was very ___ (tire). | tiring | La cause : -ing.
+gap: I enjoyed ___ (visit) the museum. | visiting | Enjoy est suivi de -ing.
+mcq: What was the hotel like? | *It was clean and quiet. | I liked it like that. | It likes me. | On demande une description.
+speak: The course was really interesting.
+
+=== a2-08 | Future plans | Les projets
+goal: Parler de ses intentions et de ses rendez-vous.
+fr: Going to exprime une intention déjà prise. Le présent en be + -ing exprime un arrangement fixé : I'm meeting Paul at five. Will exprime une décision prise sur le moment, une promesse ou une prévision.
+en: plan = going to, arrangement = be + -ing, instant decision = will.
+say: Going to devient souvent /ˈɡənə/ à l'oral rapide. À reconnaître, à ne pas écrire.
+eg: I'm going to learn Spanish next year. | Je vais apprendre l'espagnol l'an prochain.
+eg: I'm meeting a client at five. | Je vois un client à cinq heures.
+eg: The phone is ringing. I'll answer it. | Le téléphone sonne. Je réponds.
+w: plan | /plæn/ | projet
+w: hope | /həʊp/ | espérer
+w: next | /nekst/ | prochain
+w: promise | /ˈprɒmɪs/ | promettre
+mcq: Le téléphone sonne, vous décidez de répondre : | *I'll get it. | I'm going to get it. | I get it. | Décision immédiate : will.
+gap: We are ___ to open a new office next year. | going | Intention : be going to.
+gap: I ___ (meet) the auditor at ten tomorrow. It's in my diary. | 'm meeting / am meeting | Arrangement noté dans l'agenda : be + -ing.
+fix: I will to call you. | I will call you. / I'll call you. | Will est suivi du verbe sans to.
+tr: Je vais apprendre l'espagnol. | I am going to learn Spanish. / I'm going to learn Spanish. | Intention : going to.
+speak: I'm going to learn Spanish next year.
+
+=== a2-09 | Comparing | Comparer
+goal: Comparer des personnes, des lieux, des offres.
+fr: Adjectif court : -er than, the -est. Adjectif long : more... than, the most. Irréguliers : good, better, the best ; bad, worse, the worst. Pour l'égalité : as... as. On ne cumule jamais more et -er.
+en: cheaper than, more expensive than, as good as, the best.
+say: Than est faible : /ðən/. La voyelle s'efface.
+eg: This hotel is cheaper than the other one. | Cet hôtel est moins cher que l'autre.
+eg: It is the most reliable solution. | C'est la solution la plus fiable.
+eg: My car is as old as yours. | Ma voiture est aussi vieille que la vôtre.
+w: better | /ˈbetə/ | meilleur, mieux
+w: worse | /wɜːs/ | pire
+w: cheap | /tʃiːp/ | bon marché
+w: reliable | /rɪˈlaɪəbl/ | fiable
+fix: This one is more cheap. | This one is cheaper. | Adjectif court : -er.
+gap: She is ___ (good) than me at maths. | better | Comparatif irrégulier de good.
+fix: He is more taller than me. | He is taller than me. / He's taller than me. | On ne cumule pas more et -er.
+gap: It is not as difficult ___ I thought. | as | As... as.
+mcq: the ___ expensive hotel in the city | *most | more | much | Superlatif d'un adjectif long.
+speak: This hotel is cheaper than the other one.
+
+=== a2-10 | Modal verbs | Les verbes modaux
+goal: Exprimer capacité, conseil, obligation.
+fr: Can indique la capacité, should le conseil, must l'obligation. Un modal n'a ni s ni to, et il est suivi du verbe nu. Piège : mustn't interdit, don't have to signifie que ce n'est pas nécessaire.
+en: You mustn't smoke here. = forbidden. You don't have to come. = your choice.
+say: Can est faible, /kən/, mais can't est accentué. C'est souvent la voyelle qui permet de les distinguer.
+eg: You should see a doctor. | Vous devriez voir un médecin.
+eg: Visitors must wear a badge. | Les visiteurs doivent porter un badge.
+eg: You don't have to pay now. | Vous n'êtes pas obligé de payer maintenant.
+w: should | /ʃʊd/ | devrait
+w: must | /mʌst/ | devoir
+w: allowed | /əˈlaʊd/ | autorisé
+w: advice | /ədˈvaɪs/ | conseils
+fix: She can to swim. | She can swim. | Pas de to après can.
+mcq: L'entrée est gratuite : | *You don't have to pay. | You mustn't pay. | You can't pay. | Absence d'obligation : don't have to.
+mcq: C'est interdit de fumer : | *You mustn't smoke. | You don't have to smoke. | You shouldn't to smoke. | Interdiction : mustn't.
+fix: He musts leave now. | He must leave now. | Un modal ne prend pas de s.
+fix: Can you give me an advice? | Can you give me some advice? / Can you give me a piece of advice? | Advice est indénombrable.
+speak: You don't have to pay now.
+
+=== a2-11 | The present continuous | Le présent continu
+goal: Dire ce qui se passe maintenant.
+fr: Be + verbe en -ing décrit une action en cours ou une situation temporaire. Les verbes d'état (know, like, want, need, believe) restent au présent simple. Comparez : I work in Paris (habituel) et I'm working in Lyon this week (temporaire).
+en: am/is/are + -ing. Not used with know, want, need, believe.
+say: Le ng final de working ne se termine pas par un k ou un g dur.
+eg: She is talking to a client at the moment. | Elle parle à un client en ce moment.
+eg: I'm working from home this week. | Je télétravaille cette semaine.
+eg: I need your help. | J'ai besoin de votre aide.
+w: at the moment | /ət ðə ˈməʊmənt/ | en ce moment
+w: currently | /ˈkʌrəntli/ | actuellement
+w: wait | /weɪt/ | attendre
+w: need | /niːd/ | avoir besoin de
+gap: Please be quiet. The baby ___ (sleep). | is sleeping / 's sleeping | Action en cours.
+fix: I am knowing the answer. | I know the answer. | Know est un verbe d'état.
+mcq: This week I ___ from home. | *am working | work | working | Situation temporaire.
+fix: She working now. | She is working now. / She's working now. | Il manque be.
+mcq: "Actuellement" se dit : | *currently | actually | actual | Actually signifie en fait. C'est un faux ami.
+speak: I'm working from home this week.
+
+=== a2-12 | The past simple | Le prétérit
+goal: Raconter un événement terminé.
+fr: Le prétérit s'emploie pour une action terminée à un moment précis. Verbes réguliers : -ed. Irréguliers : go, went ; have, had ; see, saw. Question et négation avec did, et le verbe revient à la base. Be fait was et were, sans did.
+en: I went. I didn't go. Did you go? She was. She wasn't.
+say: -ed se dit /t/ après un son sourd (worked), /d/ après un son sonore (called) et /ɪd/ après t ou d (wanted).
+eg: We went to Dakar in June. | Nous sommes allés à Dakar en juin.
+eg: I didn't see your message. | Je n'ai pas vu votre message.
+eg: Did you finish the report? | Avez-vous terminé le rapport ?
+w: went | /went/ | alla (go)
+w: bought | /bɔːt/ | acheta (buy)
+w: finish | /ˈfɪnɪʃ/ | terminer
+w: thought | /θɔːt/ | pensa (think)
+gap: She ___ (buy) a car last week. | bought | Irrégulier : buy, bought.
+fix: I didn't went to work. | I didn't go to work. / I did not go to work. | Après didn't : base verbale.
+fix: Did you saw him? | Did you see him? | Après did : base verbale.
+gap: They ___ (be) tired after the trip. | were | They were.
+mcq: Dans quel verbe -ed se dit-il /ɪd/ ? | *wanted | worked | called | /ɪd/ après t ou d.
+speak: Did you finish the report?
+
+=== a2-13 | Expressing opinions | Donner son avis
+goal: Donner un avis, approuver, nuancer.
+fr: "I think" est neutre, "In my opinion" plus appuyé. Pour approuver : I agree. Agree est un verbe : jamais "I am agree". Pour marquer un désaccord poli : "I see your point, but...".
+en: Opinion + reason: I think it's a good idea because it saves time.
+say: Think commence par /θ/. "I sink" signifie je coule.
+eg: I think it's a good idea because it saves time. | Je pense que c'est une bonne idée car cela fait gagner du temps.
+eg: I agree with you. | Je suis d'accord avec vous.
+eg: I see your point, but it is too risky. | Je comprends votre avis, mais c'est trop risqué.
+w: agree | /əˈɡriː/ | être d'accord
+w: opinion | /əˈpɪnjən/ | avis
+w: because | /bɪˈkɒz/ | parce que
+w: idea | /aɪˈdɪə/ | idée
+fix: I am agree with you. | I agree with you. | Agree est un verbe.
+gap: ___ my opinion, the price is too high. | In | In my opinion.
+mcq: Désaccord poli : | *I see your point, but I'm not sure. | You're wrong. | No, it's false. | On reconnaît l'avis avant de nuancer.
+fix: I am not agree. | I don't agree. / I do not agree. / I disagree. | Négation avec don't.
+order: I agree with your proposal. | Agree with + personne ou idée.
+speak: I see your point, but it is too risky.
+
+=== a2-14 | Asking for information | Demander un renseignement
+goal: Obtenir une information avec tact.
+fr: Une question indirecte est plus polie : "Could you tell me where the lift is?" Après l'introduction, on revient à l'ordre normal, sans inversion ni do. Information est indénombrable : some information, a piece of information.
+en: Where is the lift? becomes: Could you tell me where the lift is?
+say: Le l de could est muet : /kʊd/.
+eg: Could you tell me what time it opens? | Pourriez-vous me dire à quelle heure cela ouvre ?
+eg: Do you know if there is a pharmacy nearby? | Savez-vous s'il y a une pharmacie à proximité ?
+eg: I'd like some information about the course. | Je voudrais des renseignements sur le cours.
+w: information | /ˌɪnfəˈmeɪʃn/ | renseignements
+w: lift | /lɪft/ | ascenseur
+w: nearby | /ˌnɪəˈbaɪ/ | à proximité
+w: opening hours | /ˈəʊpənɪŋ ˌaʊəz/ | horaires d'ouverture
+fix: Could you tell me where is the lift? | Could you tell me where the lift is? | Pas d'inversion dans une question indirecte.
+fix: I need an information. | I need some information. / I need information. / I need a piece of information. | Information est indénombrable.
+fix: Do you know what time does it open? | Do you know what time it opens? | Pas de does dans une question indirecte.
+gap: Do you know ___ there is a bank here? | if / whether | Question fermée indirecte : if ou whether.
+order: Could you tell me what time it opens? | Ordre sujet + verbe à la fin.
+speak: Could you tell me where the lift is?
+
+=== a2-15 | Practical conversations | Conversations pratiques
+goal: Gérer un imprévu au téléphone ou à l'accueil.
+fr: Au téléphone, on dit "This is Amina speaking", pas "I am". Pour faire patienter : "Hold on a moment, please." Pour vérifier : "So, that's room 12 at 4, right?" Reformuler évite la plupart des malentendus.
+en: Identify yourself, say why you are calling, check, close politely.
+say: Reformulez avec une intonation montante sur right?
+eg: Hello, this is Amina speaking. | Bonjour, Amina à l'appareil.
+eg: Hold on a moment, please. | Ne quittez pas, s'il vous plaît.
+eg: Could I leave a message? | Puis-je laisser un message ?
+w: hold on | /ˌhəʊld ˈɒn/ | patienter
+w: message | /ˈmesɪdʒ/ | message
+w: call back | /ˌkɔːl ˈbæk/ | rappeler
+w: check | /tʃek/ | vérifier
+mcq: Vous vous présentez au téléphone : | *This is Amina speaking. | I am Amina who speaks. | Here is Amina. | Formule d'usage.
+gap: Could you ___ me back this afternoon? | call | Call back signifie rappeler.
+mcq: "Ne quittez pas" : | *Hold on, please. | Don't leave. | Stay here. | Hold on au téléphone.
+fix: I call you for the meeting. | I'm calling about the meeting. / I am calling about the meeting. | L'appel est en cours : be + -ing, et le motif prend about.
+listen: So, that's Thursday the 6th at half past two, right? | Quel est le rendez-vous ? | *Jeudi 6 à 14 h 30 | Mardi 6 à 14 h 30 | Jeudi 6 à 12 h 30 | Thursday est jeudi, half past two est deux heures et demie.
+speak: Hello, this is Amina speaking. Could I leave a message?

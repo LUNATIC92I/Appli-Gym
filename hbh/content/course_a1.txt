@@ -1,0 +1,285 @@
+=== a1-01 | The alphabet and first sounds | L'alphabet et les premiers sons
+goal: Épeler son nom et une adresse électronique.
+fr: Les 26 lettres sont les mêmes qu'en français, mais leurs noms changent. Attention aux pièges : A se dit /eɪ/, E se dit /iː/, I se dit /aɪ/, G se dit /dʒiː/ et J se dit /dʒeɪ/. Au téléphone, on épelle lettre par lettre et on confirme avec un mot : B for Bravo.
+en: English letters have names. We use them to spell names, codes and email addresses. In an email address, @ is "at" and . is "dot".
+say: Le H se dit /eɪtʃ/, sans h devant. Z se dit /zed/ en anglais britannique et /ziː/ en américain.
+eg: How do you spell your name? | Comment épelez-vous votre nom ?
+eg: It's H-A-S-S-A-N. | C'est H-A-S-S-A-N.
+eg: My email is anna dot lee at mail dot com. | Mon adresse est anna.lee@mail.com.
+w: spell | /spel/ | épeler
+w: letter | /ˈletə/ | lettre
+w: name | /neɪm/ | nom
+w: address | /əˈdres/ | adresse
+mcq: Quelle lettre se prononce /dʒiː/ ? | *G | J | I | G se dit /dʒiː/, J se dit /dʒeɪ/. Les francophones les inversent souvent.
+mcq: Comment dit-on @ dans une adresse ? | *at | dot | and | @ se dit "at", le point se dit "dot".
+gap: How do you ___ your name? | spell | On demande d'épeler avec "How do you spell...?".
+listen: My name is Kate. K-A-T-E. | Quel est le prénom ? | *Kate | Kade | Cate | On entend K-A-T-E. A se dit /eɪ/ et E se dit /iː/.
+order: How do you spell that? | Question : How + do + sujet + verbe.
+speak: My name is Sam. S-A-M.
+
+=== a1-02 | Greetings and introductions | Saluer et se présenter
+goal: Saluer, se présenter et prendre congé.
+fr: Hello convient partout, Hi est plus détendu. Good morning se dit jusqu'à midi, Good afternoon jusqu'à 18 h environ, puis Good evening. Good night ne sert qu'à se quitter le soir. À "How are you?", on répond brièvement et on retourne la question.
+en: Say your name with "I'm..." or "My name is...". When you meet a person for the first time, say "Nice to meet you."
+say: Dans "Nice to meet you", le t et le y se lient souvent : /ˈmiːtʃuː/.
+eg: Good morning. I'm Fatima. | Bonjour. Je suis Fatima.
+eg: Nice to meet you, David. | Enchanté, David.
+eg: How are you? Fine, thanks. And you? | Comment allez-vous ? Bien, merci. Et vous ?
+eg: See you tomorrow. | À demain.
+w: hello | /həˈləʊ/ | bonjour
+w: meet | /miːt/ | rencontrer
+w: thanks | /θæŋks/ | merci
+w: goodbye | /ˌɡʊdˈbaɪ/ | au revoir
+mcq: Il est 20 h, vous arrivez à un dîner. Que dites-vous ? | *Good evening | Good night | Good afternoon | "Good night" sert à se quitter. Pour saluer le soir, on dit "Good evening".
+gap: Nice to ___ you. | meet | Formule figée lors d'une première rencontre.
+mcq: How are you? | *Fine, thanks. And you? | I'm Paul. | Yes, please. | On donne son état puis on retourne la question.
+order: My name is Fatima. | Sujet + is + nom.
+fix: I am call David. | My name is David. / I'm David. / I am David. / I'm called David. / I am called David. | "Je m'appelle" ne se traduit pas mot à mot. On dit "My name is" ou "I'm".
+speak: Good morning. Nice to meet you.
+
+=== a1-03 | Numbers and dates | Les nombres et les dates
+goal: Dire un nombre, un prix, une date et une heure.
+fr: De 13 à 19, l'accent tombe plutôt sur -teen, et de 20 à 90 sur la première syllabe : thirTEEN, THIRty. Pour les dates, on utilise les nombres ordinaux : 3 May se dit "the third of May" en britannique et "May third" en américain. Attention : 03/05 est le 3 mai à Londres et le 5 mars à New York.
+en: Use "on" with dates, "at" with times and "in" with months and years.
+say: Third commence par /θ/, la langue entre les dents. Ne dites pas "sird".
+eg: It costs fifteen dollars. | Cela coûte quinze dollars.
+eg: The meeting is on the third of May. | La réunion est le trois mai.
+eg: It starts at half past nine. | Elle commence à neuf heures et demie.
+w: number | /ˈnʌmbə/ | nombre
+w: thirteen | /ˌθɜːˈtiːn/ | treize
+w: thirty | /ˈθɜːti/ | trente
+w: first | /fɜːst/ | premier
+listen: The room number is fifty. | Quel est le numéro ? | *50 | 15 | 55 | FIFty : l'accent est au début, donc 50. FifTEEN aurait l'accent à la fin.
+gap: The meeting is ___ 3 May. | on | "On" avec une date ou un jour.
+gap: The class starts ___ nine o'clock. | at | "At" avec une heure.
+mcq: 5 July se dit : | *the fifth of July | the five July | the five of July | On emploie l'ordinal : fifth.
+fix: I was born on 1990. | I was born in 1990. | "In" avec une année.
+speak: The meeting is on the third of May.
+
+=== a1-04 | Days and months | Les jours et les mois
+goal: Parler de son emploi du temps.
+fr: Les jours et les mois prennent toujours une majuscule. "On Monday" désigne un lundi précis, "on Mondays" ou "every Monday" une habitude. Avec un mois seul, on utilise "in".
+en: Days and months begin with a capital letter. We say "on Friday" but "in January".
+say: Wednesday se dit /ˈwenzdeɪ/ : le premier d est muet.
+eg: I work from Monday to Friday. | Je travaille du lundi au vendredi.
+eg: My birthday is in August. | Mon anniversaire est en août.
+eg: We have a meeting on Wednesdays. | Nous avons une réunion le mercredi.
+w: week | /wiːk/ | semaine
+w: Wednesday | /ˈwenzdeɪ/ | mercredi
+w: February | /ˈfebruəri/ | février
+w: today | /təˈdeɪ/ | aujourd'hui
+gap: My birthday is ___ August. | in | "In" avec un mois seul.
+gap: I play football ___ Sundays. | on | "On" avec les jours.
+fix: The course starts on monday. | The course starts on Monday. | Les jours prennent une majuscule en anglais.
+order: I work from Monday to Friday. | From... to... pour un intervalle.
+mcq: "Every Tuesday" signifie : | *tous les mardis | mardi prochain | mardi dernier | Every + jour au singulier exprime l'habitude.
+speak: I work from Monday to Friday.
+
+=== a1-05 | Countries and nationalities | Pays et nationalités
+goal: Dire d'où l'on vient et quelle langue on parle.
+fr: La nationalité prend toujours une majuscule, même comme adjectif : a Chadian engineer. Pas d'article devant la plupart des pays, sauf the United States, the United Kingdom, the Netherlands.
+en: "I'm from Chad" gives the country. "I'm Chadian" gives the nationality.
+say: Dans Japanese ou Chinese, l'accent tombe sur la dernière syllabe : JapaNESE.
+eg: Where are you from? I'm from Chad. | D'où venez-vous ? Je viens du Tchad.
+eg: She is Canadian, but she lives in France. | Elle est canadienne, mais elle vit en France.
+eg: I speak French and Arabic. | Je parle français et arabe.
+w: country | /ˈkʌntri/ | pays
+w: language | /ˈlæŋɡwɪdʒ/ | langue
+w: French | /frentʃ/ | français
+w: speak | /spiːk/ | parler
+mcq: Where are you from? | *I'm from Senegal. | I'm in Senegal. | I'm Senegal. | "From" indique l'origine.
+gap: He lives in ___ United States. | the | "United States" prend l'article car le nom est au pluriel.
+fix: She is a french teacher from Paris. | She is a French teacher from Paris. | French prend une majuscule.
+tr: Je parle anglais. | I speak English. | Pas d'article devant une langue.
+order: Where are you from? | La préposition reste à la fin de la question.
+speak: I'm from Chad. I speak French and Arabic.
+
+=== a1-06 | Family and relationships | La famille
+goal: Présenter sa famille.
+fr: Pour la possession, on ajoute 's au possesseur : my brother's wife, la femme de mon frère. His renvoie à un homme, her à une femme : on accorde avec le possesseur, pas avec l'objet possédé.
+en: Use my, your, his, her, our, their before a noun. Use 's for people.
+say: Le o de brother et mother se prononce /ʌ/, comme dans cup.
+eg: This is my brother. His name is Ali. | Voici mon frère. Il s'appelle Ali.
+eg: My sister's husband is a doctor. | Le mari de ma sœur est médecin.
+eg: I have two children. | J'ai deux enfants.
+w: brother | /ˈbrʌðə/ | frère
+w: daughter | /ˈdɔːtə/ | fille (enfant de)
+w: children | /ˈtʃɪldrən/ | enfants
+w: husband | /ˈhʌzbənd/ | mari
+gap: Anna is married. ___ husband is Italian. | Her | Le possesseur est Anna, une femme : her.
+mcq: "La voiture de Paul" se dit : | *Paul's car | the car Paul | Paul car | Possesseur + 's + objet.
+fix: I have three childs. | I have three children. / I have 3 children. | Pluriel irrégulier : child, children.
+gap: Tom loves ___ mother. | his | Le possesseur est Tom : his, même si mother est féminin.
+tr: Ma sœur a deux enfants. | My sister has two children. / My sister has 2 children. | She prend has.
+speak: My sister's husband is a doctor.
+
+=== a1-07 | Everyday objects | Les objets du quotidien
+goal: Nommer et montrer des objets.
+fr: On met a devant un son consonne et an devant un son voyelle : a bag, an umbrella, mais a university car on entend /j/, et an hour car le h est muet. This et these pour ce qui est proche, that et those pour ce qui est loin.
+en: This and that are singular. These and those are plural.
+say: These se termine par /z/, this par /s/. La voyelle de these est longue.
+eg: This is a key. These are keys. | Ceci est une clé. Ce sont des clés.
+eg: Is that your phone? | Est-ce votre téléphone, là-bas ?
+eg: I have an umbrella in my bag. | J'ai un parapluie dans mon sac.
+w: key | /kiː/ | clé
+w: phone | /fəʊn/ | téléphone
+w: umbrella | /ʌmˈbrelə/ | parapluie
+w: glasses | /ˈɡlɑːsɪz/ | lunettes
+gap: I need ___ hour. | an | Le h de hour est muet : on entend une voyelle, donc an.
+mcq: ___ are my keys, here in my hand. | *These | This | Those | Pluriel et proche : these.
+gap: She works at ___ university. | a | University commence par le son /j/, une consonne.
+fix: This are my glasses. | These are my glasses. | Glasses est pluriel : these.
+listen: These are my books. | Combien de livres ? | *Plusieurs | Un seul | Aucun | These indique le pluriel.
+speak: These are my keys.
+
+=== a1-08 | Food and drinks | Manger et boire
+goal: Exprimer ses goûts et commander simplement.
+fr: Certains noms sont indénombrables : water, bread, rice, information. Pas de a ni de pluriel. On utilise some dans les phrases affirmatives et any dans les négations et la plupart des questions. Pour une offre ou une demande, on garde some : Would you like some tea?
+en: "I like coffee" is general. "I'd like a coffee" is a polite request.
+say: Would like se contracte en 'd like. Le l de would est muet.
+eg: I'd like some water, please. | Je voudrais de l'eau, s'il vous plaît.
+eg: We don't have any bread. | Nous n'avons pas de pain.
+eg: Do you like fish? | Aimez-vous le poisson ?
+w: water | /ˈwɔːtə/ | eau
+w: bread | /bred/ | pain
+w: vegetable | /ˈvedʒtəbl/ | légume
+w: breakfast | /ˈbrekfəst/ | petit-déjeuner
+gap: We don't have ___ milk. | any | Any dans une phrase négative.
+mcq: Vous commandez : | *I'd like a coffee, please. | I like a coffee. | I want coffee now. | "I'd like" est la forme polie de la demande.
+fix: I would like a bread. | I would like some bread. / I'd like some bread. | Bread est indénombrable : some bread.
+gap: Would you like ___ tea? | some | Une offre garde some, même en question.
+order: I'd like some water, please. | Please se place à la fin.
+speak: I'd like some water, please.
+
+=== a1-09 | Places and directions | Lieux et itinéraires
+goal: Demander et comprendre son chemin.
+fr: There is annonce un élément au singulier, there are plusieurs. Pour situer : next to (à côté de), opposite (en face de), between (entre), behind (derrière). Pour guider, on emploie l'impératif, sans sujet : Turn left.
+en: Ask "Excuse me, where is...?" or "How do I get to...?"
+say: Dans straight, gh est muet : /streɪt/.
+eg: Excuse me, where is the bank? | Excusez-moi, où est la banque ?
+eg: Go straight on and turn left. | Allez tout droit et tournez à gauche.
+eg: There is a hotel opposite the station. | Il y a un hôtel en face de la gare.
+w: left | /left/ | gauche
+w: right | /raɪt/ | droite
+w: opposite | /ˈɒpəzɪt/ | en face de
+w: station | /ˈsteɪʃn/ | gare
+gap: There ___ two banks in this street. | are | Pluriel : there are.
+mcq: "En face de l'hôtel" : | *opposite the hotel | next to the hotel | behind the hotel | Opposite signifie en face de.
+listen: Go straight on, then turn right at the bank. | Où tourner à droite ? | *À la banque | À la gare | À l'hôtel | "At the bank" indique le point de repère.
+fix: It has a bank near here. | There is a bank near here. / There's a bank near here. | "Il y a" se dit there is, jamais it has.
+order: How do I get to the station? | Get to signifie se rendre à.
+speak: Excuse me, how do I get to the station?
+
+=== a1-10 | Basic questions | Les questions de base
+goal: Poser une question simple et correcte.
+fr: Avec be, on inverse : Are you ready? Avec les autres verbes, on ajoute do ou does avant le sujet : Do you work here? Le mot interrogatif se place en tête. Avec does, le verbe principal perd son s.
+en: Question word + do/does + subject + verb: Where do you live?
+say: La voix monte dans une question fermée et descend souvent avec un mot en wh-.
+eg: Where do you work? | Où travaillez-vous ?
+eg: Does she speak English? | Parle-t-elle anglais ?
+eg: Why are you late? | Pourquoi êtes-vous en retard ?
+w: where | /weə/ | où
+w: when | /wen/ | quand
+w: why | /waɪ/ | pourquoi
+w: how much | /ˌhaʊ ˈmʌtʃ/ | combien (prix, quantité)
+gap: Where ___ you live? | do | Verbe ordinaire avec you : do.
+fix: Where you work? | Where do you work? | Il manque l'auxiliaire do.
+fix: Does he works here? | Does he work here? | Le s est déjà porté par does.
+order: What time does it start? | Mot interrogatif + does + sujet + verbe.
+mcq: ___ is this? It's 20 dollars. | *How much | How many | What much | How much pour un prix.
+speak: Where do you work?
+
+=== a1-11 | The present simple | Le présent simple
+goal: Parler d'habitudes et de faits.
+fr: Le présent simple décrit une habitude, un fait ou un état permanent. À la troisième personne du singulier, on ajoute s : she works. Après ch, sh, s, x, o : es. Consonne + y devient ies : study, studies. Négation : don't ou doesn't + verbe sans s.
+en: I/you/we/they work. He/she/it works. I don't work. She doesn't work.
+say: Le s final se dit /s/ dans works, /z/ dans lives et /ɪz/ dans watches.
+eg: She works in a hospital. | Elle travaille dans un hôpital.
+eg: I don't drink coffee. | Je ne bois pas de café.
+eg: He doesn't live here. | Il n'habite pas ici.
+w: work | /wɜːk/ | travailler
+w: live | /lɪv/ | habiter
+w: study | /ˈstʌdi/ | étudier
+w: know | /nəʊ/ | savoir
+gap: She ___ (work) in a bank. | works | Troisième personne du singulier : s.
+gap: He ___ (study) English every day. | studies | Consonne + y devient ies.
+fix: She don't like tea. | She doesn't like tea. / She does not like tea. | Avec she : doesn't.
+fix: He doesn't works on Sunday. | He doesn't work on Sunday. / He does not work on Sunday. | Pas de s après doesn't.
+mcq: Water ___ at 100 degrees. | *boils | boil | is boil | Fait général à la troisième personne.
+speak: She works in a hospital.
+
+=== a1-12 | Building a simple sentence | Construire une phrase simple
+goal: Respecter l'ordre des mots.
+fr: L'ordre anglais est fixe : sujet, verbe, complément, lieu, temps. Le sujet est obligatoire : on ne dit pas "Is cold" mais "It is cold". L'adjectif se place avant le nom et ne s'accorde jamais.
+en: Subject + verb + object + place + time.
+say: On accentue les mots porteurs de sens (nom, verbe, adjectif), pas les petits mots.
+eg: I read the news at home every morning. | Je lis les nouvelles à la maison chaque matin.
+eg: They have a big house. | Ils ont une grande maison.
+eg: It is very hot today. | Il fait très chaud aujourd'hui.
+w: read | /riːd/ | lire
+w: house | /haʊs/ | maison
+w: hot | /hɒt/ | chaud
+w: new | /njuː/ | nouveau
+order: She has a new red car. | Les adjectifs précèdent le nom.
+fix: I have two blacks bags. | I have two black bags. | L'adjectif est invariable.
+fix: Is very cold today. | It is very cold today. / It's very cold today. | Le sujet it est obligatoire.
+fix: I like very much coffee. | I like coffee very much. | Rien ne sépare le verbe et son complément.
+order: I study English at home every evening. | Lieu avant temps.
+speak: I read the news at home every morning.
+
+=== a1-13 | Describing people | Décrire une personne
+goal: Décrire l'apparence et le caractère.
+fr: Be sert pour une qualité et pour l'âge : She is tall, he is thirty. Have sert pour les cheveux et les yeux : She has brown eyes. "What does he look like?" demande l'apparence, "What is he like?" la personnalité.
+en: Use be for age, height and character. Use have for hair and eyes.
+say: Hair commence par un h soufflé. Sans lui, on entend "air".
+eg: She is tall and she has short hair. | Elle est grande et a les cheveux courts.
+eg: He is thirty years old. | Il a trente ans.
+eg: My manager is kind and patient. | Mon responsable est gentil et patient.
+w: tall | /tɔːl/ | grand (taille)
+w: hair | /heə/ | cheveux
+w: kind | /kaɪnd/ | gentil
+w: young | /jʌŋ/ | jeune
+fix: I have 25 years. | I am 25. / I'm 25. / I am 25 years old. / I'm 25 years old. | L'âge s'exprime avec be.
+gap: She ___ blue eyes. | has | Have pour les yeux et les cheveux.
+mcq: What is he like? | *He's friendly. | He likes football. | He's well, thanks. | La question porte sur le caractère.
+fix: Her hairs are long. | Her hair is long. | Hair est indénombrable dans ce sens.
+tr: Elle est jeune et gentille. | She is young and kind. / She's young and kind. | Adjectifs invariables après be.
+speak: She is tall and she has short hair.
+
+=== a1-14 | Everyday activities | Les activités du quotidien
+goal: Raconter une journée ordinaire.
+fr: Les adverbes de fréquence (always, usually, often, sometimes, never) se placent avant le verbe, mais après be : I always walk, I am always tired. Never est déjà négatif : pas de don't.
+en: always 100%, usually, often, sometimes, never 0%.
+say: Le t de often peut être muet ou prononcé, les deux sont corrects.
+eg: I usually get up at six. | Je me lève d'habitude à six heures.
+eg: He is never late. | Il n'est jamais en retard.
+eg: We sometimes eat out. | Nous mangeons parfois au restaurant.
+w: get up | /ˌɡet ˈʌp/ | se lever
+w: always | /ˈɔːlweɪz/ | toujours
+w: never | /ˈnevə/ | jamais
+w: usually | /ˈjuːʒuəli/ | d'habitude
+order: I usually get up at six. | Adverbe avant le verbe ordinaire.
+fix: She is late always. | She is always late. / She's always late. | Adverbe après be.
+fix: I don't never smoke. | I never smoke. / I don't ever smoke. | Never contient déjà la négation.
+gap: We go to work ___ bus. | by | "By" avec un moyen de transport, sans article.
+mcq: L'adverbe le plus fréquent est : | *always | often | sometimes | Always signifie toujours.
+speak: I usually get up at six.
+
+=== a1-15 | A first conversation | Une première conversation
+goal: Tenir un échange simple de bout en bout.
+fr: Pour faire durer un échange, répondez puis ajoutez une information, et retournez la question avec "And you?" ou "What about you?". Si vous n'avez pas compris, dites "Sorry, could you repeat that?" plutôt que "What?", qui peut sembler brusque.
+en: Answer, add one detail, ask back.
+say: Le d de could you se lie souvent : /ˈkʊdʒuː/.
+eg: What do you do? I'm an engineer. | Que faites-vous ? Je suis ingénieur.
+eg: Sorry, could you repeat that? | Pardon, pouvez-vous répéter ?
+eg: It was nice talking to you. | C'était agréable de parler avec vous.
+w: repeat | /rɪˈpiːt/ | répéter
+w: understand | /ˌʌndəˈstænd/ | comprendre
+w: job | /dʒɒb/ | emploi
+w: slowly | /ˈsləʊli/ | lentement
+mcq: What do you do? | *I'm a teacher. | I'm fine. | I do nothing now. | "What do you do?" demande le métier.
+fix: I am engineer. | I am an engineer. / I'm an engineer. | Article obligatoire devant un métier.
+mcq: Vous n'avez pas compris votre directeur : | *Sorry, could you repeat that? | What? | Again! | La forme avec could est polie.
+gap: I like music. What ___ you? | about | "What about you?" retourne la question.
+listen: I'm a nurse. I work in a hospital in Douala. | Quel est son métier ? | *Infirmière | Enseignante | Médecin | Nurse signifie infirmier ou infirmière.
+speak: Sorry, could you speak slowly, please?

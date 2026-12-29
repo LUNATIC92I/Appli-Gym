@@ -1,0 +1,284 @@
+=== b2-01 | Professional meetings | Participer à une réunion
+goal: Intervenir, recentrer, conclure.
+fr: Pour prendre la parole : "If I could just come in here". Pour recentrer : "Let's get back to the main point." Pour reporter un point : "Let's take this offline." Terminez par des actions attribuées : qui, quoi, quand.
+en: Interrupt politely, keep to the agenda, close with action points.
+say: Agenda désigne l'ordre du jour, accent sur la deuxième syllabe : aGENda.
+eg: If I could just come in here, the figures are provisional. | Si je peux intervenir, les chiffres sont provisoires.
+eg: Let's get back to the main point. | Revenons au point principal.
+eg: Who will take the minutes? | Qui rédige le compte rendu ?
+w: agenda | /əˈdʒendə/ | ordre du jour
+w: minutes | /ˈmɪnɪts/ | compte rendu
+w: action point | /ˈækʃn pɔɪnt/ | action à mener
+w: chair | /tʃeə/ | présider
+mcq: Agenda signifie : | *ordre du jour | agenda papier | calendrier scolaire | Un agenda personnel se dit diary ou calendar.
+gap: Who is going to take the ___ ? (compte rendu) | minutes | Take the minutes, toujours au pluriel.
+mcq: Interrompre avec tact : | *If I could just come in here... | Stop, listen to me. | You talk too much. | Formule de prise de parole.
+fix: I suggest to postpone the vote. | I suggest postponing the vote. / I suggest that we postpone the vote. / I suggest we postpone the vote. | Suggest + -ing ou that + sujet.
+gap: Let's get ___ to the main point. | back | Get back to : revenir à.
+speak: If I could just come in here, the figures are still provisional.
+
+=== b2-02 | Business negotiations | Négocier
+goal: Proposer, conditionner, conclure.
+fr: Une concession se donne contre une contrepartie : "We could accept X, provided that you Y". Provided that et as long as fixent une condition. Le conditionnel laisse une marge : "We would be prepared to..."
+en: Never give without asking: If you extended the contract, we could lower the price.
+say: Marquez une pause après l'offre et laissez le silence travailler.
+eg: We could lower the price, provided that you order 500 units. | Nous pourrions baisser le prix, à condition que vous commandiez 500 unités.
+eg: That's below what we had in mind. | C'est inférieur à ce que nous envisagions.
+eg: Can we meet halfway? | Pouvons-nous couper la poire en deux ?
+w: provided that | /prəˈvaɪdɪd ðæt/ | à condition que
+w: concession | /kənˈseʃn/ | concession
+w: counteroffer | /ˈkaʊntərˌɒfə/ | contre-proposition
+w: terms | /tɜːmz/ | conditions
+gap: We can deliver in May, ___ that you confirm today. | provided / providing | Condition.
+mcq: Can we meet halfway? | *Proposer un compromis | Fixer un lieu | Refuser l'offre | Sens figuré : chacun fait un pas.
+fix: If you would order more, we could reduce the price. | If you ordered more, we could reduce the price. | Hypothèse : if + prétérit.
+gap: We would be ___ to discuss a discount. | prepared / willing / ready | Ouverture sans engagement.
+mcq: Rejet diplomatique : | *I'm afraid that would be difficult for us. | No way. | This is a bad offer. | Refus atténué.
+speak: We could lower the price, provided that you order five hundred units.
+
+=== b2-03 | Project management communication | Communiquer sur un projet
+goal: Rendre compte d'un risque et demander un arbitrage.
+fr: Un point d'avancement utile distingue le fait, l'impact et la décision attendue. Le futur antérieur situe une action achevée à une date : By June, we will have completed phase two. Scope creep désigne l'élargissement non maîtrisé du périmètre.
+en: Status, impact, decision needed.
+say: Stakeholder : /ˈsteɪkˌhəʊldə/, trois syllabes.
+eg: By June, we will have completed phase two. | D'ici juin, nous aurons achevé la phase deux.
+eg: The delay will affect the testing schedule. | Le retard aura un effet sur le calendrier des tests.
+eg: We need a decision by Thursday to stay on track. | Il nous faut une décision d'ici jeudi pour tenir le calendrier.
+w: stakeholder | /ˈsteɪkˌhəʊldə/ | partie prenante
+w: scope | /skəʊp/ | périmètre
+w: on track | /ɒn ˈtræk/ | dans les temps
+w: deliverable | /dɪˈlɪvərəbl/ | livrable
+gap: By December, we will ___ finished the migration. | have | Futur antérieur : will have + participe.
+fix: The delay will effect the budget. | The delay will affect the budget. | Affect est le verbe, effect le nom.
+mcq: Scope creep : | *élargissement incontrôlé du périmètre | retard de livraison | réduction du budget | Terme courant de gestion de projet.
+gap: We need to keep all ___ informed. (parties prenantes) | stakeholders | Au pluriel.
+order: We need a decision by Thursday. | By + échéance.
+speak: By June, we will have completed phase two.
+
+=== b2-04 | Complex structures | Structures complexes
+goal: Maîtriser troisième conditionnel, relatives et causatif.
+fr: Type 3, regret ou hypothèse passée : If + had + participe, would have + participe. Le causatif have something done signifie faire faire : We had the network audited. Une relative explicative est entre virgules et n'accepte pas that.
+en: If we had tested it, we would have found the fault.
+say: Would have se réduit à /ˈwʊdəv/. N'écrivez jamais would of.
+eg: If we had tested it, we would have found the fault. | Si nous l'avions testé, nous aurions trouvé le défaut.
+eg: We had the network audited last year. | Nous avons fait auditer le réseau l'an dernier.
+eg: The server, which is ten years old, must be replaced. | Le serveur, qui a dix ans, doit être remplacé.
+w: fault | /fɔːlt/ | défaut
+w: whose | /huːz/ | dont
+w: whereas | /weərˈæz/ | tandis que
+w: regret | /rɪˈɡret/ | regretter
+gap: If I had known, I would ___ called you. | have | Would have + participe.
+fix: The report, that I read yesterday, is excellent. | The report, which I read yesterday, is excellent. | Pas de that dans une relative entre virgules.
+fix: If he would have asked, I would have helped. | If he had asked, I would have helped. / If he'd asked, I would have helped. / If he had asked, I'd have helped. | If + had + participe.
+tr: Nous avons fait réparer le serveur. | We had the server repaired. / We got the server repaired. / We had the server fixed. | Have + objet + participe passé.
+gap: The engineer ___ laptop was stolen has reported it. | whose | Whose exprime la possession.
+speak: If we had tested it, we would have found the fault.
+
+=== b2-05 | Advanced vocabulary | Enrichir son vocabulaire
+goal: Choisir le mot juste et ses associations.
+fr: Un mot s'apprend avec ses voisins : on dit make an effort, take action, raise awareness, meet a deadline. Les suffixes transforment le mot : analyse, analysis, analytical. Méfiez-vous des faux amis : eventually signifie finalement, sensible raisonnable.
+en: Learn chunks, not single words.
+say: L'accent bouge selon la famille : ANalyse, aNALysis, anaLYTical.
+eg: The campaign raised awareness of phishing. | La campagne a sensibilisé au hameçonnage.
+eg: We eventually reached an agreement. | Nous sommes finalement parvenus à un accord.
+eg: That sounds like a sensible approach. | Cela semble une approche raisonnable.
+w: eventually | /ɪˈventʃuəli/ | finalement
+w: sensible | /ˈsensəbl/ | raisonnable
+w: awareness | /əˈweənəs/ | sensibilisation
+w: thorough | /ˈθʌrə/ | approfondi
+mcq: Eventually signifie : | *finalement | éventuellement | rapidement | Éventuellement se dit possibly.
+gap: We need to ___ action immediately. | take | Take action.
+gap: The training aims to ___ awareness. | raise | Raise awareness.
+fix: He is very sensible to criticism. | He is very sensitive to criticism. / He's very sensitive to criticism. | Sensible au sens d'émotif : sensitive.
+gap: We carried out a detailed ___ (analyse) of the data. | analysis | Nom : analysis.
+speak: We eventually reached an agreement.
+
+=== b2-06 | Professional presentations | Présentations professionnelles
+goal: Commenter des données et gérer les questions.
+fr: Commentez une tendance, pas chaque chiffre : rise, fall, level off, peak at. By indique l'écart, to le niveau atteint : rose by 10% to 55%. Si vous ignorez une réponse : "I don't have that figure to hand, but I'll get back to you."
+en: Costs rose by 10%, to 55 million.
+say: Appuyez le chiffre clé et marquez une pause ensuite.
+eg: Costs rose by ten percent last year. | Les coûts ont augmenté de dix pour cent l'an dernier.
+eg: As you can see from this chart, demand has levelled off. | Comme le montre ce graphique, la demande s'est stabilisée.
+eg: I'll get back to you on that. | Je reviendrai vers vous sur ce point.
+w: increase | /ɪnˈkriːs/ | augmenter
+w: level off | /ˌlevl ˈɒf/ | se stabiliser
+w: chart | /tʃɑːt/ | graphique
+w: highlight | /ˈhaɪlaɪt/ | mettre en évidence
+gap: Sales increased ___ 5%, from 100 to 105 units. | by | By indique l'écart.
+mcq: Vous ignorez la réponse : | *I'll get back to you on that. | I don't know, sorry, next. | It is not my problem. | Réponse honnête et professionnelle.
+fix: The prices have raised this year. | The prices have risen this year. / Prices have risen this year. | Rise est intransitif, raise demande un complément.
+gap: As you can see ___ this chart, demand is stable. | from / in / on | From this chart est le plus courant ici.
+listen: Sales peaked in March and have been falling ever since. | Que se passe-t-il depuis mars ? | *Les ventes baissent | Elles montent | Elles sont stables | Ever since : depuis lors.
+speak: As you can see from this chart, demand has levelled off.
+
+=== b2-07 | Argumentation and debate | Argumenter et débattre
+goal: Réfuter sans agresser.
+fr: Reconnaissez, nuancez, démontrez : "That may be true in some cases; however, the evidence suggests..." Distinguez le fait de l'interprétation. "On the other hand" oppose deux aspects d'une même question, "on the contrary" nie ce qui précède.
+en: Concede, contrast, support with evidence.
+say: Placez l'accent sur le mot opposé : in SOME cases.
+eg: That may be true, but the evidence suggests otherwise. | C'est possible, mais les éléments disponibles indiquent le contraire.
+eg: On the other hand, the cost is lower. | D'un autre côté, le coût est inférieur.
+eg: What evidence do we have for that? | Sur quels éléments se fonde-t-on ?
+w: evidence | /ˈevɪdəns/ | éléments probants
+w: claim | /kleɪm/ | affirmation
+w: assumption | /əˈsʌmpʃn/ | hypothèse, présupposé
+w: valid | /ˈvælɪd/ | fondé
+fix: We have many evidences. | We have a lot of evidence. / We have much evidence. / We have plenty of evidence. | Evidence est indénombrable.
+mcq: "Is it finished?" "___, it has hardly started." | *On the contrary | On the other hand | In addition | On nie ce qui précède.
+gap: The report is based on a false ___ . (présupposé) | assumption | An assumption is something we take as true.
+mcq: Formulation la plus rigoureuse : | *The data suggests a link. | The data proves everything. | Everybody knows it. | Suggest respecte la part d'incertitude.
+gap: That may be true; ___, it is not the whole picture. | however | However entre point-virgule et virgule.
+speak: That may be true, but the evidence suggests otherwise.
+
+=== b2-08 | Different accents | Comprendre des accents variés
+goal: Anticiper les principales différences entre accents.
+fr: L'américain prononce le r final (car, /kɑːr/) et adoucit le t entre voyelles (water ressemble à "wader"). Le britannique standard ne prononce pas ce r. Bath a une voyelle longue dans le sud de l'Angleterre et courte aux États-Unis. Appuyez-vous sur le rythme et le contexte, pas sur chaque son.
+en: Same words, different vowels. Listen for stress and context.
+say: Comparez schedule /ˈʃedjuːl/ et /ˈskedʒuːl/.
+eg: Could you say that again a little more slowly? | Pourriez-vous répéter un peu plus lentement ?
+eg: I didn't catch the last part. | Je n'ai pas saisi la dernière partie.
+eg: Do you mean fifteen or fifty? | Voulez-vous dire quinze ou cinquante ?
+w: catch | /kætʃ/ | saisir, comprendre
+w: accent | /ˈæksent/ | accent
+w: slightly | /ˈslaɪtli/ | légèrement
+w: pronounce | /prəˈnaʊns/ | prononcer
+mcq: Dans quel accent entend-on le r de "car" ? | *Américain standard | Britannique standard | Aucun | L'américain standard est rhotique.
+gap: Sorry, I didn't ___ your name. | catch / hear / get | Catch : saisir à l'oreille.
+listen: We need fifteen laptops by the thirtieth. | Combien d'ordinateurs ? | *15 | 50 | 30 | fifTEEN laptops, by the THIRtieth.
+mcq: "Lift" (britannique) se dit en américain : | *elevator | escalator | stairs | Lift et elevator désignent l'ascenseur.
+fix: Can you repeat me the date? | Can you repeat the date? / Could you repeat the date? / Can you repeat the date for me? | Repeat something, sans complément de personne direct.
+speak: Sorry, I didn't catch the last part. Do you mean fifteen or fifty?
+
+=== b2-09 | Formal writing | Écrire dans un registre soutenu
+goal: Passer du registre courant au registre formel.
+fr: Le registre formel évite les contractions, préfère les verbes simples d'origine latine aux verbes à particule (postpone plutôt que put off) et le ton impersonnel. Formel ne veut pas dire long : une phrase, une idée.
+en: ask for becomes request, find out becomes determine, a lot of becomes considerable.
+say: À l'oral, ces formes paraissent distantes : gardez-les pour l'écrit et les discours.
+eg: We regret to inform you that the application was unsuccessful. | Nous avons le regret de vous informer que la candidature n'a pas été retenue.
+eg: Should you require further information, please contact us. | Si vous souhaitez d'autres renseignements, veuillez nous contacter.
+eg: The committee requested additional evidence. | Le comité a demandé des éléments complémentaires.
+w: request | /rɪˈkwest/ | demander
+w: further | /ˈfɜːðə/ | supplémentaire
+w: require | /rɪˈkwaɪə/ | nécessiter
+w: inform | /ɪnˈfɔːm/ | informer
+mcq: Équivalent formel de "put off" : | *postpone | cancel | hurry | Postpone : reporter.
+gap: ___ you require further information, please contact us. | Should | Inversion formelle équivalant à if you should.
+mcq: La phrase la plus formelle : | *We would be grateful for your prompt reply. | Can you get back to us quick? | Reply ASAP. | Conditionnel, pas de contraction.
+fix: We regret informing you that the request was refused. | We regret to inform you that the request was refused. | Regret to + verbe pour annoncer une nouvelle.
+gap: The committee asked for more evidence = The committee ___ additional evidence. | requested | Request, sans for.
+speak: Should you require further information, please do not hesitate to contact us.
+
+=== b2-10 | Reporting and documentation | Rapports et documentation
+goal: Rapporter des propos et des faits avec précision.
+fr: Au discours indirect, les temps reculent : "I am ready" devient He said he was ready. Say n'a pas de complément de personne direct, tell en exige un. Variez : confirm, deny, warn, recommend. Recommend se construit avec that ou -ing.
+en: She said that... She told us that... She warned us that...
+say: Said se dit /sed/ et non /seɪd/.
+eg: The technician told us that the backup had failed. | Le technicien nous a dit que la sauvegarde avait échoué.
+eg: The report recommends that access be restricted. | Le rapport recommande de restreindre les accès.
+eg: He denied sharing the password. | Il a nié avoir partagé le mot de passe.
+w: backup | /ˈbækʌp/ | sauvegarde
+w: recommend | /ˌrekəˈmend/ | recommander
+w: deny | /dɪˈnaɪ/ | nier
+w: findings | /ˈfaɪndɪŋz/ | constats
+fix: He said me that it was urgent. | He told me that it was urgent. / He told me it was urgent. / He said to me that it was urgent. / He said that it was urgent. | Tell + personne.
+gap: "The server is down." She said the server ___ down. | was | Recul du présent au prétérit.
+gap: He denied ___ (open) the attachment. | opening | Deny + -ing.
+mcq: The auditors recommend ___ the policy. | *updating | to update | update of | Recommend + -ing.
+order: The technician told us that the backup had failed. | Tell + personne + that.
+speak: The technician told us that the backup had failed.
+
+=== b2-11 | Explaining technical problems | Expliquer un problème technique
+goal: Rendre un incident compréhensible à un non spécialiste.
+fr: Partez de l'effet visible, donnez la cause en une phrase, puis l'action et le délai. Modaux de déduction : must have (presque certain), may have (possible), can't have (impossible).
+en: Effect, cause, action, timing. Avoid jargon or explain it once.
+say: Queue se dit /kjuː/, router /ˈruːtə/ en britannique, souvent /ˈraʊtər/ en américain.
+eg: Users can't log in because the certificate has expired. | Les utilisateurs ne peuvent pas se connecter car le certificat a expiré.
+eg: Someone must have changed the settings. | Quelqu'un a sûrement modifié les paramètres.
+eg: In other words, the lock works but the key is out of date. | Autrement dit, la serrure fonctionne mais la clé est périmée.
+w: outage | /ˈaʊtɪdʒ/ | panne
+w: root cause | /ˌruːt ˈkɔːz/ | cause première
+w: workaround | /ˈwɜːkəraʊnd/ | solution provisoire
+w: settings | /ˈsetɪŋz/ | paramètres
+mcq: "It must have failed" exprime : | *une quasi-certitude | une obligation | une impossibilité | Déduction sur le passé.
+gap: He ___ have done it. He was on a plane. | can't / couldn't / cannot | Impossibilité logique.
+gap: In other ___, the key is out of date. | words | Reformuler pour un non spécialiste.
+fix: The service is down since this morning. | The service has been down since this morning. | Since + present perfect.
+mcq: Workaround : | *solution provisoire | cause première | rapport final | On contourne le problème en attendant.
+speak: Users can't log in because the certificate has expired. We expect to fix it within an hour.
+
+=== b2-12 | Diplomatic communication | Communiquer avec diplomatie
+goal: Exprimer un désaccord sans rompre le dialogue.
+fr: La diplomatie passe par l'atténuation : "It would seem", "We have some reservations", "We are not entirely convinced". On critique la proposition, jamais la personne. Lisez entre les lignes : "with respect" annonce un désaccord.
+en: We have some reservations about the timeline.
+say: Une intonation descendante mais calme évite de paraître hésitant ou irrité.
+eg: We have some reservations about the timeline. | Nous émettons des réserves sur le calendrier.
+eg: With respect, I see the matter differently. | Avec tout le respect que je vous dois, je vois les choses autrement.
+eg: Perhaps we could explore an alternative. | Nous pourrions peut-être envisager une autre voie.
+w: reservation | /ˌrezəˈveɪʃn/ | réserve
+w: common ground | /ˌkɒmən ˈɡraʊnd/ | terrain d'entente
+w: concern | /kənˈsɜːn/ | préoccupation
+w: mutual | /ˈmjuːtʃuəl/ | mutuel
+mcq: Version diplomatique de "This plan is bad" : | *We have some concerns about this plan. | This plan is wrong. | Who wrote this? | On vise le plan, avec mesure.
+gap: We are not entirely ___ by this argument. (convaincus) | convinced / persuaded | Atténuation par not entirely.
+gap: Let us try to find common ___ . | ground | Common ground : terrain d'entente.
+fix: We are agree on the principle. | We agree on the principle. | Agree est un verbe.
+mcq: "With respect" annonce le plus souvent : | *un désaccord | un compliment | une conclusion | Formule de courtoisie avant une objection.
+speak: We have some reservations about the timeline. Perhaps we could explore an alternative.
+
+=== b2-13 | Advanced listening | Écoute avancée
+goal: Saisir l'implicite et l'intention.
+fr: L'implicite passe par la litote ("not ideal" signifie souvent mauvais), par l'hésitation et par le choix des modaux. "I'll see what I can do" n'est pas une promesse. Notez les mots clés, pas les phrases.
+en: What is said, what is meant, what comes next.
+say: Une voix qui monte en fin de phrase affirmative signale souvent un doute.
+eg: It's not ideal, to be honest. | Franchement, ce n'est pas idéal.
+eg: I'll see what I can do. | Je vais voir ce que je peux faire.
+eg: You might want to double-check that. | Vous feriez bien de revérifier cela.
+w: imply | /ɪmˈplaɪ/ | sous-entendre
+w: understatement | /ˌʌndəˈsteɪtmənt/ | litote
+w: double-check | /ˌdʌbl ˈtʃek/ | revérifier
+w: hint | /hɪnt/ | allusion
+listen: You might want to double-check those figures before the board sees them. | Que veut dire la personne ? | *Il y a sans doute une erreur | Les chiffres sont parfaits | Le conseil les a vus | Conseil indirect qui signale un doute.
+listen: Well, it's certainly an interesting idea, but I'm not sure now is the time. | Quelle est sa position ? | *Plutôt défavorable | Enthousiaste | Sans avis | Le compliment précède le refus.
+mcq: "I'll see what I can do" est : | *une intention sans garantie | une promesse ferme | un refus net | Aucun engagement de résultat.
+gap: Are you ___ that the data is wrong? (sous-entendre) | implying / suggesting | Imply : celui qui parle sous-entend.
+mcq: The speaker implies, the listener ___ . | *infers | implies | hints | Infer : déduire.
+speak: You might want to double-check those figures.
+
+=== b2-14 | Professional interviews | Entretiens professionnels
+goal: Répondre par des exemples structurés.
+fr: Structurez avec situation, tâche, action, résultat. Employez le prétérit et "I" pour votre contribution réelle. N'inventez jamais un résultat chiffré : si vous n'avez pas de mesure, décrivez l'effet observé.
+en: Situation, task, action, result. Be specific and truthful.
+say: Prenez deux secondes avant de répondre : c'est perçu comme de la réflexion.
+eg: In my previous role, I was asked to restructure the help desk. | Dans mon poste précédent, on m'a demandé de réorganiser le support.
+eg: What I learned from that experience is to involve users early. | Cette expérience m'a appris à associer les utilisateurs dès le début.
+eg: What would success look like in the first six months? | À quoi ressemblerait une réussite dans les six premiers mois ?
+w: strength | /streŋθ/ | point fort
+w: weakness | /ˈwiːknəs/ | point faible
+w: achievement | /əˈtʃiːvmənt/ | réalisation
+w: background | /ˈbækɡraʊnd/ | parcours
+mcq: La meilleure réponse à "What is your weakness?" : | *I used to avoid delegating, so I now plan handovers weekly. | I have no weakness. | I work too much. | Un point réel et une action corrective.
+gap: In my ___ role, I managed a small team. | previous / last / former | Previous role : poste précédent.
+fix: I have managed a project in 2021. | I managed a project in 2021. | Date précise : prétérit.
+gap: I'm good ___ explaining complex ideas. | at | Good at + -ing.
+order: What would success look like in this role? | Question à poser au recruteur.
+speak: In my previous role, I was asked to restructure the help desk.
+
+=== b2-15 | Spontaneous conversations | Conversations spontanées
+goal: Relancer, rebondir et combler un trou de mémoire.
+fr: Pour gagner du temps : "Let me think", "That's a good question". Si un mot manque, décrivez-le : "It's a thing you use to...". Les question tags entretiennent l'échange : auxiliaire inversé, polarité opposée.
+en: You've worked abroad, haven't you?
+say: Tag descendant : vous cherchez l'accord. Tag montant : vous posez une vraie question.
+eg: You've worked abroad, haven't you? | Vous avez travaillé à l'étranger, n'est-ce pas ?
+eg: Speaking of travel, have you ever been to Rwanda? | À propos de voyages, êtes-vous déjà allé au Rwanda ?
+eg: What's the word? It's a thing you use to open bottles. | Quel est le mot ? C'est un objet qui sert à ouvrir les bouteilles.
+w: by the way | /ˌbaɪ ðə ˈweɪ/ | au fait
+w: catch up | /ˌkætʃ ˈʌp/ | prendre des nouvelles
+w: small talk | /ˈsmɔːl tɔːk/ | conversation légère
+w: speaking of | /ˈspiːkɪŋ əv/ | à propos de
+gap: It's a good idea, ___ it? | isn't | Affirmation positive, tag négatif.
+gap: You don't smoke, ___ you? | do | Phrase négative, tag positif.
+mcq: Pour changer de sujet naturellement : | *Speaking of which, ... | Stop. New subject. | To conclude, ... | Rebond à partir du sujet.
+fix: You have finished, isn't it? | You have finished, haven't you? / You've finished, haven't you? | Le tag reprend l'auxiliaire have.
+mcq: Vous cherchez un mot : | *What's the word? It's a thing you use to... | I don't speak. | Silence total | La périphrase maintient l'échange.
+speak: You've worked abroad, haven't you?

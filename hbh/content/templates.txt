@@ -1,0 +1,79 @@
+=== Professional email | Demande d'information
+Subject: Request for information on [topic]
+Dear [Name],
+I am writing to ask for further information about [topic]. In particular, could you please tell me [question]?
+I would be grateful for a reply by [date].
+Kind regards,
+[Your name]
+=== Meeting invitation | Invitation à une réunion
+Subject: Invitation: [topic], [date]
+Dear colleagues,
+You are invited to a meeting on [topic] on [date] at [time] in [place].
+Agenda: 1. [item] 2. [item] 3. Next steps
+Please let me know by [date] if you are unable to attend.
+=== Meeting minutes | Compte rendu
+Meeting: [title]   Date: [date]   Chair: [name]
+Present: [names]   Apologies: [names]
+1. [Item]: [decision taken]
+Action points: [what], [who], [by when]
+Next meeting: [date]
+=== Incident report | Rapport d'incident
+Summary: On [date] at [time], [what happened].
+Impact: [systems, people or services affected]
+Timeline: [time]: [event]
+Root cause: [cause, or "under investigation"]
+Actions taken: [actions]
+Recommendations: [measures]
+=== Executive summary | Synthèse pour la direction
+Purpose: [one sentence]
+Key findings: [two or three findings]
+Risk: [main risk]
+Recommendation: [action], at a cost of [amount], by [date]
+Decision requested: [decision]
+=== Technical report | Rapport technique
+1. Purpose and scope
+2. Method: [what was tested, how, and with which limits]
+3. Findings: [fact], [evidence]
+4. Analysis
+5. Recommendations, in order of priority
+=== Project update | Point d'avancement
+Status: [on schedule / behind schedule by ...]
+Completed: [items]
+In progress: [items]
+Risks: [risk] and [mitigation]
+Decision needed: [decision] by [date]
+=== Formal letter | Lettre officielle
+[Your address]   [Date]
+Dear Sir or Madam,
+I am writing with regard to [subject].
+[Facts, then request]
+I look forward to your reply.
+Yours faithfully,
+[Your name]
+=== Recommendation letter | Lettre de recommandation
+To whom it may concern,
+I worked with [Name] from [date] to [date] as [relationship].
+During this period, [Name] was responsible for [duties]. I was particularly impressed by [specific, true example].
+I recommend [Name] for [position or programme].
+=== Business proposal | Proposition commerciale
+Your need: [need in the client's words]
+Our proposal: [solution]
+Deliverables and timeline: [list]
+Price and terms: [amount], [terms]
+Next step: [action] by [date]
+=== Professional biography | Biographie professionnelle
+[Name] is a [role] with experience in [field]. [Name] currently [current responsibility].
+Previously, [Name] [one verifiable achievement].
+[Name] holds [qualification] from [institution].
+=== Cover letter | Lettre de motivation
+Dear [Name],
+I am applying for the position of [title].
+In my current role, I [relevant duty with a real example].
+What attracts me to [organisation] is [specific reason].
+I would welcome the opportunity to discuss my application.
+=== International application | Candidature internationale
+Position: [title]   Reference: [number]
+Motivation: [why this mandate]
+Relevant experience: situation, task, action, result, for each competency
+Languages: [level]
+Availability: [date]
