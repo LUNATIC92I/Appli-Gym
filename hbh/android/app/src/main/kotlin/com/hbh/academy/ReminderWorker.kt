@@ -33,7 +33,7 @@ class ReminderWorker @AssistedInject constructor(@Assisted private val context: 
         if (!allowed) return Result.success()
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("daily", context.getString(R.string.daily_reminder), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        val text = if (l.dueCount > 0) context.getString(R.string.why_due, l.dueCount) else context.getString(R.string.reminder_text)
+        val text = if (l.dueCount > 0) context.getString(R.string.why_due, l.dueCount.toString()) else context.getString(R.string.reminder_text)
         NotificationManagerCompat.from(context).notify(1, NotificationCompat.Builder(context, "daily").setSmallIcon(com.hbh.design.R.drawable.ic_learn).setContentTitle(context.getString(R.string.reminder_title)).setContentText(text).setContentIntent(open).setAutoCancel(true).build())
         return Result.success()
     }

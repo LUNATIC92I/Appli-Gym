@@ -1,0 +1,21 @@
+# Serveur, base et HTTPS automatique. Copier .env.example en .env et le compléter avant : docker compose up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: hbh, POSTGRES_DB: hbh, POSTGRES_PASSWORD: "${HBH_DB_PASSWORD:?}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U hbh"], interval: 5s, retries: 12 }
+  api:
+    build: { context: .., dockerfile: backend/Dockerfile }
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment: { HBH_DB_URL: "jdbc:postgresql://db:5432/hbh", HBH_DB_USER: hbh, HBH_PUBLIC_URL: "https://${HBH_DOMAIN:?}", HBH_TRUST_PROXY: "true" }
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${HBH_DOMAIN:?} --to api:8080
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+volumes: { db: {}, caddy: {} }

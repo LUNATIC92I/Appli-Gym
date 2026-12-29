@@ -75,6 +75,7 @@ data class ServerConfig(val baseUrl: String) { val configured get() = baseUrl.is
 @Singleton
 class SyncRepository @Inject constructor(
     private val api: HbhApi, private val dao: LearningDao, private val prefs: PreferencesRepository, private val server: ServerConfig, private val clock: Clock,
+    private val content: ContentRepository,
 ) {
     private val lock = Mutex()
 
@@ -102,6 +103,8 @@ class SyncRepository @Inject constructor(
             prefs.saveCursor(r.cursor)
             if (!r.more && events.size < BATCH && cards.size < BATCH) break
         }
+        // Un échec ici n'annule pas la synchronisation de la progression.
+        (call { api.content(prefs.contentRevision()) } as? Outcome.Ok)?.value?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { content.store(it) }; prefs.saveContentRevision(it.revision) }
         prefs.edit { it.copy(lastSync = clock.millis()) }
         return Outcome.Ok(Unit)
     }

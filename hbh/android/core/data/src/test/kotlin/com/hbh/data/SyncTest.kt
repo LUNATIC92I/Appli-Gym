@@ -46,7 +46,7 @@ class SyncTest {
         runBlocking { prefs.clear() }
         val config = ServerConfig(server.url("/").toString())
         api = DataModule.api(prefs, config)
-        sync = SyncRepository(api, db.learning(), prefs, config, clock)
+        sync = SyncRepository(api, db.learning(), prefs, config, clock, ContentRepository(context))
         learning = LearningRepository(db.learning(), clock)
         account = AccountRepository(api, prefs, config, db)
     }
@@ -61,6 +61,7 @@ class SyncTest {
         val old = Api.Card("w-local", 1.3, 1, 0, 3, 0, 1)
         val fresh = Api.Card("w-new", 2.5, 6, 2, 0, 9, 9_000_000)
         server.enqueue(ok(json.encodeToString(Api.SyncResponse.serializer(), Api.SyncResponse(7, listOf(distant), listOf(old, fresh)))))
+        server.enqueue(ok("""{"revision":0,"lessons":[],"vocabulary":[]}"""))
         assertTrue(sync.sync() is Outcome.Ok)
         val sent = json.decodeFromString<Api.SyncRequest>(server.takeRequest().body.readUtf8())
         assertEquals(2, sent.events.size); assertEquals("w-local", sent.cards.single().wordId)
@@ -135,5 +136,28 @@ class SyncTest {
         server.enqueue(MockResponse().setResponseCode(429).setBody("""{"code":"limit","message":"Limite"}"""))
         assertEquals(Outcome.Failed(Reason.LIMIT, "Limite"), ai.status())
         server.enqueue(MockResponse().setResponseCode(503)); assertEquals(Reason.UNAVAILABLE, (ai.status() as Outcome.Failed).reason)
+    }
+
+    /** Client Android réel contre serveur réel. Exécuté seulement si HBH_E2E_URL désigne un serveur de test. */
+    @Test fun bout_en_bout_avec_le_serveur() = runBlocking {
+        val url = System.getenv("HBH_E2E_URL"); org.junit.Assume.assumeNotNull(url)
+        val config = ServerConfig(url); val app = RuntimeEnvironment.getApplication()
+        val api = DataModule.api(prefs, config); val account = AccountRepository(api, prefs, config, db)
+        val sync = SyncRepository(api, db.learning(), prefs, config, Clock.systemUTC(), ContentRepository(app)); val learning = LearningRepository(db.learning(), Clock.systemUTC())
+        val mail = "e2e${System.nanoTime()}@example.org"
+        assertEquals(Outcome.Ok(Unit), account.register("Awa Exemple", mail, "motdepasse12"))
+        learning.record(EventType.LESSON, "a1-01", null, 0.9); learning.review("w1", Recall.GOOD, 100)
+        prefs.saveProfile(LearnerProfile(name = "Awa Exemple", objectives = listOf("Parler avec aisance"), declaredLevel = Cefr.B1, updatedAt = System.currentTimeMillis()))
+        assertEquals(Outcome.Ok(Unit), sync.sync())
+        // Nouvel appareil : tout est retrouvé.
+        account.eraseDevice(); assertTrue(learning.events.first().isEmpty())
+        assertEquals(Outcome.Ok(Unit), account.login(mail, "motdepasse12")); assertEquals(Outcome.Ok(Unit), sync.sync())
+        assertEquals("a1-01", learning.events.first().single { it.type == EventType.LESSON }.ref); assertEquals(1, learning.cards.first().size); assertEquals("Awa Exemple", prefs.profile.first().name)
+        val ai = AiRepository(api, prefs, config)
+        assertTrue(ai.status() is Outcome.Ok)
+        assertEquals(Reason.INVALID, (ai.requestCertificate(Api.CertificateRequest("BEGINNER", "Awa Exemple")) as Outcome.Failed).reason)
+        assertEquals(Reason.INVALID, (account.deleteAccount("faux") as Outcome.Failed).reason)
+        assertEquals(Outcome.Ok(Unit), account.deleteAccount("motdepasse12"))
+        assertEquals(Reason.SIGNED_OUT, (account.login(mail, "motdepasse12") as Outcome.Failed).reason)
     }
 }

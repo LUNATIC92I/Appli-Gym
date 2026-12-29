@@ -95,12 +95,15 @@ class PreferencesRepository @Inject constructor(@ApplicationContext context: Con
     suspend fun cursor(): Long = store.data.first()[CURSOR] ?: 0
     suspend fun saveCursor(c: Long) { store.edit { it[CURSOR] = c } }
 
+    suspend fun contentRevision(): Long = store.data.first()[CONTENT] ?: 0
+    suspend fun saveContentRevision(r: Long) { store.edit { it[CONTENT] = r } }
+
     suspend fun clear() { store.edit { it.clear() } }
 
     private companion object {
         val THEME = stringPreferencesKey("theme"); val ONBOARDED = booleanPreferencesKey("onboarded")
         val REMINDERS = booleanPreferencesKey("reminders"); val HOUR = intPreferencesKey("hour"); val RATE = floatPreferencesKey("rate")
         val AUTO_SYNC = booleanPreferencesKey("auto_sync"); val LAST_SYNC = longPreferencesKey("last_sync")
-        val PROFILE = stringPreferencesKey("profile"); val SESSION = stringPreferencesKey("session"); val LAST_USER = stringPreferencesKey("last_user"); val CURSOR = longPreferencesKey("cursor")
+        val PROFILE = stringPreferencesKey("profile"); val SESSION = stringPreferencesKey("session"); val LAST_USER = stringPreferencesKey("last_user"); val CONTENT = longPreferencesKey("content"); val CURSOR = longPreferencesKey("cursor")
     }
 }

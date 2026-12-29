@@ -26,6 +26,7 @@ interface HbhApi {
     @POST("v1/auth/password/reset") suspend fun reset(@Body b: Api.Reset)
     @HTTP(method = "DELETE", path = "v1/me", hasBody = true) suspend fun deleteAccount(@Body b: Api.DeleteAccount)
     @POST("v1/sync") suspend fun sync(@Body b: Api.SyncRequest): Api.SyncResponse
+    @GET("v1/content") suspend fun content(@retrofit2.http.Query("since") since: Long): Api.ContentUpdate
     @GET("v1/ai/status") suspend fun aiStatus(): Api.AiStatus
     @POST("v1/ai/tutor") suspend fun tutor(@Body b: Api.TutorRequest): Api.Reply
     @POST("v1/ai/conversation/reply") suspend fun reply(@Body b: Api.ReplyRequest): Api.Reply
@@ -56,6 +57,9 @@ suspend fun <T> call(block: suspend () -> T): Outcome<T> = try {
     )
 } catch (_: IOException) {
     Outcome.Failed(Reason.OFFLINE)
+} catch (_: kotlinx.serialization.SerializationException) {
+    // Réponse illisible (portail Wi-Fi, version incompatible) : l'application continue avec ses données locales.
+    Outcome.Failed(Reason.SERVER)
 }
 
 /** Ajoute le jeton, le renouvelle une seule fois en cas de 401 et ferme la session si le renouvellement est refusé. */

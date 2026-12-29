@@ -17,6 +17,9 @@ object Api {
     @Serializable data class SyncRequest(val cursor: Long, val events: List<LearningEvent>, val cards: List<Card>, val profile: LearnerProfile? = null)
     @Serializable data class SyncResponse(val cursor: Long, val events: List<LearningEvent>, val cards: List<Card>, val profile: LearnerProfile? = null, val more: Boolean = false)
 
+    /** Leçons et mots modifiés par la rédaction depuis la révision demandée. */
+    @Serializable data class ContentUpdate(val revision: Long, val lessons: List<Lesson>, val vocabulary: List<VocabularyItem>)
+
     @Serializable data class AiStatus(val available: Boolean, val pronunciation: Boolean, val remainingToday: Int, val plan: String)
     @Serializable data class ChatMessage(val fromLearner: Boolean, val text: String)
     @Serializable data class TutorRequest(val bilingual: Boolean, val level: Cefr, val messages: List<ChatMessage>, val weaknesses: List<String> = emptyList())
