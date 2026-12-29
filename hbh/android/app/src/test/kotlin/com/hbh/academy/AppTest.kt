@@ -88,7 +88,12 @@ class AppTest {
         tap("Votre professeur"); wait("Bilingue"); shot("21-professeur"); back()
         tap("Progrès"); wait("Maîtrise démontrée"); shot("22-progres"); tap("Certificats"); wait("Certificats internes"); shot("23-certificats"); back()
         tap("Accueil"); ui.onNodeWithContentDescription("Profil").performClick(); wait("Réglages"); shot("24-profil")
-        ui.onNodeWithText("Sombre").performScrollTo().performClick(); ui.waitForIdle(); back(); shot("25-accueil-sombre")
+        ui.onNodeWithText("Sombre").performScrollTo().performClick()
+        // Le choix est enregistré de façon asynchrone : on attend que l'écran ait réellement changé.
+        ui.waitUntil(8_000) { ui.onAllNodes(hasText("Sombre") and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).fetchSemanticsNodes().isNotEmpty() }
+        back(); shot("25-accueil-sombre")
+        val pixel = android.graphics.BitmapFactory.decodeFile("build/shots/25-accueil-sombre.png").getPixel(3, 300)
+        assertTrue("le fond doit être sombre", android.graphics.Color.luminance(pixel) < 0.1f)
     }
 
     /** Les réponses du test sont lues dans le contenu : un apprenant qui sait tout doit sortir au plus haut niveau. */
