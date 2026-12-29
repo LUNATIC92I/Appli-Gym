@@ -1,0 +1,9 @@
+node_modules/
+images/
+stills/
+rushes/
+web/ft/
+web/three
+*.wav
+!voix/*.wav
+!voix/casting/*.wav
