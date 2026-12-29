@@ -64,7 +64,8 @@ class SessionAuth(private val prefs: PreferencesRepository, private val baseUrl:
     private val json = Json { ignoreUnknownKeys = true }
 
     override fun intercept(chain: Interceptor.Chain): Response {
-        val req = chain.request()
+        // Les messages d'erreur du serveur suivent la langue de l'application.
+        val req = chain.request().newBuilder().header("Accept-Language", java.util.Locale.getDefault().language).build()
         if ("/v1/auth/" in req.url.encodedPath) return chain.proceed(req)
         val token = runBlocking { prefs.session.first() }?.accessToken ?: return chain.proceed(req)
         return chain.proceed(req.newBuilder().header("Authorization", "Bearer $token").build())

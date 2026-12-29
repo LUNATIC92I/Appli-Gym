@@ -1,0 +1,397 @@
+app_name|HBH English|HBH English
+accent|Accent de référence|Reference accent
+accent_gb|Britannique|British
+accent_us|Américain|American
+account|Compte|Account
+activity|Activité|Activity
+activity_note|Le temps passé et la régularité. Ils ne disent rien, à eux seuls, de ce qui est acquis.|Time spent and consistency. On their own they say nothing about what has been learned.
+age_range|Tranche d'âge|Age range
+ai_left|Échanges restants aujourd'hui : {1}|Exchanges left today: {1}
+all|Tous|All
+another_sentence|Autre phrase|Another sentence
+antonyms|Contraires|Antonyms
+app_language|Langue de l'application|App language
+ask_correction|Demander une correction|Ask for a correction
+audio_failed|L'enregistrement n'a pas fonctionné|The recording did not work
+audio_failed_body|Vérifiez qu'aucune autre application n'utilise le micro, puis recommencez.|Check that no other app is using the microphone, then try again.
+auto_sync|Synchroniser automatiquement|Sync automatically
+back|Retour|Back
+bad_login|Adresse ou mot de passe incorrect|Incorrect email address or password
+badge_b1|Parcours B1 accompli|B1 Achievement
+badge_b2|Parcours B2 accompli|B2 Achievement
+badge_conversation|Première conversation en anglais|First English Conversation
+badge_master|Maîtrise de la communication professionnelle|Professional Communication Master
+badge_presentation|Première présentation professionnelle|First Professional Presentation
+badge_seven|Sept jours consécutifs|Seven-Day Learning Streak
+badge_speaker|Expression orale avancée|Advanced Speaker
+badge_words|Cent premiers mots|First 100 Words
+badges|Étapes franchies|Milestones
+better_phrasings|Formulations plus naturelles|Better phrasings
+cancel|Annuler|Cancel
+card_n|Carte {1} sur {2}|Card {1} of {2}
+card_status|Rappels réussis : {1}. Intervalle actuel en jours : {2}.|Successful recalls: {1}. Current interval in days: {2}.
+cert_internal|Attestation interne de HBH English Academy, sans équivalence avec un examen officiel.|Internal HBH English Academy certificate, not equivalent to an official examination.
+cert_line|Niveau {1}, délivré le {2}|Level {1}, issued on {2}
+cert_note|Ces certificats attestent un parcours suivi dans HBH English Academy. Ils ne remplacent ni l'IELTS, ni le TOEFL, ni les examens de Cambridge. Leur délivrance demande un compte et une connexion, car le serveur vérifie les conditions et attribue le numéro.|These certificates confirm a path completed in HBH English Academy. They do not replace IELTS, TOEFL or Cambridge examinations. Issuing one requires an account and a connection, because the server checks the requirements and assigns the number.
+cert_note_title|Certificats internes|Internal certificates
+cert_number|Numéro {1}|Number {1}
+cert_qr|Code QR menant à la page de vérification du certificat|QR code leading to the certificate verification page
+certificates|Certificats|Certificates
+certificates_sub|Conditions, progression et vérification|Requirements, progress and verification
+check|Vérifier|Check
+check_answered|J'ai répondu à la question posée|I answered the question that was asked
+check_example|J'ai donné un exemple précis et vrai|I gave one specific, true example
+check_length|Ma réponse dure entre une et deux minutes|My answer lasts between one and two minutes
+check_own_words|J'ai utilisé mes propres mots, sans réciter|I used my own words and did not recite
+clarity|Clarté|Clarity
+close|Presque|Almost
+code_sent|Consultez votre messagerie|Check your inbox
+code_sent_body|Si un compte existe pour cette adresse, un code valable trente minutes vient d'être envoyé.|If an account exists for this address, a code valid for thirty minutes has been sent.
+coherence|Cohérence|Coherence
+collocations|Associations fréquentes|Collocations
+common_error|Erreur fréquente : {1}|Common error: {1}
+copy|Copier|Copy
+correct|Exact|Correct
+corrected_version|Version corrigée|Corrected version
+corrections|Corrections|Corrections
+create_account|Créer un compte|Create an account
+current_level|Niveau actuel, si vous le connaissez|Current level, if you know it
+daily_reminder|Rappel quotidien|Daily reminder
+definition|Définition|Definition
+delete|Supprimer cette conversation|Delete this conversation
+delete_account|Supprimer mon compte|Delete my account
+delete_body|Votre compte et toutes les données conservées par le serveur seront effacés, ainsi que les données de cet appareil. Cette action est définitive. Saisissez votre mot de passe pour confirmer.|Your account and all data held by the server will be erased, together with the data on this device. This cannot be undone. Enter your password to confirm.
+difficulties|Ce qui vous pose problème|What you find difficult
+do_fix|Corrigez la phrase|Correct the sentence
+do_gap|Complétez la phrase|Complete the sentence
+do_listen|Écoutez, puis choisissez|Listen, then choose
+do_mcq|Choisissez la bonne réponse|Choose the right answer
+do_order|Remettez les mots dans l'ordre|Put the words in order
+do_speak|Dites cette phrase à voix haute|Say this sentence aloud
+do_translate|Traduisez en anglais|Translate into English
+document_type|Type de document|Document type
+done_speaking|J'ai terminé|I have finished
+draft_saved|Votre texte est enregistré sur l'appareil. Vous pourrez le renvoyer plus tard.|Your text is saved on this device. You can send it again later.
+earned|Obtenu|Earned
+education|Niveau d'études|Education
+email|Adresse électronique|Email address
+erase|Effacer les données de cet appareil|Erase the data on this device
+erase_body|Progression, mots, conversations, textes et enregistrements seront supprimés de cet appareil. Ce qui est déjà synchronisé avec un compte reste sur le serveur.|Progress, words, conversations, texts and recordings will be deleted from this device. Anything already synced to an account stays on the server.
+erase_title|Effacer les données ?|Erase the data?
+estimate_body|Ce résultat repose sur vingt-cinq questions adaptées à vos réponses. Il sert à orienter votre programme et ne vaut pas un examen officiel.|This result is based on twenty-five questions adapted to your answers. It is used to guide your programme and is not an official examination.
+estimate_title|Il s'agit d'une estimation|This is an estimate
+estimated_level|Niveau estimé|Estimated level
+eval_note|Cette évaluation est produite par un modèle de langue. Elle peut contenir des erreurs : utilisez-la comme un avis à discuter.|This feedback is produced by a language model. It may contain errors: treat it as an opinion to discuss.
+eval_note_title|À lire avec recul|Read with care
+exam_academic|Compréhension universitaire|Academic comprehension
+exam_academic_sub|Lecture et écoute dominantes, dans l'esprit des tests universitaires|Mostly reading and listening, in the spirit of academic tests
+exam_cefr|Bilan général|General assessment
+exam_cefr_sub|Toutes les compétences écrites, selon les niveaux du CECRL|All written skills, following the CEFR levels
+exam_disclaimer|Ces simulations s'inspirent de formats connus. Elles donnent un pourcentage de réussite sur un niveau et jamais un score IELTS, TOEFL ou Cambridge.|These simulations are inspired by well-known formats. They give a success rate at one level and never an IELTS, TOEFL or Cambridge score.
+exam_disclaimer_title|Simulation non officielle|Unofficial simulation
+exam_level|Niveau de l'épreuve|Exam level
+exam_use|Usage de la langue|Use of English
+exam_use_sub|Grammaire, vocabulaire et construction de phrases|Grammar, vocabulary and sentence construction
+examples|Exemples|Examples
+exams|Centre d'examens|Examination centre
+exams_sub|Épreuves chronométrées et résultats estimés|Timed papers and estimated results
+expected|Réponse attendue : {1}|Expected answer: {1}
+export|Exporter ma progression (CSV)|Export my progress (CSV)
+fail_config|Service en ligne non configuré|Online service not configured
+fail_config_body|Cette version de l'application n'est reliée à aucun serveur. Les leçons, le vocabulaire, l'écoute, la lecture et les examens fonctionnent sans connexion.|This build is not linked to any server. Lessons, vocabulary, listening, reading and exams work without a connection.
+fail_invalid|Demande refusée|Request refused
+fail_invalid_body|Vérifiez les informations saisies.|Check the information you entered.
+fail_limit|Limite atteinte|Limit reached
+fail_limit_body|Vous avez utilisé les échanges prévus pour aujourd'hui, ou les demandes sont trop rapprochées.|You have used today's exchanges, or the requests are too close together.
+fail_offline|Pas de connexion|No connection
+fail_offline_body|Cette fonction demande une connexion. Votre progression reste enregistrée sur l'appareil.|This feature needs a connection. Your progress remains saved on this device.
+fail_server|Le serveur n'a pas répondu correctement|The server did not respond correctly
+fail_server_body|Réessayez dans quelques minutes.|Try again in a few minutes.
+fail_signed_out|Connexion à un compte nécessaire|You need to sign in
+fail_signed_out_body|Ouvrez votre profil pour vous connecter ou créer un compte.|Open your profile to sign in or create an account.
+fail_unavailable|Assistant indisponible|Assistant unavailable
+fail_unavailable_body|Le serveur est joignable, mais le service de langue n'y est pas configuré ou ne répond pas.|The server can be reached, but its language service is not configured or is not responding.
+fiction_note|Les textes ont été écrits pour l'apprentissage. Les organisations et les événements cités sont fictifs.|The texts were written for learning. The organisations and events mentioned are fictitious.
+fillers|Mots de remplissage dans le texte : {1}|Filler words in the text: {1}
+finish|Terminer|Finish
+finish_evaluate|Terminer et recevoir une évaluation|Finish and get feedback
+fix_point|Reprendre : {1}|Work again on: {1}
+fluency|Aisance|Fluency
+forgot|Mot de passe oublié|Forgotten password
+form_is|Forme : {1}|Form: {1}
+french_explanation|Explication en français|Explanation in French
+full_name|Nom complet|Full name
+get_certificate|Obtenir le certificat|Get the certificate
+grammar|Grammaire|Grammar
+grammar_sub|Règles, erreurs fréquentes et leçons associées|Rules, common errors and related lessons
+have_account|J'ai déjà un compte|I already have an account
+hello|Bonjour {1}|Hello {1}
+hide_french|Masquer le français|Hide French
+hide_transcript|Masquer la transcription|Hide transcript
+history|Historique|History
+how_recalled|Comment vous en êtes-vous souvenu ?|How well did you recall it?
+interests|Domaines professionnels|Professional interests
+interview|Entretien d'embauche|Job interview
+interview_done|Entretien terminé|Interview complete
+interview_done_body|Reprenez dans quelques jours les questions où vos réponses manquaient d'exemples.|In a few days, return to the questions where your answers lacked examples.
+interview_intro|Écoutez la question, répondez à voix haute, réécoutez-vous, puis comparez avec ce que le recruteur cherche. Préparez des idées et des faits, pas un texte à réciter.|Listen to the question, answer aloud, listen to yourself, then compare with what the recruiter is looking for. Prepare ideas and facts, not a text to recite.
+interview_sub|Questions, enregistrement et autoévaluation|Questions, recording and self-assessment
+leave|Quitter|Leave
+leave_body|Vos réponses sont gardées pour le suivi des erreurs, mais cette séance ne sera pas comptée comme terminée.|Your answers are kept for error tracking, but this session will not count as completed.
+leave_title|Quitter la séance ?|Leave the session?
+lesson|Leçon|Lesson
+lessons_passed|Leçons réussies|Lessons passed
+level_declared|Niveau déclaré. Le test de positionnement donnera une estimation plus fiable.|Declared level. The placement test will give a more reliable estimate.
+level_from_test|Estimé par le test de positionnement|Estimated by the placement test
+level_hint|Le test de positionnement est conseillé, même si vous connaissez votre niveau.|The placement test is recommended even if you know your level.
+listen_to|Écouter : {1}|Listen: {1}
+listening_now|Je vous écoute|Listening
+listening_sub|Dialogues, vitesses et transcriptions|Dialogues, speeds and transcripts
+lv_a1|découverte|beginner
+lv_a2|élémentaire|elementary
+lv_b1|intermédiaire|intermediate
+lv_b2|intermédiaire avancé|upper intermediate
+lv_c1|avancé|advanced
+lv_c2|maîtrise|proficiency
+mastery|Maîtrise démontrée|Demonstrated mastery
+mastery_note|Calculée sur vos réponses, les plus récentes comptant davantage. Il faut au moins {1} réponses pour afficher une valeur.|Calculated from your answers, with recent ones counting more. At least {1} answers are needed to show a value.
+me|Moi|Me
+mic_denied|Micro non autorisé|Microphone not allowed
+mic_denied_body|Autorisez le micro dans les réglages Android de l'application, ou passez cet exercice.|Allow the microphone in the Android settings for this app, or skip this exercise.
+missing|Contenu introuvable|Content not found
+missing_body|Cet élément n'existe pas dans cette version de l'application.|This item does not exist in this version of the app.
+mode_bilingual|Bilingue|Bilingual
+mode_english|Anglais seulement|English only
+model_answer|Exemple de réponse|Sample answer
+model_note|Votre formulation peut différer et rester juste.|Your wording may differ and still be right.
+modules_done|{1} sur {2}|{1} of {2}
+month|Quatre semaines|Four weeks
+monthly_exam|Bilan mensuel|Monthly assessment
+monthly_exam_body|Plus de trente jours sans évaluation. Une épreuve courte mesurera vos progrès.|More than thirty days without an assessment. A short paper will measure your progress.
+my_data|Mes données|My data
+my_data_body|Tout est enregistré sur cet appareil. Rien n'est envoyé tant que vous n'êtes pas connecté à un compte.|Everything is saved on this device. Nothing is sent unless you are signed in to an account.
+my_words|Mes mots|My words
+n_due|{1} à revoir|{1} due
+n_measures|{1} réponses sur {2}|{1} of {2} answers
+n_questions|{1} questions|{1} questions
+never_synced|Jamais synchronisé|Never synced
+new_password|Nouveau mot de passe|New password
+new_words|Nouveaux mots par jour|New words per day
+next|Continuer|Continue
+no_name|Sans nom|No name
+no_result|Aucun mot ne correspond à cette recherche.|No word matches this search.
+no_saved_words|Ouvrez un mot et enregistrez-le pour le retrouver ici.|Open a word and save it to find it here.
+no_words|Aucun mot|No words
+not_measured|Non mesuré|Not measured
+not_yet|À venir|Not yet
+notes|Notes personnelles (non enregistrées)|Personal notes (not saved)
+nothing_due|Rien à revoir pour le moment|Nothing to review right now
+nothing_due_body|Les mots appris reviendront au moment où vous risquez de les oublier.|The words you have learned will return just as you are about to forget them.
+notif_denied|Notifications non autorisées|Notifications not allowed
+notif_denied_body|Autorisez-les dans les réglages Android de l'application pour recevoir un rappel.|Allow them in the Android settings for this app to receive a reminder.
+objectives|Vos objectifs|Your objectives
+occupation|Profession|Occupation
+offline_ok|Hors ligne|Offline
+onboarding|Votre profil|Your profile
+online|En ligne|Online
+pace_fast|Débit rapide : marquez davantage de pauses aux endroits importants.|Fast pace: pause more at the important points.
+pace_good|Débit confortable pour un auditoire.|A comfortable pace for an audience.
+pace_note|Le débit est calculé à partir du texte que vous avez écrit et de la durée. Les pauses sont repérées par le niveau sonore et restent indicatives.|Pace is calculated from the text you wrote and the duration. Pauses are detected from the sound level and are indicative.
+pace_slow|Débit lent : raccourcissez les silences entre les phrases.|Slow pace: shorten the silences between sentences.
+pace_wpm|Débit : {1} mots par minute|Pace: {1} words per minute
+passed|Réussi, {1} %|Passed, {1}%
+password|Mot de passe|Password
+password_rule|Dix caractères au minimum.|At least ten characters.
+past_exams|Épreuves passées|Past papers
+placement|Test de positionnement|Placement test
+placement_again|Refaire le test de positionnement|Retake the placement test
+placement_intro|Le test s'ajuste à vos réponses. Répondez sans aide, et choisissez au mieux lorsque vous hésitez.|The test adapts to your answers. Answer without help, and choose as best you can when unsure.
+placement_p1|1. Vingt-cinq questions : grammaire, vocabulaire, lecture, écoute et construction de phrases.|1. Twenty-five questions: grammar, vocabulary, reading, listening and sentence construction.
+placement_p2|2. Un court texte à écrire, facultatif.|2. A short text to write, optional.
+placement_p3|3. Trois phrases à lire à voix haute, facultatives.|3. Three sentences to read aloud, optional.
+placement_prompt|Environ quinze minutes pour adapter votre programme|About fifteen minutes to adapt your programme
+placement_speaking|Lisez cette phrase à voix haute.|Read this sentence aloud.
+placement_writing|En anglais, présentez votre travail et expliquez pourquoi vous voulez progresser. Visez de 60 à 120 mots.|In English, describe your work and explain why you want to improve. Aim for 60 to 120 words.
+plan_free|Formule gratuite|Free plan
+plan_premium|Formule premium|Premium plan
+play_audio|Écouter|Listen
+play_mine|M'écouter|Play mine
+practise_rule|Travailler cette règle|Practise this rule
+pres_context|Situation|Situation
+pres_plan|Plan conseillé|Suggested outline
+pres_plan_body|Annoncez votre message en une phrase. Donnez trois points au plus, chacun avec un fait. Concluez par ce que vous attendez de l'auditoire.|State your message in one sentence. Give three points at most, each with one fact. Close with what you expect from the audience.
+pres_script|Votre texte ou vos notes en anglais|Your text or notes in English
+presentation|Prise de parole en public|Public speaking
+presentation_sub|Préparer, s'enregistrer, mesurer débit et pauses|Prepare, record yourself, measure pace and pauses
+priorities|À travailler en priorité|Priorities
+profile|Profil|Profile
+pron_accuracy|Justesse de la prononciation|Pronunciation accuracy
+pron_accuracy_na|Non mesurée. La reconnaissance vocale indique les mots compris, pas la qualité des sons. Une note de prononciation demande un service spécialisé côté serveur.|Not measured. Speech recognition shows which words were understood, not the quality of the sounds. A pronunciation score requires a specialised service on the server.
+pronunciation|Prononciation|Pronunciation
+pronunciation_sub|Modèles, enregistrement et vérification|Models, recording and checking
+question_n|Question {1} sur {2}|Question {1} of {2}
+reading_sub|Articles, courriels et rapports avec glossaire|Articles, emails and reports with a glossary
+recall_again|Oublié|Forgotten
+recall_easy|Facile|Easy
+recall_good|Bien|Good
+recall_hard|Difficile|Hard
+recognised_words|Mots reconnus|Words recognised
+record|S'enregistrer|Record
+record_again|Recommencer|Record again
+recording|Enregistrement, {1}|Recording, {1}
+recurring_errors|Erreurs récurrentes|Recurring errors
+reminder_hour|Heure du rappel|Reminder time
+reminder_text|Une courte séance suffit pour garder le rythme.|A short session is enough to keep the pace.
+reminder_title|Votre séance d'anglais|Your English session
+replay_all|Réécouter la conversation|Replay the conversation
+req_exam|Examen blanc {1} réussi à 70 %|{1} mock exam passed at 70%
+req_lessons|Leçons {1} réussies|{1} lessons passed
+req_sims|Simulations terminées et évaluées|Simulations completed and assessed
+req_words|Mots retenus : {1}|Words retained: {1}
+reset_code|Code reçu|Code received
+reset_password|Nouveau mot de passe|New password
+result_line|Bonnes réponses : {1} sur {2}|Correct answers: {1} of {2}
+result_pass|Objectif atteint|Target reached
+result_pass_body|Les points manqués reviendront dans vos exercices de reprise.|The points you missed will return in your correction exercises.
+result_retry|À reprendre|Worth another try
+result_retry_body|Relisez l'explication, puis recommencez demain : l'espacement aide la mémoire.|Read the explanation again and retry tomorrow: spacing helps memory.
+retry|Renvoyer|Send again
+review|Révision|Review
+review_done|Séance terminée|Session complete
+review_done_body|Mots rappelés : {1}. Le prochain passage est déjà planifié.|Words recalled: {1}. The next review is already scheduled.
+review_errors|Vos erreurs|Your errors
+review_forgotten|Revoir les mots oubliés : {1}|Review forgotten words: {1}
+review_now|Réviser maintenant|Review now
+right_answer|bonne réponse|right answer
+save|Enregistrer ce mot|Save this word
+save_password|Enregistrer le mot de passe|Save password
+saved|Mot enregistré|Word saved
+say_in_english|Dites-le en anglais|Say it in English
+scenarios|Mises en situation|Scenarios
+search_word|Rechercher un mot|Search for a word
+see_programme|Voir mon programme|See my programme
+self_check|Autoévaluation|Self-assessment
+send|Envoyer|Send
+send_code|Envoyer le code|Send the code
+settings|Réglages|Settings
+show_answer|Voir la réponse|Show the answer
+show_model|Comparer avec un exemple|Compare with a sample
+show_transcript|Afficher la transcription|Show transcript
+sign_in|Se connecter|Sign in
+sign_in_sub|Facultatif : sauvegarde, assistant et certificats|Optional: backup, assistant and certificates
+sign_out|Se déconnecter|Sign out
+sk_construction|Construction de phrases|Sentence construction
+sk_grammar|Grammaire|Grammar
+sk_listening|Écoute|Listening
+sk_reading|Lecture|Reading
+sk_speaking|Expression orale|Speaking
+sk_vocabulary|Vocabulaire|Vocabulary
+sk_writing|Expression écrite|Writing
+skip_placement|Commencer avec le niveau indiqué|Start with the level I chose
+skip_speaking|Je ne peux pas parler maintenant|I cannot speak right now
+skip_step|Passer cette étape|Skip this step
+slowly|Lentement|Slowly
+speak_now|Parler|Speak
+speaking_match|Mots reconnus à la lecture : {1} %. Cette mesure n'est pas une note de prononciation.|Words recognised when reading aloud: {1}%. This is not a pronunciation score.
+speaking_none|Non évaluée : aucun enregistrement fourni.|Not assessed: no speech provided.
+speech_ok|Phrase bien reconnue|Sentence well recognised
+speech_partial|Phrase partiellement reconnue|Sentence partly recognised
+speed|Vitesse|Speed
+start|Commencer|Start
+start_exercises|Passer aux exercices ({1})|Go to the exercises ({1})
+stay|Continuer|Stay
+step_check|2. Vérifier la compréhension|2. Check that you are understood
+step_n|Étape {1} sur {2}|Step {1} of {2}
+step_record|1. S'enregistrer et se comparer|1. Record and compare
+stop|Arrêter|Stop
+streak_days|Jours consécutifs d'étude : {1}|Consecutive days of study: {1}
+streak_zero|Une séance aujourd'hui lance une nouvelle série.|A session today starts a new streak.
+strengths|Points forts|Strengths
+structure|Structure|Structure
+stt_missing|Reconnaissance vocale absente|Speech recognition missing
+stt_missing_body|Cet appareil ne propose pas de reconnaissance vocale. Vous pouvez vous enregistrer et vous réécouter.|This device has no speech recognition. You can still record and listen to yourself.
+stt_network|Reconnaissance vocale injoignable|Speech recognition cannot be reached
+stt_network_body|Sur certains appareils, elle demande une connexion. Installez la langue anglaise hors ligne dans les réglages Android, ou réessayez plus tard.|On some devices it needs a connection. Install offline English in the Android settings, or try again later.
+stt_nothing|Aucune parole reconnue|No speech recognised
+stt_nothing_body|Rapprochez-vous du micro et parlez après le signal.|Move closer to the microphone and speak after the signal.
+stt_other|La reconnaissance vocale s'est interrompue|Speech recognition stopped
+stt_other_body|Attendez un instant, puis recommencez.|Wait a moment, then try again.
+summary_exercise|Exercice de résumé|Summary exercise
+syllables|Syllabes : {1}|Syllables: {1}
+syllables_stress|Syllabes : {1}, accent sur la n° {2}|Syllables: {1}, stress on no. {2}
+sync_now|Synchroniser|Sync now
+synced_on|Dernière synchronisation : {1}|Last sync: {1}
+synonyms|Synonymes|Synonyms
+tab_learn|Apprendre|Learn
+tab_practice|Pratiquer|Practise
+tab_progress|Progrès|Progress
+tab_talk|Parler|Speak
+tab_today|Accueil|Today
+take_length|Durée : {1}|Duration: {1}
+take_pauses|Pauses de plus de 0,7 seconde : {1}. Silence cumulé en secondes : {2}.|Pauses longer than 0.7 seconds: {1}. Total silence in seconds: {2}.
+take_placement|Passer le test de positionnement|Take the placement test
+taken_on|Passé le {1}|Taken on {1}
+tap_word|Touchez un mot souligné pour voir son sens dans ce texte.|Tap an underlined word to see its meaning in this text.
+templates|Modèles de documents|Document templates
+templates_note|Remplacez les éléments entre crochets par vos propres informations.|Replace the items in square brackets with your own information.
+templates_sub|Courriels, rapports, comptes rendus|Emails, reports, minutes
+theme|Apparence|Appearance
+theme_dark|Sombre|Dark
+theme_light|Claire|Light
+theme_system|Comme l'appareil|Same as device
+time_per_day|Temps d'étude par jour|Study time per day
+to_redo|À reprendre, {1} %|To redo, {1}%
+today|Accueil|Today
+today_goal|Objectif du jour|Today's goal
+todays_plan|Votre programme|Your plan
+tone|Ton|Tone
+total_time|Temps d'étude total en minutes : {1}|Total study time in minutes: {1}
+transcript|Transcription|Transcript
+tts_missing|Voix anglaise absente|English voice missing
+tts_missing_body|Installez une voix anglaise dans les réglages Android, rubrique Synthèse vocale.|Install an English voice in the Android settings, under Text-to-speech.
+tts_note|Les dialogues sont lus par la voix de synthèse de votre appareil.|The dialogues are read by your device's synthetic voice.
+tutor|Votre professeur|Your teacher
+tutor_intro|Posez une question de grammaire, demandez une traduction, une correction ou une formulation plus professionnelle.|Ask a grammar question, or request a translation, a correction or a more professional wording.
+tutor_sub|Explications, corrections et traductions|Explanations, corrections and translations
+uncertain|Correction incertaine : à vérifier auprès d'une autre source.|Uncertain correction: check it against another source.
+unsave|Retirer de mes mots|Remove from my words
+use_template|Partir d'un modèle|Start from a template
+useful_expressions|Expressions utiles|Useful expressions
+vocabulary|Vocabulaire|Vocabulary
+vocabulary_sub|{1} mots, révision espacée|{1} words, spaced repetition
+voice_replies|Lire les réponses à voix haute|Read replies aloud
+voice_speed|Vitesse de la voix|Voice speed
+week|Sept jours|Seven days
+weekly_review|Bilan de la semaine|Weekly review
+weekly_review_body|Exercices faits en sept jours : {1}|Exercises done in seven days: {1}
+welcome_body|Un programme d'anglais du niveau débutant au niveau professionnel avancé, adapté à votre temps et à vos objectifs.|An English programme from beginner to advanced professional level, adapted to your time and your objectives.
+welcome_local|Aucun compte n'est nécessaire pour étudier. Vos données restent sur votre appareil.|No account is needed to study. Your data stays on your device.
+what_means|Que signifie ce mot ?|What does this word mean?
+why_due|Mots à revoir aujourd'hui : {1}|Words to review today: {1}
+why_mistakes|Erreurs sur ce point : {1} sur {2} réponses|Errors on this point: {1} of {2} answers
+why_never|Compétence pas encore travaillée|Skill not practised yet
+why_new|Nouveaux mots du jour|Today's new words
+why_next|Prochaine leçon du niveau {1}|Next lesson at level {1}
+why_upkeep|Entretien régulier|Regular practice
+why_weak|Compétence à renforcer|Skill to strengthen
+word_coach|Mots à prononcer|Words to pronounce
+word_count|Mots : {1}|Words: {1}
+word_of_day|Mot du jour|Word of the day
+words_missed|Mots non reconnus : {1}|Words not recognised: {1}
+words_retained|Mots retenus|Words retained
+words_status|À revoir : {1}. En cours d'apprentissage : {2}.|To review: {1}. Being learned: {2}.
+writing_none|Non évaluée : aucun texte fourni.|Not assessed: no text provided.
+writing_saved|Texte fourni. Il est corrigé si l'assistant en ligne est disponible et n'entre pas dans le niveau estimé.|Text provided. It is corrected if the online assistant is available and does not count towards the estimated level.
+writing_sub|Treize types de documents, six tons|Thirteen document types, six tones
+wrong|À revoir|Not quite
+you_said|Votre réponse : {1}|Your answer: {1}
+your_answer|Votre réponse|Your answer
+your_exercises|Exercices conseillés|Suggested exercises
+your_message|Votre message en anglais|Your message in English
+your_text|Votre texte en anglais|Your text in English
+[ages]|Moins de 18 ans;18 à 24 ans;25 à 34 ans;35 à 44 ans;45 à 54 ans;55 ans et plus|Under 18;18 to 24;25 to 34;35 to 44;45 to 54;55 and over
+[educations]|Secondaire;Licence;Master;Doctorat;Formation professionnelle;Autre|Secondary;Bachelor's;Master's;Doctorate;Vocational training;Other
+[objectives]|Parler avec aisance;Comprendre les anglophones;Participer à des réunions internationales;Réussir des entretiens;Écrire des documents professionnels;Préparer un examen;Travailler avec des collègues étrangers;Améliorer ma prononciation;Anglais des affaires;Anglais technique|Speak fluently;Understand native speakers;Take part in international meetings;Succeed in interviews;Write professional documents;Prepare for an exam;Work with foreign colleagues;Improve my pronunciation;Business English;Technical English
+[difficulties]|Grammaire;Vocabulaire;Écoute;Prononciation;Prise de parole;Rédaction;Confiance en moi;Mémorisation|Grammar;Vocabulary;Listening;Pronunciation;Speaking;Writing;Confidence;Memorisation
+[interests]|Affaires;Cybersécurité;Informatique;Organisations internationales;Diplomatie;Finance;Droit;Santé;Ingénierie;Éducation|Business;Cybersecurity;Information technology;International organisations;Diplomacy;Finance;Law;Health;Engineering;Education
+[presentations]|Présentation de soi;Point d'avancement d'un projet;Présentation à la direction;Conférence internationale;Compte rendu d'incident de sécurité;Proposition commerciale|Self-introduction;Project update;Executive presentation;International conference;Security incident briefing;Business proposal

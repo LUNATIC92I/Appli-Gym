@@ -2,7 +2,9 @@ package com.hbh.domain
 
 enum class PlanKind { REVIEW, LESSON, LISTENING, SPEAKING, READING, WRITING, CORRECTION }
 
-data class PlanBlock(val kind: PlanKind, val minutes: Int, val ref: String?, val reason: String)
+enum class PlanReason { DUE, NEW_WORDS, NEXT_LESSON, MISTAKES, WEAK, NEVER, UPKEEP }
+
+data class PlanBlock(val kind: PlanKind, val minutes: Int, val ref: String?, val reason: PlanReason, val a: Int = 0, val b: Int = 0)
 
 data class PlanInput(
     val minutes: Int, val level: Cefr, val dueCards: Int, val nextLesson: Lesson?, val weaknesses: List<Weakness>,
@@ -16,23 +18,23 @@ object DailyPlanner {
     fun build(i: PlanInput): List<PlanBlock> {
         val out = mutableListOf<PlanBlock>()
         var left = i.minutes
-        fun add(kind: PlanKind, minutes: Int, ref: String?, reason: String) {
+        fun add(kind: PlanKind, minutes: Int, ref: String?, reason: PlanReason, a: Int = 0, b: Int = 0) {
             val m = minutes.coerceAtMost(left)
-            if (m >= 5) { out += PlanBlock(kind, m, ref, reason); left -= m }
+            if (m >= 5) { out += PlanBlock(kind, m, ref, reason, a, b); left -= m }
         }
         val share = if (i.minutes <= 15) 5 else 10
-        if (i.dueCards > 0) add(PlanKind.REVIEW, share, null, "${i.dueCards} mots à réviser aujourd'hui")
-        else add(PlanKind.REVIEW, 5, null, "Nouveaux mots du jour")
-        i.nextLesson?.let { add(PlanKind.LESSON, if (i.minutes >= 60) 20 else if (i.minutes >= 30) 15 else 10, it.id, "Prochaine leçon de votre parcours ${it.level}") }
-        i.weaknesses.firstOrNull()?.let { add(PlanKind.CORRECTION, 5, it.topic, "Erreurs répétées sur ce point : ${it.errors} sur ${it.attempts}") }
+        if (i.dueCards > 0) add(PlanKind.REVIEW, share, null, PlanReason.DUE, i.dueCards)
+        else add(PlanKind.REVIEW, 5, null, PlanReason.NEW_WORDS)
+        i.nextLesson?.let { add(PlanKind.LESSON, if (i.minutes >= 60) 20 else if (i.minutes >= 30) 15 else 10, it.id, PlanReason.NEXT_LESSON) }
+        i.weaknesses.firstOrNull()?.let { add(PlanKind.CORRECTION, 5, it.topic, PlanReason.MISTAKES, it.errors, it.attempts) }
         val order = listOf(Skill.LISTENING to PlanKind.LISTENING, Skill.SPEAKING to PlanKind.SPEAKING, Skill.READING to PlanKind.READING, Skill.WRITING to PlanKind.WRITING)
-            .sortedWith(compareBy({ i.mastery[it.first] ?: 0.5 }, { i.lastPractised[it.first] ?: 0 }))
+            .sortedWith(compareBy({ i.mastery[it.first] ?: 0.5 }, { i.lastPractised[it.first] ?: 0L }))
         for ((skill, kind) in order) {
             val m = i.mastery[skill]
             val reason = when {
-                m != null && m < 0.6 -> "Compétence à renforcer"
-                i.lastPractised[skill] == null -> "Pas encore travaillé"
-                else -> "Entretien régulier"
+                m != null && m < 0.6 -> PlanReason.WEAK
+                i.lastPractised[skill] == null -> PlanReason.NEVER
+                else -> PlanReason.UPKEEP
             }
             add(kind, if (i.minutes >= 60) 15 else 10, null, reason)
         }

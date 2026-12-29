@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
-<g fill="#FFFFFF">
-<path d="M22,32h7v44h-7z"/><path d="M41,32h7v44h-7z"/><path d="M60,32h0z"/><path d="M79,32h7v44h-7z"/>
-<path fill-rule="evenodd" d="M48,32h5a11.5,11.5 0 0 1 7.6,20.1A12.5,12.5 0 0 1 53,76h-5v-6.5h4.5a6,6 0 0 0 0,-12h-4.5v-6h4.5a6,6 0 0 0 0,-13h-4.5z"/>
-</g>
-<path fill="#8FB8E8" d="M29,51h12v6.5h-12zM67,51h12v6.5h-12z"/>
-</svg>
+<g transform="translate(54 54) scale(.84) translate(-54 -54)" fill="none" stroke-width="6.4">
+<path stroke="#8FB8E8" d="M22,54H40M58,54H86"/>
+<path stroke="#FFFFFF" d="M22,31V77M40,31V77M68,31V77M86,31V77"/>
+<path stroke="#FFFFFF" d="M40,34.2H47.5A9.9,9.9 0 0 1 47.5,54H40M47.5,54H48.5A9.9,9.9 0 0 1 48.5,73.8H40"/>
+</g></svg>

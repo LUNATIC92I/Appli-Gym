@@ -133,6 +133,11 @@ class PlanAndAnalyticsTest {
         assertEquals(PlanKind.LISTENING, p.first { it.kind !in setOf(PlanKind.REVIEW, PlanKind.LESSON) }.kind)
     }
 
+    @Test fun `la competence jamais travaillee passe avant celle vue recemment`() {
+        val p = DailyPlanner.build(PlanInput(45, Cefr.B1, 3, lessons.first(), emptyList(), emptyMap(), mapOf(Skill.LISTENING to now, Skill.READING to now), now))
+        assertEquals(PlanKind.SPEAKING, p.first { it.kind !in setOf(PlanKind.REVIEW, PlanKind.LESSON) }.kind)
+    }
+
     @Test fun `aucune maitrise affichee sans mesures suffisantes`() {
         assertNull(Analytics.mastery((1..7).map { e(it, 1.0) }, Skill.GRAMMAR, now).mastery)
         assertEquals(1.0, Analytics.mastery((1..8).map { e(it, 1.0) }, Skill.GRAMMAR, now).mastery!!, 1e-9)

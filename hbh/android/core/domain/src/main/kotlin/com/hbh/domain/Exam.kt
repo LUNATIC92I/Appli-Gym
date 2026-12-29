@@ -1,9 +1,9 @@
 package com.hbh.domain
 
-enum class ExamStyle(val label: String, val focus: List<Skill>, val secondsPerItem: Int) {
-    CEFR("Bilan CECR", listOf(Skill.GRAMMAR, Skill.VOCABULARY, Skill.READING, Skill.LISTENING), 60),
-    ACADEMIC("Entraînement académique, inspiré de l'IELTS et du TOEFL", listOf(Skill.READING, Skill.LISTENING), 75),
-    USE_OF_ENGLISH("Usage de la langue, inspiré des examens de Cambridge", listOf(Skill.GRAMMAR, Skill.VOCABULARY), 45),
+enum class ExamStyle(val focus: List<Skill>, val secondsPerItem: Int) {
+    CEFR(listOf(Skill.GRAMMAR, Skill.VOCABULARY, Skill.READING, Skill.LISTENING), 60),
+    ACADEMIC(listOf(Skill.READING, Skill.LISTENING), 75),
+    USE_OF_ENGLISH(listOf(Skill.GRAMMAR, Skill.VOCABULARY), 45),
 }
 
 object ExamBuilder {

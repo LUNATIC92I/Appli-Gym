@@ -10,6 +10,8 @@ import kotlinx.serialization.Serializable
  */
 data class SpeechFeedback(val words: List<WordMatch>, val recognition: Double, val wordsPerMinute: Int?)
 
+enum class Pace { SLOW, COMFORTABLE, FAST }
+
 object SpeechAnalysis {
     private fun tokens(s: String) = Grading.normalise(s).split(" ").filter { it.isNotBlank() }
 
@@ -32,11 +34,7 @@ object SpeechAnalysis {
     fun pace(words: Int, durationMs: Long?): Int? = durationMs?.takeIf { it >= 1000 && words > 0 }?.let { (words * 60_000L / it).toInt() }
 
     /** Repères indicatifs pour un exposé en anglais. */
-    fun paceComment(wpm: Int): String = when {
-        wpm < 100 -> "Débit lent : reliez davantage les mots d'une même idée."
-        wpm <= 160 -> "Débit confortable pour un auditoire."
-        else -> "Débit rapide : marquez une pause avant chaque idée importante."
-    }
+    fun paceOf(wpm: Int): Pace = when { wpm < 100 -> Pace.SLOW; wpm <= 160 -> Pace.COMFORTABLE; else -> Pace.FAST }
 
     val fillers = setOf("um", "uh", "er", "erm", "like", "basically", "actually")
     fun fillerCount(text: String) = tokens(text).count { it in fillers }
