@@ -1,0 +1,66 @@
+# un cinquième champ impose une graphie vocalisée, pour écarter les homographes
+# mot | racine | sens | leçon ; le pipeline cherche le mot dans le Coran et compte ses occurrences
+الله||Allah, Dieu|1
+رب|ر ب ب|Seigneur|1
+رحمن|ر ح م|Tout Miséricordieux|1
+رحيم|ر ح م|Très Miséricordieux|1
+يوم|ي و م|jour|1
+دين|د ي ن|religion, rétribution|1
+كتاب|ك ت ب|livre, écrit|1
+قلب|ق ل ب|cœur|1
+ارض|أ ر ض|terre|2
+سماء|س م و|ciel|2
+سماوات|س م و|cieux|2
+شمس|ش م س|soleil|2
+قمر|ق م ر|lune|2
+ليل|ل ي ل|nuit|2
+نهار|ن ه ر|jour, journée|2
+ماء|م و ه|eau|2
+ناس|ن و س|les gens|3
+نفس|ن ف س|âme, soi-même|3
+عبد|ع ب د|serviteur|3
+قوم|ق و م|peuple|3
+رسول|ر س ل|messager|3
+نبي|ن ب أ|prophète|3|بِىّ
+ملائكه|م ل ك|anges|3
+شيطان|ش ط ن|diable, Satan|3
+ايمان|أ م ن|foi|4|إِيمَ
+صلاه|ص ل و|prière|4
+زكاه|ز ك و|aumône légale|4
+حق|ح ق ق|vérité, droit|4
+هدي|ه د ي|guidée|4
+نور|ن و ر|lumière|4
+رحمه|ر ح م|miséricorde|4
+خير|خ ي ر|bien, meilleur|4
+جنه|ج ن ن|jardin, Paradis|5
+نار|ن و ر|feu|5
+عذاب|ع ذ ب|châtiment|5
+اجر|أ ج ر|récompense|5
+عظيم|ع ظ م|immense, grand|5
+كبير|ك ب ر|grand|5
+عليم|ع ل م|omniscient|5
+حكيم|ح ك م|sage|5
+قال|ق و ل|il a dit|6
+قل|ق و ل|dis|6
+كان|ك و ن|il était|6
+امنوا|أ م ن|ils ont cru|6
+كفروا|ك ف ر|ils ont mécru|6
+يعلمون|ع ل م|ils savent|6
+خلق|خ ل ق|il a créé, création|6
+جعل|ج ع ل|il a fait, établi|6
+من||de, qui|7
+في||dans|7
+علي||sur|7
+الي||vers|7
+ان||certes, que, si|7
+لا||non, ne pas|7
+ما||ce que, ne pas|7
+الا||sauf, excepté|7
+هذا||ceci, ce|8
+ذلك||cela|8
+الذين||ceux qui|8
+الذي||celui qui|8
+هو||il, lui|8
+هم||ils, eux|8
+كل|ك ل ل|tout, chaque|8
+عند||auprès de|8

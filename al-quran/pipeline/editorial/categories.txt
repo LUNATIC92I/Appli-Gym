@@ -1,0 +1,50 @@
+zikr|matin|Zikr du matin|أذكار الصباح
+zikr|soir|Zikr du soir|أذكار المساء
+zikr|apres_priere|Après les prières|أذكار بعد الصلاة
+zikr|tasbih|Tasbih|التسبيح
+zikr|tahmid|Tahmid|التحميد
+zikr|takbir|Takbir|التكبير
+zikr|tahlil|Tahlil|التهليل
+zikr|istighfar|Istighfar|الاستغفار
+zikr|salat_prophete|Prière sur le Prophète ﷺ|الصلاة على النبي ﷺ
+zikr|coucher|Avant le sommeil|أذكار النوم
+zikr|reveil|Au réveil|أذكار الاستيقاظ
+zikr|voyage|En voyage|أذكار السفر
+dua|matin|Le matin|في الصباح
+dua|soir|Le soir|في المساء
+dua|protection|Protection|الحفظ والتعوذ
+dua|angoisse|Anxiété et peine|الهم والحزن
+dua|rizq|Subsistance (rizq)|الرزق
+dua|reussite|Réussite et choix|التوفيق والاستخارة
+dua|parents|Pour les parents|للوالدين
+dua|enfants|Pour les enfants|للأولاد
+dua|famille|Famille et mariage|الأسرة والزواج
+dua|pardon|Pardon|المغفرة
+dua|guerison|Guérison|الشفاء
+dua|coucher|Avant le sommeil|عند النوم
+dua|voyage|Voyage|السفر
+dua|difficultes|Difficultés|الكرب والشدة
+dua|gratitude|Gratitude|الشكر
+dua|defunt|Pour les défunts|للميت
+dua|priere|Dans la prière|في الصلاة
+dua|quotidien|Vie quotidienne|الحياة اليومية
+dua|nature|Pluie, vent et saisons|المطر والريح والهلال
+dua|pelerinage|Pèlerinage|الحج والعمرة
+dua|coran|Invocations du Coran|أدعية من القرآن
+dua|sunna|De la Sunna authentique|أدعية من صحيح السنة
+wonder|signes|Miracles et signes mentionnés|المعجزات والآيات المذكورة
+wonder|science|Science et limites d'interprétation|العلم وحدود التفسير
+wonder|recits|Histoires des prophètes et des peuples|قصص الأنبياء والأمم
+wonder|creation|La création|الخلق
+wonder|vie_mort|La vie et la mort|الحياة والموت
+wonder|patience|Patience et confiance en Allah|الصبر والتوكل
+wonder|misericorde|La miséricorde divine|الرحمة الإلهية
+wonder|paraboles|Les paraboles|الأمثال
+wonder|valeurs|Valeurs morales et sociales|القيم الأخلاقية والاجتماعية
+wonder|audela|L'au-delà|الآخرة
+wonder|paradis|Descriptions du Paradis|أوصاف الجنة
+wonder|enfer|Avertissements sur l'Enfer|التحذير من النار
+history|sira|Vie du Prophète Muhammad ﷺ|سيرة النبي محمد ﷺ
+history|prophetes|Les prophètes du Coran|الأنبياء في القرآن
+history|compagnons|Les Compagnons|الصحابة
+history|periodes|Grandes périodes|أهم المراحل التاريخية

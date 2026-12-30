@@ -1,0 +1,495 @@
+@adam|prophetes|texte
+tf: Adam
+ta: آدم عليه السلام
+pf: Premier être humain, créé d'argile, à qui Allah enseigna les noms de toutes choses.
+pa: أبو البشر، خلقه الله من طين وعلمه الأسماء كلها.
+v: 2:30-37;20:115-123
+h: 3556
+lf: Se tromper, reconnaître, revenir.
+la: الخطأ ثم الاعتراف ثم التوبة.
+@idris|prophetes|texte
+tf: Idrîs
+ta: إدريس عليه السلام
+pf: Cité deux fois, loué pour sa véracité et sa patience. Le Coran donne peu de détails sur sa vie.
+pa: ذكر في موضعين ووصف بالصدق والصبر، ولم يفصل القرآن في سيرته.
+v: 19:56-57;21:85-86
+lf: La véracité élève le rang d'une personne.
+la: الصدق يرفع المنزلة.
+@nuh|prophetes|texte
+tf: Noé (Nûh)
+ta: نوح عليه السلام
+pf: Il appela longtemps son peuple, de nuit comme de jour, avant le Déluge et l'Arche.
+pa: دعا قومه زمنًا طويلًا ليلًا ونهارًا قبل الطوفان والسفينة.
+v: 71:1-12;11:36-48
+lf: Persévérer dans le bien même sans résultat visible.
+la: الاستمرار في الخير وإن لم تظهر ثمرته.
+@hud|prophetes|texte
+tf: Hûd
+ta: هود عليه السلام
+pf: Envoyé au peuple de 'Âd, puissant et fier, qui refusa son appel.
+pa: أرسل إلى عاد، وكانوا ذوي قوة وكبر، فكذبوه.
+v: 11:50-60
+lf: La force ne protège pas de l'injustice que l'on commet.
+la: القوة لا تحمي من عاقبة الظلم.
+@salih|prophetes|texte
+tf: Sâlih
+ta: صالح عليه السلام
+pf: Envoyé aux Thamûd, avec la chamelle comme signe et comme épreuve.
+pa: أرسل إلى ثمود وكانت الناقة آية وابتلاء لهم.
+v: 11:61-68;91:11-15
+lf: Respecter ce qui a été confié.
+la: حفظ الأمانة وعدم التعدي.
+@ibrahim|prophetes|texte
+tf: Abraham (Ibrâhîm)
+ta: إبراهيم عليه السلام
+pf: L'ami proche d'Allah. Il interrogea son peuple sur les idoles, traversa le feu et éleva les assises de la Maison sacrée.
+pa: خليل الرحمن، حاج قومه في الأصنام، ونجاه الله من النار، ورفع قواعد البيت.
+v: 6:74-79;21:62-70;2:124-129
+h: 8346;8412
+lf: Chercher la vérité avec courage et raison.
+la: طلب الحق بشجاعة وحجة.
+@lut|prophetes|texte
+tf: Loth (Lût)
+ta: لوط عليه السلام
+pf: Il avertit son peuple contre ses transgressions et fut sauvé avec les siens, à l'exception de son épouse.
+pa: أنذر قومه من فواحشهم فنجاه الله وأهله إلا امرأته.
+v: 11:77-83;29:33-35
+lf: Rester droit même isolé.
+la: الثبات على الحق وإن قل الناصر.
+@ismail|prophetes|texte
+tf: Ismaël (Ismâ'îl)
+ta: إسماعيل عليه السلام
+pf: Fidèle à sa promesse, il participa avec son père à la construction de la Kaaba.
+pa: صادق الوعد، شارك أباه في بناء الكعبة.
+v: 19:54-55;37:101-107;2:127
+h: 8346
+lf: Tenir parole est une qualité de prophète.
+la: الوفاء بالوعد من أخلاق الأنبياء.
+@ishaq|prophetes|texte
+tf: Isaac (Ishâq)
+ta: إسحاق عليه السلام
+pf: Annoncé à Abraham et à son épouse dans leur vieillesse.
+pa: بشر الله به إبراهيم وزوجه على الكبر.
+v: 11:69-73;37:112-113
+lf: Les dons d'Allah ne dépendent pas de nos calculs.
+la: عطاء الله فوق الحسابات.
+@yaqub|prophetes|texte
+tf: Jacob (Ya'qûb)
+ta: يعقوب عليه السلام
+pf: Père de Joseph, éprouvé par son absence, il ne désespéra jamais.
+pa: والد يوسف، ابتلي بفقده فلم ييأس.
+v: 12:83-87;2:132-133
+lf: Confier sa peine à Allah.
+la: بث الشكوى إلى الله وحده.
+@yusuf|prophetes|texte
+tf: Joseph (Yûsuf)
+ta: يوسف عليه السلام
+pf: Son histoire occupe une sourate entière, de l'enfance à la réconciliation.
+pa: قصته في سورة كاملة من صغره إلى اجتماع الشمل.
+v: 12:4-6;12:54-57;12:90-92
+h: 10996
+lf: La compétence et l'intégrité servent la société.
+la: الأمانة والعلم خدمة للناس.
+@ayyub|prophetes|texte
+tf: Job (Ayyûb)
+ta: أيوب عليه السلام
+pf: Éprouvé dans sa santé et sa famille, il invoqua Allah avec pudeur et fut guéri.
+pa: ابتلي في بدنه وأهله فدعا ربه بأدب فكشف ما به.
+v: 21:83-84;38:41-44
+h: 5774
+lf: Demander la guérison ne contredit pas la patience.
+la: سؤال العافية لا ينافي الصبر.
+@shuayb|prophetes|texte
+tf: Shu'ayb
+ta: شعيب عليه السلام
+pf: Envoyé à Madyan, il appela à l'honnêteté dans la mesure et le commerce.
+pa: أرسل إلى مدين ودعا إلى إيفاء الكيل والميزان.
+v: 11:84-88
+lf: La foi se voit aussi dans les affaires.
+la: الأمانة في التجارة من الدين.
+@musa|prophetes|texte
+tf: Moïse (Mûsâ)
+ta: موسى عليه السلام
+pf: Le prophète dont le nom revient le plus souvent. Allah lui parla directement et lui donna la Torah.
+pa: أكثر الأنبياء ذكرًا في القرآن، كلمه الله وآتاه التوراة.
+v: 20:9-14;28:22-25;26:61-67
+h: 8304;10992
+lf: Demander de l'aide n'est pas une faiblesse.
+la: طلب العون ليس ضعفًا.
+@harun|prophetes|texte
+tf: Aaron (Hârûn)
+ta: هارون عليه السلام
+pf: Frère et soutien de Moïse, donné en réponse à son invocation.
+pa: أخو موسى ووزيره، استجاب الله به دعاء أخيه.
+v: 20:29-36;19:53;20:90-94
+lf: On porte mieux une mission à plusieurs.
+la: التعاون يعين على حمل الأمانة.
+@dhul-kifl|prophetes|interpretation
+tf: Dhû Al-Kifl
+ta: ذو الكفل عليه السلام
+pf: Cité parmi les endurants et les meilleurs. Des savants ont discuté de son statut ; la mention parmi les prophètes est l'avis le plus répandu.
+pa: ذكر مع الصابرين والأخيار. واختلف العلماء في نبوته، والمشهور أنه نبي لذكره بين الأنبياء.
+v: 21:85-86;38:48
+lf: Accepter que certaines choses ne soient pas détaillées.
+la: التوقف عند ما لم يفصله النص.
+@dawud|prophetes|texte
+tf: David (Dâwûd)
+ta: داود عليه السلام
+pf: Roi et prophète, il reçut les Psaumes et travaillait de ses mains.
+pa: نبي ملك أوتي الزبور وكان يأكل من عمل يده.
+v: 38:17-20;34:10-11;2:251
+h: 3752
+lf: Le travail manuel est honorable.
+la: العمل باليد شرف.
+@sulayman|prophetes|texte
+tf: Salomon (Sulaymân)
+ta: سليمان عليه السلام
+pf: Il reçut un royaume immense et resta reconnaissant.
+pa: أوتي ملكًا عظيمًا فكان عبدًا شاكرًا.
+v: 27:15-19;27:40;38:35-39
+lf: Le pouvoir est une épreuve de gratitude.
+la: الملك ابتلاء بالشكر.
+@ilyas|prophetes|texte
+tf: Élie (Ilyâs)
+ta: إلياس عليه السلام
+pf: Il appela son peuple à délaisser l'idole Ba'l.
+pa: دعا قومه إلى ترك عبادة بعل.
+v: 37:123-132
+lf: Rappeler l'essentiel avec clarté.
+la: الدعوة إلى التوحيد بوضوح.
+@alyasa|prophetes|texte
+tf: Élisée (Al-Yasa')
+ta: اليسع عليه السلام
+pf: Mentionné parmi ceux qu'Allah a favorisés et parmi les meilleurs.
+pa: ذكر فيمن فضلهم الله وفي الأخيار.
+v: 6:86;38:48
+lf: La valeur d'une vie ne dépend pas de sa célébrité.
+la: قيمة المرء ليست بشهرته.
+@yunus|prophetes|texte
+tf: Jonas (Yûnus)
+ta: يونس عليه السلام
+pf: Dans les ténèbres du poisson, il invoqua Allah et fut secouru.
+pa: دعا ربه في الظلمات فاستجاب له ونجاه.
+v: 21:87-88;37:139-148
+h: 10997
+lf: Il existe toujours une invocation pour l'heure la plus sombre.
+la: الدعاء مخرج في أشد الكرب.
+@zakariyya|prophetes|texte
+tf: Zacharie (Zakariyyâ)
+ta: زكريا عليه السلام
+pf: Il prit soin de Marie et demanda un enfant dans sa vieillesse.
+pa: كفل مريم ودعا ربه أن يهبه ولدًا على الكبر.
+v: 19:2-11;3:37-41
+h: 3754
+lf: Invoquer en secret et garder espoir.
+la: الدعاء خفية وحسن الرجاء.
+@yahya|prophetes|texte
+tf: Jean (Yahyâ)
+ta: يحيى عليه السلام
+pf: Il reçut la sagesse dès l'enfance et fut bon envers ses parents.
+pa: أوتي الحكم صبيًا وكان برًا بوالديه.
+v: 19:12-15;3:39
+lf: La sagesse n'attend pas l'âge.
+la: قد تؤتى الحكمة في الصغر.
+@isa|prophetes|texte
+tf: Jésus (Îsâ)
+ta: عيسى عليه السلام
+pf: Fils de Marie, né sans père par la volonté d'Allah, il fut un prophète soutenu par des miracles.
+pa: ابن مريم، خلق بغير أب بكلمة من الله، وأيده الله بالمعجزات.
+v: 3:45-51;19:29-36;5:116-118
+h: 10993
+lf: Sa première parole au berceau affirme sa servitude envers Allah.
+la: أول كلامه في المهد إقراره بالعبودية لله.
+@arabie-avant|sira|texte
+d: Avant 610
+tf: L'Arabie avant la révélation
+ta: جزيرة العرب قبل البعثة
+pf: La Mecque est un centre de commerce et de pèlerinage où les idoles se sont multipliées autour de la Kaaba. Les liens de tribu structurent la société.
+pa: كانت مكة مركزًا للتجارة والحج، وانتشرت الأصنام حول الكعبة، وقام المجتمع على القبيلة.
+v: 106:1-4;3:103
+h: 10859
+lf: La foi a transformé des groupes ennemis en une communauté.
+la: ألف الله بالإيمان بين قلوب متعادية.
+@naissance|sira|interpretation
+d: Vers 570
+tf: Naissance et jeunesse du Prophète ﷺ
+ta: مولد النبي ﷺ ونشأته
+pf: Muhammad ﷺ naît à La Mecque, orphelin de père, puis de mère. La tradition situe sa naissance l'année de l'Éléphant ; le jour exact est discuté par les historiens. Berger puis commerçant, il est connu pour son honnêteté.
+pa: ولد ﷺ بمكة يتيم الأب ثم فقد أمه. والمشهور أن مولده عام الفيل، وفي تعيين اليوم خلاف. رعى الغنم ثم تاجر وعرف بالأمانة.
+v: 93:6-8;105:1-5
+h: 6219;10862
+lf: L'orphelin mérite soin et respect.
+la: رعاية اليتيم وإكرامه.
+@revelation|sira|texte
+d: 610
+tf: Le début de la révélation
+ta: بدء الوحي
+pf: À quarante ans, dans la grotte de Hirâ', il reçoit les premiers versets. Khadîja le réconforte et croit en lui.
+pa: نزل عليه الوحي وهو ابن أربعين سنة في غار حراء، وثبتته خديجة رضي الله عنها وآمنت به.
+v: 96:1-5;74:1-7
+h: 65050;10975
+lf: La révélation commence par l'ordre de lire.
+la: بدأ الوحي بالأمر بالقراءة.
+@appel-mecque|sira|texte
+d: 613 à 619
+tf: L'appel public et les persécutions
+ta: الجهر بالدعوة والأذى
+pf: L'appel devient public. Les premiers croyants subissent moqueries, boycott et violences. Des Compagnons trouvent refuge en Abyssinie.
+pa: جهر بالدعوة فلقي المؤمنون السخرية والأذى والحصار، وهاجر بعضهم إلى الحبشة.
+v: 15:94-99;16:41
+h: 11159;10966
+lf: La constance face à l'injustice sans perdre sa morale.
+la: الثبات على الحق مع حفظ الأخلاق.
+@tristesse-taif|sira|texte
+d: Vers 619
+tf: L'année de tristesse et Tâ'if
+ta: عام الحزن والطائف
+pf: Le Prophète ﷺ perd Khadîja et son oncle Abû Tâlib. À Tâ'if, il est rejeté et refuse pourtant que ce peuple soit anéanti.
+pa: توفيت خديجة وأبو طالب، ورده أهل الطائف فأبى أن يهلكوا ورجا هدايتهم.
+v: 93:1-5;21:107
+h: 6406
+lf: La miséricorde peut répondre à l'humiliation.
+la: مقابلة الأذى بالرحمة.
+@voyage-nocturne|sira|interpretation
+d: Avant l'Hégire
+tf: Le Voyage nocturne et l'Ascension
+ta: الإسراء والمعراج
+pf: Le Coran mentionne le voyage de la Mosquée sacrée à la Mosquée Al-Aqsâ. Les hadiths rapportent l'Ascension et la prescription des prières. La date exacte n'est pas établie avec certitude.
+pa: ذكر القرآن الإسراء من المسجد الحرام إلى المسجد الأقصى، وجاء في السنة خبر المعراج وفرض الصلاة. ولم يثبت تعيين تاريخه على وجه القطع.
+v: 17:1;53:13-18
+h: 10120
+lf: La prière est un don reçu au plus haut.
+la: الصلاة هبة فرضت في السماء.
+@hegire|sira|texte
+d: 622, an 1 de l'Hégire
+tf: L'Hégire vers Médine
+ta: الهجرة إلى المدينة
+pf: Le Prophète ﷺ quitte La Mecque avec Abû Bakr. Cet événement deviendra le point de départ du calendrier musulman, fixé sous le califat de 'Umar.
+pa: خرج ﷺ من مكة ومعه أبو بكر، وجعلت الهجرة مبدأ التاريخ الإسلامي في خلافة عمر.
+v: 9:40;59:8-9
+h: 10983
+lf: La fraternité entre Mecquois et Médinois fonde une société.
+la: أسست المؤاخاة مجتمعًا متراحمًا.
+@badr|sira|texte
+d: 624, an 2
+tf: La bataille de Badr
+ta: غزوة بدر
+pf: Première grande bataille, livrée en ramadan par une troupe peu nombreuse.
+pa: أول المعارك الكبرى، وقعت في رمضان مع قلة عدد المسلمين.
+v: 3:123-126;8:9-10
+h: 10555
+lf: La victoire est rapportée à Allah, non au nombre.
+la: النصر من عند الله لا بالكثرة.
+@uhud|sira|texte
+d: 625, an 3
+tf: La bataille d'Uhud
+ta: غزوة أحد
+pf: Un avantage perdu lorsque des archers quittent leur position. Le Coran consacre de nombreux versets à cette leçon.
+pa: تحول النصر حين ترك بعض الرماة مواقعهم، وأنزل الله في ذلك آيات كثيرة.
+v: 3:139-142;3:152-153;3:159
+h: 3194;11191
+lf: Tirer les leçons d'un échec sans se décourager.
+la: الاعتبار بالهزيمة دون يأس.
+@fosse|sira|texte
+d: 627, an 5
+tf: Le Fossé, ou les Coalisés
+ta: غزوة الخندق
+pf: Assiégée, Médine se défend par un fossé que le Prophète ﷺ creuse avec les siens.
+pa: حوصرت المدينة فحفر المسلمون الخندق وعمل النبي ﷺ معهم.
+v: 33:9-11;33:21-22
+h: 5818;10556
+lf: Le responsable partage la fatigue des autres.
+la: القائد يشارك أصحابه التعب.
+@hudaybiyya|sira|texte
+d: 628, an 6
+tf: Le traité d'Al-Hudaybiyya
+ta: صلح الحديبية
+pf: Une trêve qui parut d'abord désavantageuse et que le Coran nomme victoire évidente.
+pa: صلح بدا في ظاهره شاقًا وسماه القرآن فتحًا مبينًا.
+v: 48:1-3;48:18;48:24-27
+lf: La paix peut être la plus grande victoire.
+la: قد يكون الصلح أعظم الفتوح.
+@conquete|sira|texte
+d: 630, an 8
+tf: L'entrée à La Mecque
+ta: فتح مكة
+pf: Le Prophète ﷺ entre à La Mecque. La Kaaba est purifiée des idoles et une large amnistie est accordée aux habitants.
+pa: دخل ﷺ مكة وطهر الكعبة من الأصنام وعفا عن عامة أهلها.
+v: 110:1-3;17:81
+h: 4222;3022;10846
+lf: La victoire se vit dans l'humilité et le pardon.
+la: الفتح يقابل بالتواضع والعفو.
+@adieu|sira|texte
+d: 632, an 10
+tf: Le pèlerinage d'adieu
+ta: حجة الوداع
+pf: Devant une foule immense, le Prophète ﷺ rappelle le caractère sacré de la vie, des biens et de l'honneur.
+pa: ذكر ﷺ الناس بحرمة الدماء والأموال والأعراض.
+v: 5:3
+h: 10104;10969
+lf: La vie, les biens et l'honneur de chacun sont inviolables.
+la: حرمة النفس والمال والعرض.
+@deces|sira|texte
+d: 632, an 11
+tf: Le décès du Prophète ﷺ
+ta: وفاة النبي ﷺ
+pf: Il meurt à Médine dans la chambre de 'Â'isha. Il ne laisse ni dinar ni dirham.
+pa: توفي بالمدينة في حجرة عائشة رضي الله عنها ولم يترك دينارًا ولا درهمًا.
+v: 3:144;39:30
+h: 10987;10982;4179
+lf: Le message demeure après le messager.
+la: الرسالة باقية بعد الرسول.
+@caractere|sira|texte
+d: Toute sa vie
+tf: Le caractère du Prophète ﷺ
+ta: أخلاق النبي ﷺ
+pf: Interrogée sur son comportement, 'Â'isha répondit qu'il était le Coran. Les hadiths le montrent simple, doux et généreux.
+pa: سئلت عائشة عن خلقه فقالت كان خلقه القرآن. ووصفته الأحاديث بالتواضع والرفق والكرم.
+v: 68:4;33:21;9:128
+h: 8265;6180;6391;10973
+lf: Suivre un modèle commence par son caractère.
+la: الاقتداء به يبدأ بحسن الخلق.
+@khadija|compagnons|texte
+tf: Khadîja bint Khuwaylid
+ta: خديجة بنت خويلد رضي الله عنها
+pf: Première épouse du Prophète ﷺ et première à croire en lui. Elle le soutint de sa présence et de ses biens.
+pa: أولى أزواجه ﷺ وأول من آمن به، ساندته بنفسها ومالها.
+h: 3439;11175;11176
+lf: Un soutien fidèle change le cours d'une vie.
+la: المؤازرة الصادقة أثرها عظيم.
+@abu-bakr|compagnons|texte
+tf: Abû Bakr as-Siddîq
+ta: أبو بكر الصديق رضي الله عنه
+pf: Compagnon de l'Hégire et premier calife, connu pour sa véracité et sa douceur.
+pa: صاحب النبي ﷺ في الهجرة وأول الخلفاء، عرف بالصدق والرقة.
+v: 9:40
+h: 4179;10982
+lf: Rester lucide dans l'épreuve.
+la: الثبات عند الشدائد.
+@umar|compagnons|texte
+tf: 'Umar ibn Al-Khattâb
+ta: عمر بن الخطاب رضي الله عنه
+pf: Deuxième calife, réputé pour son sens de la justice et sa crainte de léser les gens.
+pa: ثاني الخلفاء، اشتهر بالعدل وخشية ظلم الناس.
+h: 11164;5654;3155
+lf: Accepter d'être rappelé au Coran.
+la: الوقوف عند كتاب الله.
+@uthman|compagnons|texte
+tf: 'Uthmân ibn 'Affân
+ta: عثمان بن عفان رضي الله عنه
+pf: Troisième calife, connu pour sa pudeur. Sous son califat, des copies de référence du Coran furent envoyées dans les provinces.
+pa: ثالث الخلفاء، عرف بالحياء، ونسخت في عهده المصاحف وأرسلت إلى الأمصار.
+h: 10548
+lf: La pudeur est une force.
+la: الحياء خير كله.
+@ali|compagnons|texte
+tf: 'Alî ibn Abî Tâlib
+ta: علي بن أبي طالب رضي الله عنه
+pf: Cousin et gendre du Prophète ﷺ, quatrième calife, parmi les tout premiers croyants.
+pa: ابن عم النبي ﷺ وصهره ورابع الخلفاء ومن أوائل المؤمنين.
+h: 64607
+lf: Le courage et le savoir réunis.
+la: اجتماع الشجاعة والعلم.
+@aisha|compagnons|texte
+tf: 'Â'isha bint Abî Bakr
+ta: عائشة بنت أبي بكر رضي الله عنها
+pf: Épouse du Prophète ﷺ et l'une des plus grandes transmettrices de hadiths.
+pa: زوج النبي ﷺ ومن أكثر الصحابة رواية للحديث.
+v: 24:11-16
+h: 11178;11180
+lf: Le savoir se transmet par les femmes comme par les hommes.
+la: العلم حملته النساء كما حمله الرجال.
+@fatima|compagnons|texte
+tf: Fâtima, fille du Prophète ﷺ
+ta: فاطمة بنت النبي ﷺ رضي الله عنها
+pf: La plus jeune de ses filles, particulièrement proche de lui.
+pa: صغرى بناته ﷺ وكانت شديدة القرب منه.
+h: 11168;3139
+lf: L'affection se montre par les gestes.
+la: المحبة تظهر في الأفعال.
+@bilal|compagnons|texte
+tf: Bilâl ibn Rabâh
+ta: بلال بن رباح رضي الله عنه
+pf: Ancien esclave torturé pour sa foi, il devint le muezzin du Prophète ﷺ.
+pa: كان عبدًا عذب في إيمانه ثم صار مؤذن رسول الله ﷺ.
+h: 3530
+lf: La dignité ne dépend ni de l'origine ni du statut.
+la: الكرامة بالإيمان لا بالنسب.
+@abu-ubayda|compagnons|texte
+tf: Abû 'Ubayda ibn Al-Jarrâh
+ta: أبو عبيدة بن الجراح رضي الله عنه
+pf: Surnommé l'homme de confiance de cette communauté.
+pa: لقبه النبي ﷺ أمين هذه الأمة.
+h: 11190
+lf: La fiabilité est un titre d'honneur.
+la: الأمانة أشرف الألقاب.
+@zayd-thabit|compagnons|texte
+tf: Zayd ibn Thâbit et la compilation du Coran
+ta: زيد بن ثابت وجمع القرآن
+pf: Scribe de la révélation, il fut chargé par Abû Bakr de réunir le texte à partir des écrits et de la mémoire des hommes.
+pa: كاتب الوحي، كلفه أبو بكر بجمع القرآن من الصحف وصدور الرجال.
+v: 15:9;75:17
+h: 10574;10561
+lf: La transmission du texte fut un travail rigoureux et collectif.
+la: كان جمع القرآن عملًا دقيقًا جماعيًا.
+@rashidun|periodes|texte
+d: 632 à 661
+tf: Les califes bien guidés
+ta: الخلافة الراشدة
+pf: Abû Bakr, 'Umar, 'Uthmân et 'Alî dirigent la communauté. Le Coran est réuni en un volume, puis copié. L'administration se structure et des troubles internes éclatent à la fin de la période.
+pa: تولى أبو بكر وعمر وعثمان وعلي، وفي عهدهم جمع القرآن ونسخ ونظمت الدولة، ثم وقعت فتن في آخر العهد.
+r: Ibn Kathîr, Al-Bidâya wa-n-Nihâya ; At-Tabarî, Târîkh ar-Rusul wa-l-Mulûk
+rr: ابن كثير، البداية والنهاية؛ الطبري، تاريخ الرسل والملوك
+h: 65057
+lf: La consultation et la responsabilité au cœur du pouvoir.
+la: الشورى والمسؤولية أساس الحكم.
+@omeyyades|periodes|texte
+d: 661 à 750
+tf: Les Omeyyades
+ta: الدولة الأموية
+pf: La capitale passe à Damas. L'arabe devient langue d'administration et le Dôme du Rocher est achevé à Jérusalem à la fin du VIIe siècle.
+pa: انتقلت العاصمة إلى دمشق وعربت الدواوين وبنيت قبة الصخرة في القدس.
+r: Ibn Kathîr, Al-Bidâya wa-n-Nihâya ; At-Tabarî, Târîkh ar-Rusul wa-l-Mulûk
+rr: ابن كثير، البداية والنهاية؛ الطبري، تاريخ الرسل والملوك
+lf: Une civilisation se construit aussi par la langue.
+la: اللغة ركن في بناء الحضارة.
+@abbassides|periodes|texte
+d: 750 à 1258
+tf: Les Abbassides et l'essor des sciences
+ta: الدولة العباسية وازدهار العلوم
+pf: Bagdad, fondée en 762, devient un foyer de traduction, de médecine, de mathématiques et d'étude du hadith. La ville est prise par les Mongols en 1258.
+pa: أسست بغداد فصارت مركزًا للترجمة والطب والرياضيات وعلوم الحديث، ثم سقطت بيد المغول.
+r: Ibn Al-Athîr, Al-Kâmil fî at-Târîkh ; Ibn Kathîr, Al-Bidâya wa-n-Nihâya
+rr: ابن الأثير، الكامل في التاريخ؛ ابن كثير، البداية والنهاية
+lf: La foi et la recherche du savoir peuvent grandir ensemble.
+la: الإيمان وطلب العلم يتكاملان.
+@andalus|periodes|texte
+d: 711 à 1492
+tf: Al-Andalus
+ta: الأندلس
+pf: Cordoue puis Grenade comptent parmi les grands centres du savoir. La période s'achève avec la chute de Grenade en 1492.
+pa: كانت قرطبة ثم غرناطة من كبرى حواضر العلم، وانتهى الحكم الإسلامي بسقوط غرناطة.
+r: Ibn Khaldûn, Kitâb al-'Ibar ; Al-Maqqarî, Nafh at-Tîb
+rr: ابن خلدون، كتاب العبر؛ المقري، نفح الطيب
+lf: Les civilisations durent par la justice et l'unité.
+la: بقاء الحضارات بالعدل والوحدة.
+@afrique|periodes|texte
+d: Du VIIe au XVIe siècle
+tf: L'islam en Afrique
+ta: الإسلام في أفريقيا
+pf: De l'Abyssinie, premier refuge, au Kanem, au Mali et au Songhaï, l'islam s'étend par le commerce, l'enseignement et les savants. Tombouctou devient un grand centre de manuscrits.
+pa: من الحبشة أول ملجأ للمسلمين إلى كانم ومالي وصنغاي، انتشر الإسلام بالتجارة والتعليم والعلماء، وصارت تمبكتو مركزًا للمخطوطات.
+r: As-Sa'dî, Târîkh as-Sûdân ; Ibn Battûta, Rihla ; Ibn Khaldûn, Kitâb al-'Ibar
+rr: السعدي، تاريخ السودان؛ ابن بطوطة، الرحلة؛ ابن خلدون، كتاب العبر
+lf: Les marchands et les enseignants furent souvent les premiers ambassadeurs.
+la: كان التجار والمعلمون من أوائل الدعاة.
+@ottomans|periodes|texte
+d: Vers 1299 à 1922
+tf: L'Empire ottoman
+ta: الدولة العثمانية
+pf: Né en Anatolie, l'empire prend Constantinople en 1453. Il gouverne longtemps une grande diversité de peuples. Le sultanat est aboli en 1922 et le califat en 1924.
+pa: نشأت في الأناضول وفتحت القسطنطينية وحكمت شعوبًا متنوعة زمنًا طويلًا، وألغيت السلطنة ثم الخلافة.
+r: Halil İnalcık, The Ottoman Empire: The Classical Age 1300-1600
+rr: خليل إينالجك، الدولة العثمانية: العصر الكلاسيكي
+lf: Toute puissance est passagère.
+la: الأيام دول ولا يدوم ملك.

@@ -1,0 +1,467 @@
+@ciel-sans-piliers|signes|texte
+tf: Le ciel et l'ordre du monde
+ta: السماء ونظام الكون
+pf: Le Coran invite à lever les yeux vers le ciel et à y chercher un ordre sans défaut. Le regard est conduit de l'observation à la reconnaissance du Créateur. Le texte vise la foi et la réflexion, il n'expose pas une théorie d'astronomie.
+pa: يدعو القرآن إلى النظر في السماء والتأمل في إحكامها، ليكون النظر طريقًا إلى معرفة الخالق. والمقصود الاعتبار لا تقرير نظرية فلكية.
+v: 67:3-4;13:2;50:6
+lf: Regarder le monde avec attention est un acte encouragé par le Coran.
+la: التأمل في الكون عمل يحث عليه القرآن.
+lf: L'ordre observé appelle la gratitude et l'humilité.
+la: إحكام الخلق يدعو إلى الشكر والتواضع.
+@nuit-jour|signes|texte
+tf: L'alternance de la nuit et du jour
+ta: تعاقب الليل والنهار
+pf: La nuit pour le repos, le jour pour l'activité : cette succession familière est présentée comme un signe pour ceux qui raisonnent.
+pa: الليل سكن والنهار معاش، وهذا التعاقب المألوف آية لقوم يعقلون.
+v: 3:190-191;28:71-73;25:62
+lf: L'habitude ne doit pas effacer l'émerveillement.
+la: الإلف لا ينبغي أن يحجب التفكر.
+lf: Le temps est une occasion de se souvenir et de remercier.
+la: الوقت فرصة للتذكر والشكر.
+@pluie|signes|texte
+tf: La pluie qui fait revivre la terre
+ta: المطر وإحياء الأرض
+pf: La terre morte qui reverdit après la pluie revient souvent dans le Coran. Elle est un bienfait visible et une image de la résurrection.
+pa: إحياء الأرض بعد موتها بالمطر نعمة مشاهدة ومثل للبعث بعد الموت.
+v: 30:48-50;41:39;50:9-11
+lf: Ce que l'on voit chaque saison aide à comprendre la promesse de la résurrection.
+la: ما نراه كل موسم يقرب إلى الأذهان وعد البعث.
+lf: L'espoir reste permis même quand tout semble desséché.
+la: لا ييأس المؤمن مهما اشتد الجدب.
+@diversite-langues|signes|texte
+tf: La diversité des langues et des couleurs
+ta: اختلاف الألسنة والألوان
+pf: La différence entre les peuples n'est pas présentée comme un défaut, mais comme un signe. Le mérite se mesure à la piété, non à l'origine.
+pa: اختلاف الناس آية من آيات الله لا نقص فيه، والتفاضل بالتقوى لا بالنسب.
+v: 30:20-22;49:13
+lf: La diversité invite à se connaître mutuellement.
+la: التنوع دعوة إلى التعارف.
+lf: Aucune origine ne donne de supériorité devant Allah.
+la: لا فضل لأصل على أصل عند الله إلا بالتقوى.
+@abeilles|signes|texte
+tf: L'abeille et le miel
+ta: النحل والعسل
+pf: Une sourate porte le nom de l'abeille. Deux versets décrivent son habitat, sa quête et la boisson qu'elle produit, dans laquelle il y a une guérison pour les gens.
+pa: سميت سورة باسم النحل، وفيها وصف لبيوتها وسعيها وشرابها الذي فيه شفاء للناس.
+v: 16:68-69
+lf: Un être minuscule suffit à nourrir la réflexion.
+la: في أصغر المخلوقات مجال للتفكر.
+lf: Le verset parle d'une guérison, il ne dispense pas de consulter un médecin.
+la: في العسل شفاء كما أخبر النص، ولا يغني ذلك عن مراجعة الطبيب.
+@lune-fendue|signes|interpretation
+tf: La lune fendue
+ta: انشقاق القمر
+pf: Le Coran mentionne que la lune s'est fendue et des hadiths authentiques rapportent l'événement à l'époque du Prophète ﷺ. La grande majorité des exégètes y voient un miracle accompli. Quelques-uns ont rattaché le verset à l'approche de l'Heure. Il s'agit d'un miracle rapporté par les textes, non d'une observation scientifique à démontrer.
+pa: ذكر القرآن انشقاق القمر، وجاءت الأحاديث الصحيحة بوقوعه في عهد النبي ﷺ، وهو قول جمهور المفسرين، وحمله بعضهم على ما يكون عند قرب الساعة. وهو معجزة ثبتت بالنص، لا دعوى تطلب من علم الفلك.
+v: 54:1-3
+h: 8298
+lf: Un miracle se reçoit par la transmission authentique, non par des images douteuses.
+la: المعجزة تثبت بالنقل الصحيح لا بالصور المشكوك فيها.
+@miracles-prophetes|signes|texte
+tf: Des miracles accordés aux prophètes
+ta: معجزات أيد الله بها الأنبياء
+pf: Le feu devient fraîcheur pour Abraham, la mer s'ouvre pour Moïse, Jésus guérit par la permission d'Allah. Le Coran rattache toujours le miracle à la volonté d'Allah, jamais au pouvoir propre du prophète.
+pa: صارت النار بردًا على إبراهيم، وانفلق البحر لموسى، وأبرأ عيسى المرضى بإذن الله. والقرآن ينسب المعجزة دائمًا إلى إذن الله لا إلى قدرة النبي.
+v: 21:68-70;26:63-66;3:49;17:101
+lf: Le miracle appelle à croire en Allah, non à diviniser celui qui le porte.
+la: المعجزة تدعو إلى الإيمان بالله لا إلى تأليه من جرت على يده.
+@defi-coran|signes|texte
+tf: Le Coran, signe durable
+ta: القرآن آية باقية
+pf: Le texte met au défi de produire quelque chose de semblable. Les savants ont surtout étudié sa langue, sa composition et la portée de son message.
+pa: تحدى القرآن أن يؤتى بمثله، واعتنى العلماء ببلاغته ونظمه وهدايته.
+v: 2:23-24;17:88;29:48-51
+lf: Lire avec attention est la première façon d'approcher ce signe.
+la: التدبر أول طريق إلى إدراك هذه الآية.
+@limites-science|science|interpretation
+tf: Lire le Coran et la science avec mesure
+ta: القرآن والعلم: ضوابط الفهم
+pf: Le Coran se présente comme une guidance. Ses versets sur la nature appellent à réfléchir. Les rapprochements avec des découvertes modernes restent des lectures humaines : certains savants les acceptent avec prudence, d'autres les évitent. Une théorie peut changer, le texte ne change pas.
+pa: القرآن كتاب هداية، وآياته الكونية دعوة إلى التفكر. أما ربطها بالاكتشافات الحديثة فاجتهاد بشري، قبله بعض العلماء بضوابط وتحفظ منه آخرون. والنظرية قد تتغير، أما النص فثابت.
+v: 2:2;38:29;17:36;41:53
+lf: Distinguer ce que dit le verset, ce qu'en disent les exégètes et ce que l'on suppose.
+la: التمييز بين نص الآية وأقوال المفسرين والظن.
+lf: Ne pas affirmer sans science est lui-même un enseignement coranique.
+la: النهي عن القول بغير علم أصل قرآني.
+@embryon|science|interpretation
+tf: Les étapes de la formation humaine
+ta: أطوار خلق الإنسان
+pf: Plusieurs versets décrivent la formation de l'être humain par étapes. Le texte établit la succession des étapes et la puissance du Créateur. La correspondance exacte de chaque terme avec l'embryologie moderne relève de l'interprétation et fait l'objet de discussions.
+pa: تصف آيات خلق الإنسان أطوارًا متتابعة. والثابت بالنص هو التدرج وقدرة الخالق، أما مطابقة كل لفظ لتفاصيل علم الأجنة الحديث فاجتهاد فيه نقاش.
+v: 23:12-14;22:5;39:6
+lf: Se souvenir de son origine éloigne de l'orgueil.
+la: تذكر الأصل يبعد عن الكبر.
+lf: Celui qui a créé une première fois peut faire revivre.
+la: من بدأ الخلق قادر على إعادته.
+@deux-mers|science|interpretation
+tf: Les deux mers et la barrière
+ta: البحران والبرزخ
+pf: Le Coran évoque deux étendues d'eau, l'une douce et l'autre salée, séparées par une barrière. Les exégètes classiques en donnent plusieurs explications. Les rapprochements avec l'océanographie sont des lectures modernes, à présenter comme telles.
+pa: يذكر القرآن بحرين عذبًا وملحًا بينهما برزخ، وللمفسرين في ذلك أقوال. وأما ربطه بعلم البحار فقراءة حديثة ينبغي أن تذكر على أنها كذلك.
+v: 25:53;55:19-22;35:12
+lf: Une seule création offre l'eau douce, la nourriture et les voies de navigation.
+la: في البحر ماء وطعام ومسالك، وكلها نعم.
+lf: Reconnaître plusieurs explications n'affaiblit pas la foi.
+la: تعدد الأقوال لا يضعف الإيمان.
+@orbites|science|interpretation
+tf: Le soleil, la lune et leur course
+ta: الشمس والقمر وجريانهما
+pf: Le soleil et la lune suivent chacun un cours fixé, et leur calcul sert à compter les années. Le but affirmé par le texte est la mesure du temps et la reconnaissance du bienfait.
+pa: للشمس والقمر جريان مقدر، وبه تعرف السنون والحساب. والغاية المذكورة في النص معرفة الزمن وشكر النعمة.
+v: 36:37-40;10:5;21:33
+lf: Le calendrier et les prières rappellent chaque jour cet ordre.
+la: التقويم والصلاة يذكران بهذا النظام كل يوم.
+lf: Chercher et calculer font partie des usages légitimes de la raison.
+la: البحث والحساب من الاستعمال المشروع للعقل.
+@recit-adam|recits|texte
+tf: Adam, la faute et le repentir
+ta: آدم: الزلة والتوبة
+pf: Adam et son épouse oublient l'ordre, reconnaissent leur tort et sont pardonnés. Le récit place l'erreur humaine et le retour à Allah au commencement de l'histoire.
+pa: نسي آدم وزوجه الأمر ثم اعترفا وتابا فتاب الله عليهما. فالقصة تجعل الخطأ والرجوع إلى الله في بداية تاريخ الإنسان.
+v: 7:19-25;2:35-38
+lf: Reconnaître sa faute ouvre la porte du pardon.
+la: الاعتراف بالذنب باب المغفرة.
+lf: L'orgueil d'Iblîs s'oppose à l'humilité d'Adam.
+la: كبر إبليس يقابله تواضع آدم.
+@recit-yusuf|recits|texte
+tf: Joseph, de l'épreuve au pardon
+ta: يوسف: من البلاء إلى العفو
+pf: Jeté dans un puits, vendu, emprisonné, Joseph garde sa droiture. Devenu puissant, il pardonne à ses frères.
+pa: ألقي يوسف في الجب وبيع وسجن فثبت على العفة والصدق، ولما مكن له عفا عن إخوته.
+v: 12:4-6;12:33-34;12:90-92;12:100-101
+h: 10996
+lf: La patience et la piété ne sont jamais perdues.
+la: لا يضيع الله أجر المحسنين الصابرين.
+lf: Le pardon est plus grand quand on a le pouvoir de se venger.
+la: أعظم العفو ما كان عند المقدرة.
+@recit-musa|recits|texte
+tf: Moïse face à Pharaon
+ta: موسى وفرعون
+pf: Moïse est envoyé avec une parole douce auprès d'un tyran. Au bord de la mer, alors que tout semble perdu, il affirme que son Seigneur est avec lui.
+pa: أرسل موسى بقول لين إلى طاغية، ولما أدركهم فرعون عند البحر قال بيقين إن ربه معه.
+v: 20:42-47;26:61-68;28:4-7
+h: 3743
+lf: La douceur est demandée même devant l'injuste.
+la: القول اللين مطلوب حتى مع الظالم.
+lf: La confiance se révèle au moment où l'issue ne se voit pas.
+la: يظهر التوكل حين لا يرى المخرج.
+@recit-caverne|recits|texte
+tf: Les gens de la caverne
+ta: أصحاب الكهف
+pf: Des jeunes gens quittent leur peuple pour préserver leur foi. Le Coran ne s'attarde pas sur leur nombre exact et invite à ne pas en débattre inutilement.
+pa: فتية فارقوا قومهم حفظًا لدينهم. ولم يفصل القرآن في عددهم بل نهى عن المراء فيه بلا علم.
+v: 18:9-14;18:19-22
+lf: La jeunesse peut porter une foi ferme.
+la: قد يحمل الشباب إيمانًا راسخًا.
+lf: L'essentiel d'un récit est sa leçon, pas ses détails cachés.
+la: العبرة في القصة لا في التفاصيل المسكوت عنها.
+@recit-maryam|recits|texte
+tf: Marie et la naissance de Jésus
+ta: مريم وولادة عيسى
+pf: Marie est honorée, choisie et éprouvée. Une sourate entière porte son nom.
+pa: مريم مصطفاة مكرمة ابتليت فصبرت، وسميت باسمها سورة كاملة.
+v: 3:42-47;19:16-33
+h: 11179
+lf: La pudeur et la confiance de Marie sont données en exemple.
+la: عفة مريم وتوكلها قدوة للمؤمنين.
+lf: L'aide d'Allah arrive parfois dans la solitude la plus grande.
+la: قد يأتي العون في أشد لحظات الوحدة.
+@creation-cieux|creation|texte
+tf: La création des cieux et de la terre
+ta: خلق السماوات والأرض
+pf: Le Coran affirme que rien n'a été créé par jeu. La création a un sens et une fin. La nature des « jours » mentionnés est discutée par les exégètes.
+pa: يقرر القرآن أن الخلق لم يكن لعبًا بل بالحق ولأجل مسمى. وللمفسرين كلام في معنى الأيام المذكورة.
+v: 21:16-17;7:54;46:3;50:38
+lf: La vie humaine a un but et une responsabilité.
+la: لحياة الإنسان غاية ومسؤولية.
+lf: Certaines questions restent ouvertes et l'on peut dire « Allah sait mieux ».
+la: من العلم أن يقال فيما لا يعلم: الله أعلم.
+@creation-homme|creation|texte
+tf: L'être humain, honoré et responsable
+ta: الإنسان: تكريم وتكليف
+pf: Créé d'argile, animé par le souffle, l'être humain reçoit la connaissance et une responsabilité sur la terre.
+pa: خلق الإنسان من طين ونفخ فيه من روح الله وعلم الأسماء وجعل خليفة في الأرض.
+v: 2:30-33;15:28-29;17:70;95:4
+h: 3556
+lf: La dignité est donnée à tous les enfants d'Adam.
+la: الكرامة لبني آدم جميعًا.
+lf: La connaissance est un honneur qui engage.
+la: العلم تكريم وأمانة.
+@creation-animaux|creation|texte
+tf: Les animaux, des communautés comme nous
+ta: الحيوان أمم أمثالكم
+pf: Les animaux glorifient, vivent en communautés et rendent service aux êtres humains. Le Coran en fait un motif de gratitude et de respect.
+pa: الدواب والطير أمم تسبح بحمد ربها، وفيها منافع للناس، وذلك داع إلى الشكر والرفق.
+v: 6:38;24:41;16:5-8
+lf: La création n'appartient pas à l'homme, elle lui est confiée.
+la: الخلق أمانة لا ملك مطلق.
+lf: La miséricorde s'étend aux animaux.
+la: الرحمة تشمل الحيوان.
+@vie-epreuve|vie_mort|texte
+tf: La vie comme épreuve
+ta: الحياة ابتلاء
+pf: La mort et la vie ont été créées pour que se révèle la qualité des actes. La vie présente est utile, mais brève.
+pa: خلق الموت والحياة ليظهر من أحسن عملًا. والدنيا متاع قليل.
+v: 67:1-2;57:20;29:64
+lf: Ce qui compte est la qualité de l'acte plus que son apparence.
+la: العبرة بإحسان العمل لا بصورته.
+lf: Profiter des bienfaits sans s'y attacher aveuglément.
+la: الانتفاع بالنعم دون الاغترار بها.
+@mort|vie_mort|texte
+tf: La mort, passage certain
+ta: الموت حق
+pf: Toute âme goûtera la mort. Le Coran en parle avec clarté, non pour désespérer mais pour éveiller.
+pa: كل نفس ذائقة الموت، يذكره القرآن بوضوح للإيقاظ لا للتيئيس.
+v: 3:185;62:8;89:27-30
+h: 10988
+lf: Se souvenir de la mort aide à remettre l'essentiel à sa place.
+la: ذكر الموت يعيد الأمور إلى نصابها.
+lf: L'âme apaisée est appelée avec douceur.
+la: النفس المطمئنة تنادى برفق.
+@deuil|vie_mort|texte
+tf: Vivre le deuil
+ta: الصبر على المصيبة
+pf: Le Coran donne aux endeuillés une parole et une promesse. Pleurer n'est pas interdit : le Prophète ﷺ a pleuré ses proches.
+pa: علم القرآن المصابين كلمة وبشرهم بأجر. والبكاء من الرحمة، فقد بكى النبي ﷺ على أحبته.
+v: 2:155-157;39:10
+h: 3290;11188
+lf: Dire que nous appartenons à Allah remet la perte entre Ses mains.
+la: قول «إنا لله» تسليم ورضا.
+lf: La patience n'efface pas la peine, elle lui donne un sens.
+la: الصبر لا يلغي الحزن بل يهذبه.
+@patience|patience|texte
+tf: La belle patience
+ta: الصبر الجميل
+pf: La patience est liée à la prière et à la présence d'Allah auprès des endurants.
+pa: قرن الصبر بالصلاة وبمعية الله للصابرين.
+v: 2:153;12:18;3:200;103:1-3
+lf: Endurer n'est pas subir passivement, c'est rester droit.
+la: الصبر ثبات لا استسلام.
+lf: On s'encourage mutuellement à la patience.
+la: التواصي بالصبر من صفات المؤمنين.
+@confiance|patience|texte
+tf: S'en remettre à Allah
+ta: التوكل على الله
+pf: La confiance vient après la décision et l'effort. Elle ne remplace pas l'action, elle l'accompagne.
+pa: التوكل يأتي مع العزم والأخذ بالأسباب، فلا يلغي العمل بل يصحبه.
+v: 65:2-3;3:159;9:51
+h: 4949
+lf: Décider, agir, puis confier l'issue à Allah.
+la: اعزم ثم اعمل ثم توكل.
+lf: La subsistance peut venir d'où l'on ne l'attend pas.
+la: قد يأتي الرزق من حيث لا يحتسب.
+@facilite|patience|texte
+tf: Avec la difficulté vient une facilité
+ta: إن مع العسر يسرًا
+pf: Deux versets répètent la même promesse. Ils furent adressés au Prophète ﷺ et consolent chaque croyant.
+pa: تكرر الوعد في آيتين متتاليتين، خوطب بهما النبي ﷺ وفيهما سلوى لكل مؤمن.
+v: 94:1-8;2:286;65:7
+lf: Aucune charge ne dépasse la capacité donnée.
+la: لا يكلف الله نفسًا إلا وسعها.
+lf: L'épreuve et la facilité avancent ensemble.
+la: اليسر مصاحب للعسر.
+@misericorde|misericorde|texte
+tf: Une miséricorde qui embrasse toute chose
+ta: رحمة وسعت كل شيء
+pf: La miséricorde ouvre presque chaque sourate. Le Coran affirme qu'elle embrasse toute chose.
+pa: تفتتح السور بالرحمة، ويقرر القرآن أنها وسعت كل شيء.
+v: 7:156;6:54;39:53
+h: 5456
+lf: Nul ne doit désespérer de la miséricorde d'Allah.
+la: لا يجوز القنوط من رحمة الله.
+lf: Recevoir la miséricorde engage à la pratiquer.
+la: من رجا الرحمة رحم الخلق.
+@repentir|misericorde|texte
+tf: Le repentir et le pardon
+ta: التوبة والمغفرة
+pf: Le retour vers Allah reste possible. Il suppose de reconnaître la faute, de la cesser et de réparer.
+pa: باب التوبة مفتوح، وحقيقتها الندم والإقلاع وإصلاح ما أفسد.
+v: 3:135-136;25:70-71;66:8
+h: 4817;8305
+lf: Le repentir transforme et ne se limite pas à une parole.
+la: التوبة تغيير لا مجرد قول.
+lf: Demander pardon souvent est une habitude prophétique.
+la: كثرة الاستغفار هدي نبوي.
+@proximite|misericorde|texte
+tf: Allah est proche
+ta: قرب الله من عباده
+pf: Au milieu des versets sur le jeûne, une réponse directe : Allah est proche et répond à celui qui L'invoque.
+pa: بين آيات الصيام جاء الجواب مباشرًا: الله قريب يجيب دعوة الداعي.
+v: 2:186;50:16;40:60
+h: 5382
+lf: L'invocation ne demande aucun intermédiaire.
+la: الدعاء لا يحتاج إلى واسطة.
+lf: La réponse peut prendre une forme que l'on n'avait pas imaginée.
+la: قد تأتي الإجابة على غير ما يتصور الداعي.
+@parabole-lumiere|paraboles|interpretation
+tf: Le verset de la lumière
+ta: آية النور
+pf: L'image d'une lampe dans une niche décrit la lumière d'Allah. Les exégètes l'expliquent notamment par la lumière de la foi et du Coran dans le cœur du croyant.
+pa: مثل نور الله كمشكاة فيها مصباح، وفسره جمع من المفسرين بنور الإيمان والقرآن في قلب المؤمن.
+v: 24:35-36
+lf: La guidée est un don que l'on demande.
+la: الهداية نور يهبه الله ويسأله العبد.
+lf: L'image éclaire sans prétendre décrire Allah.
+la: المثل يقرب المعنى ولا يشبه الله بخلقه.
+@parabole-arbre|paraboles|texte
+tf: La bonne parole, un bon arbre
+ta: الكلمة الطيبة كشجرة طيبة
+pf: Une bonne parole a des racines fermes et des fruits réguliers. La mauvaise parole n'a pas d'assise.
+pa: الكلمة الطيبة أصلها ثابت وثمرها دائم، والخبيثة لا قرار لها.
+v: 14:24-27
+lf: Une parole juste continue de porter des fruits.
+la: أثر الكلمة الصادقة يدوم.
+lf: La solidité vient des racines, pas de l'apparence.
+la: الثبات من الجذور لا من المظهر.
+@parabole-araignee|paraboles|texte
+tf: La maison de l'araignée
+ta: بيت العنكبوت
+pf: S'appuyer sur autre chose qu'Allah pour son salut est comparé à la plus fragile des maisons.
+pa: مثل من اتخذ من دون الله أولياء كمثل العنكبوت، وبيتها أوهن البيوت.
+v: 29:41-43
+lf: Vérifier la solidité de ce sur quoi l'on fonde sa vie.
+la: لينظر المرء على ماذا يبني حياته.
+lf: Les paraboles demandent réflexion.
+la: الأمثال يعقلها أهل التدبر.
+@parabole-depense|paraboles|texte
+tf: Le grain qui donne sept épis
+ta: مثل الحبة والسنابل
+pf: Le don sincère est comparé à un grain fécond. Le rappel blessant du bienfait en annule la valeur.
+pa: الصدقة الخالصة كحبة أنبتت سبع سنابل، والمن والأذى يبطلانها.
+v: 2:261-265
+lf: Donner peu avec sincérité peut produire beaucoup.
+la: قليل مع إخلاص يثمر كثيرًا.
+lf: La dignité de celui qui reçoit doit être protégée.
+la: حفظ كرامة المحتاج من تمام الصدقة.
+@justice|valeurs|texte
+tf: La justice, même contre soi-même
+ta: العدل ولو على النفس
+pf: Le témoignage équitable est exigé même quand il coûte, et même envers ceux que l'on n'aime pas.
+pa: أمر الله بالشهادة بالقسط ولو على النفس، ونهى أن يحمل البغض على ترك العدل.
+v: 4:135;5:8;16:90
+lf: La colère ne justifie pas l'injustice.
+la: لا يبرر البغض الظلم.
+lf: Ni la richesse ni la parenté ne changent la vérité.
+la: لا تغير القرابة ولا الغنى وجه الحق.
+@parents|valeurs|texte
+tf: La bonté envers les parents
+ta: بر الوالدين
+pf: L'ordre de bien traiter les parents suit immédiatement l'adoration d'Allah seul.
+pa: جاء الأمر بالإحسان إلى الوالدين مقرونًا بعبادة الله وحده.
+v: 17:23-24;31:14-15;46:15
+lf: Le respect passe aussi par le ton et les mots.
+la: البر يكون في القول واللهجة كما في الفعل.
+lf: On prie pour eux comme ils ont pris soin de nous.
+la: ندعو لهما كما ربيانا صغارًا.
+@parole|valeurs|texte
+tf: La parole, la rumeur et la médisance
+ta: آداب القول
+pf: Une sourate courte fixe des règles de vie commune : vérifier l'information, réconcilier, ne pas se moquer, ne pas médire.
+pa: سورة قصيرة جمعت آداب المجتمع: التثبت والإصلاح وترك السخرية والغيبة.
+v: 49:6;49:10-12;33:70-71
+lf: Vérifier avant de transmettre, y compris en ligne.
+la: التثبت قبل النشر، ومنه ما ينشر على الشبكات.
+lf: La parole droite améliore les actes.
+la: القول السديد سبب لصلاح الأعمال.
+@solidarite|valeurs|texte
+tf: Le pauvre, l'orphelin, le voisin
+ta: المسكين واليتيم والجار
+pf: La piété n'est pas une simple direction du visage. Elle se voit dans le don, la parole tenue et le soin des plus faibles.
+pa: ليس البر مجرد التوجه إلى جهة، بل إيمان وإنفاق ووفاء ورعاية للضعفاء.
+v: 2:177;4:36;107:1-7
+lf: La prière et la bonté envers autrui vont ensemble.
+la: الصلاة والإحسان إلى الخلق متلازمان.
+lf: Les petits services comptent.
+la: لا يستهان بالمعروف القليل.
+@resurrection|audela|texte
+tf: La résurrection
+ta: البعث
+pf: Le Coran répond à ceux qui doutent en rappelant la première création.
+pa: يرد القرآن على منكري البعث بالتذكير بالخلق الأول.
+v: 36:77-83;75:1-15;22:7
+lf: Celui qui a commencé la création peut la recommencer.
+la: القادر على البدء قادر على الإعادة.
+lf: L'homme témoignera sur lui-même.
+la: الإنسان على نفسه بصيرة.
+@pesee|audela|texte
+tf: La pesée des œuvres
+ta: وزن الأعمال
+pf: Au Jour du Jugement, rien ne se perd, pas même le poids d'un grain.
+pa: لا يضيع يوم القيامة شيء ولو كان مثقال حبة.
+v: 21:47;99:1-8;101:6-9
+h: 65033;5507
+lf: Aucun bien n'est trop petit.
+la: لا يحقر من المعروف شيء.
+lf: La justice sera entière et personne ne sera lésé.
+la: العدل يومئذ تام لا ظلم فيه.
+@livre|audela|texte
+tf: Le livre des actes
+ta: كتاب الأعمال
+pf: Chacun lira son propre livre. La responsabilité est personnelle.
+pa: يقرأ كل إنسان كتابه، والمسؤولية فردية.
+v: 17:13-15;18:49;69:19-24
+lf: Nul ne portera la faute d'un autre.
+la: لا تزر وازرة وزر أخرى.
+lf: S'examiner aujourd'hui prépare la lecture de demain.
+la: محاسبة النفس اليوم زاد للغد.
+@paradis-jardins|paradis|texte
+tf: Les jardins et les fleuves
+ta: الجنات والأنهار
+pf: Le Coran décrit des jardins, des fleuves et l'absence de lassitude. Ces mots rapprochent une réalité que nul ne connaît pleinement ici-bas.
+pa: يصف القرآن جنات وأنهارًا ونعيمًا لا نصب فيه، وهي أوصاف تقرب حقيقة لا يعلم كنهها أحد في الدنيا.
+v: 47:15;32:17;15:45-48
+lf: L'espérance encourage à l'effort.
+la: الرجاء يبعث على العمل.
+lf: Les cœurs y sont délivrés de toute rancune.
+la: أهل الجنة نزع ما في صدورهم من غل.
+@paradis-paix|paradis|texte
+tf: La paix et l'agrément d'Allah
+ta: السلام والرضوان
+pf: Au-delà des délices, le Coran place l'agrément d'Allah comme la plus grande récompense.
+pa: جعل القرآن رضوان الله أكبر من كل نعيم.
+v: 9:72;10:9-10;36:55-58
+lf: La finalité est la proximité d'Allah.
+la: الغاية رضوان الله.
+lf: La salutation de paix prépare à la demeure de la paix.
+la: إفشاء السلام تذكير بدار السلام.
+@paradis-qui|paradis|texte
+tf: À qui le Paradis est promis
+ta: لمن أعدت الجنة
+pf: Les versets décrivent des qualités accessibles : dépenser, maîtriser sa colère, pardonner, prier.
+pa: ذكرت الآيات صفات يمكن اكتسابها: الإنفاق وكظم الغيظ والعفو والصلاة.
+v: 3:133-134;23:1-11;76:5-12
+lf: Maîtriser sa colère est une qualité des pieux.
+la: كظم الغيظ من صفات المتقين.
+lf: Nourrir autrui sans attendre de remerciement.
+la: الإطعام لوجه الله دون انتظار شكر.
+@enfer-avertissement|enfer|texte
+tf: Un avertissement pour protéger
+ta: التحذير رحمة
+pf: Les descriptions du châtiment sont des avertissements. Elles accompagnent toujours une porte ouverte au retour.
+pa: آيات الوعيد تحذير، ومعها باب التوبة مفتوح.
+v: 66:6;39:15-16;25:65-66
+lf: La crainte et l'espoir s'équilibrent.
+la: يجمع المؤمن بين الخوف والرجاء.
+lf: Se protéger soi-même et ses proches commence par l'éducation.
+la: وقاية النفس والأهل تبدأ بالتربية.
+@enfer-causes|enfer|texte
+tf: Les causes mentionnées
+ta: من أسباب العقاب
+pf: Le Coran cite l'abandon de la prière, l'indifférence envers le pauvre et le refus de la vérité.
+pa: ذكر القرآن ترك الصلاة وترك إطعام المسكين والتكذيب.
+v: 74:38-47;104:1-9;4:10
+lf: La relation à Allah et celle aux personnes sont liées.
+la: حق الله وحق الناس مرتبطان.
+lf: L'argent accumulé ne rend pas éternel.
+la: جمع المال لا يخلد صاحبه.
+@enfer-jugement|enfer|texte
+tf: Ne juger personne à la place d'Allah
+ta: الحكم لله وحده
+pf: Le jugement final appartient à Allah. Aucun croyant ne peut décider du sort d'une personne.
+pa: الحساب على الله وحده، وليس لأحد أن يحكم على مصير معين بغير علم.
+v: 5:118;2:284;88:21-26
+h: 4817
+lf: S'occuper de ses propres actes avant ceux des autres.
+la: الاشتغال بعيوب النفس أولى.
+lf: Le rappel se fait sans contrainte ni domination.
+la: التذكير بلا سيطرة ولا إكراه.

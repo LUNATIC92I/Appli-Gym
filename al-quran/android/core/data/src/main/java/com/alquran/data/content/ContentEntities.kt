@@ -1,0 +1,94 @@
+package com.alquran.data.content
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.Fts4
+import androidx.room.FtsOptions
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+/** Base de contenu, en lecture seule, produite par al-quran/pipeline. Chaque texte religieux renvoie à une ligne de [SourceEntity]. */
+@Entity(tableName = "source")
+data class SourceEntity(
+    @PrimaryKey val id: String, val kind: String, val titleFr: String, val titleAr: String, val author: String,
+    val version: String, val url: String, val licence: String, val offline: Boolean, val sha256: String, val position: Int,
+)
+
+@Entity(tableName = "surah")
+data class SurahEntity(
+    @PrimaryKey val id: Int, val nameAr: String, val nameTr: String, val nameFr: String, val meccan: Boolean, val revelationOrder: Int,
+    val ayahCount: Int, val firstAyah: Int, val page: Int, val juz: Int,
+)
+
+@Entity(tableName = "ayah", indices = [Index("surah", "number"), Index("page"), Index("juz"), Index("quarter")])
+data class AyahEntity(
+    @PrimaryKey val id: Int, val surah: Int, val number: Int, val text: String, val translit: String,
+    val page: Int, val juz: Int, val quarter: Int, val sajda: Int,
+)
+
+@Entity(tableName = "translation", primaryKeys = ["source", "ayah"])
+data class TranslationEntity(val source: String, val ayah: Int, val text: String, val notes: String)
+
+@Entity(tableName = "tafsir", primaryKeys = ["source", "ayah"])
+data class TafsirEntity(val source: String, val ayah: Int, val text: String)
+
+/** Empreintes des tafsirs téléchargés à la demande : un texte altéré est refusé. */
+@Entity(tableName = "tafsir_hash", primaryKeys = ["source", "ayah"])
+data class TafsirHashEntity(val source: String, val ayah: Int, val hash: String)
+
+@Entity(tableName = "category")
+data class CategoryEntity(@PrimaryKey val id: String, val kind: String, val titleFr: String, val titleAr: String, val position: Int)
+
+/** Zikr ou invocation. Si [ayahFrom] > 0, le texte est un passage du Coran, lu dans la table ayah. */
+@Entity(tableName = "dhikr")
+data class DhikrEntity(
+    @PrimaryKey val id: Int, val source: String, val titleFr: String, val titleAr: String, val textAr: String, val translit: String, val textFr: String,
+    val repeat: Int, val reference: String, val page: Int, val ayahFrom: Int, val ayahTo: Int,
+)
+
+@Entity(tableName = "dhikr_category", primaryKeys = ["category", "dhikr"], indices = [Index("dhikr")])
+data class DhikrCategoryEntity(val category: String, val dhikr: Int, val position: Int)
+
+@Entity(tableName = "hadith")
+data class HadithEntity(
+    @PrimaryKey val id: Int, val titleFr: String, val textFr: String, val textAr: String, val attributionFr: String, val attributionAr: String,
+    val gradeFr: String, val gradeAr: String, val explanationFr: String, val explanationAr: String, val lessonsFr: String, val lessonsAr: String,
+)
+
+/** Sujets des « merveilles » et de l'histoire. [status] : « texte » (contenu explicite) ou « interpretation » (avis partagés). */
+@Entity(tableName = "topic", indices = [Index("category")])
+data class TopicEntity(
+    @PrimaryKey val id: String, val category: String, val position: Int, val status: String, val dateFr: String,
+    val titleFr: String, val titleAr: String, val bodyFr: String, val bodyAr: String,
+    val lessonsFr: String, val lessonsAr: String, val worksFr: String, val worksAr: String,
+)
+
+/** Référence d'un sujet : kind = « ayah » (a..b) ou « hadith » (a). */
+@Entity(tableName = "topic_ref", primaryKeys = ["topic", "position"], indices = [Index("a")])
+data class TopicRefEntity(val topic: String, val position: Int, val kind: String, val a: Int, val b: Int)
+
+@Entity(tableName = "vocab")
+data class VocabEntity(
+    @PrimaryKey val id: Int, val word: String, val root: String, val fr: String, val lesson: Int, val occurrences: Int, val ayah: Int, val wordIndex: Int,
+)
+
+@Entity(tableName = "city", indices = [Index("country"), Index("population")])
+data class CityEntity(
+    @PrimaryKey val id: Int, val name: String, val search: String, val country: String, val lat: Double, val lon: Double, val tz: String, val population: Int,
+)
+
+@Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
+@Entity(tableName = "ayah_fts")
+data class AyahFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val ar: String, val fr: String)
+
+@Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
+@Entity(tableName = "dhikr_fts")
+data class DhikrFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val ar: String, val fr: String)
+
+@Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
+@Entity(tableName = "hadith_fts")
+data class HadithFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val ar: String, val fr: String)
+
+@Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
+@Entity(tableName = "topic_fts")
+data class TopicFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val topic: String, val ar: String, val fr: String)

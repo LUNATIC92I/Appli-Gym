@@ -1,0 +1,53 @@
+# passages coraniques | catégories (z: zikr, d: dua) | répétitions | titre FR | titre AR | note (chapitre.groupe de l'édition Hisn al-Muslim) ou -
+2:255|z:matin z:soir d:protection|1|Verset du Trône, matin et soir|آية الكرسي في الصباح والمساء|27.1
+112:1-4|z:matin z:soir d:protection|3|Sourate Al-Ikhlas, matin et soir|سورة الإخلاص في الصباح والمساء|27.19
+113:1-5|z:matin z:soir d:protection|3|Sourate Al-Falaq, matin et soir|سورة الفلق في الصباح والمساء|27.19
+114:1-6|z:matin z:soir d:protection|3|Sourate An-Nas, matin et soir|سورة الناس في الصباح والمساء|27.19
+2:255|z:apres_priere|1|Verset du Trône après chaque prière|آية الكرسي بعد كل صلاة|25.26
+112:1-4|z:apres_priere|1|Sourate Al-Ikhlas après la prière|سورة الإخلاص بعد الصلاة|25.24
+113:1-5|z:apres_priere|1|Sourate Al-Falaq après la prière|سورة الفلق بعد الصلاة|25.24
+114:1-6|z:apres_priere|1|Sourate An-Nas après la prière|سورة الناس بعد الصلاة|25.24
+2:255|z:coucher|1|Verset du Trône avant le sommeil|آية الكرسي عند النوم|28.19
+2:285-286|z:coucher|1|Deux derniers versets d'Al-Baqara|خواتيم سورة البقرة|28.22
+43:13-14|z:voyage d:voyage|1|En montant dans un moyen de transport|دعاء ركوب الدابة والمركبة|96.4
+17:24|d:parents|1|Miséricorde pour les parents|الرحمة للوالدين|-
+14:41|d:parents d:defunt d:pardon|1|Pardon pour les parents et les croyants|المغفرة للوالدين والمؤمنين|-
+71:28|d:parents d:defunt d:pardon|1|Invocation de Noé|دعاء نوح عليه السلام|-
+46:15|d:parents d:enfants d:gratitude|1|Gratitude et bonté familiale|الشكر وصلاح الذرية|-
+3:38|d:enfants|1|Invocation de Zacharie|دعاء زكريا عليه السلام|-
+25:74|d:enfants d:famille|1|Une famille qui réjouit les yeux|قرة الأعين|-
+14:40|d:enfants d:priere|1|Persévérer dans la prière avec sa descendance|إقامة الصلاة للنفس والذرية|-
+37:100|d:enfants|1|Demander un enfant vertueux|طلب الذرية الصالحة|-
+7:23|d:pardon d:coran|1|Invocation d'Adam et de son épouse|دعاء آدم وزوجه|-
+3:147|d:pardon d:difficultes|1|Pardon et fermeté|المغفرة والثبات|-
+23:118|d:pardon|1|Pardon et miséricorde|المغفرة والرحمة|-
+28:16|d:pardon|1|Moïse demande pardon|استغفار موسى عليه السلام|-
+59:10|d:pardon d:defunt|1|Pour ceux qui nous ont précédés|للسابقين بالإيمان|-
+2:286|d:pardon d:difficultes|1|Dernier verset d'Al-Baqara|آخر آية من سورة البقرة|-
+20:25-28|d:reussite|1|Invocation de Moïse avant une tâche|دعاء موسى قبل المهمة|-
+20:114|d:reussite|1|Demander un surcroît de science|طلب زيادة العلم|-
+17:80|d:reussite|1|Entrer et sortir avec droiture|مدخل صدق ومخرج صدق|-
+18:10|d:reussite d:difficultes|1|Invocation des jeunes de la caverne|دعاء أصحاب الكهف|-
+2:201|d:reussite d:rizq d:coran|1|Le bien d'ici-bas et de l'au-delà|حسنة الدنيا والآخرة|-
+28:24|d:rizq d:difficultes|1|Moïse demande un bien|دعاء موسى في الحاجة|-
+5:114|d:rizq|1|Invocation de Jésus|دعاء عيسى عليه السلام|-
+21:87|d:angoisse d:difficultes|1|Invocation de Jonas dans l'épreuve|دعاء يونس في الكرب|-
+12:86|d:angoisse|1|Jacob confie sa peine|شكوى يعقوب إلى الله|-
+9:129|d:angoisse|1|Allah me suffit|حسبي الله|-
+3:173|d:angoisse d:difficultes|1|Allah nous suffit|حسبنا الله ونعم الوكيل|-
+21:83|d:guerison|1|Invocation de Job|دعاء أيوب عليه السلام|-
+26:80|d:guerison|1|C'est Lui qui guérit|هو الشافي|-
+23:97-98|d:protection|1|Refuge contre les diables|الاستعاذة من الشياطين|-
+27:19|d:gratitude|1|Gratitude de Salomon|شكر سليمان عليه السلام|-
+2:156|d:difficultes d:defunt|1|Parole lors d'un malheur|الاسترجاع عند المصيبة|-
+2:250|d:difficultes|1|Patience et fermeté|الصبر والثبات|-
+23:29|d:voyage|1|Demander un lieu béni|المنزل المبارك|-
+2:127|d:coran|1|Demander l'acceptation|قبول العمل|-
+3:8|d:coran|1|La fermeté du cœur|ثبات القلب|-
+3:191-194|d:coran|1|Invocation des gens doués d'intelligence|دعاء أولي الألباب|-
+10:85-86|d:coran d:protection|1|Protection contre l'injustice|النجاة من الظلم|-
+25:65|d:coran d:protection|1|Écarter le châtiment|صرف العذاب|-
+60:4-5|d:coran|1|Invocation d'Abraham|دعاء إبراهيم عليه السلام|-
+66:8|d:coran|1|Parfaire la lumière|إتمام النور|-
+66:11|d:coran|1|Invocation de l'épouse de Pharaon|دعاء امرأة فرعون|-
+2:201|d:pelerinage|1|Entre le coin yéménite et la Pierre noire|بين الركن اليماني والحجر الأسود|117.1
