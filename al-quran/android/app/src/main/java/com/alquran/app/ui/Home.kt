@@ -145,7 +145,7 @@ private fun Header(s: HomeState, now: () -> Long, go: (Any) -> Unit) {
             Text(if (s.settings.name.isBlank()) t(R.string.greeting) else t(R.string.greeting_name, s.settings.name), style = MaterialTheme.typography.headlineMedium, color = Palette.Ivory)
             Gap(4.dp)
             Text(t(R.string.hijri_date, hijri.day, loc(hijri.monthFr, hijri.monthAr), hijri.year), style = MaterialTheme.typography.titleMedium, color = Palette.GoldNight)
-            Text(s.today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(LocalConfiguration.current.locales[0])).replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.bodyMedium, color = Palette.Ivory.copy(alpha = .8f))
+            Text(com.alquran.design.num(s.today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(LocalConfiguration.current.locales[0])).replaceFirstChar { it.uppercase() }), style = MaterialTheme.typography.bodyMedium, color = Palette.Ivory.copy(alpha = .8f))
             HijriEvent.on(hijri)?.let { Text(loc(it.fr, it.ar), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = Palette.Ivory) }
             Gap(16.dp)
             Row(Modifier.padding(end = 12.dp).fillMaxWidth().clip(MaterialTheme.shapes.medium).background(Palette.Ivory.copy(alpha = .08f)).clickable { go(PrayersRoute) }.padding(16.dp, 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
@@ -157,7 +157,7 @@ private fun Header(s: HomeState, now: () -> Long, go: (Any) -> Unit) {
                     val min = ((n.at.toEpochMilli() - ms).coerceAtLeast(0) + 59_999) / 60_000
                     Column { Text(t(prayerName(n.prayer)), style = MaterialTheme.typography.titleLarge, color = Palette.Ivory); Text(s.settings.place!!.name, style = MaterialTheme.typography.bodySmall, color = Palette.Ivory.copy(alpha = .75f)) }
                     Column(horizontalAlignment = Alignment.End) {
-                        Text(DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ROOT).format(n.at.atZone(ZoneId.of(s.settings.place!!.tz))), style = MaterialTheme.typography.titleLarge, color = Palette.GoldNight)
+                        Text(com.alquran.design.num(DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ROOT).format(n.at.atZone(ZoneId.of(s.settings.place!!.tz)))), style = MaterialTheme.typography.titleLarge, color = Palette.GoldNight)
                         Text(if (min >= 60) t(R.string.in_hours, min / 60, min % 60) else t(R.string.in_minutes, min), style = MaterialTheme.typography.bodySmall, color = Palette.Ivory.copy(alpha = .75f))
                     }
                 }
@@ -200,7 +200,7 @@ private fun ContinueCard(s: HomeState, go: (Any) -> Unit) {
 private fun QuickAccess(hour: Int, go: (Any) -> Unit) {
     val evening = hour !in 3..14
     val items = listOf(
-        Triple(R.drawable.ic_menu_book, t(R.string.quran), QuranRoute as Any), Triple(R.drawable.ic_self_improvement, t(if (evening) R.string.evening_zikr else R.string.morning_zikr), DhikrListRoute(if (evening) "zikr_soir" else "zikr_matin")),
+        Triple(R.drawable.ic_menu_book, t(R.string.quran), QuranRoute as Any), Triple(R.drawable.ic_misbaha, t(if (evening) R.string.evening_zikr else R.string.morning_zikr), DhikrListRoute(if (evening) "zikr_soir" else "zikr_matin")),
         Triple(R.drawable.ic_front_hand, t(R.string.duas), ZikrRoute(1)), Triple(R.drawable.ic_restart_alt, t(R.string.tasbih), TasbihRoute(0)),
         Triple(R.drawable.ic_star, t(R.string.wonders_short), TopicsRoute("wonder")), Triple(R.drawable.ic_history_edu, t(R.string.history), TopicsRoute("history")),
     )
@@ -232,7 +232,7 @@ private fun Journey(s: HomeState, go: (Any) -> Unit) {
 
 @Composable
 fun Stat(value: String, label: String, modifier: Modifier = Modifier) = Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-    Text(value, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary); Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    Text(com.alquran.design.num(value), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary); Text(label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
 }
 
 /** Sept derniers jours, nombre de versets lus. La valeur est écrite, la couleur seule n'informe pas. */
@@ -243,7 +243,7 @@ fun WeekBars(days: List<DayCount>, goal: Int) {
     Row(Modifier.fillMaxWidth().height(96.dp).clearAndSetSemantics { contentDescription = description }, Arrangement.spacedBy(10.dp), Alignment.Bottom) {
         days.forEach { d ->
             Column(Modifier.weight(1f).fillMaxHeight(), Arrangement.Bottom, Alignment.CenterHorizontally) {
-                Text(d.count.toString(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(com.alquran.design.num(d.count), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Box(Modifier.padding(vertical = 3.dp).fillMaxWidth().height((52f * d.count / max).coerceAtLeast(2f).dp).background(if (d.count >= goal) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = if (d.count == 0) .2f else .55f), RoundedCornerShape(3.dp)))
                 Text(LocalDate.ofEpochDay(d.day).format(fmt).uppercase(locale), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

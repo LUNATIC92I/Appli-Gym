@@ -114,7 +114,7 @@ fun TopicScreen(go: (Any) -> Unit, back: () -> Unit, vm: TopicViewModel = hiltVi
             items(st.detail.passages, key = { "a${it.first().ayah.id}" }) { v ->
                 val a = v.first().ayah; val s = st.surahs[a.surah - 1]
                 PaperCard(Modifier.fillMaxWidth()) {
-                    QuranText(v.joinToString(" ") { it.ayah.body + " ﴿" + ContentRepository.arabicDigits(it.ayah.number) + "﴾" }, 25, Modifier.fillMaxWidth())
+                    QuranText(v.joinToString(" ") { it.ayah.body + "\u00A0﴿" + ContentRepository.arabicDigits(it.ayah.number) + "﴾" }, 25, Modifier.fillMaxWidth())
                     if (!ar) { Gap(6.dp); ReadingText(v.joinToString(" ") { it.translation.replace(ContentRepository.NOTE, "") }) }
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                         Meta(if (v.size > 1) t(R.string.surah_verses, s.label(), a.number, v.last().ayah.number) else t(R.string.surah_verse, s.label(), a.number), Modifier.weight(1f), MaterialTheme.colorScheme.secondary)

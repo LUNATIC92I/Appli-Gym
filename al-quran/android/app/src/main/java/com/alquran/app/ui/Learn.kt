@@ -54,6 +54,7 @@ import com.alquran.data.user.QuizResult
 import com.alquran.design.ArabicText
 import com.alquran.design.PaperCard
 import com.alquran.design.QuranText
+import com.alquran.design.drawnQuran
 import com.alquran.design.ReadingText
 import com.alquran.design.SectionTitle
 import com.alquran.design.StarNumber
@@ -180,7 +181,7 @@ fun MemorizeScreen(back: () -> Unit, vm: MemorizeViewModel = hiltViewModel()) {
         if (st == null) { Loading(Modifier.padding(p)); return@Page }
         val part = st.parts[st.part]; val known = part.all { it.ayah.id in st.known }
         ListPage(p) {
-            if (st.parts.size > 1) item { Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { st.parts.forEachIndexed { i, x -> FilterChip(i == st.part, { vm.select(i); level = 0 }, { Text(if (x.size == 1) "${x[0].ayah.number}" else t(R.string.range, x.first().ayah.number, x.last().ayah.number)) }, leadingIcon = if (x.all { it.ayah.id in st.known }) ({ Ic(R.drawable.ic_check, size = 16.dp) }) else null) } } }
+            if (st.parts.size > 1) item { Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) { st.parts.forEachIndexed { i, x -> FilterChip(i == st.part, { vm.select(i); level = 0 }, { Text(if (x.size == 1) com.alquran.design.num(x[0].ayah.number) else t(R.string.range, x.first().ayah.number, x.last().ayah.number)) }, leadingIcon = if (x.all { it.ayah.id in st.known }) ({ Ic(R.drawable.ic_check, size = 16.dp) }) else null) } } }
             item {
                 PaperCard(Modifier.fillMaxWidth()) {
                     Text(t(R.string.step_listen), style = MaterialTheme.typography.titleMedium); Meta(t(R.string.step_listen_text)); Choices(listOf(1, 3, 5, 10), repeat, { t(R.string.times_n, it) }) { repeat = it }
@@ -210,7 +211,7 @@ private fun MaskedVerse(v: Verse, level: Int, size: Int, playing: Boolean) {
     val words = remember(v) { QuranWords.of(v.ayah.body) }; val hidden = remember(v, level) { Masking.hidden(words.size, level, v.ayah.id) }; var shown by remember(v, level) { mutableStateOf(setOf<Int>()) }
     val mask = MaterialTheme.colorScheme.outlineVariant; val label = t(R.string.hidden_word)
     QuranText(buildAnnotatedString {
-        words.forEachIndexed { i, w -> if (i > 0) append(" "); if (i in hidden && i !in shown) withLink(LinkAnnotation.Clickable(label) { shown = shown + i }) { withStyle(SpanStyle(color = mask, background = mask)) { append(w) } } else append(w) }
+        words.forEachIndexed { i, w -> if (i > 0) append(" "); if (i in hidden && i !in shown) withLink(LinkAnnotation.Clickable(label, androidx.compose.ui.text.TextLinkStyles(SpanStyle(color = mask, textDecoration = androidx.compose.ui.text.style.TextDecoration.None))) { shown = shown + i }) { withStyle(SpanStyle(color = mask, background = mask)) { append(drawnQuran(w)) } } else append(drawnQuran(w)) }
     }, size, Modifier.fillMaxWidth(), if (playing) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
 }
 
@@ -329,6 +330,7 @@ class VocabViewModel @Inject constructor(private val content: ContentRepository,
 @Composable
 fun VocabScreen(go: (Any) -> Unit, back: () -> Unit, vm: VocabViewModel = hiltViewModel()) {
     val state by vm.state.collectAsStateWithLifecycle(); val s = state
+    androidx.activity.compose.BackHandler(s?.session != null) { vm.close() }
     Page(t(R.string.vocab), { if (s?.session != null) vm.close() else back() }) { p ->
         if (s == null) { Loading(Modifier.padding(p)); return@Page }
         val run = s.session
@@ -350,7 +352,7 @@ fun VocabScreen(go: (Any) -> Unit, back: () -> Unit, vm: VocabViewModel = hiltVi
                 else {
                     item {
                         val hi = MaterialTheme.colorScheme.secondaryContainer
-                        PaperCard(Modifier.fillMaxWidth(), onClick = { go(TafsirRoute(x.verse.ayah.id)) }) { Meta(t(R.string.example)); QuranText(buildAnnotatedString { QuranWords.of(x.verse.ayah.text).forEachIndexed { i, w -> if (i > 0) append(" "); if (i == x.word.wordIndex) withStyle(SpanStyle(background = hi)) { append(w) } else append(w) } }, 25, Modifier.fillMaxWidth()); ReadingText(x.verse.translation.replace(ContentRepository.NOTE, ""), size = 16); Meta(t(R.string.surah_verse, x.surah.label(), x.verse.ayah.number), color = MaterialTheme.colorScheme.secondary) }
+                        PaperCard(Modifier.fillMaxWidth(), onClick = { go(TafsirRoute(x.verse.ayah.id)) }) { Meta(t(R.string.example)); QuranText(buildAnnotatedString { QuranWords.of(x.verse.ayah.text).forEachIndexed { i, w -> if (i > 0) append(" "); if (i == x.word.wordIndex) withStyle(SpanStyle(background = hi)) { append(drawnQuran(w)) } else append(drawnQuran(w)) } }, 25, Modifier.fillMaxWidth()); ReadingText(x.verse.translation.replace(ContentRepository.NOTE, ""), size = 16); Meta(t(R.string.surah_verse, x.surah.label(), x.verse.ayah.number), color = MaterialTheme.colorScheme.secondary) }
                     }
                     item { Text(t(R.string.how_recall_word), style = MaterialTheme.typography.titleMedium); Gap(8.dp); RecallButtons(vm::rate) }
                 }

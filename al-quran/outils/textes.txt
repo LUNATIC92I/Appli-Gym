@@ -268,7 +268,9 @@ recall_hard|Difficile|صعب
 recite_prompt|Récitez le verset de mémoire, puis vérifiez.|اتل الآية من حفظك ثم تحقق.
 reciter|Récitateur|القارئ
 reduce|Réduire|تصغير
-reference_line|Référence : %1$s|المرجع: %1$s
+reference_line|Référence : %1$s|المرجع:\n%1$s
+north|N|ش
+stat_quiz_none|quiz terminés|اختبارات مكتملة
 remind_evening|Zikr du soir|أذكار المساء
 remind_morning|Zikr du matin|أذكار الصباح
 remind_prayers|Prières|الصلوات

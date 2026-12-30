@@ -130,7 +130,7 @@ fun RadioRow(title: String, subtitle: String?, on: Boolean, pick: () -> Unit) = 
 }
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun <T> Choices(options: List<T>, current: T, label: @Composable (T) -> String, pick: (T) -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { options.forEach { o -> FilterChip(o == current, { pick(o) }, { Text(label(o)) }) } }
+fun <T> Choices(options: List<T>, current: T, label: @Composable (T) -> String, pick: (T) -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { options.forEach { o -> FilterChip(o == current, { pick(o) }, { Text(com.alquran.design.num(label(o))) }) } }
 @Composable
 fun TranslationChoice(s: Settings, pick: (String) -> Unit) { Text(t(R.string.translation), style = MaterialTheme.typography.titleMedium); RadioRow(t(R.string.tr_rashid), t(R.string.tr_rashid_by), s.translation == "rashid") { pick("rashid") }; RadioRow(t(R.string.tr_montada), t(R.string.tr_montada_by), s.translation == "montada") { pick("montada") } }
 
@@ -150,7 +150,7 @@ fun OnboardingScreen(vm: SettingsViewModel = hiltViewModel()) {
                 OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), label = { Text(t(R.string.first_name)) }, singleLine = true, shape = MaterialTheme.shapes.medium)
                 Text(t(R.string.daily_goal), style = MaterialTheme.typography.titleMedium); Choices(listOf(5, 10, 20, 50, 100), s.goalVerses, { t(R.string.verses_count, it) }) { v -> vm.set { copy(goalVerses = v) } }
                 Text(t(R.string.onboarding_privacy), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Button({ vm.set { copy(onboarded = true, name = name.trim()) } }, Modifier.fillMaxWidth().testTag("start")) { Text(t(R.string.begin)) }
+                Button({ vm.set { copy(onboarded = true, name = name.trim(), showTranslation = !ar) } }, Modifier.fillMaxWidth().testTag("start")) { Text(t(R.string.begin)) }
             }
         }
     }
@@ -163,7 +163,7 @@ private fun offsetLabel(v: Int) = if (v > 0) "+$v" else "$v"
 @Composable
 private fun ReminderRow(title: String, minute: Int?, default: Int, set: (Int?) -> Unit) {
     var edit by remember { mutableStateOf(false) }; val gate = rememberNotificationGate(); val time = "%02d:%02d".format(java.util.Locale.ROOT, (minute ?: default) / 60, (minute ?: default) % 60)
-    Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { SwitchRow(title, minute != null) { on -> if (on) gate { set(default) } else set(null) } }; if (minute != null) TextButton({ edit = true }) { Text(time) } }
+    Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { SwitchRow(title, minute != null) { on -> if (on) gate { set(default) } else set(null) } }; if (minute != null) TextButton({ edit = true }) { Text(com.alquran.design.num(time)) } }
     if (edit) { val st = rememberTimePickerState((minute ?: default) / 60, (minute ?: default) % 60, true); AlertDialog({ edit = false }, title = { Text(title) }, text = { TimePicker(st) }, confirmButton = { TextButton({ set(st.hour * 60 + st.minute); edit = false }) { Text(t(R.string.ok)) } }, dismissButton = { TextButton({ edit = false }) { Text(t(R.string.cancel)) } }) }
 }
 
@@ -236,14 +236,14 @@ fun ProfileScreen(go: (Any) -> Unit, back: () -> Unit, vm: ProfileViewModel = hi
         val st = state; if (st == null) { Loading(Modifier.padding(p)); return@Page }
         ListPage(p, gap = 14.dp) {
             item { Row(verticalAlignment = Alignment.CenterVertically) { Text(s.name.ifBlank { t(R.string.no_name) }, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium); IcButton(R.drawable.ic_edit, t(R.string.edit_name), { edit = true }) }; Meta(t(R.string.data_local)) }
-            item { PaperCard(Modifier.fillMaxWidth()) { Row(Modifier.fillMaxWidth()) { Stat("${st.streak}", t(R.string.stat_streak), Modifier.weight(1f)); Stat("${st.distinct}", t(R.string.stat_distinct), Modifier.weight(1f)); Stat("${st.memorized}", t(R.string.stat_memorized), Modifier.weight(1f)) }; Gap(14.dp); Row(Modifier.fillMaxWidth()) { Stat("${st.solid}", t(R.string.stat_solid), Modifier.weight(1f)); Stat("${st.dhikr}", t(R.string.stat_dhikr_total), Modifier.weight(1f)); Stat(st.quizRate?.let { t(R.string.percent, it) } ?: t(R.string.none_yet), t(R.string.stat_quiz), Modifier.weight(1f)) } } }
+            item { PaperCard(Modifier.fillMaxWidth()) { Row(Modifier.fillMaxWidth()) { Stat("${st.streak}", t(R.string.stat_streak), Modifier.weight(1f)); Stat("${st.distinct}", t(R.string.stat_distinct), Modifier.weight(1f)); Stat("${st.memorized}", t(R.string.stat_memorized), Modifier.weight(1f)) }; Gap(14.dp); Row(Modifier.fillMaxWidth()) { Stat("${st.solid}", t(R.string.stat_solid), Modifier.weight(1f)); Stat("${st.dhikr}", t(R.string.stat_dhikr_total), Modifier.weight(1f)); Stat(st.quizRate?.let { t(R.string.percent, it) } ?: "0", t(if (st.quizRate == null) R.string.stat_quiz_none else R.string.stat_quiz), Modifier.weight(1f)) } } }
             item { SectionTitle(t(R.string.week_reading)); Gap(8.dp); WeekBars(st.week, s.goalVerses); Meta(t(R.string.week_caption)) }
             item { NavRow(t(R.string.bookmarks_history), icon = R.drawable.ic_history, onClick = { go(QuranRoute) }); NavRow(t(R.string.zikr_history), icon = R.drawable.ic_restart_alt, onClick = { go(TasbihRoute()) }); NavRow(t(R.string.my_memorization), icon = R.drawable.ic_school, onClick = { go(LearnRoute) }) }
             item { SectionTitle(t(R.string.favorites)) }
             if (st.favorites.isEmpty()) item { Meta(t(R.string.no_favorite)) }
             items(st.favorites, key = { it.f.type + it.f.ref }) { x -> NavRow(loc(x.fr, x.ar), t(when (x.f.type) { "surah" -> R.string.surah; "ayah" -> R.string.verse; "dhikr" -> R.string.dua; else -> R.string.teaching }), onClick = { go(x.route) }, trailing = { IcButton(R.drawable.ic_favorite_fill, t(R.string.remove_favorite), { vm.remove(x.f) }, tint = MaterialTheme.colorScheme.secondary) }); if (x.detail.isNotEmpty()) ArabicText(x.detail, Modifier.fillMaxWidth(), 19, maxLines = 1); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
         }
-        if (edit) AlertDialog({ edit = false }, title = { Text(t(R.string.edit_name)) }, text = { OutlinedTextField(name, { name = it.take(40) }, singleLine = true) }, confirmButton = { TextButton({ sv.set { copy(name = name.trim()) }; edit = false }) { Text(t(R.string.ok)) } }, dismissButton = { TextButton({ edit = false }) { Text(t(R.string.cancel)) } })
+        if (edit) FieldSheet(t(R.string.edit_name), { edit = false }, true, { sv.set { copy(name = name.trim()) }; edit = false }) { OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true) }
     }
 }
 
@@ -271,7 +271,7 @@ fun DownloadsScreen(back: () -> Unit, vm: DownloadsViewModel = hiltViewModel(), 
             if (s.tafsirs > 0) item { Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) { Meta(t(R.string.tafsirs_kept, s.tafsirs), Modifier.weight(1f)); TextButton(vm::clearTafsir) { Text(t(R.string.clear)) } } }
             items(s.surahs, key = { it.id }) { x ->
                 val n = s.counts[x.id] ?: 0; val tr = s.transfers[x.id]; val full = n >= x.ayahCount; val busy = !full && (tr?.state == TransferState.WAITING || tr?.state == TransferState.RUNNING)
-                NavRow("${x.id}. ${x.label()}", when { full -> t(R.string.available_offline); busy && tr!!.state == TransferState.WAITING -> t(R.string.waiting_network); busy -> t(R.string.done_of, tr!!.done, x.ayahCount); tr?.state == TransferState.FAILED -> t(R.string.download_failed); n > 0 -> t(R.string.partial, n, x.ayahCount); else -> t(R.string.verses_count, x.ayahCount) }, onClick = { if (!full && !busy) vm.get(s.reciter, x.id) },
+                NavRow("${com.alquran.design.num(x.id)}. ${x.label()}", when { full -> t(R.string.available_offline); busy && tr!!.state == TransferState.WAITING -> t(R.string.waiting_network); busy -> t(R.string.done_of, tr!!.done, x.ayahCount); tr?.state == TransferState.FAILED -> t(R.string.download_failed); n > 0 -> t(R.string.partial, n, x.ayahCount); else -> t(R.string.verses_count, x.ayahCount) }, onClick = { if (!full && !busy) vm.get(s.reciter, x.id) },
                     trailing = { when { busy -> IcButton(R.drawable.ic_close, t(R.string.cancel), { vm.cancel(s.reciter, x.id) }); full -> IcButton(R.drawable.ic_delete, t(R.string.delete), { vm.delete(s.reciter, x) }); else -> IcButton(R.drawable.ic_download, t(R.string.download), { vm.get(s.reciter, x.id) }) } })
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }

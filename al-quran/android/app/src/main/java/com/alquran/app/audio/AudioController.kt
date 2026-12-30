@@ -71,11 +71,12 @@ class AudioController(private val scope: CoroutineScope, private val connect: su
     private suspend fun player(): Player = lock.withLock {
         player?.takeIf { it !is MediaController || it.isConnected } ?: connect().also { it.addListener(listener); player = it }
     }
-    private fun with(f: suspend (Player) -> Unit) { scope.launch { try { f(player()) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { _state.update { it.copy(failed = true, loading = false) } } } }
+    /** Les commandes n'ouvrent jamais le service : seul [play] établit la connexion. */
+    private fun with(connect: Boolean = false, f: suspend (Player) -> Unit) { if (!connect && player == null) return; scope.launch { try { f(player()) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { _state.update { it.copy(failed = true, loading = false) } } } }
 
     fun play(s: Surah, reciter: Reciter, from: Int = 1, to: Int = s.ayahCount, repeat: Int = 1, loop: Boolean = false, speed: Float = 1f) {
         _state.value = AudioState(s, reciter, from, to, from, 0, repeat, playing = false, loading = true, loop = loop, speed = speed)
-        with { p ->
+        with(connect = true) { p ->
             p.setMediaItems(Track.playlist(reciter, s, from, to, repeat).map { item(it, s) })
             p.repeatMode = if (loop) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
             p.playbackParameters = PlaybackParameters(speed)
@@ -91,8 +92,9 @@ class AudioController(private val scope: CoroutineScope, private val connect: su
     fun previous() = jump(-1)
     /** Va au verset suivant ou précédent, en sautant les répétitions restantes. */
     private fun jump(d: Int) {
-        val s = _state.value; val target = (s.ayah + d).coerceIn(s.from, s.to); if (target == s.ayah) return
-        with { p -> index(p, target)?.let { p.seekTo(it, 0); if (p.playerError != null) p.prepare(); p.play() } }
+        val s = _state.value
+        // La position vient du lecteur : l'état affiché peut avoir un temps de retard lors d'appuis rapprochés.
+        with { p -> val now = p.currentMediaItem?.let { Track.parse(it.mediaId) }?.ayah ?: return@with; val target = (now + d).coerceIn(s.from, s.to); if (target != now) index(p, target)?.let { p.seekTo(it, 0); if (p.playerError != null) p.prepare(); p.play() } }
     }
     private fun index(p: Player, ayah: Int) = (0 until p.mediaItemCount).firstOrNull { Track.parse(p.getMediaItemAt(it).mediaId)?.ayah == ayah }
 
@@ -104,7 +106,7 @@ class AudioController(private val scope: CoroutineScope, private val connect: su
         if (reciter == s.reciter && repeat == s.repeat) return
         _state.update { it.copy(reciter = reciter, repeat = repeat) }
         with { p ->
-            val play = p.playWhenReady; val at = s.ayah
+            val play = p.playWhenReady; val at = p.currentMediaItem?.let { Track.parse(it.mediaId) }?.ayah ?: s.ayah
             p.setMediaItems(Track.playlist(reciter, surah, s.from, s.to, repeat).map { item(it, surah) })
             index(p, at)?.let { p.seekTo(it, 0) }
             p.prepare(); p.playWhenReady = play

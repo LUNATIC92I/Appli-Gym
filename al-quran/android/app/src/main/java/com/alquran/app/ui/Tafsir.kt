@@ -1,5 +1,6 @@
 package com.alquran.app.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -54,7 +55,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-data class TafsirState(val verse: Verse, val surah: Surah, val source: Source?, val result: TafsirResult?, val topics: List<Topic>, val downloaded: Int = 0, val transfer: Transfer = Transfer(TransferState.NONE))
+data class TafsirState(val src: String, val verse: Verse, val surah: Surah, val source: Source?, val result: TafsirResult?, val topics: List<Topic>, val downloaded: Int = 0, val transfer: Transfer = Transfer(TransferState.NONE))
 
 @HiltViewModel
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -63,7 +64,7 @@ class TafsirViewModel @Inject constructor(saved: SavedStateHandle, private val c
     val state = combine(ayah, source, retry) { a, s, _ -> a to s }.flatMapLatest { (a, src) ->
         flow {
             val (s, _) = content.ref(a); val v = content.verses(a, a, settings.get().translation).first(); val meta = content.sources().firstOrNull { it.id == src }
-            val base = TafsirState(v, s, meta, null, content.topicsForAyah(a))
+            val base = TafsirState(src, v, s, meta, null, content.topicsForAyah(a))
             emit(base)
             if (src == TOPICS) return@flow
             val r = repo.get(src, a, s.firstAyah)
@@ -85,14 +86,17 @@ fun TafsirScreen(go: (Any) -> Unit, back: () -> Unit, vm: TafsirViewModel = hilt
     }) { p ->
         if (st == null) { Loading(Modifier.padding(p)); return@Page }
         ListPage(p) {
-            item { PaperCard(Modifier.fillMaxWidth(), onClick = { go(ReaderRoute(st.surah.id, st.verse.ayah.number)) }) { QuranText(st.verse.ayah.body, 26, Modifier.fillMaxWidth(), align = TextAlign.Center); Gap(6.dp); ReadingText(st.verse.translation, notes = true) } }
-            item {
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+            // Les ouvrages restent accessibles pendant la lecture d'un long commentaire.
+            stickyHeader {
+                Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
                     listOf("mokhtasar" to R.string.src_mokhtasar, "saadi" to R.string.src_saadi, "ibn_kathir" to R.string.src_ibn_kathir, "tabari" to R.string.src_tabari, "qurtubi" to R.string.src_qurtubi, "wahidi" to R.string.src_wahidi, "gharib" to R.string.src_gharib, TafsirViewModel.TOPICS to R.string.src_topics)
                         .forEach { (id, label) -> FilterChip(src == id, { vm.source.value = id }, { Text(t(label)) }) }
                 }
             }
-            if (src == TafsirViewModel.TOPICS) {
+            item { PaperCard(Modifier.fillMaxWidth(), onClick = { go(ReaderRoute(st.surah.id, st.verse.ayah.number)) }) { QuranText(st.verse.ayah.body, 26, Modifier.fillMaxWidth(), align = TextAlign.Center); Gap(6.dp); ReadingText(st.verse.translation, notes = true) } }
+            // Tant que l'ouvrage choisi n'est pas chargé, rien du précédent n'est montré sous son nom.
+            if (st.src != src) item { Loading() }
+            else if (src == TafsirViewModel.TOPICS) {
                 item { Meta(t(R.string.topics_note)) }
                 if (st.topics.isEmpty()) item { Empty(t(R.string.no_topics), t(R.string.browse_topics)) { go(TopicsRoute("wonder")) } }
                 items(st.topics, key = { it.id }) { x -> NavRow(loc(x.titleFr, x.titleAr), icon = R.drawable.ic_lightbulb, onClick = { go(TopicRoute(x.id)) }) }

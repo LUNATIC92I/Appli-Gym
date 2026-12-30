@@ -1,6 +1,7 @@
 package com.alquran.app
 
 import androidx.media3.common.Player
+import androidx.media3.test.utils.FakeClock
 import androidx.media3.test.utils.FakeMediaSourceFactory
 import androidx.media3.test.utils.TestExoPlayerBuilder
 import com.alquran.app.audio.AudioController
@@ -38,14 +39,20 @@ class LogicTest {
     }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-    private fun player(): Player = TestExoPlayerBuilder(RuntimeEnvironment.getApplication()).setMediaSourceFactory(FakeMediaSourceFactory()).build()
+    private val tick = FakeClock(false)
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun player(): Player = TestExoPlayerBuilder(RuntimeEnvironment.getApplication()).setClock(tick).setMediaSourceFactory(FakeMediaSourceFactory()).build()
 
     @Test fun lecteur_pilote_par_l_interface() {
         val p = player(); val a = AudioController(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)) { p }
         a.play(ikhlas, r, repeat = 2, speed = 1.25f); assertEquals(9, p.mediaItemCount); assertTrue(p.playWhenReady); assertEquals(1.25f, p.playbackParameters.speed)
         fun ayah() = Track.parse(p.currentMediaItem!!.mediaId)!!.ayah
-        fun idle() = ShadowLooper.idleMainLooper()
-        a.next(); idle(); assertEquals(1, ayah()); a.next(); idle(); assertEquals(2, ayah()); assertEquals(2, a.state.value.ayah); a.previous(); idle(); assertEquals(1, ayah())
+        fun idle() { repeat(5) { ShadowLooper.idleMainLooper(); tick.advanceTime(1); Thread.sleep(5) }; ShadowLooper.idleMainLooper() }
+        idle(); assertEquals(0, a.state.value.ayah)
+        a.next(); idle(); assertEquals(1, ayah())
+        a.next(); idle(); assertEquals(2, ayah())
+        assertEquals(2, a.state.value.ayah)
+        a.previous(); idle(); assertEquals(1, ayah())
         a.next(); a.next(); idle(); val at = ayah(); a.reload(repeat = 1); idle(); assertEquals(5, p.mediaItemCount); assertEquals(at, ayah())
         a.reload(reciter = Reciters.of("husary")); idle(); assertEquals("husary", Track.parse(p.currentMediaItem!!.mediaId)!!.reciter.id); assertEquals(at, ayah())
         a.setLoop(true); idle(); assertEquals(Player.REPEAT_MODE_ALL, p.repeatMode); a.pause(); idle(); assertFalse(p.playWhenReady); a.toggle(); idle(); assertTrue(p.playWhenReady)
@@ -72,4 +79,12 @@ class LogicTest {
         assertEquals(v, p.flatten()); assertTrue(p.all { it.size <= 5 }); assertEquals(1, p.first { x -> x.any { it.ayah.number == 6 } }.size)
     }
     @Test fun fichier_trop_gros_refuse() { assertEquals(10, ByteArray(10).inputStream().readNBytesCompat(10).size); assertThrows(IllegalArgumentException::class.java) { ByteArray(20000).inputStream().readNBytesCompat(100) } }
+    @Test fun adresse_audio_calculee_par_le_service() {
+        val dir = java.nio.file.Files.createTempDirectory("son").toFile(); val store = com.alquran.data.AudioStore(dir, okhttp3.OkHttpClient())
+        fun item(id: String, uri: String? = null) = androidx.media3.common.MediaItem.Builder().setMediaId(id).setUri(uri).build()
+        assertEquals("https://everyayah.com/data/Alafasy_128kbps/112003.mp3", com.alquran.app.audio.PlayerService.resolve(item("alafasy/112/3/0", "https://exemple.org/autre.mp3"), store)!!.localConfiguration!!.uri.toString())
+        assertEquals("https://everyayah.com/data/Alafasy_128kbps/001001.mp3", com.alquran.app.audio.PlayerService.resolve(item("alafasy/112/0/0"), store)!!.localConfiguration!!.uri.toString())
+        assertNull(com.alquran.app.audio.PlayerService.resolve(item("inconnu", "https://exemple.org/autre.mp3"), store)); dir.deleteRecursively()
+    }
+    @Test fun commandes_sans_lecture_en_cours() { var opened = 0; val a = AudioController(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)) { opened++; error("inattendu") }; a.stop(); a.pause(); a.next(); a.setSpeed(2f); ShadowLooper.idleMainLooper(); assertEquals(0, opened); assertFalse(a.state.value.failed) }
 }

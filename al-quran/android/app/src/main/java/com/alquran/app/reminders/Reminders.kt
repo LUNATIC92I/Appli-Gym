@@ -104,7 +104,7 @@ class ReplanWorker @AssistedInject constructor(@Assisted c: Context, @Assisted p
     override suspend fun doWork(): Result { reminders.replan(); return Result.success() }
 }
 
-private fun BroadcastReceiver.async(f: suspend () -> Unit) { val r = goAsync(); CoroutineScope(Dispatchers.Default).launch { try { f() } finally { r.finish() } } }
+private fun BroadcastReceiver.async(f: suspend () -> Unit) { val r: BroadcastReceiver.PendingResult? = goAsync(); CoroutineScope(Dispatchers.Default).launch { try { f() } finally { r?.finish() } } }
 
 /** Redémarrage, mise à jour, changement d'heure ou de fuseau. */
 @AndroidEntryPoint

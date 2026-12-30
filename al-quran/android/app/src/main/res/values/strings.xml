@@ -272,6 +272,8 @@
     <string name="reciter">Récitateur</string>
     <string name="reduce">Réduire</string>
     <string name="reference_line">Référence : %1$s</string>
+    <string name="north">N</string>
+    <string name="stat_quiz_none">quiz terminés</string>
     <string name="remind_evening">Zikr du soir</string>
     <string name="remind_morning">Zikr du matin</string>
     <string name="remind_prayers">Prières</string>

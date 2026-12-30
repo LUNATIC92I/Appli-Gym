@@ -73,7 +73,7 @@ class QuranViewModel @Inject constructor(private val content: ContentRepository,
     fun clearHistory() { viewModelScope.launch { user.dao.clearReadings() } }
 }
 
-@Composable fun shortDate(ms: Long): String = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()))
+@Composable fun shortDate(ms: Long): String = com.alquran.design.num(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]).format(Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault())))
 
 @Composable
 fun SurahRow(s: Surah, onClick: () -> Unit, trailing: (@Composable () -> Unit)? = null) {
@@ -82,7 +82,7 @@ fun SurahRow(s: Surah, onClick: () -> Unit, trailing: (@Composable () -> Unit)? 
         StarNumber(s.id.toString())
         Column(Modifier.weight(1f)) {
             if (ar) ArabicText(s.nameAr, size = 20, bold = true) else Text(s.nameTr, style = MaterialTheme.typography.titleMedium)
-            Meta((if (ar) "" else s.nameFr + ", ") + t(R.string.verses_count, s.ayahCount) + ", " + placeLabel(s))
+            Meta(commas(if (ar) "" else s.nameFr, t(R.string.verses_count, s.ayahCount), placeLabel(s)))
         }
         if (!ar) ArabicText(s.nameAr, size = 20, color = MaterialTheme.colorScheme.primary)
         trailing?.invoke()
@@ -122,7 +122,7 @@ fun QuranIndexScreen(go: (Any) -> Unit, vm: QuranViewModel = hiltViewModel()) {
                                     Text(t(when (tab) { 1 -> R.string.juz_n; 2 -> R.string.hizb_n; else -> R.string.page_n }, n), style = MaterialTheme.typography.titleMedium)
                                     Meta(t(R.string.surah_verse, s.label(), a.number))
                                 }
-                                QuranText(a.body.split(' ').take(4).joinToString(" "), 18, color = MaterialTheme.colorScheme.primary)
+                                QuranText(com.alquran.domain.QuranWords.of(a.body).take(4).joinToString(" "), 18, color = MaterialTheme.colorScheme.primary)
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
@@ -143,7 +143,7 @@ private fun Marks(m: MarksState?, vm: QuranViewModel, go: (Any) -> Unit) {
             Row(Modifier.fillMaxWidth().clickable { go(ReaderRoute(b.surah.id, b.number)) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(t(R.string.surah_verse, b.surah.label(), b.number), style = MaterialTheme.typography.titleMedium)
-                    QuranText(b.text.split(' ').take(8).joinToString(" "), 20, Modifier.fillMaxWidth()); Meta(shortDate(b.at))
+                    QuranText(com.alquran.domain.QuranWords.of(b.text).take(8).joinToString(" "), 20, Modifier.fillMaxWidth()); Meta(shortDate(b.at))
                 }
                 IcButton(R.drawable.ic_delete, t(R.string.remove_bookmark), { vm.remove(b) })
             }

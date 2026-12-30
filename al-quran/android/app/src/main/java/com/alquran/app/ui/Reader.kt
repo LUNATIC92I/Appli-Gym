@@ -161,14 +161,14 @@ private fun SurahHeader(st: ReaderState, fav: Boolean, vm: ReaderViewModel) {
             Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 ArabicText("سورة ${s.nameAr}", size = 28, bold = true, color = Palette.Ivory)
                 Text(if (com.alquran.design.LocalArabicUi.current) t(R.string.surah_number, s.id) else s.nameFr, color = Palette.GoldNight, style = MaterialTheme.typography.titleMedium)
-                Text("${t(R.string.verses_count, s.ayahCount)}, ${placeLabel(s)}, ${t(R.string.juz_n, s.juz)}", color = Palette.Ivory.copy(alpha = .8f), style = MaterialTheme.typography.bodySmall)
+                Text(commas(t(R.string.verses_count, s.ayahCount), placeLabel(s), t(R.string.juz_n, s.juz)), color = Palette.Ivory.copy(alpha = .8f), style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.padding(top = 6.dp)) {
                     IcButton(R.drawable.ic_play_arrow_fill, t(R.string.listen_surah), { vm.play(1) }, tint = Palette.Ivory, size = 28.dp)
                     IcButton(if (fav) R.drawable.ic_favorite_fill else R.drawable.ic_favorite, t(if (fav) R.string.remove_favorite else R.string.add_favorite), { vm.toggleFavorite("surah", s.id) }, tint = Palette.Ivory)
                     val (tr, complete) = dl ?: (null to false)
                     when {
                         complete -> IcButton(R.drawable.ic_check, t(R.string.available_offline), {}, tint = Palette.GoldNight, enabled = false)
-                        tr?.state == TransferState.RUNNING || tr?.state == TransferState.WAITING -> Text(if (tr.total > 0) "${tr.done}/${tr.total}" else t(R.string.waiting), Modifier.align(Alignment.CenterVertically).padding(horizontal = 12.dp), color = Palette.GoldNight, style = MaterialTheme.typography.labelMedium)
+                        tr?.state == TransferState.RUNNING || tr?.state == TransferState.WAITING -> Text(if (tr.total > 0) com.alquran.design.num("${tr.done}/${tr.total}") else t(R.string.waiting), Modifier.align(Alignment.CenterVertically).padding(horizontal = 12.dp), color = Palette.GoldNight, style = MaterialTheme.typography.labelMedium)
                         else -> IcButton(R.drawable.ic_download, t(R.string.download_surah), vm::downloadSurah, tint = Palette.Ivory)
                     }
                 }
@@ -204,12 +204,12 @@ private fun VerseItem(v: Verse, s: Settings, playing: Boolean, marked: Boolean, 
 
 @Composable
 private fun PageBlock(b: List<Verse>, size: Int, playing: Int, marks: Set<Int>, onVerse: (Verse) -> Unit) {
-    val hi = MaterialTheme.colorScheme.primaryContainer; val gold = MaterialTheme.colorScheme.secondary
+    val ink = MaterialTheme.colorScheme.onSurface; val hi = MaterialTheme.colorScheme.primaryContainer; val gold = MaterialTheme.colorScheme.secondary
     Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         QuranText(buildAnnotatedString {
             b.forEach { v ->
-                withLink(LinkAnnotation.Clickable("v${v.ayah.number}") { onVerse(v) }) {
-                    withStyle(SpanStyle(background = if (v.ayah.number == playing) hi else Color.Unspecified)) { append(v.ayah.body) }
+                withLink(LinkAnnotation.Clickable("v${v.ayah.number}", androidx.compose.ui.text.TextLinkStyles(SpanStyle(color = ink, textDecoration = androidx.compose.ui.text.style.TextDecoration.None))) { onVerse(v) }) {
+                    withStyle(SpanStyle(background = if (v.ayah.number == playing) hi else Color.Unspecified)) { append(com.alquran.design.drawnQuran(v.ayah.body)) }
                     withStyle(SpanStyle(color = gold)) { append(" \u06DD" + ContentRepository.arabicDigits(v.ayah.number) + " ") }
                 }
             }
@@ -245,8 +245,14 @@ private fun VerseSheet(v: Verse, st: ReaderState, vm: ReaderViewModel, marked: B
 @Composable
 fun NumberDialog(title: String, hint: String, range: IntRange, close: () -> Unit, ok: (Int) -> Unit) {
     var v by remember { mutableStateOf("") }; val n = v.toIntOrNull()?.takeIf { it in range }
-    AlertDialog(close, title = { Text(title) }, text = { OutlinedTextField(v, { v = it.filter(Char::isDigit).take(5) }, label = { Text(hint) }, singleLine = true, isError = v.isNotEmpty() && n == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)) },
-        confirmButton = { TextButton({ n?.let(ok); close() }, enabled = n != null) { Text(t(R.string.ok)) } }, dismissButton = { TextButton(close) { Text(t(R.string.cancel)) } })
+    fun submit() { n?.let { ok(it); close() } }
+    FieldSheet(title, close, n != null, ::submit) { OutlinedTextField(v, { v = it.filter(Char::isDigit).take(5) }, Modifier.fillMaxWidth(), label = { Text(hint) }, singleLine = true, isError = v.isNotEmpty() && n == null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = androidx.compose.ui.text.input.ImeAction.Done), keyboardActions = androidx.compose.foundation.text.KeyboardActions { submit() }) }
+}
+/** Saisie courte, avec annulation et validation. */
+@Composable
+fun FieldSheet(title: String, close: () -> Unit, valid: Boolean, ok: () -> Unit, field: @Composable () -> Unit) = Sheet(close) {
+    Text(title, style = MaterialTheme.typography.titleLarge); Gap(12.dp); field(); Gap(12.dp)
+    Row(Modifier.fillMaxWidth(), Arrangement.End) { TextButton(close) { Text(t(R.string.cancel)) }; TextButton(ok, enabled = valid) { Text(t(R.string.ok)) } }
 }
 
 /** Affichage et écoute. Chaque réglage est appliqué immédiatement et conservé. */

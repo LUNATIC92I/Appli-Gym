@@ -64,6 +64,7 @@ stop(len(sajda) == 15, "prosternations")
 R = bisect.bisect_right
 ins("ayah", ((i, s, a, t, translit[i - 1], R(pages, i), R(juz, i), R(quart, i), sajda.get(i, 0)) for i, (s, a, t) in enumerate(coran, 1)))
 fr = {c["id"]: c for c in json.load(open(p("chapters_fr.json")))["chapters"]}
+fr[3]["translated_name"]["name"] = "La famille de 'Imran"; fr[30]["translated_name"]["name"] = "Les Romains"   # majuscules des noms propres
 nb = Counter(s for s, _, _ in coran)
 for x in meta.iter("sura"): stop(int(x.get("ayas")) == nb[int(x.get("index"))] == fr[int(x.get("index"))]["verses_count"], "nombre de versets " + x.get("index"))
 ins("surah", ((i, x.get("name"), fr[i]["name_simple"], fr[i]["translated_name"]["name"], int(x.get("type") == "Meccan"), int(x.get("order")), nb[i], debut[i], R(pages, debut[i]), R(juz, debut[i]))

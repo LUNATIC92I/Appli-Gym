@@ -35,8 +35,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -57,6 +55,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -136,7 +135,7 @@ fun PrayersScreen(go: (Any) -> Unit, vm: PlaceViewModel = hiltViewModel(), sv: S
     val s = LocalSettings.current; var tab by rememberSaveable { mutableIntStateOf(0) }; var pick by rememberSaveable { mutableStateOf(false) }
     Page(t(R.string.prayers), actions = { IcButton(R.drawable.ic_settings, t(R.string.settings), { go(SettingsRoute) }) }) { p ->
         Column(Modifier.fillMaxSize().padding(p)) {
-            PrimaryTabRow(tab, containerColor = MaterialTheme.colorScheme.background) { listOf(R.string.times, R.string.qibla, R.string.calendar).forEachIndexed { i, l -> Tab(tab == i, { tab = i }, text = { Text(t(l)) }) } }
+            PageTabs(tab, listOf(R.string.times, R.string.qibla, R.string.calendar)) { tab = it }
             when {
                 tab == 2 -> CalendarTab(s, vm.clock, sv)
                 s.place == null || pick -> PlacePicker(vm, s.place != null, { pick = false }) { sv.set { copy(place = it) }; pick = false }
@@ -188,7 +187,7 @@ private fun TimesTab(s: Settings, place: Place, vm: PlaceViewModel, sv: Settings
             val h = HijriDate.of(date, s.hijriAdjust)
             Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
                 IcButton(R.drawable.ic_skip_previous, t(R.string.previous_day), { shift-- })
-                Column(Modifier.weight(1f).clickable { shift = 0 }, horizontalAlignment = Alignment.CenterHorizontally) { Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(LocalConfiguration.current.locales[0])), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center); Meta(t(R.string.hijri_date, h.day, loc(h.monthFr, h.monthAr), h.year)) }
+                Column(Modifier.weight(1f).clickable { shift = 0 }, horizontalAlignment = Alignment.CenterHorizontally) { Text(com.alquran.design.num(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(LocalConfiguration.current.locales[0]))), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center); Meta(t(R.string.hijri_date, h.day, loc(h.monthFr, h.monthAr), h.year)) }
                 IcButton(R.drawable.ic_skip_next, t(R.string.next_day), { shift++ })
             }
         }
@@ -198,9 +197,9 @@ private fun TimesTab(s: Settings, place: Place, vm: PlaceViewModel, sv: Settings
                     val at = day.times.getValue(pr); val isNext = next.prayer == pr && next.at == at; val on = pr in s.prayerAlerts
                     Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).background(if (isNext) MaterialTheme.colorScheme.primaryContainer else androidx.compose.ui.graphics.Color.Transparent).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(t(prayerName(pr)), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = if (pr == Prayer.SUNRISE) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
-                        Text(HM.format(at.atZone(zone)), style = MaterialTheme.typography.titleLarge.copy(fontFamily = com.alquran.design.Fonts.Sans), fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal)
+                        Text(com.alquran.design.num(HM.format(at.atZone(zone))), style = MaterialTheme.typography.titleLarge.copy(fontFamily = com.alquran.design.Fonts.Sans), fontWeight = if (isNext) FontWeight.SemiBold else FontWeight.Normal)
                         if (pr == Prayer.SUNRISE) Box(Modifier.size(48.dp))
-                        else IcButton(R.drawable.ic_notifications, t(if (on) R.string.alert_on else R.string.alert_off, t(prayerName(pr))), { if (on) sv.set { copy(prayerAlerts = prayerAlerts - pr) } else gate { sv.set { copy(prayerAlerts = prayerAlerts + pr) } } }, Modifier.testTag("alert_${pr.name}"), tint = if (on) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant)
+                        else IcButton(if (on) R.drawable.ic_notifications_fill else R.drawable.ic_notifications, t(if (on) R.string.alert_on else R.string.alert_off, t(prayerName(pr))), { if (on) sv.set { copy(prayerAlerts = prayerAlerts - pr) } else gate { sv.set { copy(prayerAlerts = prayerAlerts + pr) } } }, Modifier.testTag("alert_${pr.name}"), tint = if (on) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -237,6 +236,7 @@ private fun QiblaTab(place: Place, clock: Clock, change: () -> Unit) {
     val h = if (sensor == null) 0f else heading; val gap = ((qibla - h + 540) % 360) - 180; val aligned = sensor != null && abs(gap) < 4
     val line = MaterialTheme.colorScheme.outline; val soft = MaterialTheme.colorScheme.outlineVariant; val green = MaterialTheme.colorScheme.primary; val gold = MaterialTheme.colorScheme.secondary; val face = MaterialTheme.colorScheme.surfaceContainerLow
     val desc = t(R.string.qibla_angle, qibla.roundToInt())
+    val north = androidx.compose.ui.text.rememberTextMeasurer().measure(t(R.string.north), MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
     ListPage(PaddingValues(0.dp)) {
         item { NavRow(place.name, t(R.string.change_city), R.drawable.ic_location_on, change) }
         item {
@@ -251,6 +251,9 @@ private fun QiblaTab(place: Place, clock: Clock, change: () -> Unit) {
                         rotate(qibla, o) { drawPath(Path().apply { moveTo(o.x, o.y - r * .8f); lineTo(o.x - 13.dp.toPx(), o.y - r * .5f); lineTo(o.x, o.y - r * .57f); lineTo(o.x + 13.dp.toPx(), o.y - r * .5f); close() }, green); drawLine(green, o, Offset(o.x, o.y - r * .55f), 3.dp.toPx()) }
                     }
                     drawCircle(gold, 5.dp.toPx(), o)
+                    // Repère du nord, maintenu droit pendant la rotation.
+                    val a = Math.toRadians(-h.toDouble()); val c = o + Offset((kotlin.math.sin(a) * r * .72f).toFloat(), (-kotlin.math.cos(a) * r * .72f).toFloat())
+                    drawText(north, topLeft = c - Offset(north.size.width / 2f, north.size.height / 2f))
                 }
             }
         }
@@ -285,15 +288,15 @@ private fun CalendarTab(s: Settings, clock: Clock, sv: SettingsViewModel) {
                         if (n !in 1..len) Box(Modifier.weight(1f)) else {
                             val now = shift == 0 && n == th.day; val ev = events.any { it.day == n }
                             Column(Modifier.weight(1f).padding(2.dp).clip(MaterialTheme.shapes.small).background(if (now) MaterialTheme.colorScheme.primary else if (ev) MaterialTheme.colorScheme.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent).padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("$n", style = MaterialTheme.typography.titleSmall, color = if (now) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
-                                Text(first.plusDays(n - 1L).dayOfMonth.toString(), style = MaterialTheme.typography.labelSmall, color = if (now) MaterialTheme.colorScheme.onPrimary.copy(alpha = .8f) else MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(com.alquran.design.num(n), style = MaterialTheme.typography.titleSmall, color = if (now) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
+                                Text(com.alquran.design.num(first.plusDays(n - 1L).dayOfMonth), style = MaterialTheme.typography.labelSmall, color = if (now) MaterialTheme.colorScheme.onPrimary.copy(alpha = .8f) else MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
                 }
             }
         }
-        if (events.isNotEmpty()) item { SectionTitle(t(R.string.this_month)); events.forEach { e -> Row(Modifier.padding(vertical = 6.dp), Arrangement.spacedBy(14.dp)) { Text("${e.day}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary); Text(loc(e.fr, e.ar)) } }; HorizontalDivider(Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.outlineVariant) }
+        if (events.isNotEmpty()) item { SectionTitle(t(R.string.this_month)); events.forEach { e -> Row(Modifier.padding(vertical = 6.dp), Arrangement.spacedBy(14.dp)) { Text(com.alquran.design.num(e.day), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.secondary); Text(loc(e.fr, e.ar)) } }; HorizontalDivider(Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.outlineVariant) }
         item { Text(t(R.string.hijri_adjust), style = MaterialTheme.typography.titleMedium); Choices(listOf(-2, -1, 0, 1, 2), s.hijriAdjust, { if (it > 0) "+$it" else "$it" }) { v -> sv.set { copy(hijriAdjust = v) } }; Meta(t(R.string.hijri_note)) }
     }
 }

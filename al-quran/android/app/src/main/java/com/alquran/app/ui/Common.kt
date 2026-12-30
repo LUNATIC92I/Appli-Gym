@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.alquran.app.R
 import com.alquran.data.Settings
 import com.alquran.design.LocalArabicUi
+import com.alquran.design.num
 import com.alquran.design.Star
 import com.alquran.design.mixed
 import com.alquran.domain.Dhikr
@@ -60,7 +61,10 @@ import com.alquran.domain.Verse
 
 val LocalSettings = staticCompositionLocalOf { Settings() }
 
-@Composable fun t(@StringRes id: Int, vararg a: Any) = stringResource(id, *a)
+/** Une référence française citée dans l'interface arabe garde ses chiffres d'origine. */
+@Composable fun t(@StringRes id: Int, vararg a: Any): String = stringResource(id, *a).let { if (a.isEmpty() || a.any { x -> x is String && x.any { c -> c in 'a'..'z' } }) it else num(it) }
+/** Énumération courte, avec la virgule de la langue. */
+@Composable fun commas(vararg p: String) = p.filter { it.isNotEmpty() }.joinToString(if (LocalArabicUi.current) "، " else ", ")
 /** Choisit la version française ou arabe d'un contenu bilingue. */
 @Composable fun loc(fr: String, ar: String) = if (LocalArabicUi.current) ar.ifEmpty { fr } else fr
 
@@ -142,3 +146,18 @@ fun shareVerse(c: Context, v: Verse, s: Surah, translation: String) = buildStrin
     append(c.getString(R.string.share_ref, s.nameTr, v.ayah.key)); append("\n"); append(c.getString(if (translation == "montada") R.string.credit_montada else R.string.credit_rashid))
 }
 fun shareDhikr(d: Dhikr) = listOf(d.arabic, d.translit, d.french, d.reference).filter { it.isNotBlank() }.joinToString("\n\n")
+
+/** Plafonne l'agrandissement du texte dans un emplacement de largeur fixe. */
+@Composable
+fun CapFont(max: Float, content: @Composable () -> Unit) {
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, d.fontScale.coerceAtMost(max)), content = content)
+}
+
+/** Onglets d'une page. En très grands caractères, la rangée défile au lieu de couper les mots. */
+@Composable
+fun PageTabs(selected: Int, labels: List<Int>, pick: (Int) -> Unit) {
+    val tabs: @Composable () -> Unit = { labels.forEachIndexed { i, l -> androidx.compose.material3.Tab(selected == i, { pick(i) }, text = { Text(t(l), maxLines = 1, softWrap = false) }) } }
+    if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.2f) androidx.compose.material3.PrimaryScrollableTabRow(selected, containerColor = MaterialTheme.colorScheme.background, edgePadding = 8.dp, tabs = tabs)
+    else androidx.compose.material3.PrimaryTabRow(selected, containerColor = MaterialTheme.colorScheme.background, tabs = tabs)
+}

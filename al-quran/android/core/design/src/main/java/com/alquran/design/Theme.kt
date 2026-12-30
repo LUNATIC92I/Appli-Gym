@@ -62,7 +62,7 @@ object Fonts {
 private fun typography(arabic: Boolean): Typography {
     val title = if (arabic) Fonts.Arabic else Fonts.Reading; val body = if (arabic) Fonts.SansArabic else Fonts.Sans
     val tw = if (arabic) FontWeight.Bold else FontWeight.Medium; val k = if (arabic) 1.25f else 1f
-    fun t(size: Int, line: Int, f: FontFamily, w: FontWeight) = TextStyle(fontFamily = f, fontWeight = w, fontSize = size.sp, lineHeight = (line * k).sp,
+    fun t(size: Int, line: Int, f: FontFamily, w: FontWeight) = TextStyle(fontFamily = f, fontWeight = w, fontSize = size.sp, lineHeight = (line * k).sp, textDirection = androidx.compose.ui.text.style.TextDirection.Content, // un texte français cité dans l'interface arabe garde son sens de lecture
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
     return Typography(
         displayLarge = t(46, 52, title, tw), displayMedium = t(38, 44, title, tw), displaySmall = t(32, 38, title, tw),

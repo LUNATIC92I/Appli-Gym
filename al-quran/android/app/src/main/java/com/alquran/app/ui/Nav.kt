@@ -56,12 +56,14 @@ import kotlinx.serialization.Serializable
 @Composable
 fun AppNav(nav: NavHostController, audio: AudioController) {
     val entry by nav.currentBackStackEntryAsState(); val dest = entry?.destination
-    val go: (Any) -> Unit = { route ->
+    /** Depuis la barre, un onglet retrouve l'état où il a été laissé. Depuis un écran, on arrive toujours à sa racine. */
+    fun open(route: Any, fromBar: Boolean) {
         val tab = route is HomeRoute || route is QuranRoute || route is ZikrRoute || route is LearnRoute || route is PrayersRoute
-        nav.navigate(route) { launchSingleTop = true; if (tab) { popUpTo(nav.graph.findStartDestination().id) { saveState = route !is ZikrRoute }; restoreState = route !is ZikrRoute } }
+        nav.navigate(route) { launchSingleTop = true; if (tab) { popUpTo(nav.graph.findStartDestination().id) { saveState = fromBar }; restoreState = fromBar } }
     }
+    val go: (Any) -> Unit = { open(it, false) }
     val back: () -> Unit = { nav.popBackStack() }
-    val tabs = listOf(Triple(HomeRoute as Any, R.string.tab_home, R.drawable.ic_home), Triple(QuranRoute, R.string.quran, R.drawable.ic_menu_book), Triple(ZikrRoute(), R.string.zikr, R.drawable.ic_self_improvement),
+    val tabs = listOf(Triple(HomeRoute as Any, R.string.tab_home, R.drawable.ic_home), Triple(QuranRoute, R.string.quran, R.drawable.ic_menu_book), Triple(ZikrRoute(), R.string.zikr, R.drawable.ic_misbaha),
         Triple(LearnRoute, R.string.learn, R.drawable.ic_school), Triple(PrayersRoute, R.string.prayers, R.drawable.ic_mosque))
     val onTab = dest != null && tabs.any { dest.hasRoute(it.first::class) }
     val reading = dest?.hasRoute(ReaderRoute::class) == true
@@ -71,12 +73,13 @@ fun AppNav(nav: NavHostController, audio: AudioController) {
             Column {
                 AudioBar(audio, reading, onTab) { s, a -> if (!reading) go(ReaderRoute(s, a.coerceAtLeast(1))) }
                 AnimatedVisibility(onTab, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-                    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    // En grands caractères, les cinq libellés seraient coupés : leur taille est plafonnée.
+                    CapFont(1f) { NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                         tabs.forEach { (route, label, icon) ->
-                            NavigationBarItem(dest?.hasRoute(route::class) == true, { go(route) }, { Ic(icon) }, label = { Text(t(label), maxLines = 1) },
+                            NavigationBarItem(dest?.hasRoute(route::class) == true, { open(route, route !is ZikrRoute) }, { Ic(icon) }, label = { Text(t(label), maxLines = 1) },
                                 colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, selectedTextColor = MaterialTheme.colorScheme.onSurface, indicatorColor = MaterialTheme.colorScheme.primaryContainer))
                         }
-                    }
+                    } }
                 }
             }
         },

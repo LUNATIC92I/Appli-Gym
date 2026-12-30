@@ -77,13 +77,24 @@ fun Star(size: Dp, color: Color, modifier: Modifier = Modifier, filled: Boolean 
 }
 
 /** Numéro dans une étoile : versets, sourates, étapes. */
+/** Chiffres de l'interface : ٠١٢ en arabe, 012 en français, quel que soit le réglage régional du téléphone. */
+fun arabicNumerals(s: String) = buildString { s.forEach { append(if (it in '0'..'9') '٠' + (it - '0') else it) } }
+@Composable fun num(v: Any): String = if (LocalArabicUi.current) arabicNumerals(v.toString()) else v.toString()
+
 @Composable
 fun StarNumber(n: String, modifier: Modifier = Modifier, size: Dp = 40.dp, color: Color = MaterialTheme.colorScheme.secondary, textColor: Color = MaterialTheme.colorScheme.onSurface) {
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Star(size, color)
-        Text(n, style = MaterialTheme.typography.labelMedium.copy(fontSize = if (n.length > 2) 10.sp else 12.sp), color = textColor, maxLines = 1)
+        Text(num(n), style = MaterialTheme.typography.labelMedium.copy(fontSize = if (n.length > 2) 10.sp else 12.sp), color = textColor, maxLines = 1)
     }
 }
+
+/**
+ * La source sépare les signes de pause du mot par une espace. À l'affichage seulement, le signe est posé sur la fin du mot, comme dans les mushafs.
+ * Le texte enregistré, copié ou partagé garde sa forme d'origine.
+ */
+fun drawnQuran(text: String) = text.replace(PAUSE, "")
+private val PAUSE = Regex(" (?=[\u06D6-\u06DC])")
 
 /** Texte coranique. Toujours de droite à gauche, quelle que soit la langue de l'interface. */
 @Composable
@@ -93,13 +104,13 @@ fun QuranText(text: AnnotatedString, size: Int, modifier: Modifier = Modifier, c
     }
 }
 @Composable
-fun QuranText(text: String, size: Int, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurface, align: TextAlign = TextAlign.Start) = QuranText(AnnotatedString(text), size, modifier, color, align)
+fun QuranText(text: String, size: Int, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurface, align: TextAlign = TextAlign.Start) = QuranText(AnnotatedString(drawnQuran(text)), size, modifier, color, align)
 
 /** Texte arabe non coranique : invocations, hadiths, commentaires. */
 @Composable
 fun ArabicText(text: String, modifier: Modifier = Modifier, size: Int = 22, color: Color = MaterialTheme.colorScheme.onSurface, align: TextAlign = TextAlign.Start, bold: Boolean = false, maxLines: Int = Int.MAX_VALUE) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Text(text, modifier, color = color, textAlign = align, maxLines = maxLines, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+        Text(drawnQuran(text), modifier, color = color, textAlign = align, maxLines = maxLines, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             style = TextStyle(fontFamily = Fonts.Arabic, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, fontSize = size.sp, lineHeight = (size * 1.8f).sp, textDirection = TextDirection.Rtl, localeList = LocaleList("ar")))
     }
 }
@@ -122,7 +133,7 @@ fun mixed(text: String, note: Color? = null): AnnotatedString = buildAnnotatedSt
 @Composable
 fun ReadingText(text: String, modifier: Modifier = Modifier, size: Int = 18, color: Color = MaterialTheme.colorScheme.onSurface, italic: Boolean = false, align: TextAlign = TextAlign.Start, notes: Boolean = false, maxLines: Int = Int.MAX_VALUE) {
     Text(mixed(text, if (notes) MaterialTheme.colorScheme.secondary else null), modifier, color = color, textAlign = align, maxLines = maxLines, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-        style = TextStyle(fontFamily = Fonts.Reading, fontSize = size.sp, lineHeight = (size * 1.45f).sp, fontStyle = if (italic) androidx.compose.ui.text.font.FontStyle.Italic else androidx.compose.ui.text.font.FontStyle.Normal))
+        style = TextStyle(textDirection = TextDirection.Content, fontFamily = Fonts.Reading, fontSize = size.sp, lineHeight = (size * 1.45f).sp, fontStyle = if (italic) androidx.compose.ui.text.font.FontStyle.Italic else androidx.compose.ui.text.font.FontStyle.Normal))
 }
 
 @Composable

@@ -45,7 +45,7 @@ android {
     }
     buildFeatures { buildConfig = true; compose = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    testOptions { unitTests { isIncludeAndroidResources = true; isReturnDefaultValues = true; all { it.systemProperty("roborazzi.test.record", "true") } } }
+    testOptions { unitTests { isIncludeAndroidResources = true; isReturnDefaultValues = true; all { it.testLogging.showStandardStreams = System.getenv("DIAG") != null; it.systemProperty("roborazzi.test.record", "true") } } }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     lint { abortOnError = true; disable += listOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi") }
 }

@@ -270,7 +270,9 @@
     <string name="recite_prompt">اتل الآية من حفظك ثم تحقق.</string>
     <string name="reciter">القارئ</string>
     <string name="reduce">تصغير</string>
-    <string name="reference_line">المرجع: %1$s</string>
+    <string name="reference_line">المرجع:\n%1$s</string>
+    <string name="north">ش</string>
+    <string name="stat_quiz_none">اختبارات مكتملة</string>
     <string name="remind_evening">أذكار المساء</string>
     <string name="remind_morning">أذكار الصباح</string>
     <string name="remind_prayers">الصلوات</string>

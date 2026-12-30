@@ -102,7 +102,7 @@ class ContentRepository(private val dao: ContentDao) {
         )
     }
 
-    private fun AyahEntity.model() = Ayah(id, surah, number, text, translit, page, juz, quarter, sajda)
+    private fun AyahEntity.model() = Ayah(id, surah, number, text, translit.replace("AA", "ʿ"), page, juz, quarter, sajda)
     private fun category(c: CategoryRow) = Category(c.id, c.kind, c.titleFr, c.titleAr, c.count)
     /** Pour un passage coranique, le texte est lu dans la table du Coran, jamais recopié ailleurs. */
     private suspend fun DhikrRow.model(): Dhikr {

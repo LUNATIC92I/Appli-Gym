@@ -25,8 +25,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -101,7 +99,7 @@ fun ZikrHubScreen(initial: Int, go: (Any) -> Unit, vm: ZikrHubViewModel = hiltVi
     val state by vm.state.collectAsStateWithLifecycle(); var tab by rememberSaveable(initial) { mutableIntStateOf(initial) }
     Page(t(R.string.zikr_title), actions = { IcButton(R.drawable.ic_search, t(R.string.search), { go(SearchRoute) }) }) { p ->
         Column(Modifier.fillMaxSize().padding(p)) {
-            PrimaryTabRow(tab, containerColor = MaterialTheme.colorScheme.background) { Tab(tab == 0, { tab = 0 }, text = { Text(t(R.string.zikr_daily)) }); Tab(tab == 1, { tab = 1 }, text = { Text(t(R.string.duas)) }) }
+            PageTabs(tab, listOf(R.string.zikr_daily, R.string.duas)) { tab = it }
             val s = state ?: return@Column Loading()
             ListPage(androidx.compose.foundation.layout.PaddingValues(0.dp), gap = 0.dp) {
                 if (tab == 0) item {
@@ -233,7 +231,7 @@ fun TasbihScreen(back: () -> Unit, vm: TasbihViewModel = hiltViewModel()) {
             }
             item { Box(Modifier.fillMaxWidth(), Alignment.Center) { Dial(s) { val goal = vm.tap(); if (set.vibrate) vibrate(c, goal) } } }
             item {
-                Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
+                androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(4.dp)) {
                     IcButton(R.drawable.ic_remove, t(R.string.undo_one), vm::undo, enabled = s.count > 0); IcButton(R.drawable.ic_restart_alt, t(R.string.reset), vm::reset, enabled = s.count > 0)
                     OutlinedButton({ goalDialog = true }) { Text(t(R.string.goal_value, s.goal)) }; Button(vm::save, enabled = s.count > 0) { Text(t(R.string.save)) }
                 }
@@ -275,7 +273,7 @@ private fun Dial(s: TasbihState, onTap: () -> Unit) {
             drawPath(starPath(c, r * .84f), gold.copy(alpha = .55f), style = Stroke(1.dp.toPx())); drawPath(starPath(c, r * .76f), gold.copy(alpha = .25f), style = Stroke(1.dp.toPx()))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(s.count.toString(), style = MaterialTheme.typography.displayLarge.copy(fontFamily = Fonts.Sans, fontSize = androidx.compose.ui.unit.TextUnit(60f, androidx.compose.ui.unit.TextUnitType.Sp), lineHeight = androidx.compose.ui.unit.TextUnit(66f, androidx.compose.ui.unit.TextUnitType.Sp)), color = MaterialTheme.colorScheme.onSurface)
+            Text(com.alquran.design.num(s.count), style = MaterialTheme.typography.displayLarge.copy(fontFamily = Fonts.Sans, fontSize = androidx.compose.ui.unit.TextUnit(60f, androidx.compose.ui.unit.TextUnitType.Sp), lineHeight = androidx.compose.ui.unit.TextUnit(66f, androidx.compose.ui.unit.TextUnitType.Sp)), color = MaterialTheme.colorScheme.onSurface)
             Meta(if (s.count >= s.goal) t(R.string.rounds, s.count / s.goal) else t(R.string.goal_value, s.goal))
         }
     }
