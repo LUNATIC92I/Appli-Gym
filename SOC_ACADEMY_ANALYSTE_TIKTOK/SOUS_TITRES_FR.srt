@@ -1,0 +1,130 @@
+1
+00:00:01,100 --> 00:00:03,650
+Chaque seconde, des milliers
+de cyberattaques
+
+2
+00:00:03,700 --> 00:00:05,830
+tentent de compromettre
+les systèmes informatiques
+
+3
+00:00:05,880 --> 00:00:06,580
+des organisations.
+
+4
+00:00:07,547 --> 00:00:09,807
+Mais qui veille réellement
+à leur sécurité ?
+
+5
+00:00:10,600 --> 00:00:12,260
+Au cœur de la défense
+numérique,
+
+6
+00:00:12,460 --> 00:00:14,200
+l'analyste SOC surveille,
+
+7
+00:00:14,280 --> 00:00:16,910
+détecte et identifie
+les comportements suspects
+
+8
+00:00:16,960 --> 00:00:19,580
+grâce aux technologies
+de cybersécurité.
+
+9
+00:00:22,500 --> 00:00:25,860
+Son rôle ne consiste pas simplement
+à recevoir des alertes.
+
+10
+00:00:26,260 --> 00:00:27,980
+Il doit comprendre
+les attaques,
+
+11
+00:00:28,160 --> 00:00:29,930
+analyser les preuves
+numériques,
+
+12
+00:00:29,980 --> 00:00:32,090
+identifier les techniques
+des adversaires
+
+13
+00:00:32,140 --> 00:00:34,060
+et déterminer
+le niveau de risque.
+
+14
+00:00:36,700 --> 00:00:38,360
+Lorsqu'une menace
+est confirmée,
+
+15
+00:00:38,420 --> 00:00:40,890
+l'analyste SOC participe
+à la réponse à incident
+
+16
+00:00:40,940 --> 00:00:43,150
+afin de limiter
+les impacts et protéger
+
+17
+00:00:43,200 --> 00:00:44,760
+les infrastructures
+critiques.
+
+18
+00:00:47,000 --> 00:00:48,530
+Vous souhaitez maîtriser
+les compétences
+
+19
+00:00:48,580 --> 00:00:50,420
+d'un véritable
+analyste SOC ?
+
+20
+00:00:51,201 --> 00:00:53,691
+Découvrez SOC ACADEMY,
+votre plateforme
+
+21
+00:00:53,741 --> 00:00:56,261
+de formation dédiée
+à la cybersécurité.
+
+22
+00:00:56,730 --> 00:00:58,310
+Développez vos compétences,
+
+23
+00:00:58,530 --> 00:01:00,860
+entraînez-vous à analyser
+les menaces et préparez-vous
+
+24
+00:01:00,910 --> 00:01:01,990
+aux réalités du terrain.
+
+25
+00:01:03,600 --> 00:01:07,940
+SOC ACADEMY. Apprenez.
+Analysez. Protégez.
+
+26
+00:01:08,283 --> 00:01:11,243
+Formez-vous aux métiers
+du Security Operations Center.
+
+27
+00:01:11,706 --> 00:01:16,866
+Inscrivez-vous dès maintenant
+sur www.cybersecurity-soc.com.

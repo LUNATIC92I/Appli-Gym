@@ -1,0 +1,5 @@
+// node rendu.js stills t1,t2,...  |  node rendu.js part i n
+const {chromium}=require('playwright'),fs=require('fs');const [,,mode,a,b]=process.argv;(async()=>{const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto('http://localhost:8124/film.html');await p.waitForFunction('window.ok',null,{timeout:90000});
+const D=process.env.OUT||'images';fs.mkdirSync(D,{recursive:true});const go=async(t,n)=>fs.writeFileSync(`${D}/${n}.jpg`,Buffer.from(await p.evaluate(t=>F(t),t),'base64'));
+if(mode=='stills'){for(const t of a.split(','))await go(+t,'s_'+(+t).toFixed(2).padStart(5,'0'))}else{const end=await p.evaluate('TL.end'),N=Math.round(end*30),t0=Date.now();for(let i=+a;i<N;i+=+b){const n=String(i).padStart(5,'0');if(fs.existsSync(`${D}/${n}.jpg`))continue;await go(i/30,n);if(process.env.MAX&&Date.now()-t0>+process.env.MAX*1000)break}}
+await br.close()})()

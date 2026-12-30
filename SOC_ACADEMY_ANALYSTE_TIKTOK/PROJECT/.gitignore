@@ -1,0 +1,11 @@
+node_modules/
+images/
+rushes/
+web/ft/
+web/three
+/*.wav
+__pycache__/
+ecran/
+.srv
+fond.wav
+web/test.html~
