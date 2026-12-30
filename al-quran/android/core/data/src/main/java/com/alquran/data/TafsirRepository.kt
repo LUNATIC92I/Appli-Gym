@@ -19,7 +19,6 @@ import retrofit2.http.Url
 import java.io.IOException
 
 @Serializable data class RemoteAyah(val surah: Int, val ayah: Int, val text: String)
-@Serializable data class RemoteSurah(val ayahs: List<RemoteAyah>)
 
 interface TafsirApi {
     @GET suspend fun ayah(@Url url: String): RemoteAyah
@@ -62,8 +61,8 @@ class TafsirRepository(private val content: ContentDao, private val user: UserDa
     suspend fun downloadSurah(source: String, surah: Int): Int = withContext(Dispatchers.IO) {
         val s = content.surahs()[surah - 1]
         val hashes = content.tafsirHashes(source, s.firstAyah, s.firstAyah + s.ayahCount - 1).associate { it.ayah to it.hash }
-        val body = attempt("${REMOTE.getValue(source)}/$surah.json") { u -> api.surah(u).use { json.decodeFromStream<RemoteSurah>(it.byteStream()) } } ?: throw IOException("Réseau indisponible")
-        val rows = body.ayahs.map { TafsirCache(source, s.firstAyah + it.ayah - 1, it.text) }
+        val body = attempt("${REMOTE.getValue(source)}/$surah.json") { u -> api.surah(u).use { json.decodeFromStream<List<RemoteAyah>>(it.byteStream()) } } ?: throw IOException("Réseau indisponible")
+        val rows = body.map { TafsirCache(source, s.firstAyah + it.ayah - 1, it.text) }
         rows.forEach { if (Integrity.short(it.text) != hashes[it.ayah]) throw IntegrityException("$source ${it.ayah}") }
         if (rows.size != hashes.size) throw IntegrityException("$source $surah : ${rows.size} sur ${hashes.size}")
         rows.chunked(50).forEach { user.cache(it) }

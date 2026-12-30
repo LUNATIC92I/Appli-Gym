@@ -38,19 +38,23 @@ data class Transfer(val state: TransferState, val done: Int = 0, val total: Int 
 
 class Downloads(private val work: WorkManager) {
     private val net = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
-    fun audio(reciter: String, surah: Int) { work.enqueueUniqueWork("audio-$reciter-$surah", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<AudioWorker>().setConstraints(net).setInputData(workDataOf("reciter" to reciter, "surah" to surah)).addTag("audio").build()) }
+    fun audio(reciter: String, surah: Int) { work.enqueueUniqueWork("audio-$reciter-$surah", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<AudioWorker>().setConstraints(net).setInputData(workDataOf("reciter" to reciter, "surah" to surah)).addTag("audio").addTag("audio-$reciter-$surah").build()) }
     fun tafsir(source: String, surah: Int) { work.enqueueUniqueWork("tafsir-$source-$surah", ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<TafsirWorker>().setConstraints(net).setInputData(workDataOf("source" to source, "surah" to surah)).addTag("tafsir").build()) }
     fun cancelAudio(reciter: String, surah: Int) { work.cancelUniqueWork("audio-$reciter-$surah") }
     fun audioState(reciter: String, surah: Int) = state("audio-$reciter-$surah")
     fun tafsirState(source: String, surah: Int) = state("tafsir-$source-$surah")
     private fun state(name: String): Flow<Transfer> = work.getWorkInfosForUniqueWorkFlow(name).map { l ->
-        val i = l.lastOrNull() ?: return@map Transfer(TransferState.NONE)
-        when (i.state) {
-            WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED -> Transfer(TransferState.WAITING)
-            WorkInfo.State.RUNNING -> Transfer(TransferState.RUNNING, i.progress.getInt("done", 0), i.progress.getInt("total", 0))
-            WorkInfo.State.SUCCEEDED -> Transfer(TransferState.DONE)
-            WorkInfo.State.FAILED -> Transfer(TransferState.FAILED)
-            WorkInfo.State.CANCELLED -> Transfer(TransferState.NONE)
-        }
+        l.lastOrNull()?.let(::transfer) ?: Transfer(TransferState.NONE)
+    }
+    /** État des téléchargements audio en cours ou récents d'un récitateur, par sourate. */
+    fun audioAll(reciter: String): Flow<Map<Int, Transfer>> = work.getWorkInfosByTagFlow("audio").map { l ->
+        l.mapNotNull { i -> i.tags.firstOrNull { it.startsWith("audio-") && it.substringAfter("audio-").substringBeforeLast('-') == reciter }?.substringAfterLast('-')?.toIntOrNull()?.let { it to transfer(i) } }.toMap()
+    }
+    private fun transfer(i: WorkInfo) = when (i.state) {
+        WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED -> Transfer(TransferState.WAITING)
+        WorkInfo.State.RUNNING -> Transfer(TransferState.RUNNING, i.progress.getInt("done", 0), i.progress.getInt("total", 0))
+        WorkInfo.State.SUCCEEDED -> Transfer(TransferState.DONE)
+        WorkInfo.State.FAILED -> Transfer(TransferState.FAILED)
+        WorkInfo.State.CANCELLED -> Transfer(TransferState.NONE)
     }
 }

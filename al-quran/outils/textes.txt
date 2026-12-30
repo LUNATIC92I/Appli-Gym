@@ -1,0 +1,430 @@
+app_name|AL-QURAN|AL-QURAN
+add_bookmark|Ajouter un signet|إضافة علامة
+add_favorite|Ajouter aux favoris|إضافة إلى المفضلة
+again|Recommencer|إعادة
+alert_off|Activer le rappel pour %1$s|تفعيل التذكير لصلاة %1$s
+alert_on|Désactiver le rappel pour %1$s|إيقاف التذكير لصلاة %1$s
+appearance|Apparence|المظهر
+arabic_and_explanation|Texte arabe et explication|النص العربي والشرح
+arabic_only|Cet ouvrage est proposé dans sa langue d'origine, l'arabe.|هذا الكتاب متاح بلغته الأصلية.
+arabic_size|Taille du texte arabe : %1$d|حجم النص العربي: %1$d
+ask_facts|Combien de versets compte cette sourate ?|كم عدد آيات هذه السورة؟
+ask_meaning|Quelle est la traduction de ce verset ?|ما ترجمة هذه الآية؟
+ask_next|Quel verset vient ensuite ?|ما الآية التالية؟
+ask_surah|Dans quelle sourate se trouve ce verset ?|في أي سورة هذه الآية؟
+ask_word|Quel mot manque dans ce verset ?|ما الكلمة الناقصة في هذه الآية؟
+asr|Asr|العصر
+asr_hanafi|Asr selon l'école hanafite|العصر على المذهب الحنفي
+asr_majority|Asr selon les écoles malikite, chaféite et hanbalite|العصر على مذهب الجمهور
+audio|Écoute|الاستماع
+audio_failed|Lecture impossible. Vérifiez la connexion, puis réessayez.|تعذر التشغيل. تحقق من الاتصال ثم أعد المحاولة.
+audio_loading|Chargement|جار التحميل
+available_offline|Disponible hors connexion|متاح دون اتصال
+back|Retour|رجوع
+back_to_learn|Retour à l'apprentissage|العودة إلى التعلم
+begin|Commencer|ابدأ
+bell_hint|Touchez une cloche pour être averti à l'heure de la prière. Aucun rappel n'est actif par défaut.|المس الجرس لتلقي تنبيه عند وقت الصلاة. لا يوجد تذكير مفعل تلقائيا.
+bookmarked|Signet|علامة
+bookmarks|Signets|العلامات
+bookmarks_history|Signets et historique de lecture|العلامات وسجل القراءة
+browse_topics|Parcourir les enseignements|تصفح الموضوعات
+calendar|Calendrier|التقويم
+calibrate|Boussole peu précise : décrivez un huit avec le téléphone.|البوصلة غير دقيقة: حرك الهاتف على شكل الرقم ثمانية.
+cancel|Annuler|إلغاء
+change_city|Changer de ville|تغيير المدينة
+change_formula|Changer de formule|تغيير الذكر
+change_options|Modifier les options|تغيير الخيارات
+channel_practice|Lecture et zikr|القراءة والأذكار
+channel_prayer|Heures de prière|أوقات الصلاة
+choose_city_prompt|Choisissez une ville pour afficher les heures de prière|اختر مدينة لعرض أوقات الصلاة
+choose_formula|Choisir une formule|اختيار الذكر
+choose_surah|Choisir une sourate|اختيار سورة
+clear|Effacer|مسح
+compass_note|Éloignez le téléphone des objets métalliques. La boussole d'un téléphone reste approximative : en cas de doute, vérifiez avec la mosquée la plus proche.|أبعد الهاتف عن المعادن. بوصلة الهاتف تقريبية، وعند الشك تحقق من أقرب مسجد.
+confirm|Confirmer|تأكيد
+continue_reading|Continuer la lecture|متابعة القراءة
+continuous_note|Sans traduction ni phonétique, le texte s'affiche en lecture continue, page par page.|عند إخفاء الترجمة والكتابة الصوتية يعرض النص متصلا صفحة بعد صفحة.
+copy|Copier|نسخ
+count_action|Compter|عد
+credit_montada|Traduction : Noor International Center, QuranEnc.com|الترجمة: مركز نور إنترناشيونال، QuranEnc.com
+credit_rashid|Traduction : Rachid Maach, QuranEnc.com|الترجمة: رشيد معاش، QuranEnc.com
+daily_dhikr_goal|Objectif quotidien de zikr|الهدف اليومي للأذكار
+daily_goal|Objectif quotidien de lecture|الهدف اليومي للقراءة
+data_local|Vos données restent sur cet appareil.|بياناتك محفوظة على هذا الجهاز فقط.
+data_text|Aucun compte, aucune collecte. Pour changer d'appareil, exportez vos données dans un fichier, puis importez ce fichier. Le fichier n'est pas chiffré : conservez-le en lieu sûr.|لا حساب ولا جمع للبيانات. لنقل بياناتك إلى جهاز آخر صدرها إلى ملف ثم استوردها. الملف غير مشفر فاحفظه في مكان آمن.
+delete|Supprimer|حذف
+delete_all|Tout supprimer|حذف الكل
+delete_all_confirm|Supprimer toutes les récitations téléchargées, pour tous les récitateurs ?|حذف جميع التلاوات المحملة لكل القراء؟
+details|Détails|التفاصيل
+dhikr_source_note|Textes et références repris de La Citadelle du Musulman et du Coran. Le degré d'authenticité indiqué est celui donné par l'ouvrage.|النصوص والمراجع من حصن المسلم والقرآن الكريم، ودرجة الصحة كما وردت في الكتاب.
+dhikr_week_caption|Répétitions des sept derniers jours|الأذكار خلال الأيام السبعة الأخيرة
+dhuhr|Dhouhr|الظهر
+display|Affichage|العرض
+done|Terminé|مكتمل
+done_of|%1$d sur %2$d|%1$d من %2$d
+download|Télécharger|تحميل
+download_failed|Échec du téléchargement. Réessayez.|فشل التحميل. أعد المحاولة.
+download_surah|Télécharger la sourate|تحميل السورة
+downloads|Téléchargements|التحميلات
+downloads_intro|Le texte, les traductions et trois ouvrages d'exégèse sont déjà disponibles hors connexion. Téléchargez ici les récitations à écouter sans réseau.|النص والترجمات وثلاثة كتب في التفسير متاحة دون اتصال. حمل هنا التلاوات للاستماع دون شبكة.
+downloads_text|Récitations disponibles hors connexion|التلاوات المتاحة دون اتصال
+dua|Invocation|دعاء
+duas|Invocations|الأدعية
+duas_and_zikr|Invocations et zikr|الأدعية والأذكار
+edit_name|Modifier le prénom|تعديل الاسم
+erase|Effacer mes données|مسح بياناتي
+erase_confirm|Signets, favoris, historique, mémorisation et réglages seront effacés de cet appareil. Cette action est définitive.|ستمسح العلامات والمفضلة والسجل والحفظ والإعدادات من هذا الجهاز. لا يمكن التراجع عن ذلك.
+erase_failed|Les données n'ont pas pu être effacées.|تعذر مسح البيانات.
+erase_ok|Vos données ont été effacées.|تم مسح بياناتك.
+evening_zikr|Zikr du soir|أذكار المساء
+exact_allow|Autoriser les alarmes précises|السماح بالمنبهات الدقيقة
+exact_text|Sans l'autorisation des alarmes précises, Android peut retarder les rappels de plusieurs minutes.|دون إذن المنبهات الدقيقة قد يؤخر النظام التذكير عدة دقائق.
+example|Exemple dans le Coran|مثال من القرآن
+explanation|Explication|الشرح
+export|Exporter|تصدير
+export_failed|L'export a échoué. Choisissez un autre emplacement.|فشل التصدير. اختر موقعا آخر.
+export_ok|Vos données ont été exportées.|تم تصدير بياناتك.
+facing_qibla|Vous êtes face à la Qibla|أنت متجه إلى القبلة
+fajr|Fajr|الفجر
+favorites|Favoris|المفضلة
+filter_surah|Nom ou numéro de sourate|اسم السورة أو رقمها
+fingerprint|Empreinte : %1$s|البصمة: %1$s
+first_name|Prénom (facultatif)|الاسم (اختياري)
+fonts_line|Polices : Amiri et Amiri Quran, EB Garamond, IBM Plex Sans et IBM Plex Sans Arabic, sous licence SIL Open Font. Icônes : Material Symbols, licence Apache 2.0. Calcul des prières : bibliothèque Adhan, licence MIT.|الخطوط: أميري وأميري قرآن وEB Garamond وIBM Plex Sans برخصة SIL. الأيقونات: Material Symbols برخصة Apache 2.0. حساب المواقيت: مكتبة Adhan برخصة MIT.
+free_count|Compteur libre|عداد حر
+from_to|Du %1$s au %2$s|من %1$s إلى %2$s
+go_to_verse|Aller à un verset|الانتقال إلى آية
+goal|Objectif|الهدف
+goal_done|Objectif du jour atteint. Versets lus : %1$d|تحقق هدف اليوم. الآيات المقروءة: %1$d
+goal_hint|Nombre de répétitions|عدد المرات
+goal_progress|Versets lus aujourd'hui : %1$d sur %2$d|الآيات المقروءة اليوم: %1$d من %2$d
+goal_value|Objectif : %1$d|الهدف: %1$d
+goals|Objectifs|الأهداف
+greeting|As-salamu alaykum|السلام عليكم
+greeting_name|As-salamu alaykum, %1$s|السلام عليكم، %1$s
+hadith_source|Source : HadeethEnc.com, hadith n° %1$d|المصدر: موسوعة الأحاديث النبوية، رقم %1$d
+hadiths|Hadiths|الأحاديث
+hanafi|Asr selon l'école hanafite|العصر على المذهب الحنفي
+hanafi_text|L'heure du Asr est plus tardive|يدخل وقت العصر متأخرا
+hidden_word|Mot masqué, toucher pour révéler|كلمة مخفية، المس للإظهار
+hide_notes|Masquer les notes|إخفاء الحواشي
+hijri_adjust|Correction selon l'observation locale, en jours|تعديل التاريخ حسب الرؤية المحلية بالأيام
+hijri_date|%1$d %2$s %3$d|%1$d %2$s %3$d هـ
+hijri_month|%1$s %2$d|%1$s %2$d هـ
+hijri_note|Calendrier Umm Al-Qura. Le début des mois peut différer d'un jour ou deux selon l'observation du croissant dans votre pays.|تقويم أم القرى. قد يختلف أول الشهر يوما أو يومين حسب رؤية الهلال في بلدك.
+history|Histoire de l'islam|التاريخ الإسلامي
+history_disclaimer|Le texte de présentation est pédagogique. Les dates anciennes sont approximatives lorsque les sources divergent.|نص العرض تعليمي، والتواريخ القديمة تقريبية عند اختلاف المصادر.
+history_intro|Chaque récit s'appuie sur des versets, des hadiths référencés ou des ouvrages reconnus.|يستند كل موضوع إلى آيات أو أحاديث موثقة أو كتب معتبرة.
+hizb|Hizb|الأحزاب
+hizb_n|Hizb %1$d|الحزب %1$d
+how_recall|Comment l'avez-vous récité ?|كيف كان استحضارك؟
+how_recall_word|Vous en souveniez-vous ?|هل تذكرتها؟
+import_|Importer|استيراد
+import_confirm|Les données actuelles de cet appareil seront remplacées par celles du fichier.|ستستبدل بيانات هذا الجهاز بمحتوى الملف.
+import_failed|Ce fichier n'est pas une sauvegarde valide. Vos données n'ont pas été modifiées.|هذا الملف ليس نسخة صالحة. لم تتغير بياناتك.
+import_ok|Vos données ont été restaurées.|تمت استعادة بياناتك.
+in_hours|dans %1$d h %2$d min|بعد %1$d س %2$d د
+in_minutes|dans %1$d min|بعد %1$d د
+in_revision|Passage ajouté à la révision|أضيف المقطع إلى المراجعة
+integrity|Intégrité du texte coranique|سلامة النص القرآني
+integrity_ko|Le texte présent sur cet appareil diffère de la source. Réinstallez l'application avant de l'utiliser.|النص على هذا الجهاز يختلف عن المصدر. أعد تثبيت التطبيق قبل استعماله.
+integrity_ok|Les 6236 versets sont identiques à la source Tanzil.|الآيات الـ٦٢٣٦ مطابقة لنص مشروع تنزيل.
+integrity_text|Recalcule l'empreinte des 6236 versets présents sur cet appareil et la compare à celle du texte publié par Tanzil.|يعيد حساب بصمة الآيات الـ٦٢٣٦ على هذا الجهاز ويقارنها ببصمة نص تنزيل المنشور.
+isha|Isha|العشاء
+items_count|Invocations : %1$d|عدد الأدعية: %1$d
+journey|Mon parcours spirituel|مسيرتي الروحية
+juz|Juz|الأجزاء
+juz_n|Juz %1$d|الجزء %1$d
+kaaba_distance|Distance de la Kaaba : %1$d km|المسافة إلى الكعبة: %1$d كم
+kind_editorial|Présentation pédagogique|عرض تعليمي
+kind_facts|Nombre de versets|عدد الآيات
+kind_hadith|Hadiths|الأحاديث
+kind_meaning|Traduction|الترجمة
+kind_next|Verset suivant|الآية التالية
+kind_quran|Coran|القرآن الكريم
+kind_surah|Sourate|السورة
+kind_word|Mot manquant|الكلمة الناقصة
+language|Langue|اللغة
+last_quizzes|Derniers quiz|آخر الاختبارات
+learn|Apprendre|التعلم
+lesson_n|Leçon %1$d|الدرس %1$d
+lessons|Enseignements à retenir|ما يستفاد
+licence_line|Conditions : %1$s|شروط الاستعمال: %1$s
+listen|Écouter|استماع
+listen_from_here|Écouter à partir d'ici|الاستماع من هنا
+listen_passage|Écouter le passage|الاستماع إلى المقطع
+listen_surah|Écouter la sourate|الاستماع إلى السورة
+locating|Recherche en cours|جار تحديد الموقع
+location_denied|Autorisation refusée. Vous pouvez choisir une ville dans la liste.|لم يمنح الإذن. يمكنك اختيار مدينة من القائمة.
+location_failed|Position introuvable. Choisissez une ville dans la liste.|تعذر تحديد الموقع. اختر مدينة من القائمة.
+loop_passage|Répéter le passage en boucle|تكرار المقطع باستمرار
+maghrib|Maghrib|المغرب
+mask_0|Texte complet|النص كاملا
+mask_1|Un quart des mots masqués|إخفاء ربع الكلمات
+mask_2|La moitié des mots masqués|إخفاء نصف الكلمات
+mask_3|Trois quarts des mots masqués|إخفاء ثلاثة أرباع الكلمات
+mask_4|Tous les mots masqués|إخفاء جميع الكلمات
+meccan|mecquoise|مكية
+medinan|médinoise|مدنية
+memo_add|Ajouter à la mémorisation|إضافة إلى الحفظ
+memo_remove|Retirer de la mémorisation|إزالة من الحفظ
+memo_start|Commencer la mémorisation|ابدأ الحفظ
+memo_start_text|Quelques versets par jour, puis une révision espacée pour les ancrer.|آيات قليلة كل يوم ثم مراجعة متباعدة لتثبيتها.
+memo_summary|Versets suivis : %1$d. Ancrés, c'est-à-dire revus à plus de %3$d jours d'intervalle : %2$d.|الآيات في المتابعة: %1$d. الراسخة، أي التي تتباعد مراجعتها أكثر من %3$d يوما: %2$d.
+memorize_surah|Mémoriser une sourate|حفظ سورة
+memorize_text|Écouter, répéter, masquer les mots|استماع وتكرار وإخفاء الكلمات
+memorized_button|J'ai mémorisé ce passage|حفظت هذا المقطع
+method|Méthode de calcul|طريقة الحساب
+method_line|Méthode : %1$s. %2$s.|الطريقة: %1$s. %2$s.
+minus_minute|Une minute de moins|دقيقة أقل
+minutes|%1$d min|%1$d د
+morning_zikr|Zikr du matin|أذكار الصباح
+my_data|Mes données|بياناتي
+my_memorization|Ma mémorisation|حفظي
+next|Suivant|التالي
+next_day|Jour suivant|اليوم التالي
+next_lesson|Leçon suivante : %1$s|الدرس التالي: %1$s
+next_month|Mois suivant|الشهر التالي
+next_surah|Sourate suivante|السورة التالية
+next_verse|Verset suivant|الآية التالية
+no_asbab|Al-Wahidi ne rapporte pas de circonstance de révélation pour ce verset.|لم يذكر الواحدي سبب نزول لهذه الآية.
+no_bookmark|Aucun signet pour le moment. Touchez un verset pendant la lecture pour en ajouter un.|لا توجد علامات بعد. المس آية أثناء القراءة لإضافة علامة.
+no_city|Aucune ville trouvée. Essayez une ville voisine plus grande.|لم يعثر على المدينة. جرب مدينة مجاورة أكبر.
+no_compass|Cet appareil n'a pas de boussole. Orientez-vous avec l'angle indiqué depuis le nord.|لا توجد بوصلة في هذا الجهاز. استعن بالزاوية المبينة من الشمال.
+no_favorite|Aucun favori pour le moment. Le cœur ajoute une sourate, un verset, une invocation ou un enseignement.|لا توجد عناصر مفضلة بعد. استعمل رمز القلب لإضافة سورة أو آية أو دعاء أو موضوع.
+no_history|Vos lectures apparaîtront ici.|ستظهر قراءاتك هنا.
+no_memo|Les versets mémorisés apparaîtront ici, sourate par sourate.|ستظهر هنا الآيات المحفوظة سورة بعد سورة.
+no_name|Mon espace|صفحتي
+no_result|Aucun résultat pour « %1$s ». Essayez un autre mot, ou une référence comme 2:255.|لا نتائج عن « %1$s ». جرب كلمة أخرى أو رقما مثل 2:255.
+no_session|Les séances enregistrées apparaîtront ici.|ستظهر هنا الجلسات المحفوظة.
+no_surah|Aucune sourate ne correspond.|لا توجد سورة مطابقة.
+no_tafsir|Cet ouvrage ne contient pas d'entrée pour ce verset.|لا يوجد في هذا الكتاب شرح لهذه الآية.
+no_topics|Aucun enseignement de l'application ne cite encore ce verset.|لا يوجد موضوع في التطبيق يستشهد بهذه الآية بعد.
+none|Aucun|لا شيء
+none_yet|Aucun|لا يوجد
+notif_before|Bientôt la prière : %1$s|اقترب وقت صلاة %1$s
+notif_dhikr_text|Quelques minutes pour les invocations du moment.|دقائق معدودة لأذكار هذا الوقت.
+notif_evening|Zikr du soir|أذكار المساء
+notif_morning|Zikr du matin|أذكار الصباح
+notif_off_text|Les notifications sont bloquées pour cette application. Vous pouvez les autoriser dans les réglages du téléphone.|الإشعارات محظورة لهذا التطبيق. يمكنك السماح بها من إعدادات الهاتف.
+notif_off_title|Notifications désactivées|الإشعارات معطلة
+notif_prayer|Heure de la prière : %1$s|حان وقت صلاة %1$s
+notif_prayer_text|À %1$s|الساعة %1$s
+notif_reading|Lecture du Coran|قراءة القرآن
+notif_reading_text|Reprenez là où vous vous étiez arrêté.|تابع من حيث توقفت.
+offsets|Ajustement en minutes|تعديل بالدقائق
+offsets_text|Pour suivre les horaires de votre mosquée.|لموافقة مواقيت مسجدك.
+ok|Valider|موافق
+on_demand|Consultation en ligne ou téléchargement|عبر الإنترنت أو بالتحميل
+onboarding_privacy|L'application fonctionne sans compte et sans publicité. La localisation et les notifications ne sont demandées que si vous les activez.|يعمل التطبيق دون حساب ودون إعلانات. لا يطلب الموقع ولا الإشعارات إلا إذا فعلتها.
+open_counter|Compteur|العداد
+open_quran|Ouvrir le Coran|فتح المصحف
+open_settings|Ouvrir les réglages|فتح الإعدادات
+open_source|Consulter la source|زيارة المصدر
+open_verse|Lire dans la sourate|القراءة في السورة
+other_lesson|Choisir une autre leçon|اختيار درس آخر
+page_n|Page %1$d|الصفحة %1$d
+pages|Pages|الصفحات
+partial|Versets présents : %1$d sur %2$d|الآيات الموجودة: %1$d من %2$d
+pause|Pause|إيقاف مؤقت
+percent|%1$d %%|%1$d ٪
+place_text|La position approximative est utilisée une seule fois, sur l'appareil, pour calculer les horaires et la Qibla. Elle n'est envoyée nulle part.|يستعمل الموقع التقريبي مرة واحدة على الجهاز لحساب المواقيت والقبلة، ولا يرسل إلى أي جهة.
+place_title|Où êtes-vous ?|أين أنت؟
+play|Lire|تشغيل
+plus_minute|Une minute de plus|دقيقة أكثر
+prayer_calc|Calcul des horaires|حساب المواقيت
+prayers|Prières|الصلاة
+pre_reminder|Rappel avant la prière|تذكير قبل الصلاة
+preparing|Préparation|جار الإعداد
+previous_day|Jour précédent|اليوم السابق
+previous_month|Mois précédent|الشهر السابق
+previous_surah|Sourate précédente|السورة السابقة
+previous_verse|Verset précédent|الآية السابقة
+profile|Mon espace|صفحتي
+program|Programme débutant|برنامج المبتدئين
+program_intro|Des sourates courtes vers les passages plus longs. Avancez à votre rythme : une leçon est terminée lorsque tous ses versets sont ajoutés à la révision.|من السور القصيرة إلى المقاطع الأطول. تقدم حسب قدرتك، ويكتمل الدرس عند إضافة جميع آياته إلى المراجعة.
+program_progress|Leçons terminées : %1$d sur %2$d|الدروس المكتملة: %1$d من %2$d
+qibla|Qibla|القبلة
+qibla_angle|%1$d° depuis le nord|%1$d° من الشمال
+quick_access|Accès rapide|وصول سريع
+quiz|Quiz|اختبار
+quiz_impossible|Il n'y a pas assez de versets distincts pour créer ces questions. Choisissez un autre passage ou un autre type de question.|لا توجد آيات مختلفة كافية لهذه الأسئلة. اختر مقطعا آخر أو نوعا آخر.
+quiz_kinds|Types de questions|أنواع الأسئلة
+quiz_note|Les questions et les réponses sont tirées du texte coranique et de la traduction choisie.|الأسئلة والأجوبة مأخوذة من النص القرآني ومن الترجمة المختارة.
+quiz_result|Chaque erreur indique un passage à relire.|كل خطأ يدل على موضع يحتاج إلى مراجعة.
+quiz_scope|Sur quel passage ?|في أي مقطع؟
+quiz_text|Versets, sourates et traductions|آيات وسور وترجمات
+quran|Coran|القرآن
+range|%1$d à %2$d|%1$d إلى %2$d
+read|Lire|قراءة
+read_mokhtasar|Lire Al-Mukhtasar|قراءة المختصر
+reading|Lecture|القراءة
+reading_history|Historique de lecture|سجل القراءة
+reading_settings|Réglages de lecture|إعدادات القراءة
+recall_easy|Facile|سهل
+recall_forgot|Oublié|نسيت
+recall_good|Bien|جيد
+recall_hard|Difficile|صعب
+recite_prompt|Récitez le verset de mémoire, puis vérifiez.|اتل الآية من حفظك ثم تحقق.
+reciter|Récitateur|القارئ
+reduce|Réduire|تصغير
+reference_line|Référence : %1$s|المرجع: %1$s
+remind_evening|Zikr du soir|أذكار المساء
+remind_morning|Zikr du matin|أذكار الصباح
+remind_prayers|Prières|الصلوات
+remind_reading|Lecture du Coran|قراءة القرآن
+reminders|Rappels|التذكيرات
+reminders_text|Aucun rappel n'est actif sans votre choix.|لا يفعل أي تذكير دون اختيارك.
+remove_bookmark|Retirer le signet|إزالة العلامة
+remove_favorite|Retirer des favoris|إزالة من المفضلة
+rep_of|, écoute %1$d sur %2$d|، المرة %1$d من %2$d
+repeat_each|Écoutes de chaque verset|تكرار كل آية
+repeat_n|À dire %1$d fois|يقال %1$d مرات
+repeat_verse|Répéter ce verset|تكرار هذه الآية
+reset|Remettre à zéro|تصفير
+retry|Réessayer|إعادة المحاولة
+reveal|Afficher le verset|إظهار الآية
+reveal_meaning|Afficher le sens|إظهار المعنى
+review|Révision|المراجعة
+review_due|Révision du jour|مراجعة اليوم
+review_due_count|Versets à revoir : %1$d|آيات للمراجعة: %1$d
+review_finished|Séance terminée. Versets revus : %1$d. À revoir demain : %2$d.|انتهت الجلسة. الآيات المراجعة: %1$d. تعاد غدا: %2$d.
+review_nothing|Révisions à jour|لا مراجعة متبقية
+review_nothing_text|Aucun verset à revoir aujourd'hui.|لا توجد آيات للمراجعة اليوم.
+review_today|À revoir aujourd'hui|للمراجعة اليوم
+right_answer|Bonne réponse|إجابة صحيحة
+root|Racine :|الجذر:
+rounds|Tours complets : %1$d|الجولات الكاملة: %1$d
+sajda|Prosternation|سجدة
+save|Enregistrer|حفظ
+scope_29|Juz 29, Tabarak|الجزء ٢٩، تبارك
+scope_30|Juz 30, Amma|الجزء ٣٠، عم
+scope_memo|Versets que je mémorise|الآيات التي أحفظها
+scope_surah|Une sourate au choix|سورة من اختياري
+search|Recherche|البحث
+search_city|Rechercher une ville|البحث عن مدينة
+search_everywhere|Chercher dans tout le contenu|البحث في كل المحتوى
+search_examples|Par exemple|على سبيل المثال
+search_hint|Sourate, verset, mot, thème|سورة أو آية أو كلمة أو موضوع
+see_result|Voir le résultat|عرض النتيجة
+see_verse|Voir le verset|عرض الآية
+session_done|Séance du jour terminée|اكتملت أذكار اليوم
+session_line|%1$d répétitions, objectif %2$d|%1$d مرة، الهدف %2$d
+sessions|Séances|الجلسات
+settings|Réglages|الإعدادات
+share|Partager|مشاركة
+share_ref|Coran, %1$s, %2$s|القرآن الكريم، %1$s، %2$s
+show_notes|Afficher les notes|إظهار الحواشي
+show_translation|Traduction française|الترجمة الفرنسية
+show_translit|Phonétique|الكتابة الصوتية
+source_line|Source : %1$s. %2$s|المصدر: %1$s. %2$s
+sources|Sources et authenticité|المصادر والتوثيق
+sources_intro|Chaque texte religieux provient d'un éditeur identifié et est reproduit sans modification. Les textes explicatifs de l'application sont signalés comme tels et ne remplacent pas l'enseignement d'une personne qualifiée.|كل نص شرعي مأخوذ من ناشر معروف ومنقول دون تغيير. نصوص التطبيق التوضيحية مميزة عن غيرها ولا تغني عن سؤال أهل العلم.
+sources_text|Origine des textes et vérification du Coran|أصل النصوص والتحقق من القرآن
+space_used|Espace utilisé : %1$.1f Mo|المساحة المستعملة: %1$.1f م.ب
+speed|Vitesse|السرعة
+src_gharib|Sens des mots|معاني الكلمات
+src_ibn_kathir|Ibn Kathir|ابن كثير
+src_mokhtasar|Al-Mukhtasar|المختصر
+src_qurtubi|Al-Qurtubi|القرطبي
+src_saadi|As-Sa\'di|السعدي
+src_tabari|At-Tabari|الطبري
+src_topics|Enseignements|موضوعات
+src_wahidi|Circonstances de la révélation|أسباب النزول
+start|Commencer|ابدأ
+start_reading|Commencer la lecture|ابدأ القراءة
+start_review|Commencer la révision|ابدأ المراجعة
+stat_dhikr|zikr aujourd'hui|أذكار اليوم
+stat_dhikr_total|zikr comptés|مجموع الأذكار
+stat_distinct|versets lus|آيات مقروءة
+stat_memorized|versets mémorisés|آيات محفوظة
+stat_quiz|réussite aux quiz|نسبة النجاح
+stat_solid|versets ancrés|آيات راسخة
+stat_streak|jours de suite|أيام متتالية
+statistics|Statistiques|الإحصاءات
+status_interpretation|Des lectures différentes existent : ce sujet distingue le texte, les explications et les opinions|تختلف الأقوال هنا: يميز هذا الموضوع بين النص والتفسير والرأي
+status_text|Énoncé directement par les textes cités|منصوص عليه في النصوص المذكورة
+step_done_text|Une fois récité sans regarder, ajoutez le passage à la révision.|إذا تلوته دون نظر فأضفه إلى المراجعة.
+step_listen|1. Écouter et répéter|١. استمع وكرر
+step_listen_text|Chaque verset est répété, puis le passage reprend en boucle.|تكرر كل آية ثم يعاد المقطع.
+step_mask|2. Masquer les mots|٢. أخف الكلمات
+step_mask_text|Touchez un mot masqué pour le revoir.|المس الكلمة المخفية لإظهارها.
+stop|Arrêter|إيقاف
+sunrise|Lever du soleil|الشروق
+surah|Sourate|سورة
+surah_fatiha|Al-Fatihah|الفاتحة
+surah_number|Sourate %1$d|السورة %1$d
+surah_start|Premier verset de la sourate|أول آية في السورة
+surah_verse|%1$s, verset %2$d|%1$s، الآية %2$d
+surah_verses|%1$s, versets %2$d à %3$d|%1$s، الآيات %2$d إلى %3$d
+surahs|Sourates|السور
+tab_home|Accueil|الرئيسية
+tafsir|Tafsir|التفسير
+tafsir_altered|Le texte reçu ne correspond pas à l'empreinte de référence. Par précaution, il n'est pas affiché.|النص المستلم لا يطابق البصمة المرجعية، لذلك لم يعرض احتياطا.
+tafsir_and_context|Tafsir, contexte et sens des mots|التفسير وأسباب النزول ومعاني الكلمات
+tafsir_disclaimer|Un commentaire exprime la compréhension de son auteur. Les exégètes peuvent diverger.|التفسير يعبر عن فهم مؤلفه، وقد يختلف المفسرون.
+tafsir_download_text|Télécharger ce tafsir pour toute la sourate %1$s et le lire hors connexion.|حمل هذا التفسير لكامل سورة %1$s لقراءته دون اتصال.
+tafsir_downloaded|Sourate disponible hors connexion|السورة متاحة دون اتصال
+tafsir_grouped|L'auteur commente ce verset avec le verset %1$d.|شرح المؤلف هذه الآية مع الآية %1$d.
+tafsir_offline|Ce tafsir se consulte en ligne et la connexion est indisponible. Al-Mukhtasar et As-Sa\'di restent lisibles hors connexion.|هذا التفسير يحتاج إلى اتصال غير متوفر الآن. المختصر والسعدي متاحان دون اتصال.
+tafsirs_kept|Commentaires conservés hors connexion : %1$d|التفاسير المحفوظة دون اتصال: %1$d
+tagline|Lire, comprendre, mémoriser, se souvenir|قراءة وفهم وحفظ وذكر
+tasbih|Tasbih|التسبيح
+tasbih_counter|Compteur de tasbih|عداد التسبيح
+tasbih_hint|Objectif, séances et statistiques|هدف وجلسات وإحصاءات
+teaching|Enseignement|موضوع
+teachings|Enseignements|الموضوعات
+theme_dark|Sombre|داكن
+theme_light|Clair|فاتح
+theme_system|Comme le système|حسب النظام
+this_month|Ce mois|هذا الشهر
+times|Horaires|المواقيت
+times_disclaimer|Horaires calculés. Votre mosquée peut appliquer d'autres angles ou une marge : ajustez-les dans les réglages.|مواقيت محسوبة. قد يعتمد مسجدك زوايا أو احتياطا مختلفا، ويمكنك التعديل من الإعدادات.
+times_n|%1$d fois|%1$d مرات
+topic_disclaimer|La présentation et les enseignements à retenir sont des textes pédagogiques, distincts du Coran, du hadith et du tafsir.|العرض وما يستفاد نصوص تعليمية متميزة عن القرآن والحديث والتفسير.
+topics_count|Sujets : %1$d|الموضوعات: %1$d
+topics_note|Enseignements de l'application qui citent ce verset.|موضوعات التطبيق التي تستشهد بهذه الآية.
+tr_montada|Noor International Center|مركز نور إنترناشيونال
+tr_montada_by|Publiée par QuranEnc.com|نشر موسوعة القرآن الكريم
+tr_rashid|Rachid Maach|رشيد معاش
+tr_rashid_by|Publiée par QuranEnc.com|نشر موسوعة القرآن الكريم
+translation|Traduction|الترجمة
+turn_left|Tournez de %1$d° vers la gauche|استدر %1$d° إلى اليسار
+turn_right|Tournez de %1$d° vers la droite|استدر %1$d° إلى اليمين
+undo_one|Retirer une répétition|إنقاص مرة
+use_location|Utiliser ma position|استعمال موقعي
+verify|Vérifier maintenant|تحقق الآن
+verifying|Vérification en cours|جار التحقق
+verse|Verset|آية
+verse_actions|Actions sur le verset|خيارات الآية
+verse_between|Entre 1 et %1$d|بين 1 و%1$d
+verse_of_day|Verset du jour|آية اليوم
+verse_ref|%1$s, %2$s|%1$s، %2$s
+verses|Versets|الآيات
+verses_count|%1$d versets|عدد الآيات: %1$d
+verses_found|Versets trouvés : %1$d|عدد الآيات: %1$d
+verses_limited|Versets trouvés : %1$d. Les %2$d premiers sont affichés.|عدد الآيات: %1$d. تعرض أول %2$d منها.
+version_line|Version : %1$s|الإصدار: %1$s
+vibration|Vibration du compteur|اهتزاز العداد
+vibration_off|Activer la vibration|تفعيل الاهتزاز
+vibration_on|Désactiver la vibration|إيقاف الاهتزاز
+vocab|Vocabulaire du Coran|مفردات القرآن
+vocab_finished|Leçon terminée. Mots vus : %1$d.|انتهى الدرس. الكلمات: %1$d.
+vocab_intro|Des mots fréquents du Coran, à revoir régulièrement. Chaque mot est présenté dans un verset.|كلمات كثيرة الورود في القرآن تراجع بانتظام، وكل كلمة معروضة في آية.
+vocab_note|Les sens indiqués sont des équivalents pédagogiques courts. Le sens exact dépend du verset et de son exégèse.|المعاني المذكورة مرادفات تعليمية مختصرة، والمعنى الدقيق يتبع سياق الآية وتفسيرها.
+vocab_progress|Mots appris : %1$d. À revoir : %2$d|الكلمات المتعلمة: %1$d. للمراجعة: %2$d
+vocab_review|Revoir les mots du jour : %1$d|مراجعة كلمات اليوم: %1$d
+waiting|En attente|في الانتظار
+waiting_network|En attente du réseau|في انتظار الشبكة
+week_caption|Versets lus au cours des sept derniers jours|الآيات المقروءة خلال الأيام السبعة الأخيرة
+week_reading|Lecture de la semaine|قراءة الأسبوع
+wonders|Les merveilles et enseignements du Coran|عجائب القرآن وهداياته
+wonders_intro|Les textes cités, leur explication et les opinions sont clairement séparés. Aucun miracle scientifique ou numérique n'est ajouté aux sources.|النصوص والشرح والآراء مميزة بوضوح، ولا يضاف إلى المصادر أي إعجاز علمي أو عددي.
+wonders_short|Merveilles du Coran|عجائب القرآن
+word_count|Graphie relevée %1$d fois dans le Coran|وردت بهذه الصورة %1$d مرة في القرآن
+works|Ouvrages de référence : %1$s|مراجع: %1$s
+wrong_answer|Réponse incorrecte|إجابة خاطئة
+zikr|Zikr|الأذكار
+zikr_daily|Zikr quotidien|الأذكار اليومية
+zikr_history|Historique du zikr|سجل الأذكار
+zikr_title|Zikr et invocations|الأذكار والأدعية

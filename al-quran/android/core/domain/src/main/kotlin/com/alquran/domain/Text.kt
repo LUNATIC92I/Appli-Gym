@@ -62,3 +62,15 @@ object Basmala {
         return 0
     }
 }
+
+object QuranWords {
+    /** Mots d'un verset. Les signes de pause et de division, isolés par des espaces dans la source, restent attachés au mot voisin : la réunion des mots redonne le texte exact. */
+    fun of(text: String): List<String> {
+        val out = mutableListOf<String>(); var lead = ""
+        text.split(' ').forEach { w ->
+            if (SearchText.arabic(w).isNotEmpty()) { out += lead + w; lead = "" }
+            else if (out.isEmpty()) lead += "$w " else out[out.size - 1] = out.last() + " " + w
+        }
+        return out
+    }
+}

@@ -16,6 +16,8 @@ class AudioStore(private val root: File, private val http: OkHttpClient) {
     fun file(r: Reciter, surah: Int, ayah: Int) = File(File(root, r.folder), "%03d%03d.mp3".format(Locale.ROOT, surah, ayah))
     fun local(r: Reciter, surah: Int, ayah: Int): File? = file(r, surah, ayah).takeIf { it.exists() }
     fun count(r: Reciter, s: Surah): Int = File(root, r.folder).list { _, n -> n.startsWith("%03d".format(Locale.ROOT, s.id)) && n.endsWith(".mp3") }?.size ?: 0
+    /** Nombre de versets présents, par sourate. */
+    fun counts(r: Reciter): Map<Int, Int> = File(root, r.folder).list { _, n -> n.length == 10 && n.endsWith(".mp3") }.orEmpty().mapNotNull { it.take(3).toIntOrNull() }.groupingBy { it }.eachCount()
     fun isComplete(r: Reciter, s: Surah) = count(r, s) >= s.ayahCount
     fun totalBytes() = root.walkTopDown().filter { it.isFile }.sumOf { it.length() }
     fun delete(r: Reciter, s: Surah) { File(root, r.folder).listFiles { f -> f.name.startsWith("%03d".format(Locale.ROOT, s.id)) }?.forEach { it.delete() } }

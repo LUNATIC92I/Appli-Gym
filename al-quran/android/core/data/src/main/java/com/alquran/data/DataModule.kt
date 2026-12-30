@@ -16,12 +16,23 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.io.File
 import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
+/** Séparé pour que les tests puissent fixer la date. Le fuseau est relu à chaque appel. */
+@Module @InstallIn(SingletonComponent::class)
+object ClockModule {
+    @Provides @Singleton fun clock(): Clock = object : Clock() {
+        override fun getZone(): ZoneId = ZoneId.systemDefault()
+        override fun withZone(z: ZoneId): Clock = system(z)
+        override fun instant(): Instant = Instant.ofEpochMilli(System.currentTimeMillis())
+    }
+}
+
 @Module @InstallIn(SingletonComponent::class)
 object DataModule {
-    @Provides @Singleton fun clock(): Clock = Clock.systemDefaultZone()
     @Provides @Singleton fun contentDb(@ApplicationContext c: Context) = ContentDatabase.open(c)
     @Provides @Singleton fun userDb(@ApplicationContext c: Context) = UserDatabase.open(c)
     @Provides @Singleton fun settings(@ApplicationContext c: Context) = SettingsRepository(c)

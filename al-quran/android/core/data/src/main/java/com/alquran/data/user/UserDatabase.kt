@@ -61,6 +61,7 @@ interface UserDao {
     @Query("DELETE FROM tasbih WHERE id = :id") suspend fun removeTasbih(id: Long)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(p: DhikrProgress)
     @Query("SELECT * FROM dhikr_progress WHERE day = :day AND category = :category") fun progress(day: Long, category: String): Flow<List<DhikrProgress>>
+    @Query("SELECT * FROM dhikr_progress WHERE day = :day") fun progressOn(day: Long): Flow<List<DhikrProgress>>
     @Query("DELETE FROM dhikr_progress WHERE day = :day AND category = :category") suspend fun resetProgress(day: Long, category: String)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun addMemo(m: List<Memo>)

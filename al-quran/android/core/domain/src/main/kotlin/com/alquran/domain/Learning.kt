@@ -38,8 +38,11 @@ enum class QuizKind { NEXT_VERSE, WHICH_SURAH, MISSING_WORD, SURAH_FACTS, MEANIN
 data class Question(val kind: QuizKind, val prompt: String, val choices: List<String>, val answer: Int, val arabicChoices: Boolean, val ayah: Int, val surah: Int)
 
 /** Exercices construits uniquement à partir des versets et des traductions publiés. */
-class QuizFactory(private val verses: List<Verse>, private val surahs: List<Surah>, private val random: Random = Random.Default) {
-    private val byId = verses.associateBy { it.ayah.id }
+class QuizFactory(private val verses: List<Verse>, private val surahs: List<Surah>, private val random: Random = Random.Default, private val all: List<Verse> = verses) {
+    private val byId = all.associateBy { it.ayah.id }
+    /** Versets de même texte dans tout le Coran : ils rendraient une question ambiguë. */
+    private val twins by lazy { all.groupBy { SearchText.arabic(it.ayah.body) } }
+    private fun same(v: Verse) = twins[SearchText.arabic(v.ayah.body)].orEmpty()
 
     fun build(kinds: Set<QuizKind>, count: Int): List<Question> {
         val out = mutableListOf<Question>(); val seen = mutableSetOf<Pair<QuizKind, Int>>()
@@ -66,32 +69,32 @@ class QuizFactory(private val verses: List<Verse>, private val surahs: List<Sura
         val all = (wrong + answer).shuffled(random)
         return all to all.indexOf(answer)
     }
-    private fun draws() = generateSequence { verses.random(random) }.take(400)
+    private fun draws() = generateSequence { (if (verses.size < 40) all else verses).random(random) }.take(400)
 
     private fun nextVerse(): Question? {
         val v = verses.random(random); val n = byId[v.ayah.id + 1]?.takeIf { it.ayah.surah == v.ayah.surah } ?: return null
-        // Deux versets identiques ailleurs dans le Coran rendraient la question ambiguë.
-        if (verses.count { SearchText.arabic(it.ayah.body) == SearchText.arabic(v.ayah.body) } > 1) return null
+        if (same(v).size > 1) return null
         val (c, a) = options(n.ayah.body, draws().map { it.ayah.body }) ?: return null
         return Question(QuizKind.NEXT_VERSE, v.ayah.body, c, a, true, v.ayah.id, v.ayah.surah)
     }
     private fun whichSurah(): Question? {
         val v = verses.random(random); if (v.ayah.body.count { it == ' ' } < 3) return null
-        val same = verses.filter { SearchText.arabic(it.ayah.body) == SearchText.arabic(v.ayah.body) }
-        if (same.any { it.ayah.surah != v.ayah.surah }) return null
+        if (same(v).any { it.ayah.surah != v.ayah.surah }) return null
         val s = surahs.first { it.id == v.ayah.surah }
         val (c, a) = options(s.nameAr, generateSequence { surahs.random(random).nameAr }.take(60)) ?: return null
         return Question(QuizKind.WHICH_SURAH, v.ayah.body, c, a, true, v.ayah.id, s.id)
     }
     private fun missingWord(): Question? {
-        val v = verses.random(random); val w = v.ayah.body.split(' ')
+        val v = verses.random(random); val w = QuranWords.of(v.ayah.body)
         val at = w.indices.filter { SearchText.arabic(w[it]).length >= 3 }
         if (w.size < 4 || at.isEmpty()) return null
         val i = at.random(random)
-        val pool = draws().flatMap { it.ayah.body.split(' ').asSequence() }.filter { SearchText.arabic(it).length >= 3 }
-        val (c, a) = options(w[i], pool) ?: return null
+        val pool = draws().flatMap { QuranWords.of(it.ayah.body).asSequence() }.filter { SearchText.arabic(it).length >= 3 }.map(::bare)
+        val (c, a) = options(bare(w[i]), pool) ?: return null
         return Question(QuizKind.MISSING_WORD, w.toMutableList().also { it[i] = BLANK }.joinToString(" "), c, a, true, v.ayah.id, v.ayah.surah)
     }
+    /** Mot sans signe de pause ni de division, pour ne pas donner d'indice. */
+    private fun bare(w: String) = w.split(' ').first { SearchText.arabic(it).isNotEmpty() }
     private fun facts(): Question? {
         val s = surahs.random(random)
         val (c, a) = options(s.ayahCount.toString(), generateSequence { surahs.random(random).ayahCount.toString() }.take(60)) ?: return null
@@ -100,7 +103,7 @@ class QuizFactory(private val verses: List<Verse>, private val surahs: List<Sura
     private fun meaning(): Question? {
         val v = verses.random(random); if (v.translation.length !in 25..220) return null
         val wrong = draws().map { it.translation }.filter { it.length in 25..220 && it != v.translation }.distinct().take(3).toList()
-        if (wrong.size < 3 || verses.count { it.translation == v.translation } > 1) return null
+        if (wrong.size < 3 || all.count { it.translation == v.translation } > 1) return null
         val all = (wrong + v.translation).shuffled(random)
         return Question(QuizKind.MEANING, v.ayah.body, all, all.indexOf(v.translation), false, v.ayah.id, v.ayah.surah)
     }
