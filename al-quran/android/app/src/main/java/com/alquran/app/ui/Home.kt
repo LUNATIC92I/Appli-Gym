@@ -137,7 +137,7 @@ private fun Header(s: HomeState, now: () -> Long, go: (Any) -> Unit) {
     PatternBanner(Modifier.fillMaxWidth()) {
         Column(Modifier.align(Alignment.Center).widthIn(max = 720.dp).fillMaxWidth().statusBarsPadding().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 22.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("AL-QURAN", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.alquran.design.Fonts.Reading, letterSpacing = androidx.compose.ui.unit.TextUnit(2f, androidx.compose.ui.unit.TextUnitType.Sp)), color = Palette.GoldNight)
+                Text("AL-QURAN", Modifier.weight(1f), textAlign = if (com.alquran.design.LocalArabicUi.current) TextAlign.Right else TextAlign.Left, style = MaterialTheme.typography.titleMedium.copy(fontFamily = com.alquran.design.Fonts.Reading, letterSpacing = androidx.compose.ui.unit.TextUnit(2f, androidx.compose.ui.unit.TextUnitType.Sp)), color = Palette.GoldNight)
                 IcButton(R.drawable.ic_search, t(R.string.search), { go(SearchRoute) }, tint = Palette.Ivory)
                 IcButton(R.drawable.ic_person, t(R.string.profile), { go(ProfileRoute) }, tint = Palette.Ivory)
             }

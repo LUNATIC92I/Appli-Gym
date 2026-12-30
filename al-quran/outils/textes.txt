@@ -201,7 +201,6 @@ no_surah|Aucune sourate ne correspond.|لا توجد سورة مطابقة.
 no_tafsir|Cet ouvrage ne contient pas d'entrée pour ce verset.|لا يوجد في هذا الكتاب شرح لهذه الآية.
 no_topics|Aucun enseignement de l'application ne cite encore ce verset.|لا يوجد موضوع في التطبيق يستشهد بهذه الآية بعد.
 none|Aucun|لا شيء
-none_yet|Aucun|لا يوجد
 notif_before|Bientôt la prière : %1$s|اقترب وقت صلاة %1$s
 notif_dhikr_text|Quelques minutes pour les invocations du moment.|دقائق معدودة لأذكار هذا الوقت.
 notif_evening|Zikr du soir|أذكار المساء

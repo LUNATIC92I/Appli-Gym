@@ -347,7 +347,7 @@ fun VocabScreen(go: (Any) -> Unit, back: () -> Unit, vm: VocabViewModel = hiltVi
             else {
                 val x = run[s.index]
                 item { LinearProgressIndicator({ s.index / run.size.toFloat() }, Modifier.fillMaxWidth(), drawStopIndicator = {}); Gap(6.dp); Meta(t(R.string.done_of, s.index + 1, run.size)) }
-                item { PaperCard(Modifier.fillMaxWidth(), padding = 24.dp) { QuranText(x.word.word, 48, Modifier.fillMaxWidth(), align = TextAlign.Center); if (s.revealed) { Text(x.word.french, Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.primary); Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.Center) { Meta(t(R.string.root)); ArabicText(" " + x.word.root, size = 16) }; Meta(t(R.string.word_count, x.word.occurrences), Modifier.align(Alignment.CenterHorizontally)) } } }
+                item { PaperCard(Modifier.fillMaxWidth(), padding = 24.dp) { QuranText(x.word.word, 48, Modifier.fillMaxWidth(), align = TextAlign.Center); if (s.revealed) { Text(x.word.french, Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.primary); if (x.word.root.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.Center) { Meta(t(R.string.root)); ArabicText(" " + x.word.root, size = 16) }; Meta(t(R.string.word_count, x.word.occurrences), Modifier.align(Alignment.CenterHorizontally)) } } }
                 if (!s.revealed) item { Button(vm::reveal, Modifier.fillMaxWidth()) { Text(t(R.string.reveal_meaning)) } }
                 else {
                     item {

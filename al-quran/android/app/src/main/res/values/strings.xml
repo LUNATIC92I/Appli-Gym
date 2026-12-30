@@ -204,7 +204,6 @@
     <string name="no_tafsir">Cet ouvrage ne contient pas d\'entrée pour ce verset.</string>
     <string name="no_topics">Aucun enseignement de l\'application ne cite encore ce verset.</string>
     <string name="none">Aucun</string>
-    <string name="none_yet">Aucun</string>
     <string name="notif_before">Bientôt la prière : %1$s</string>
     <string name="notif_dhikr_text">Quelques minutes pour les invocations du moment.</string>
     <string name="notif_evening">Zikr du soir</string>

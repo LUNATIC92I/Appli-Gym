@@ -111,7 +111,7 @@ class AppTest {
     }
     @Test fun prieres_ville_qibla_calendrier() {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS); start(); tap("Prières"); wait("Où êtes-vous ?"); shot("37-lieu"); ui.onNodeWithTag("city").performTextInput("ndjam"); tap("N'Djamena"); wait("Fajr"); shot("38-horaires")
-        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java)); assertEquals(0, alarms.scheduledAlarms.size); tag("alert_DHUHR"); until { alarms.scheduledAlarms.isNotEmpty() }; assertEquals(2, alarms.scheduledAlarms.size)
+        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java)); assertEquals(0, alarms.scheduledAlarms.size); tag("alert_DHUHR"); until { alarms.scheduledAlarms.size >= 2 }; assertEquals(2, alarms.scheduledAlarms.size)
         val expected = PrayerCalculator.day(place.lat, place.lon, LocalDate.of(2027, 1, 10), Method.MWL, false).times.getValue(Prayer.DHUHR).toEpochMilli(); assertEquals(expected.toDouble(), alarms.scheduledAlarms.minOf { it.triggerAtMs }.toDouble(), 60_000.0)
         tap("Qibla"); wait("depuis le nord", true); shot("39-qibla"); tap("Calendrier"); wait("Chaabane", true); shot("40-calendrier"); tap("Horaires"); icon("Désactiver le rappel pour Dhouhr"); until { alarms.scheduledAlarms.isEmpty() }
     }
