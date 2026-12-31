@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -240,12 +241,16 @@ private fun WeightSheet(item: ZakatItem, s: ZakatUi, close: () -> Unit, ok: (Str
     }
 }
 
+/** Libellé et montant sur une ligne. Si la place manque, avec de gros caractères par exemple, le montant passe dessous. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun LineRow(l: ZakatLine, currency: String) = Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), Arrangement.spacedBy(10.dp)) {
-    Column(Modifier.weight(1f)) { Text(t(itemLabel(l.item)), style = MaterialTheme.typography.bodyMedium); if (l.effect == 0) Meta(t(if (l.item == ZakatItem.RECENT) R.string.line_joined else R.string.line_ignored)) }
-    Text((if (l.effect < 0) "\u2212\u00A0" else "") + money(l.amount, currency), style = MaterialTheme.typography.bodyMedium, color = if (l.effect == 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+private fun AmountRow(amount: String, style: androidx.compose.ui.text.TextStyle, color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface, label: @Composable () -> Unit) =
+    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceBetween) { androidx.compose.foundation.layout.Box(Modifier.padding(end = 10.dp).widthIn(max = 130.dp)) { label() }; Text(amount, style = style, color = color) }
+@Composable
+private fun LineRow(l: ZakatLine, currency: String) = AmountRow((if (l.effect < 0) "\u2212\u00A0" else "") + money(l.amount, currency), MaterialTheme.typography.bodyMedium, if (l.effect == 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface) {
+    Column { Text(t(itemLabel(l.item)), style = MaterialTheme.typography.bodyMedium); if (l.effect == 0) Meta(t(if (l.item == ZakatItem.RECENT) R.string.line_joined else R.string.line_ignored)) }
 }
-@Composable private fun Total(label: String, value: String) = Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), Arrangement.spacedBy(10.dp)) { Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Text(value, style = MaterialTheme.typography.titleSmall) }
+@Composable private fun Total(label: String, value: String) = AmountRow(value, MaterialTheme.typography.titleSmall) { Text(label, style = MaterialTheme.typography.titleSmall) }
 
 @Composable
 private fun statusText(r: ZakatResult) = t(when (r.status) { ZakatStatus.NO_PRICE -> R.string.st_no_price; ZakatStatus.BELOW_NISAB -> R.string.st_below; ZakatStatus.HAWL_PENDING -> R.string.st_pending; ZakatStatus.HAWL_UNKNOWN -> R.string.st_unknown; ZakatStatus.DUE -> R.string.st_due })
@@ -325,7 +330,7 @@ private fun HistoryTab(s: ZakatUi, vm: ZakatViewModel, p: androidx.compose.found
                 Meta(t(if (d.form.metal == Metal.GOLD) R.string.nisab_gold else R.string.nisab_silver) + ", " + t(R.string.grams, d.form.weight.grams(d.form.metal).toPlainString().replace('.', ','))); Meta(if (d.priceDate.isEmpty()) t(R.string.price_manual) else t(R.string.price_date, day(LocalDate.parse(d.priceDate))))
             }
             d.fitr?.let { f -> Meta(if (f.money) t(R.string.fitr_detail_money, f.people, f.perPerson + "\u00A0" + currencyLabel(r.currency)) else t(R.string.fitr_detail_food, f.people, f.kilos)) }
-            Meta(t(schoolName(d.school))); Gap(12.dp); OutlinedButton({ vm.reuse(r); open = null; show(if (r.kind == "mal") 0 else 1) }, Modifier.fillMaxWidth()) { Text(t(R.string.zakat_reuse)) }
+            Meta(t(d.school?.let { schoolName(it) } ?: R.string.school_none)); Gap(12.dp); OutlinedButton({ vm.reuse(r); open = null; show(if (r.kind == "mal") 0 else 1) }, Modifier.fillMaxWidth()) { Text(t(R.string.zakat_reuse)) }
         }
     }
 }

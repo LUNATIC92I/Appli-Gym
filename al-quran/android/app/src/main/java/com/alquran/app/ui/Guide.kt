@@ -174,7 +174,7 @@ fun GuideModuleScreen(go: (Any) -> Unit, back: () -> Unit, vm: GuideModuleViewMo
         val rite = x.module.id == "hajj" || x.module.id == "umra"
         ListPage(p, gap = 14.dp) {
             item {
-                if (!LocalArabicUi.current) ArabicText(x.module.titleAr, Modifier.fillMaxWidth(), 26, MaterialTheme.colorScheme.secondary, bold = true)
+                if (!LocalArabicUi.current) ArabicText(x.module.titleAr, size = 26, color = MaterialTheme.colorScheme.secondary, bold = true)
                 Text(loc(x.module.subtitleFr, x.module.subtitleAr)); Gap(12.dp); Progress(x.validated.size, x.steps.size); Gap(4.dp); Meta(t(R.string.guide_steps_done, x.validated.size, x.steps.size)); Gap(12.dp)
                 Button({ go(GuideLearnRoute((x.next ?: x.steps.first()).id)) }, Modifier.fillMaxWidth().testTag("learn")) { Text(t(if (x.next == null) R.string.guide_learn_again else if (x.validated.isEmpty()) R.string.guide_learn else R.string.guide_learn_next)) }
             }

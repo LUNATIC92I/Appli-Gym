@@ -76,7 +76,7 @@ class GuideAppTest {
         val n = runBlocking { content.guideActions().getValue("wudu_01") }; repeat(n) { tag("action_$it") }; shot("68-pratiquer"); assertFalse("rien n'est validé avant la fin", done("wudu_01")); tag("continue")
         val q = runBlocking { content.guideStep("wudu_01", "rashid")!!.questions }; repeat(q.size) { i -> wait(hasTestTag("choice_0")); val x = q.first { ui.onAllNodesWithText(it.question).fetchSemanticsNodes().isNotEmpty() }; tap(x.good); if (i == 0) shot("69-verifier"); tag("continue") }
         wait("Leçon validée"); shot("70-lecon-validee"); until { done("wudu_01") }; assertEquals(n + 1, runBlocking { user.dao.allGuideProgress().size }); assertEquals(q.size, runBlocking { user.dao.allGuideResults().single().correct })
-        tag("next_lesson"); wait("Étape 2 sur 17 : Observer"); back(); wait("1 étapes sur 17", true)
+        tag("next_lesson"); wait("Étape 2 sur 17 : Observer"); back(); wait("Étapes validées : 1 sur 17", true)
         tag("wudu_07"); wait("Se laver le visage"); shot("71-visage"); tag("action_0"); until { runBlocking { user.dao.allGuideProgress().any { it.step == "wudu_07" && it.item == 0 } } }; list(hasText("Références")); shot("72-references"); tag("validate"); until { done("wudu_07") }
         icon("Ajouter aux favoris"); until { runBlocking { user.dao.allFavorites().singleOrNull()?.ref == "wudu_07" } }; back(); back(); back(); icon("Mon espace"); tap("Les petites ablutions", true); wait("Se laver le visage")
     }
@@ -86,7 +86,7 @@ class GuideAppTest {
         for (m in listOf("wudu", "hajj")) { tag("module_$m"); val l = steps.filter { it.module == m }; tag(l.first().id); l.forEachIndexed { i, s -> wait(hasText(s.titleFr) and SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.Heading)); ui.onNodeWithTag("illustration").assertExists(); if (s.id == "hajj_08") shot("73-tawaf"); if (s.id == "hajj_10") { list(hasText("Selon les écoles")); shot("74-ecoles") }; if (i < l.size - 1) tag("next_step") }; back(); wait(hasTestTag("learn")); back() }
     }
     @Test fun hajj_suivi_remise_a_zero_et_comparaison() {
-        home(); tap("Hajj"); wait("Parcours"); shot("75-hajj"); tag("check_hajj_01"); until { done("hajj_01") }; tag("check_hajj_02"); until { done("hajj_02") }; tag("check_hajj_02"); until { !done("hajj_02") }; list(hasText("1 étapes sur 20")); shot("76-hajj-suivi")
+        home(); tap("Hajj"); wait("Parcours"); shot("75-hajj"); tag("check_hajj_01"); until { done("hajj_01") }; tag("check_hajj_02"); until { done("hajj_02") }; list(hasText("Étapes validées : 2 sur 20")); tag("check_hajj_02"); until { !done("hajj_02") }; list(hasText("Étapes validées : 1 sur 20")); shot("76-hajj-suivi")
         icon("Remettre à zéro"); tap("Confirmer"); until { runBlocking { user.dao.allGuideProgress().isEmpty() } }; tap("Différences entre Hajj et Oumrah"); wait("Sept tours", true); shot("77-comparaison"); list(hasText("Offrande")); shot("78-comparaison-suite")
     }
     @Test fun ordre_des_quatre_takbir() {
@@ -120,6 +120,6 @@ class GuideAppTest {
         home(); tap("الدليل العملي"); wait(hasTestTag("module_wudu")); shot("98-ar-guide"); tag("module_umra"); wait(hasTestTag("umra_01")); shot("99-ar-oumrah"); tag("umra_07"); wait(hasTestTag("illustration")); shot("100-ar-tawaf"); back(); back(); back(); tap("الزكاة"); type("amount_CASH", "٩٠٠٠٠٠٠"); tap("نعم، تم الحول"); list(hasTestTag("result")); wait(hasTestTag("due")); shot("101-ar-zakat")
     }
     @Test @Config(qualifiers = "fr-w320dp-h568dp-xhdpi", fontScale = 1.5f) fun petit_ecran_sombre() {
-        runBlocking { settings.update { it.copy(theme = ThemeMode.DARK) } }; home(); tap("Guide pratique"); wait(hasTestTag("module_wudu")); shot("102-petit-guide"); tag("module_lavage"); shot("103-petit-lavage"); tag("lavage_05"); wait(hasTestTag("illustration")); shot("104-petit-etape"); back(); back(); back(); tap("Zakat"); shot("105-petit-zakat"); type("amount_CASH", "9000000"); list(hasTestTag("result")); shot("106-petit-resultat")
+        runBlocking { settings.update { it.copy(theme = ThemeMode.DARK) } }; home(); tap("Guide pratique"); wait(hasTestTag("module_wudu")); shot("102-petit-guide"); tag("module_lavage"); wait(hasTestTag("learn")); shot("103-petit-lavage"); tag("lavage_05"); wait(hasTestTag("illustration")); shot("104-petit-etape"); back(); back(); back(); tap("Zakat"); wait("Monnaie"); shot("105-petit-zakat"); type("amount_CASH", "9000000"); list(hasTestTag("result")); shot("106-petit-resultat")
     }
 }

@@ -15,10 +15,16 @@ Chaque écran lit un état immuable fourni par son ViewModel. Les dépôts expos
 
 Deux bases séparées :
 
-- `content.db`, livrée dans l'application et en lecture seule : Coran, traductions, tafsirs, invocations, hadiths, sujets, vocabulaire, villes, index de recherche FTS4, sources.
-- `user.db`, créée sur l'appareil : signets, favoris, lectures, séances de zikr, mémorisation, vocabulaire, quiz, leçons, commentaires consultés.
+- `content.db`, livrée dans l'application et en lecture seule : Coran, traductions, tafsirs, invocations, hadiths, sujets, vocabulaire, villes, guide pratique (tables `guide_*`), index de recherche FTS4, sources.
+- `user.db`, créée sur l'appareil : signets, favoris, lectures, séances de zikr, mémorisation, vocabulaire, quiz, leçons, commentaires consultés, étapes et actions validées du guide, résultats d'évaluation, calculs de zakat, derniers prix de l'or et de l'argent.
 
-Les réglages sont dans DataStore. Lors d'une nouvelle version du contenu, il faut augmenter la version de `ContentDatabase` pour que la base livrée remplace la précédente. Pour `user.db`, toute évolution demande une migration Room : les schémas exportés sont dans `core/data/schemas`.
+Les réglages sont dans DataStore. Lors d'une nouvelle version du contenu, il faut augmenter la version de `ContentDatabase` pour que la base livrée remplace la précédente. Pour `user.db`, toute évolution demande une migration Room : les schémas exportés sont dans `core/data/schemas`. La version 2 de `user.db` ajoute quatre tables par migration automatique. Un test part d'une base de version 1 remplie et vérifie que rien n'est perdu.
+
+## Guide pratique et zakat
+
+Le contenu vient de `pipeline/editorial/guide/`, un fichier par module. `build.py` refuse une étape sans référence, une citation dont le texte arabe ne figure pas dans le recueil annoncé ou une illustration absente. Les illustrations sont des dessins vectoriels produits par `outils/illustrations/dessins.py`.
+
+`Zakat` et `GuideRules`, dans `core:domain`, contiennent tous les calculs, sans dépendance à Android. `MetalRepository` est le seul composant du guide à utiliser le réseau. Il ne transmet aucune donnée personnelle : il télécharge deux fichiers publics de prix, garde les derniers en base et les affiche avec leur date.
 
 ## Règles propres au texte coranique
 

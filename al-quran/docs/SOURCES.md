@@ -1,6 +1,6 @@
 # Sources, vérifications et licences
 
-Aucun texte religieux n'a été généré. Le programme `pipeline/build.py` assemble des fichiers publiés par des éditeurs identifiés et s'arrête si un contrôle obligatoire échoue.
+Aucun verset, hadith ni invocation n'a été généré. Les explications sont rédigées pour l'application. Le programme `pipeline/build.py` assemble des fichiers publiés par des éditeurs identifiés et s'arrête si un contrôle obligatoire échoue.
 
 | Contenu | Source | Dans l'application | Conditions |
 | --- | --- | --- | --- |
@@ -13,6 +13,9 @@ Aucun texte religieux n'a été généré. Le programme `pipeline/build.py` asse
 | Ibn Kathir, At-Tabari, Al-Qurtubi | tafsir_api 1.4.1 | en ligne ou téléchargés, en arabe | numérisation sous licence MIT |
 | Invocations | La Citadelle du Musulman, IslamHouse et hisnmuslim.com | hors connexion | diffusion gratuite |
 | Hadiths | HadeethEnc | hors connexion | republication sans modification, source mentionnée |
+| Citations du guide, texte arabe des six recueils | hadith-api, édition 1 | hors connexion | domaine public (Unlicense) |
+| Avis des quatre écoles | al-Jazîrî, Le fiqh selon les quatre écoles, tome 1 | résumés en français avec la page | ouvrage consulté, texte non reproduit |
+| Prix de l'or et de l'argent | currency-api | en ligne, dernier prix conservé | CC0, à titre indicatif |
 | Récitations | EveryAyah | en ligne ou téléchargées | conditions non précisées |
 | Villes | GeoNames | hors connexion | CC BY 4.0 |
 | Noms des sourates en français | Quran.com | hors connexion | libellés de navigation |
@@ -28,11 +31,13 @@ Aucun texte religieux n'a été généré. Le programme `pipeline/build.py` asse
 - Hadiths : 1764 retenus, 26 écartés parce que le degré d'authenticité n'était pas normalisé ou que la traduction ne correspondait pas à l'arabe.
 - Sujets : chaque référence citée doit exister dans la base. Les 290 références sont listées dans `controle/controle_references.txt`.
 
+- Guide : 113 étapes, chacune avec au moins une référence. Les 66 citations sont comparées au texte arabe du recueil et au numéro indiqués.
+
 Les détails sont dans `controle/rapport.txt`.
 
 ## Ce que ces contrôles ne garantissent pas
 
-Une vérification automatique ne remplace pas une relecture savante. Restent à relire par une personne qualifiée : les présentations et enseignements des 101 sujets, leur classement entre énoncé direct et interprétation, les équivalents français des 64 mots de vocabulaire et le choix des catégories d'invocations. Les fichiers sont dans `pipeline/editorial/`.
+Une vérification automatique ne remplace pas une relecture savante. Restent à relire par une personne qualifiée : les 113 étapes du guide pratique, ses 59 comparaisons entre écoles et ses 124 questions, les présentations et enseignements des 101 sujets, leur classement entre énoncé direct et interprétation, les équivalents français des 64 mots de vocabulaire et le choix des catégories d'invocations. Les fichiers sont dans `pipeline/editorial/`.
 
 As-Sa'di commente parfois plusieurs versets ensemble : l'application l'indique. Al-Wahidi ne rapporte une circonstance que pour 564 versets : l'absence est dite clairement.
 
@@ -47,7 +52,7 @@ As-Sa'di commente parfois plusieurs versets ensemble : l'application l'indique. 
 ```
 cd pipeline
 python3 fetch.py DOSSIER_SOURCES
-python3 build.py DOSSIER_SOURCES ../android/core/data/schemas/com.alquran.data.content.ContentDatabase/1.json content.db
+python3 build.py DOSSIER_SOURCES ../android/core/data/schemas/com.alquran.data.content.ContentDatabase/2.json content.db
 ```
 
 Le script de téléchargement a été assemblé à partir des commandes utilisées, mais n'a pas été rejoué d'un seul tenant. Le script de construction l'a été.

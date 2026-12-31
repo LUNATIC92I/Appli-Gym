@@ -22,6 +22,8 @@ UNIQUE = {
 EDITIONS = ["ar-tafseer-al-saddi", "ar-asbab-al-nuzul-al-wahidi", "al-muyassar-fi-al-gharib",
             "ar-tafsir-ibn-kathir", "ar-tafsir-al-tabari", "ar-tafseer-al-qurtubi"]
 
+RECUEILS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah"]
+
 def get(url, path):
     if os.path.exists(path) and os.path.getsize(path) > 2: return
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
@@ -41,6 +43,7 @@ def main(d):
     subprocess.run(["pdftohtml", "-xml", "-i", "-q", "cit/risala_fr_hisnul_muslim.pdf", "cit/r"], check=True, stdout=subprocess.DEVNULL)
     tous([(f"https://quranenc.com/api/v1/translation/sura/french_mokhtasar/{i}", f"qe/{i}.json") for i in range(1, 115)])
     tous([(f"{TAFSIR}/{e}/{i}.json", f"taf/{e}/{i}.json") for e in EDITIONS for i in range(1, 115)])
+    tous([(f"https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-{k}.json", f"fra/ara-{k}.json") for k in RECUEILS])
     ids = [c["ID"] for c in json.loads(open("hisn_ar.json", encoding="utf-8-sig").read())["العربية"]]
     tous([(f"https://www.hisnmuslim.com/api/ar/{i}.json", f"hisn/ar_{i}.json") for i in ids], 5)
     hs = set()

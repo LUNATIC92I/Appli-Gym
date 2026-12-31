@@ -655,3 +655,868 @@ VOC هُوَ il, lui 483 3:2 هُوَ Allah ! Il n’est de divinité digne d’
 VOC هُمْ ils, eux 856 23:11 هُمْ qui hériteront les hauts lieux du Paradis où ils demeureront pour l’éternité.
 VOC كُلٌّ tout, chaque 320 21:93 كُلٌّ Mais les hommes se sont ensuite divisés en sectes. C’est à Nous cependant qu’ils feront to
 VOC عِندَ auprès de 124 54:55 عِندَ dans un séjour véritablement merveilleux, auprès d’un Roi omnipotent.
+
+CIT bukhari:1 [Authentique]
+  إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى
+  Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+
+CIT bukhari:8 [Authentique]
+  بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ
+  L'islam est bâti sur cinq piliers : l'attestation qu'il n'y a de divinité qu'Allah et que Muhammad est Son messager, l'accomplissement de la prière, le versement de la zakat, le Hajj et le jeûne de Ramadan.
+
+CIT bukhari:162 [Authentique]
+  إِذَا تَوَضَّأَ أَحَدُكُمْ فَلْيَجْعَلْ فِي أَنْفِهِ ثُمَّ لِيَنْثُرْ، وَمَنِ اسْتَجْمَرَ فَلْيُوتِرْ، وَإِذَا اسْتَيْقَظَ أَحَدُكُمْ مِنْ نَوْمِهِ فَلْيَغْسِلْ يَدَهُ قَبْلَ أَنْ يُدْخِلَهَا فِي وَضُوئِهِ، فَإِنَّ أَحَدَكُمْ لاَ يَدْرِي أَيْنَ بَاتَتْ يَدُهُ
+  Celui qui fait ses ablutions aspire l'eau par le nez puis la rejette. Celui qui se réveille se lave la main avant de la plonger dans l'eau de ses ablutions, car il ne sait pas où elle a passé la nuit.
+
+CIT bukhari:185 [Authentique]
+  فَدَعَا بِمَاءٍ، فَأَفْرَغَ عَلَى يَدَيْهِ فَغَسَلَ يَدَهُ مَرَّتَيْنِ، ثُمَّ مَضْمَضَ وَاسْتَنْثَرَ ثَلاَثًا، ثُمَّ غَسَلَ وَجْهَهُ ثَلاَثًا، ثُمَّ غَسَلَ يَدَيْهِ مَرَّتَيْنِ مَرَّتَيْنِ إِلَى الْمِرْفَقَيْنِ، ثُمَّ مَسَحَ رَأْسَهُ بِيَدَيْهِ، فَأَقْبَلَ بِهِمَا وَأَدْبَرَ، بَدَأَ بِمُقَدَّمِ رَأْسِهِ، حَتَّى ذَهَبَ بِهِمَا إِلَى قَفَاهُ، ثُمَّ رَدَّهُمَا إِلَى الْمَكَانِ الَّذِي بَدَأَ مِنْهُ، ثُمَّ غَسَلَ رِجْلَيْهِ
+  Abdullah ibn Zayd montra les ablutions du Prophète ﷺ : il se lava les mains, se rinça la bouche et le nez, se lava le visage trois fois, les bras deux fois jusqu'aux coudes, passa les deux mains sur la tête de l'avant vers la nuque puis revint au point de départ, et se lava les pieds.
+
+CIT bukhari:306 [Authentique]
+  إِنَّمَا ذَلِكِ عِرْقٌ وَلَيْسَ بِالْحَيْضَةِ، فَإِذَا أَقْبَلَتِ الْحَيْضَةُ فَاتْرُكِي الصَّلاَةَ، فَإِذَا ذَهَبَ قَدْرُهَا فَاغْسِلِي عَنْكِ الدَّمَ وَصَلِّي
+  À une femme dont le sang ne s'arrêtait pas, le Prophète ﷺ dit que c'était un saignement et non des règles : elle délaisse la prière pendant la durée de ses règles, puis se lave du sang et prie.
+
+CIT bukhari:321 [Authentique]
+  أَتَجْزِي إِحْدَانَا صَلاَتَهَا إِذَا طَهُرَتْ فَقَالَتْ أَحَرُورِيَّةٌ أَنْتِ كُنَّا نَحِيضُ مَعَ النَّبِيِّ صلى الله عليه وسلم فَلاَ يَأْمُرُنَا بِهِ. أَوْ قَالَتْ فَلاَ نَفْعَلُهُ
+  Aïcha indiqua que les femmes, du temps du Prophète ﷺ, avaient leurs règles et ne recevaient pas l'ordre de rattraper les prières manquées.
+
+CIT bukhari:335 [Authentique]
+  وَجُعِلَتْ لِيَ الأَرْضُ مَسْجِدًا وَطَهُورًا، فَأَيُّمَا رَجُلٍ مِنْ أُمَّتِي أَدْرَكَتْهُ الصَّلاَةُ فَلْيُصَلِّ
+  La terre a été faite pour moi lieu de prière et moyen de purification : que celui que l'heure de la prière atteint prie donc.
+
+CIT bukhari:338 [Authentique]
+  إِنَّمَا كَانَ يَكْفِيكَ هَكَذَا. فَضَرَبَ النَّبِيُّ صلى الله عليه وسلم بِكَفَّيْهِ الأَرْضَ، وَنَفَخَ فِيهِمَا ثُمَّ مَسَحَ بِهِمَا وَجْهَهُ وَكَفَّيْهِ
+  Il te suffisait de faire ainsi : le Prophète ﷺ frappa la terre de ses deux paumes, souffla dessus, puis les passa sur son visage et ses mains.
+
+CIT bukhari:528 [Authentique]
+  أَرَأَيْتُمْ لَوْ أَنَّ نَهَرًا بِبَابِ أَحَدِكُمْ، يَغْتَسِلُ فِيهِ كُلَّ يَوْمٍ خَمْسًا، مَا تَقُولُ ذَلِكَ يُبْقِي مِنْ دَرَنِهِ. قَالُوا لاَ يُبْقِي مِنْ دَرَنِهِ شَيْئًا. قَالَ فَذَلِكَ مِثْلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهَا الْخَطَايَا
+  Les cinq prières sont comparées à une rivière devant la porte où l'on se laverait cinq fois par jour : par elles, Allah efface les péchés.
+
+CIT bukhari:756 [Authentique]
+  لاَ صَلاَةَ لِمَنْ لَمْ يَقْرَأْ بِفَاتِحَةِ الْكِتَابِ
+  Pas de prière pour celui qui ne récite pas l'ouverture du Livre.
+
+CIT bukhari:1253 [Authentique]
+  اغْسِلْنَهَا ثَلاَثًا أَوْ خَمْسًا أَوْ أَكْثَرَ مَنْ ذَلِكَ إِنْ رَأَيْتُنَّ ذَلِكَ بِمَاءٍ وَسِدْرٍ، وَاجْعَلْنَ فِي الآخِرَةِ كَافُورًا أَوْ شَيْئًا مِنْ كَافُورٍ، فَإِذَا فَرَغْتُنَّ فَآذِنَّنِي
+  Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+
+CIT bukhari:1265 [Authentique]
+  اغْسِلُوهُ بِمَاءٍ وَسِدْرٍ، وَكَفِّنُوهُ فِي ثَوْبَيْنِ، وَلاَ تُحَنِّطُوهُ وَلاَ تُخَمِّرُوا رَأْسَهُ، فَإِنَّهُ يُبْعَثُ يَوْمَ الْقِيَامَةِ مُلَبِّيًا
+  Au sujet d'un pèlerin mort en état d'Ihram : lavez-le avec de l'eau et du jujubier, enveloppez-le dans deux étoffes, ne le parfumez pas et ne lui couvrez pas la tête, car il sera ressuscité en prononçant la Talbiyah.
+
+CIT bukhari:1335 [Authentique]
+  صَلَّيْتُ خَلْفَ ابْنِ عَبَّاسٍ ـ رضى الله عنهما ـ عَلَى جَنَازَةٍ فَقَرَأَ بِفَاتِحَةِ الْكِتَابِ قَالَ لِيَعْلَمُوا أَنَّهَا سُنَّةٌ
+  Ibn 'Abbas récita la Fatiha dans la prière funéraire et dit : je l'ai fait pour que l'on sache que c'est une sunna.
+
+CIT bukhari:1343 [Authentique]
+  وَأَمَرَ بِدَفْنِهِمْ فِي دِمَائِهِمْ، وَلَمْ يُغَسَّلُوا وَلَمْ يُصَلَّ عَلَيْهِمْ
+  Le Prophète ﷺ ordonna d'enterrer les martyrs d'Uhud avec leur sang : ils ne furent pas lavés et il n'accomplit pas la prière sur eux.
+
+CIT bukhari:1395 [Authentique]
+  ادْعُهُمْ إِلَى شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ، وَأَنِّي رَسُولُ اللَّهِ، فَإِنْ هُمْ أَطَاعُوا لِذَلِكَ فَأَعْلِمْهُمْ أَنَّ اللَّهَ قَدِ افْتَرَضَ عَلَيْهِمْ خَمْسَ صَلَوَاتٍ فِي كُلِّ يَوْمٍ وَلَيْلَةٍ، فَإِنْ هُمْ أَطَاعُوا لِذَلِكَ فَأَعْلِمْهُمْ أَنَّ اللَّهَ افْتَرَضَ عَلَيْهِمْ صَدَقَةً فِي أَمْوَالِهِمْ، تُؤْخَذُ مِنْ أَغْنِيَائِهِمْ وَتُرَدُّ عَلَى فُقَرَائِهِمْ
+  Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+
+CIT bukhari:1503 [Authentique]
+  فَرَضَ رَسُولُ اللَّهِ صلى الله عليه وسلم زَكَاةَ الْفِطْرِ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ عَلَى الْعَبْدِ وَالْحُرِّ، وَالذَّكَرِ وَالأُنْثَى، وَالصَّغِيرِ وَالْكَبِيرِ مِنَ الْمُسْلِمِينَ، وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلاَةِ
+  Le Prophète ﷺ a rendu obligatoire la zakat al-Fitr, un sa' de dattes ou un sa' d'orge, pour tout musulman, homme ou femme, petit ou grand, et a ordonné de la verser avant que les gens ne sortent pour la prière.
+
+CIT bukhari:1506 [Authentique]
+  كُنَّا نُخْرِجُ زَكَاةَ الْفِطْرِ صَاعًا مِنْ طَعَامٍ، أَوْ صَاعًا مِنْ شَعِيرٍ، أَوْ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ أَقِطٍ، أَوْ صَاعًا مِنْ زَبِيبٍ
+  Nous versions pour la zakat al-Fitr un sa' de nourriture, d'orge, de dattes, de fromage séché ou de raisins secs.
+
+CIT bukhari:1511 [Authentique]
+  وَكَانُوا يُعْطُونَ قَبْلَ الْفِطْرِ بِيَوْمٍ أَوْ يَوْمَيْنِ
+  Les Compagnons la donnaient un jour ou deux avant la fête.
+
+CIT bukhari:1524 [Authentique]
+  وَقَّتَ لأَهْلِ الْمَدِينَةِ ذَا الْحُلَيْفَةِ، وَلأَهْلِ الشَّأْمِ الْجُحْفَةَ، وَلأَهْلِ نَجْدٍ قَرْنَ الْمَنَازِلِ، وَلأَهْلِ الْيَمَنِ يَلَمْلَمَ، هُنَّ لَهُنَّ وَلِمَنْ أَتَى عَلَيْهِنَّ مِنْ غَيْرِهِنَّ، مِمَّنْ أَرَادَ الْحَجَّ وَالْعُمْرَةَ، وَمَنْ كَانَ دُونَ ذَلِكَ فَمِنْ حَيْثُ أَنْشَأَ، حَتَّى أَهْلُ مَكَّةَ مِنْ مَكَّةَ
+  Le Prophète ﷺ a fixé les Miqat : Dhu al-Hulayfa pour Médine, al-Juhfa pour le Cham, Qarn al-Manazil pour le Najd, Yalamlam pour le Yémen. Ils valent pour ces habitants et pour quiconque y passe en voulant le Hajj ou la Oumrah. Celui qui est en deçà part de chez lui, et les gens de La Mecque depuis La Mecque.
+
+CIT bukhari:1597 [Authentique]
+  إِنِّي أَعْلَمُ أَنَّكَ حَجَرٌ لاَ تَضُرُّ وَلاَ تَنْفَعُ، وَلَوْلاَ أَنِّي رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم يُقَبِّلُكَ مَا قَبَّلْتُكَ
+  Omar dit à la Pierre noire : je sais que tu es une pierre qui ne nuit ni ne profite, et si je n'avais pas vu le Prophète ﷺ t'embrasser, je ne t'aurais pas embrassée.
+
+CIT bukhari:1613 [Authentique]
+  طَافَ النَّبِيُّ صلى الله عليه وسلم بِالْبَيْتِ عَلَى بَعِيرٍ، كُلَّمَا أَتَى الرُّكْنَ أَشَارَ إِلَيْهِ بِشَىْءٍ كَانَ عِنْدَهُ وَكَبَّرَ
+  Le Prophète ﷺ tourna autour de la Maison sur un chameau, et chaque fois qu'il arrivait au coin, il le désignait avec un objet et disait Allahu akbar.
+
+CIT bukhari:1679 [Authentique]
+  إِنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم أَذِنَ لِلظُّعُنِ
+  Asma quitta Muzdalifah après le coucher de la lune et expliqua que le Prophète ﷺ l'avait permis aux femmes.
+
+CIT bukhari:1683 [Authentique]
+  إِنَّ هَاتَيْنِ الصَّلاَتَيْنِ حُوِّلَتَا عَنْ وَقْتِهِمَا فِي هَذَا الْمَكَانِ الْمَغْرِبَ وَالْعِشَاءَ، فَلاَ يَقْدَمُ النَّاسُ جَمْعًا حَتَّى يُعْتِمُوا، وَصَلاَةَ الْفَجْرِ هَذِهِ السَّاعَةَ
+  À Muzdalifah, le Maghrib et l'Isha sont déplacés de leur heure habituelle : les gens n'y arrivent qu'à la nuit, et la prière de l'aube s'y fait dès son début.
+
+CIT bukhari:1727 [Authentique]
+  اللَّهُمَّ ارْحَمِ الْمُحَلِّقِينَ. قَالُوا وَالْمُقَصِّرِينَ يَا رَسُولَ اللَّهِ قَالَ اللَّهُمَّ ارْحَمِ الْمُحَلِّقِينَ. قَالُوا وَالْمُقَصِّرِينَ يَا رَسُولَ اللَّهِ قَالَ وَالْمُقَصِّرِينَ
+  Le Prophète ﷺ invoqua à plusieurs reprises la miséricorde pour ceux qui se rasent, puis y ajouta ceux qui raccourcissent leurs cheveux.
+
+CIT bukhari:1751 [Authentique]
+  كَانَ يَرْمِي الْجَمْرَةَ الدُّنْيَا بِسَبْعِ حَصَيَاتٍ، يُكَبِّرُ عَلَى إِثْرِ كُلِّ حَصَاةٍ، ثُمَّ يَتَقَدَّمُ حَتَّى يُسْهِلَ فَيَقُومَ مُسْتَقْبِلَ الْقِبْلَةِ فَيَقُومُ طَوِيلاً، وَيَدْعُو وَيَرْفَعُ يَدَيْهِ، ثُمَّ يَرْمِي الْوُسْطَى، ثُمَّ يَأْخُذُ ذَاتَ الشِّمَالِ فَيَسْتَهِلُ وَيَقُومُ مُسْتَقْبِلَ الْقِبْلَةِ فَيَقُومُ طَوِيلاً وَيَدْعُو وَيَرْفَعُ يَدَيْهِ، وَيَقُومُ طَوِيلاً، ثُمَّ يَرْمِي جَمْرَةَ ذَاتِ الْعَقَبَةِ مِنْ بَطْنِ الْوَادِي، وَلاَ يَقِفُ عِنْدَهَا ثُمَّ يَنْصَرِفُ فَيَقُولُ هَكَذَا رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم يَفْعَلُهُ
+  Ibn Omar lapidait la petite stèle avec sept cailloux en disant Allahu akbar à chacun, s'avançait et invoquait longuement, mains levées, face à la Qibla ; il faisait de même à la stèle moyenne, puis lapidait celle d'al-'Aqaba sans s'y arrêter. Il dit : c'est ainsi que j'ai vu faire le Prophète ﷺ.
+
+CIT bukhari:1784 [Authentique]
+  أَمَرَهُ أَنْ يُرْدِفَ عَائِشَةَ، وَيُعْمِرَهَا مِنَ التَّنْعِيمِ
+  Le Prophète ﷺ ordonna à Abd ar-Rahman ibn Abi Bakr d'emmener Aïcha et de lui faire accomplir la Oumrah depuis at-Tan'im.
+
+CIT bukhari:1862 [Authentique]
+  لاَ تُسَافِرِ الْمَرْأَةُ إِلاَّ مَعَ ذِي مَحْرَمٍ
+  La femme ne voyage qu'avec un proche parent.
+
+CIT muslim:82 [Authentique]
+  إِنَّ بَيْنَ الرَّجُلِ وَبَيْنَ الشِّرْكِ وَالْكُفْرِ تَرْكَ الصَّلاَةِ
+  Entre l'homme et l'associationnisme et la mécréance, il y a l'abandon de la prière.
+
+CIT muslim:224 [Authentique]
+  لاَ تُقْبَلُ صَلاَةٌ بِغَيْرِ طُهُورٍ
+  Aucune prière n'est acceptée sans purification.
+
+CIT muslim:316 [Authentique]
+  كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا اغْتَسَلَ مِنَ الْجَنَابَةِ يَبْدَأُ فَيَغْسِلُ يَدَيْهِ ثُمَّ يُفْرِغُ بِيَمِينِهِ عَلَى شِمَالِهِ فَيَغْسِلُ فَرْجَهُ ثُمَّ يَتَوَضَّأُ وُضُوءَهُ لِلصَّلاَةِ ثُمَّ يَأْخُذُ الْمَاءَ فَيُدْخِلُ أَصَابِعَهُ فِي أُصُولِ الشَّعْرِ
+  Pour l'impureté majeure, le Prophète ﷺ commençait par se laver les mains, versait l'eau de la droite sur la gauche pour laver ses parties intimes, faisait les ablutions de la prière, puis faisait pénétrer l'eau avec les doigts jusqu'à la racine des cheveux.
+
+CIT muslim:332 [Authentique]
+  تَأْخُذُ إِحْدَاكُنَّ مَاءَهَا وَسِدْرَتَهَا فَتَطَهَّرُ فَتُحْسِنُ الطُّهُورَ ثُمَّ تَصُبُّ عَلَى رَأْسِهَا فَتَدْلُكُهُ دَلْكًا شَدِيدًا حَتَّى تَبْلُغَ شُئُونَ رَأْسِهَا ثُمَّ تَصُبُّ عَلَيْهَا الْمَاءَ. ثُمَّ تَأْخُذُ فِرْصَةً مُمَسَّكَةً فَتَطَهَّرُ بِهَا
+  Pour le bain de fin de règles : prendre de l'eau et du jujubier, bien se purifier, verser l'eau sur la tête en frottant jusqu'aux racines, verser l'eau sur le corps, puis se purifier avec un morceau d'étoffe parfumé de musc.
+
+CIT muslim:360 [Authentique]
+  أَأَتَوَضَّأُ مِنْ لُحُومِ الْغَنَمِ قَالَ إِنْ شِئْتَ فَتَوَضَّأْ وَإِنْ شِئْتَ فَلاَ تَوَضَّأْ. قَالَ أَتَوَضَّأُ مِنْ لُحُومِ الإِبِلِ قَالَ نَعَمْ فَتَوَضَّأْ مِنْ لُحُومِ الإِبِلِ
+  Interrogé sur la viande de mouton, le Prophète ﷺ laissa le choix de refaire les ablutions. Pour la viande de chameau, il répondit : oui, fais les ablutions.
+
+CIT muslim:612 [Authentique]
+  إِذَا صَلَّيْتُمُ الْفَجْرَ فَإِنَّهُ وَقْتٌ إِلَى أَنْ يَطْلُعَ قَرْنُ الشَّمْسِ الأَوَّلُ ثُمَّ إِذَا صَلَّيْتُمُ الظُّهْرَ فَإِنَّهُ وَقْتٌ إِلَى أَنْ يَحْضُرَ الْعَصْرُ فَإِذَا صَلَّيْتُمُ الْعَصْرَ فَإِنَّهُ وَقْتٌ إِلَى أَنْ تَصْفَرَّ الشَّمْسُ فَإِذَا صَلَّيْتُمُ الْمَغْرِبَ فَإِنَّهُ وَقْتٌ إِلَى أَنْ يَسْقُطَ الشَّفَقُ فَإِذَا صَلَّيْتُمُ الْعِشَاءَ فَإِنَّهُ وَقْتٌ إِلَى نِصْفِ اللَّيْلِ
+  Le Prophète ﷺ a indiqué la fin du temps de chacune des cinq prières : le lever du soleil pour Fajr, l'entrée du Asr pour Dhuhr, le jaunissement du soleil pour Asr, la disparition de la lueur du crépuscule pour Maghrib, et la moitié de la nuit pour Isha.
+
+CIT muslim:943 [Authentique]
+  إِذَا كَفَّنَ أَحَدُكُمْ أَخَاهُ فَلْيُحَسِّنْ كَفَنَهُ
+  Lorsque l'un de vous enveloppe son frère dans le linceul, qu'il le fasse avec soin.
+
+CIT muslim:947 [Authentique]
+  مَا مِنْ مَيِّتٍ يُصَلِّي عَلَيْهِ أُمَّةٌ مِنَ الْمُسْلِمِينَ يَبْلُغُونَ مِائَةً كُلُّهُمْ يَشْفَعُونَ لَهُ إِلاَّ شُفِّعُوا فِيهِ
+  Tout défunt sur lequel prie un groupe de cent musulmans intercédant tous en sa faveur voit leur intercession acceptée.
+
+CIT muslim:979 [Authentique]
+  لَيْسَ فِيمَا دُونَ خَمْسَةِ أَوْسُقٍ صَدَقَةٌ وَلاَ فِيمَا دُونَ خَمْسِ ذَوْدٍ صَدَقَةٌ وَلاَ فِيمَا دُونَ خَمْسِ أَوَاقٍ صَدَقَةٌ
+  Il n'y a pas de zakat en dessous de cinq wasq de récoltes, de cinq chameaux, ni de cinq onces d'argent.
+
+CIT muslim:987 [Authentique]
+  مَا مِنْ صَاحِبِ ذَهَبٍ وَلاَ فِضَّةٍ لاَ يُؤَدِّي مِنْهَا حَقَّهَا إِلاَّ إِذَا كَانَ يَوْمُ الْقِيَامَةِ صُفِّحَتْ لَهُ صَفَائِحَ مِنْ نَارٍ
+  Celui qui possède de l'or ou de l'argent et n'en acquitte pas le droit verra ces biens changés pour lui en plaques de feu au Jour de la résurrection.
+
+CIT muslim:1141 [Authentique]
+  أَيَّامُ التَّشْرِيقِ أَيَّامُ أَكْلٍ وَشُرْبٍ
+  Les jours de Tashriq sont des jours où l'on mange et où l'on boit.
+
+CIT muslim:1218 [Authentique]
+  لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ لاَ شَرِيكَ لَكَ
+  Le Prophète ﷺ éleva la voix pour l'Unicité par les paroles de la Talbiyah.
+
+CIT muslim:1218b [Authentique]
+  حَتَّى إِذَا أَتَيْنَا الْبَيْتَ مَعَهُ اسْتَلَمَ الرُّكْنَ فَرَمَلَ ثَلاَثًا وَمَشَى أَرْبَعًا ثُمَّ نَفَذَ إِلَى مَقَامِ إِبْرَاهِيمَ - عَلَيْهِ السَّلاَمُ - فَقَرَأَ ﴿وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى﴾ فَجَعَلَ الْمَقَامَ بَيْنَهُ وَبَيْنَ الْبَيْتِ
+  Arrivé à la Maison, le Prophète ﷺ toucha le coin, pressa le pas trois tours et marcha quatre tours, puis il avança vers la station d'Ibrahim et récita : « Prenez la station d'Ibrahim pour lieu de prière. »
+
+CIT muslim:1218c [Authentique]
+  فَلَمَّا دَنَا مِنَ الصَّفَا قَرَأَ ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ. فَبَدَأَ بِالصَّفَا
+  Près de Safa, le Prophète ﷺ récita : « Safa et Marwa font partie des rites d'Allah » et dit : je commence par ce par quoi Allah a commencé.
+
+CIT muslim:1218d [Authentique]
+  فَلَمَّا كَانَ يَوْمُ التَّرْوِيَةِ تَوَجَّهُوا إِلَى مِنًى فَأَهَلُّوا بِالْحَجِّ وَرَكِبَ رَسُولُ اللَّهِ صلى الله عليه وسلم فَصَلَّى بِهَا الظُّهْرَ وَالْعَصْرَ وَالْمَغْرِبَ وَالْعِشَاءَ وَالْفَجْرَ ثُمَّ مَكَثَ قَلِيلاً حَتَّى طَلَعَتِ الشَّمْسُ
+  Le jour de Tarwiyah, ils se rendirent à Mina en état d'Ihram pour le Hajj. Le Prophète ﷺ y pria Dhuhr, Asr, Maghrib, Isha et Fajr, puis attendit que le soleil soit levé.
+
+CIT muslim:1218e [Authentique]
+  نَحَرْتُ هَا هُنَا وَمِنًى كُلُّهَا مَنْحَرٌ فَانْحَرُوا فِي رِحَالِكُمْ وَوَقَفْتُ هَا هُنَا وَعَرَفَةُ كُلُّهَا مَوْقِفٌ وَوَقَفْتُ هَا هُنَا وَجَمْعٌ كُلُّهَا مَوْقِفٌ
+  J'ai sacrifié ici, mais tout Mina est lieu de sacrifice. J'ai stationné ici, mais tout Arafat est lieu de station, et tout Muzdalifah est lieu de station.
+
+CIT muslim:1297 [Authentique]
+  لِتَأْخُذُوا مَنَاسِكَكُمْ فَإِنِّي لاَ أَدْرِي لَعَلِّي لاَ أَحُجُّ بَعْدَ حَجَّتِي هَذِهِ
+  Le jour du sacrifice, le Prophète ﷺ dit : apprenez de moi vos rites, car je ne sais pas si je ferai un autre Hajj après celui-ci.
+
+CIT muslim:1299 [Authentique]
+  رَمَى رَسُولُ اللَّهِ صلى الله عليه وسلم الْجَمْرَةَ يَوْمَ النَّحْرِ ضُحًى وَأَمَّا بَعْدُ فَإِذَا زَالَتِ الشَّمْسُ
+  Le Prophète ﷺ lapida la stèle le jour du sacrifice dans la matinée, et les jours suivants après que le soleil eut passé le zénith.
+
+CIT muslim:1305 [Authentique]
+  أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم أَتَى مِنًى فَأَتَى الْجَمْرَةَ فَرَمَاهَا ثُمَّ أَتَى مَنْزِلَهُ بِمِنًى وَنَحَرَ ثُمَّ قَالَ لِلْحَلاَّقِ خُذْ. وَأَشَارَ إِلَى جَانِبِهِ الأَيْمَنِ ثُمَّ الأَيْسَرِ
+  Arrivé à Mina, le Prophète ﷺ lapida la stèle, gagna son campement, sacrifia, puis se fit raser en présentant le côté droit puis le gauche.
+
+CIT muslim:1306 [Authentique]
+  فَمَا سُئِلَ رَسُولُ اللَّهِ صلى الله عليه وسلم عَنْ شَىْءٍ قُدِّمَ وَلاَ أُخِّرَ إِلاَّ قَالَ افْعَلْ وَلاَ حَرَجَ
+  Interrogé sur ce qui avait été avancé ou retardé parmi les rites de ce jour, le Prophète ﷺ répondait chaque fois : fais-le, il n'y a pas de mal.
+
+CIT muslim:1348 [Authentique]
+  مَا مِنْ يَوْمٍ أَكْثَرَ مِنْ أَنْ يُعْتِقَ اللَّهُ فِيهِ عَبْدًا مِنَ النَّارِ مِنْ يَوْمِ عَرَفَةَ
+  Il n'est pas de jour où Allah affranchisse du Feu plus de serviteurs que le jour d'Arafat.
+
+CIT muslim:1350 [Authentique]
+  مَنْ أَتَى هَذَا الْبَيْتَ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَمَا وَلَدَتْهُ أُمُّهُ
+  Celui qui vient à cette Maison sans propos ni acte charnel et sans désobéissance revient comme au jour où sa mère l'a mis au monde.
+
+CIT abudawud:135 [Authentique selon al-Albani]
+  فَدَعَا بِمَاءٍ فِي إِنَاءٍ فَغَسَلَ كَفَّيْهِ ثَلاَثًا ثُمَّ غَسَلَ وَجْهَهُ ثَلاَثًا ثُمَّ غَسَلَ ذِرَاعَيْهِ ثَلاَثًا ثُمَّ مَسَحَ بِرَأْسِهِ فَأَدْخَلَ إِصْبَعَيْهِ السَّبَّاحَتَيْنِ فِي أُذُنَيْهِ وَمَسَحَ بِإِبْهَامَيْهِ عَلَى ظَاهِرِ أُذُنَيْهِ وَبِالسَّبَّاحَتَيْنِ بَاطِنَ أُذُنَيْهِ ثُمَّ غَسَلَ رِجْلَيْهِ ثَلاَثًا ثَلاَثًا ثُمَّ قَالَ هَكَذَا الْوُضُوءُ
+  Le Prophète ﷺ se lava les mains, le visage puis les avant-bras trois fois, passa la main sur la tête, mit les index dans ses oreilles en passant les pouces sur leur face externe, puis se lava les pieds, et dit : ainsi sont les ablutions.
+
+CIT abudawud:332 [Authentique selon al-Albani]
+  الصَّعِيدُ الطَّيِّبُ وَضُوءُ الْمُسْلِمِ وَلَوْ إِلَى عَشْرِ سِنِينَ فَإِذَا وَجَدْتَ الْمَاءَ فَأَمِسَّهُ جِلْدَكَ فَإِنَّ ذَلِكَ خَيْرٌ
+  La terre pure purifie le musulman, même pendant dix ans. Quand tu trouves l'eau, fais-la passer sur ta peau, cela est meilleur.
+
+CIT abudawud:334 [Authentique selon al-Albani]
+  احْتَلَمْتُ فِي لَيْلَةٍ بَارِدَةٍ فِي غَزْوَةِ ذَاتِ السَّلاَسِلِ فَأَشْفَقْتُ إِنِ اغْتَسَلْتُ أَنْ أَهْلِكَ فَتَيَمَّمْتُ ثُمَّ صَلَّيْتُ بِأَصْحَابِي الصُّبْحَ فَذَكَرُوا ذَلِكَ لِلنَّبِيِّ صلى الله عليه وسلم فَقَالَ يَا عَمْرُو صَلَّيْتَ بِأَصْحَابِكَ وَأَنْتَ جُنُبٌ. فَأَخْبَرْتُهُ بِالَّذِي مَنَعَنِي مِنَ الاِغْتِسَالِ وَقُلْتُ إِنِّي سَمِعْتُ اللَّهَ يَقُولُ ﴿وَلاَ تَقْتُلُوا أَنْفُسَكُمْ إِنَّ اللَّهَ كَانَ بِكُمْ رَحِيمًا﴾ فَضَحِكَ رَسُولُ اللَّهِ صلى الله عليه وسلم وَلَمْ يَقُلْ شَيْئًا
+  Par une nuit très froide, 'Amr ibn al-'As craignit pour sa vie, remplaça le bain par le Tayammum et dirigea la prière. Informé, le Prophète ﷺ sourit et ne lui fit pas de reproche.
+
+CIT abudawud:1564 [Bon selon al-Albani]
+  مَا بَلَغَ أَنْ تُؤَدَّى زَكَاتُهُ فَزُكِّيَ فَلَيْسَ بِكَنْزٍ
+  Interrogé par Umm Salama sur ses bijoux en or, le Prophète ﷺ dit : ce qui atteint le montant soumis à la zakat et dont la zakat est versée n'est pas un trésor thésaurisé.
+
+CIT abudawud:1573 [Authentique selon al-Albani]
+  فَإِذَا كَانَتْ لَكَ مِائَتَا دِرْهَمٍ وَحَالَ عَلَيْهَا الْحَوْلُ فَفِيهَا خَمْسَةُ دَرَاهِمَ وَلَيْسَ عَلَيْكَ شَىْءٌ - يَعْنِي فِي الذَّهَبِ - حَتَّى يَكُونَ لَكَ عِشْرُونَ دِينَارًا فَإِذَا كَانَ لَكَ عِشْرُونَ دِينَارًا وَحَالَ عَلَيْهَا الْحَوْلُ فَفِيهَا نِصْفُ دِينَارٍ فَمَا زَادَ فَبِحِسَابِ ذَلِكَ
+  Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+
+CIT abudawud:1609 [Bon selon al-Albani]
+  فَرَضَ رَسُولُ اللَّهِ صلى الله عليه وسلم زَكَاةَ الْفِطْرِ طُهْرَةً لِلصَّائِمِ مِنَ اللَّغْوِ وَالرَّفَثِ وَطُعْمَةً لِلْمَسَاكِينِ مَنْ أَدَّاهَا قَبْلَ الصَّلاَةِ فَهِيَ زَكَاةٌ مَقْبُولَةٌ وَمَنْ أَدَّاهَا بَعْدَ الصَّلاَةِ فَهِيَ صَدَقَةٌ مِنَ الصَّدَقَاتِ
+  Le Prophète ﷺ a prescrit la zakat al-Fitr pour purifier le jeûneur des paroles vaines et inconvenantes et pour nourrir les pauvres. Versée avant la prière, elle est une zakat acceptée. Versée après, elle est une simple aumône.
+
+CIT abudawud:1814 [Authentique selon al-Albani]
+  أَتَانِي جِبْرِيلُ صلى الله عليه وسلم فَأَمَرَنِي أَنْ آمُرَ أَصْحَابِي وَمَنْ مَعِي أَنْ يَرْفَعُوا أَصْوَاتَهُمْ بِالإِهْلاَلِ
+  Gabriel est venu m'ordonner de demander à mes Compagnons d'élever la voix en prononçant la Talbiyah.
+
+CIT abudawud:1884 [Authentique selon al-Albani]
+  أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم وَأَصْحَابَهُ اعْتَمَرُوا مِنَ الْجِعْرَانَةِ فَرَمَلُوا بِالْبَيْتِ وَجَعَلُوا أَرْدِيَتَهُمْ تَحْتَ آبَاطِهِمْ قَدْ قَذَفُوهَا عَلَى عَوَاتِقِهِمُ الْيُسْرَى
+  Le Prophète ﷺ et ses Compagnons firent la Oumrah depuis al-Ji'rana : ils pressèrent le pas autour de la Maison, le vêtement passé sous l'aisselle droite et rejeté sur l'épaule gauche.
+
+CIT abudawud:3141 [Bon selon al-Albani]
+  لَوِ اسْتَقْبَلْتُ مِنْ أَمْرِي مَا اسْتَدْبَرْتُ مَا غَسَّلَهُ إِلاَّ نِسَاؤُهُ
+  Aïcha a dit : si c'était à refaire, seules ses épouses auraient lavé le Prophète ﷺ.
+
+CIT abudawud:3194 [Authentique selon al-Albani]
+  فَقَامَ عِنْدَ رَأْسِهِ فَكَبَّرَ أَرْبَعَ تَكْبِيرَاتٍ لَمْ يُطِلْ وَلَمْ يُسْرِعْ ثُمَّ ذَهَبَ يَقْعُدُ فَقَالُوا يَا أَبَا حَمْزَةَ الْمَرْأَةُ الأَنْصَارِيَّةُ فَقَرَّبُوهَا وَعَلَيْهَا نَعْشٌ أَخْضَرُ فَقَامَ عِنْدَ عَجِيزَتِهَا فَصَلَّى عَلَيْهَا نَحْوَ صَلاَتِهِ عَلَى الرَّجُلِ ثُمَّ جَلَسَ فَقَالَ الْعَلاَءُ بْنُ زِيَادٍ يَا أَبَا حَمْزَةَ هَكَذَا كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يُصَلِّي عَلَى الْجَنَازَةِ كَصَلاَتِكَ يُكَبِّرُ عَلَيْهَا أَرْبَعًا وَيَقُومُ عِنْدَ رَأْسِ الرَّجُلِ وَعَجِيزَةِ الْمَرْأَةِ قَالَ نَعَمْ
+  Anas se plaça au niveau de la tête pour prier sur un homme et prononça quatre Takbir. Pour une femme, il se plaça au niveau des hanches. Il confirma que le Prophète ﷺ priait ainsi.
+
+CIT abudawud:3199 [Bon selon al-Albani]
+  إِذَا صَلَّيْتُمْ عَلَى الْمَيِّتِ فَأَخْلِصُوا لَهُ الدُّعَاءَ
+  Lorsque vous priez sur le défunt, soyez sincères dans l'invocation que vous faites pour lui.
+
+CIT abudawud:3201 [Authentique selon al-Albani]
+  اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا وَشَاهِدِنَا وَغَائِبِنَا اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الإِيمَانِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الإِسْلاَمِ اللَّهُمَّ لاَ تَحْرِمْنَا أَجْرَهُ وَلاَ تُضِلَّنَا بَعْدَهُ
+  Priant sur un défunt, le Prophète ﷺ demanda pardon pour les vivants et les morts, petits et grands, hommes et femmes, présents et absents, puis dit : ô Allah, ne nous prive pas de sa récompense et ne nous égare pas après lui.
+
+CIT abudawud:3221 [Authentique selon al-Albani]
+  اسْتَغْفِرُوا لأَخِيكُمْ وَسَلُوا لَهُ التَّثْبِيتَ فَإِنَّهُ الآنَ يُسْأَلُ
+  Après un enterrement, le Prophète ﷺ disait : demandez pardon pour votre frère et implorez pour lui la fermeté, car il est à présent interrogé.
+
+CIT tirmidhi:889 [Authentique selon al-Albani]
+  الْحَجُّ عَرَفَةُ مَنْ جَاءَ لَيْلَةَ جَمْعٍ قَبْلَ طُلُوعِ الْفَجْرِ فَقَدْ أَدْرَكَ الْحَجَّ
+  Le Hajj, c'est Arafat. Celui qui y vient la nuit de Muzdalifah avant le lever de l'aube a atteint le Hajj.
+
+CIT ibnmajah:1792 [Authentique selon al-Albani]
+  لاَ زَكَاةَ فِي مَالٍ حَتَّى يَحُولَ عَلَيْهِ الْحَوْلُ
+  Pas de zakat sur un bien avant qu'une année lunaire ne se soit écoulée.
+
+CIT nasai:1989 [Authentique selon al-Albani]
+  السُّنَّةُ فِي الصَّلاَةِ عَلَى الْجَنَازَةِ أَنْ يَقْرَأَ فِي التَّكْبِيرَةِ الأُولَى بِأُمِّ الْقُرْآنِ مُخَافَتَةً ثُمَّ يُكَبِّرَ ثَلاَثًا وَالتَّسْلِيمُ عِنْدَ الآخِرَةِ
+  La sunna dans la prière funéraire est de réciter la Fatiha à voix basse après le premier Takbir, puis de prononcer trois autres Takbir, le salut venant après le dernier.
+
+CIT nasai:3057 [Authentique selon al-Albani]
+  هَاتِ الْقُطْ لِي. فَلَقَطْتُ لَهُ حَصَيَاتٍ هُنَّ حَصَى الْخَذْفِ فَلَمَّا وَضَعْتُهُنَّ فِي يَدِهِ قَالَ بِأَمْثَالِ هَؤُلاَءِ وَإِيَّاكُمْ وَالْغُلُوَّ فِي الدِّينِ
+  Le matin d'al-'Aqaba, le Prophète ﷺ demanda des cailloux de la taille de ceux que l'on lance entre deux doigts et dit : avec des cailloux comme ceux-ci, et gardez-vous de l'exagération en religion.
+
+######## Les petites ablutions
+
+== wudu_01 Conditions et préparation
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 8374 Abû Hurayrah (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Si je ne craignais de surcharger ma communauté, je leur aurais ordonné l'usage du " siwâk " lors de chaque ablution. » | Rapporté par An-Nassâ'î - Rapporté par Aḥmad - Rapporté par Mâlik | Authentique
+  S muslim:224 Aucune prière n'est acceptée sans purification.
+
+== wudu_02 L'intention
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+
+== wudu_03 Dire Bismillah
+  D 800 بِسْمِ اللَّهِ | « Au nom d'Allah. »
+  H 8384 Abû Hurayrah (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Pas de prière pour qui n'a pas d'ablutions et pas d'ablutions pour qui n'y évoque pas le Nom d'Allah, Exalté soit-Il. » | Rapporté par Ibn Mâjah - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+
+== wudu_04 Se laver les mains
+  H 3313 D'après Humrân, l’esclave affranchi d‘Uthmân ibn 'Affân (qu'Allah l'agrée), celui-ci vit ‘Uthmân ibn 'Affân demander un récipient d’eau pour [effectuer] ses ablutions. Ce dernier versa alors de l’eau du récipient sur ses mains, et les lava trois fois. Ensuite, il introduisit sa main droite dans le récipient d'eau, se rinça la bouche et le nez et la recracha. Puis, il lava son visage trois fois, ai | Rapporté par Al Bukhârî et Muslim | Authentique
+  S bukhari:162 Celui qui fait ses ablutions aspire l'eau par le nez puis la rejette. Celui qui se réveille se lave la main avant de la plonger dans l'eau de ses ablutions, car il ne sait pas où elle a passé la nuit.
+
+== wudu_05 Se rincer la bouche
+  H 8375 Abd Khayr a dit : « 'Alî (qu'Allah l'agrée) est venu à nous après avoir prié et demanda qu'on lui amenât de l'eau. Nous nous sommes demandé : " Que va-t-il faire avec cette eau alors qu'il vient de prier ce qu'il voulait ? Il veut tout simplement nous enseigner ! " On lui amena donc un récipient d'eau et une assiette. Puis, il versa l'eau du récipient sur sa main droite et se lava ses mains trois  | Rapporté par Ibn Mâjah - Rapporté par An-Nassâ'î - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+
+== wudu_06 Rincer le nez
+  H 3444 D'après Yahyâ ibn 'Ummarah Al Mâzinî qui a dit : « J’ai vu ‘Amrû ibn Abî Ḥassan interroger ‘AbdaLlah ibn Zayd à propos des ablutions du Prophète ﷺ. Alors, il [Ibn Zayd] demanda un petit récipient d'eau  et fit ses ablutions devant eux comme le Prophète ﷺ les faisait.  Il pencha le récipient et versa [de l’eau] sur ses mains et les lava à trois reprises. Ensuite, il plongea ses mains dans le récipi | Rapporté par Al Bukhârî et Muslim | Authentique
+  S bukhari:162 Celui qui fait ses ablutions aspire l'eau par le nez puis la rejette. Celui qui se réveille se lave la main avant de la plonger dans l'eau de ses ablutions, car il ne sait pas où elle a passé la nuit.
+
+== wudu_07 Se laver le visage
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 3313 D'après Humrân, l’esclave affranchi d‘Uthmân ibn 'Affân (qu'Allah l'agrée), celui-ci vit ‘Uthmân ibn 'Affân demander un récipient d’eau pour [effectuer] ses ablutions. Ce dernier versa alors de l’eau du récipient sur ses mains, et les lava trois fois. Ensuite, il introduisit sa main droite dans le récipient d'eau, se rinça la bouche et le nez et la recracha. Puis, il lava son visage trois fois, ai | Rapporté par Al Bukhârî et Muslim | Authentique
+
+== wudu_08 Se laver les bras jusqu'aux coudes
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 8383 Jâbir ibn ‘Abdillah (qu'Allah l'agrée, lui et son père) a dit : « Le Prophète (sur lui la paix et le salut), lorsqu'il faisait ses ablutions, lavait tout autour de ses coudes. » | Rapporté par Al-Bayhaqî - Rapporté par Ad-Dâraquṭnî | Authentique
+  H 3356 Abû Hurayrah relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Lorsque vous vous habillez et lorsque vous faîtes vos ablutions, commencez par la droite. » | Rapporté par Ibn Mâjah - Rapporté par At-Tirmidhî - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+
+== wudu_09 Passer les mains sur la tête
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 8381 Abdullah ibn Zayd (qu'Allah l'agrée) relate avoir vu : « Le Messager d'Allah (sur lui la paix et le salut) fît ses ablutions : il se gargarisa, expulsa de l'eau par le nez, puis se lava le visage trois fois, la main droite trois fois et l'autre trois fois. Il essuya sa tête en prenant de l'eau, autre que celle qui lui restait dans les mains, et se lava ensuite les pieds jusqu'à les rendre propres. | Rapporté par Muslim | Authentique
+  S bukhari:185 Abdullah ibn Zayd montra les ablutions du Prophète ﷺ : il se lava les mains, se rinça la bouche et le nez, se lava le visage trois fois, les bras deux fois jusqu'aux coudes, passa les deux mains sur la tête de l'avant vers la nuque puis revint au point de départ, et se lava les pieds.
+
+== wudu_10 Essuyer les oreilles
+  S abudawud:135 Le Prophète ﷺ se lava les mains, le visage puis les avant-bras trois fois, passa la main sur la tête, mit les index dans ses oreilles en passant les pouces sur leur face externe, puis se lava les pieds, et dit : ainsi sont les ablutions.
+
+== wudu_11 Se laver les pieds jusqu'aux chevilles
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 3535 Abu Hurayrah (qu'Allah l'agrée), ʽAbdullah ibn ʽAmr (qu'Allah l'agrée) et ʽÂ'ishâh (qu'Allah l'agrée) relatent que le Messager d'Allah (sur lui la paix et le salut) a dit : « Malheur aux talons qui seront en Enfer ! » | Rapporté par Muslim - Rapporté par Al-Bukhârî et Muslim dans ses deux versions | Authentique
+  H 8386 D'après Jâbir (qu'Allah l'agrée) qui a dit : ‘Umar ibn Al Khattâb (qu’Allah l’agrée) m'a informé : " Un homme fît les ablutions et délaissa un bout d’ongle sur son pied. Le Prophète ﷺ vit cela, alors il ﷺ lui a dit : « Repars et refais bien tes ablutions ! » Alors, l'homme repartit, refit ses ablutions et fit sa prière. " | Rapporté par Muslim | Authentique d'après ses supports
+  H 8390 Ali (qu'Allah l'agrée) a dit : « Si la religion était fondée sur la raison, le dessous des Khuff serait plus en droit d'être essuyé que le dessus, mais j'ai vu le Messager d'Allah (sur lui la paix et le salut) essuyer le dessus de ses Khuff. » | Rapporté par Abû Dâwud | Authentique
+
+== wudu_12 L'ordre et la continuité
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 65081 D'après Ibn 'Abbâs (qu'Allah les agrée tous les deux) qui a dit : Le Prophète ﷺ a effectué ses ablutions en une seule fois. | Rapporté par Al Bukhârî | Authentique
+  H 65082 D'après 'AbdaLlah ibn Zayd (qu'Allah l'agrée) qui a dit : Le Prophète ﷺ a effectué ses ablutions en deux fois. | Rapporté par Al Bukhârî | Authentique
+
+== wudu_13 Les invocations après les ablutions
+  D 900 أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ | « J'atteste qu'il n'y a aucune divinité [digne d'adoration] excepté Allah, Seul et sans associé ; et j'atteste que Muhammad est Son serviteur et Son Messager »
+  D 901 اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ | « Ô Allah ! Fais que je sois parmi ceux qui se repentent constamment et fais que je sois parmi ceux qui se purifient. »
+  D 902 سُبْحانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَسْتَغْفِرُكَ وَأَتوبُ إِلَيْكَ | « Gloire et louange à Toi, ô Allah. J’atteste qu’il n’est de divinité digne d’adoration que Toi. Je Te demande pardon et je me repens à Toi. »
+  H 3313 D'après Humrân, l’esclave affranchi d‘Uthmân ibn 'Affân (qu'Allah l'agrée), celui-ci vit ‘Uthmân ibn 'Affân demander un récipient d’eau pour [effectuer] ses ablutions. Ce dernier versa alors de l’eau du récipient sur ses mains, et les lava trois fois. Ensuite, il introduisit sa main droite dans le récipient d'eau, se rinça la bouche et le nez et la recracha. Puis, il lava son visage trois fois, ai | Rapporté par Al Bukhârî et Muslim | Authentique
+  H 6263 'Outhmân ibn 'Affân (qu'Allah l'agrée) relate que le Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) a dit : « Quiconque fait ses ablutions et les accomplit parfaitement, ses péchés quittent son corps au point qu'ils en sortent même de sous ses ongles. » | Rapporté par Muslim | Authentique
+
+== wudu_14 Ce qui annule les ablutions
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  H 3064 Abdullah ibn Zayd ibn 'Âṣim Al-Mâzinî (qu'Allah l'agrée) dit : « On vint se plaindre au Prophète (sur lui la paix et le salut) du [trouble ressenti par] l'individu en prière et qui a la sensation d'avoir perdu ses ablutions, il dit : « Qu’il n’arrête pas sa prière tant qu’il n’entend ou ne sent rien ! ». | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 8397 ‘Urwah a dit : « Je suis entré chez Marwân ibn al-Ḥakam et nous avons parlé de ce qui annule les ablutions. Marwân m’a dit : « et toucher son pénis. » J’ai dit : « Je n’en avais pas connaissance. » Alors, Marwân a dit : « Busrah bint Ṣafwân m’a informé qu’elle a entendu le Messager d’Allah (sur lui la paix et le salut) dire : " Quiconque touche son pénis, qu’il fasse les ablutions ! " » | Rapporté par Ibn Mâjah - Rapporté par An-Nassâ'î - Rapporté par Abû Dâwud | Authentique
+  H 8395 ‘Urwah (qu’Allah l’agrée) rapporte que ʽA’ishah (qu’Allah l’agrée) a relaté : « Le Messager d'Allah (sur lui la paix et le salut) embrassait certaines de ses épouses, puis il sortait pour se rendre à la prière sans renouveler ses ablutions. » ‘Urwah (qu’Allah l’agrée) dit : « J'ai dit : " Cette femme n’est autre que toi ! " Alors, ʽA’ishah (qu’Allah l’agrée) se mit à sourire. » | Rapporté par Ibn Mâjah - Rapporté par At-Tirmidhî - Rapporté par An-Nassâ'î - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+  S muslim:360 Interrogé sur la viande de mouton, le Prophète ﷺ laissa le choix de refaire les ablutions. Pour la viande de chameau, il répondit : oui, fais les ablutions.
+
+== wudu_15 Ce qui n'annule pas les ablutions
+  H 65080 D'après 'Amrû ibn 'Âmir, d'après Anas ibn Mâlik (qu'Allah les agrée tous) : " Le Prophète ﷺ faisait ses ablutions à chaque prière  . " J'ai demandé : « Comment faisiez-vous donc ? Il a répondu : « Les ablutions restaient valables pour chacun d'entre nous jusqu'à ce qu'il les perde. » | Rapporté par Al Bukhârî | Authentique
+  H 8394 Anas ibn Mâlik (qu’Allah l’agrée) relate : « A l’époque du Messager d’Allah (sur lui la paix et le salut), les Compagnons avaient l’habitude d’attendre la prière du crépuscule (« ṣalâtu-l-‘ishâ`») jusqu’à dodeliner de la tête. Ensuite, ils accomplissaient la prière sans renouveler leurs ablutions. » | Rapporté par Abû Dâwud - Rapporté par Muslim | Authentique
+  S muslim:360 Interrogé sur la viande de mouton, le Prophète ﷺ laissa le choix de refaire les ablutions. Pour la viande de chameau, il répondit : oui, fais les ablutions.
+
+== wudu_16 Erreurs fréquentes et ablutions à refaire
+  H 8386 D'après Jâbir (qu'Allah l'agrée) qui a dit : ‘Umar ibn Al Khattâb (qu’Allah l’agrée) m'a informé : " Un homme fît les ablutions et délaissa un bout d’ongle sur son pied. Le Prophète ﷺ vit cela, alors il ﷺ lui a dit : « Repars et refais bien tes ablutions ! » Alors, l'homme repartit, refit ses ablutions et fit sa prière. " | Rapporté par Muslim | Authentique d'après ses supports
+  S abudawud:135 Le Prophète ﷺ se lava les mains, le visage puis les avant-bras trois fois, passa la main sur la tête, mit les index dans ses oreilles en passant les pouces sur leur face externe, puis se lava les pieds, et dit : ainsi sont les ablutions.
+
+== wudu_17 Quand l'eau manque : le Tayammum
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  V 4:43 Vous qui croyez ! Gardez-vous de prier et d’approcher les lieux de prière en état d’ivresse jusqu’à ce que vous sachiez ce que vous dites, ou en état d’impureté majeure[1] - à moins d’être simplement de passage dans la mosquée - avant de prendre un bain rituel[2]. Si vous avez satisfait un besoin naturel[3] ou touché une femme[4], mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[
+  H 10019 Jâbir (qu'Allah l'agrée) relate : « Alors que nous étions en voyage, l'un d'entre nous fut blessé à la tête par une pierre. Après avoir éjaculé dans son sommeil, il demanda à ses compagnons : " Pensez-vous que j'ai le droit de recourir aux ablutions sèches ? - Ils dirent : Nous ne pensons pas que tu en aies le droit, alors que tu peux utiliser l'eau. " Alors, il se lava et mourut. Quand nous revîn | Rapporté par Abû Dâwud | Bon car renforcé par d'autres chaînes de rapporteurs
+  H 10023 Abu Dharr Jundub ibn Junâdah relate : « Le Messager d'Allah (sur lui la paix et le salut) avait acquis un petit nombre de moutons et me dit : " Ô, Abâ Dharr ! Prends-les en dehors de la ville. Je me rendai alors à « ar-Rabdhah » et il m'arrivait de tomber en état de grande impureté et de rester ainsi cinq ou six jours. J'allai donc voir le Prophète (sur lui la paix et le salut), qui me dit : " Abâ | Rapporté par At-Tirmidhî - Rapporté par An-Nassâ'î - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+  S bukhari:338 Il te suffisait de faire ainsi : le Prophète ﷺ frappa la terre de ses deux paumes, souffla dessus, puis les passa sur son visage et ses mains.
+  S bukhari:335 La terre a été faite pour moi lieu de prière et moyen de purification : que celui que l'heure de la prière atteint prie donc.
+  S abudawud:332 La terre pure purifie le musulman, même pendant dix ans. Quand tu trouves l'eau, fais-la passer sur ta peau, cela est meilleur.
+  S abudawud:334 Par une nuit très froide, 'Amr ibn al-'As craignit pour sa vie, remplaça le bain par le Tayammum et dirigea la prière. Informé, le Prophète ﷺ sourit et ne lui fit pas de reproche.
+
+######## Les grandes ablutions
+
+== ghusl_01 Définition
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+  V 4:43 Vous qui croyez ! Gardez-vous de prier et d’approcher les lieux de prière en état d’ivresse jusqu’à ce que vous sachiez ce que vous dites, ou en état d’impureté majeure[1] - à moins d’être simplement de passage dans la mosquée - avant de prendre un bain rituel[2]. Si vous avez satisfait un besoin naturel[3] ou touché une femme[4], mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[
+
+== ghusl_02 Quand le Ghusl est obligatoire
+  H 3533 Abû Hurayrah (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « S'il se positionne entre les quatre membres [de sa femme] puis la pénètre, les grandes ablutions sont obligatoires. » | Rapporté par Muslim - Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 3351 Umm Salamah (qu’Allah l’agrée) relate : « Umm Sulaym, la femme d’Abû Ṭalḥah, est venue questionner le Messager d’Allah (sur lui la paix et le salut) : « Ô Messager d’Allah ! Certes Allah n’a pas honte de la vérité ! La femme doit elle se purifier lorsqu’elle fait un rêve érotique ? – Oui, répondit le Messager d’Allah (sur lui la paix et le salut), si elle voit le liquide. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== ghusl_03 Conditions de validité
+  V 5:6 Vous qui croyez ! Lorsque vous vous levez pour prier[1], lavez-vous le visage et les mains jusqu’aux coudes, passez vos mains mouillées sur vos têtes, et lavez-vous les pieds jusqu’aux chevilles[2]. Si vous êtes en état d’impureté majeure, accomplissez un bain rituel. Si vous avez satisfait un besoin naturel ou touché une femme, mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[3]
+
+== ghusl_04 Ce qui est obligatoire et ce qui est recommandé
+  H 3316 D'après 'Aïcha, la mère des croyants (qu’Allah l’agrée), qui a dit : « Lorsque le Messager d'Allah ﷺ se lavait suite à un état d'impureté majeure, il commençait par se laver les mains, ensuite il effectuait ses petites ablutions comme pour la prière, puis il se lavait  , ensuite il se frictionnait les cheveux avec ses deux mains jusqu'à s'assurer que le cuir chevelu soit bien trempé. À ce moment-l | Rapporté par Al Bukhârî | Authentique
+
+== ghusl_05 L'intention et la préparation
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+  D 800 بِسْمِ اللَّهِ | « Au nom d'Allah. »
+
+== ghusl_06 Se laver les mains
+  H 10031 Maymûnah (qu'Allah l'agrée) a dit : « Je versai de l'eau au Prophète (sur lui la paix et le salut) pour ses ablutions majeures. Avec la main droite, il versa de l'eau sur sa main gauche et se lava les mains. Ensuite, il se lava l'organe génital. Ensuite, il frotta sa main sur la terre et la lava. Ensuite, il se lava la bouche et le nez et se lava le visage. Il versa de l'eau sur sa tête, puis s'éc | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:316 Pour l'impureté majeure, le Prophète ﷺ commençait par se laver les mains, versait l'eau de la droite sur la gauche pour laver ses parties intimes, faisait les ablutions de la prière, puis faisait pénétrer l'eau avec les doigts jusqu'à la racine des cheveux.
+
+== ghusl_07 Laver les parties intimes
+  H 10031 Maymûnah (qu'Allah l'agrée) a dit : « Je versai de l'eau au Prophète (sur lui la paix et le salut) pour ses ablutions majeures. Avec la main droite, il versa de l'eau sur sa main gauche et se lava les mains. Ensuite, il se lava l'organe génital. Ensuite, il frotta sa main sur la terre et la lava. Ensuite, il se lava la bouche et le nez et se lava le visage. Il versa de l'eau sur sa tête, puis s'éc | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:316 Pour l'impureté majeure, le Prophète ﷺ commençait par se laver les mains, versait l'eau de la droite sur la gauche pour laver ses parties intimes, faisait les ablutions de la prière, puis faisait pénétrer l'eau avec les doigts jusqu'à la racine des cheveux.
+
+== ghusl_08 Faire les petites ablutions
+  H 3316 D'après 'Aïcha, la mère des croyants (qu’Allah l’agrée), qui a dit : « Lorsque le Messager d'Allah ﷺ se lavait suite à un état d'impureté majeure, il commençait par se laver les mains, ensuite il effectuait ses petites ablutions comme pour la prière, puis il se lavait  , ensuite il se frictionnait les cheveux avec ses deux mains jusqu'à s'assurer que le cuir chevelu soit bien trempé. À ce moment-l | Rapporté par Al Bukhârî | Authentique
+  H 10032 Â’ishah (qu'Allah l'agrée) a dit : « Lorsque le Messager d'Allah (sur lui la paix et le salut) accomplissait ses ablutions suite à un état d'impureté majeure, il commençait par se laver les mains. Puis, il versait de l'eau de la main droite dans la gauche et se lavait le sexe. Ensuite, il effectuait ses ablutions mineures comme pour la prière. Ensuite, il prenait de l'eau et introduisait ses doigt | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== ghusl_09 Laver la tête et les cheveux
+  H 3316 D'après 'Aïcha, la mère des croyants (qu’Allah l’agrée), qui a dit : « Lorsque le Messager d'Allah ﷺ se lavait suite à un état d'impureté majeure, il commençait par se laver les mains, ensuite il effectuait ses petites ablutions comme pour la prière, puis il se lavait  , ensuite il se frictionnait les cheveux avec ses deux mains jusqu'à s'assurer que le cuir chevelu soit bien trempé. À ce moment-l | Rapporté par Al Bukhârî | Authentique
+  H 10032 Â’ishah (qu'Allah l'agrée) a dit : « Lorsque le Messager d'Allah (sur lui la paix et le salut) accomplissait ses ablutions suite à un état d'impureté majeure, il commençait par se laver les mains. Puis, il versait de l'eau de la main droite dans la gauche et se lavait le sexe. Ensuite, il effectuait ses ablutions mineures comme pour la prière. Ensuite, il prenait de l'eau et introduisait ses doigt | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 10030 Umm Salamah (qu'Allah l'agrée) dit : « Je dis : " Ô, Messager d'Allah ! J'ai l'habitude de tresser mes cheveux ; dois-je les défaire pour me laver suite à un rapport charnel (dans une version : et après les règles) ? - Il dit : Non ! Il te suffit de verser de l'eau trois fois sur ta tête, puis de verser l'eau sur ton corps ; ainsi, tu te seras purifiée. " » | Rapporté par Muslim | Authentique
+
+== ghusl_10 Laver tout le corps
+  H 3316 D'après 'Aïcha, la mère des croyants (qu’Allah l’agrée), qui a dit : « Lorsque le Messager d'Allah ﷺ se lavait suite à un état d'impureté majeure, il commençait par se laver les mains, ensuite il effectuait ses petites ablutions comme pour la prière, puis il se lavait  , ensuite il se frictionnait les cheveux avec ses deux mains jusqu'à s'assurer que le cuir chevelu soit bien trempé. À ce moment-l | Rapporté par Al Bukhârî | Authentique
+  H 10031 Maymûnah (qu'Allah l'agrée) a dit : « Je versai de l'eau au Prophète (sur lui la paix et le salut) pour ses ablutions majeures. Avec la main droite, il versa de l'eau sur sa main gauche et se lava les mains. Ensuite, il se lava l'organe génital. Ensuite, il frotta sa main sur la terre et la lava. Ensuite, il se lava la bouche et le nez et se lava le visage. Il versa de l'eau sur sa tête, puis s'éc | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== ghusl_11 Règles et lochies
+  V 2:222 Ils t’interrogent au sujet du sang des menstrues. Dis : « Il peut être préjudiciable[1]. Evitez donc tout rapport conjugal pendant les menstruations. N’approchez vos épouses que lorsque l’écoulement du sang s’est interrompu. Lorsqu’elles se sont purifiées par un bain rituel, vous pouvez reprendre vos rapports de la manière prescrite par Allah[2]. » Allah aime ceux qui se repentent sans cesse et veillent à se préserver de toute souillure.
+  H 10015 D'après 'Aïcha, la mère des croyants (qu’Allah l’agrée), qui a dit : Certes, Umm Habîbah bint Jahch qui était sous la responsabilité d'Abd ar-Rahman ibn 'Awf s'est plainte au Messager d'Allah ﷺ d’un problème [d'écoulement] de sang, alors il lui a dit :  « Considère-toi [en période de menstrues] aussi longtemps que tes règles te retenaient, ensuite lave-toi. »  Elle se lavait alors pour chaque priè | Rapporté par Muslim | Authentique
+  H 10008 Kathîr ibn Ziyâd relate : « Al-Azdiyyah, c'est-à-dire Mussah, m'a raconté : " Quand j'accomplis le Pèlerinage, j'entrai chez Umm Salamah et lui dis : 'Ô, mère des croyants ! Samurah ibn Jundub ordonne aux femmes de rattraper les prières manquées pendant les règles ! - Elle dit : Elles ne doivent pas les rattraper ! Quand l'une des femmes du Prophète (sur lui la paix et le salut) avait ses lochies, | Rapporté par At-Tirmidhî - Rapporté par Abû Dâwud - Rapporté par Aḥmad - Rapporté par Ad-Dârimî | Bon
+  S muslim:332 Pour le bain de fin de règles : prendre de l'eau et du jujubier, bien se purifier, verser l'eau sur la tête en frottant jusqu'aux racines, verser l'eau sur le corps, puis se purifier avec un morceau d'étoffe parfumé de musc.
+  S bukhari:306 À une femme dont le sang ne s'arrêtait pas, le Prophète ﷺ dit que c'était un saignement et non des règles : elle délaisse la prière pendant la durée de ses règles, puis se lave du sang et prie.
+  S bukhari:321 Aïcha indiqua que les femmes, du temps du Prophète ﷺ, avaient leurs règles et ne recevaient pas l'ordre de rattraper les prières manquées.
+
+== ghusl_12 Précautions et impossibilité d'utiliser l'eau
+  V 4:43 Vous qui croyez ! Gardez-vous de prier et d’approcher les lieux de prière en état d’ivresse jusqu’à ce que vous sachiez ce que vous dites, ou en état d’impureté majeure[1] - à moins d’être simplement de passage dans la mosquée - avant de prendre un bain rituel[2]. Si vous avez satisfait un besoin naturel[3] ou touché une femme[4], mais que, malades, vous ne pouvez vous purifier avec de l’eau ou, en voyage, vous en êtes privés, usez de terre pure que vous vous passerez sur le visage et les mains[
+  H 10019 Jâbir (qu'Allah l'agrée) relate : « Alors que nous étions en voyage, l'un d'entre nous fut blessé à la tête par une pierre. Après avoir éjaculé dans son sommeil, il demanda à ses compagnons : " Pensez-vous que j'ai le droit de recourir aux ablutions sèches ? - Ils dirent : Nous ne pensons pas que tu en aies le droit, alors que tu peux utiliser l'eau. " Alors, il se lava et mourut. Quand nous revîn | Rapporté par Abû Dâwud | Bon car renforcé par d'autres chaînes de rapporteurs
+  H 10023 Abu Dharr Jundub ibn Junâdah relate : « Le Messager d'Allah (sur lui la paix et le salut) avait acquis un petit nombre de moutons et me dit : " Ô, Abâ Dharr ! Prends-les en dehors de la ville. Je me rendai alors à « ar-Rabdhah » et il m'arrivait de tomber en état de grande impureté et de rester ainsi cinq ou six jours. J'allai donc voir le Prophète (sur lui la paix et le salut), qui me dit : " Abâ | Rapporté par At-Tirmidhî - Rapporté par An-Nassâ'î - Rapporté par Abû Dâwud - Rapporté par Aḥmad | Authentique
+  S abudawud:334 Par une nuit très froide, 'Amr ibn al-'As craignit pour sa vie, remplaça le bain par le Tayammum et dirigea la prière. Informé, le Prophète ﷺ sourit et ne lui fit pas de reproche.
+
+######## Le lavage mortuaire
+
+== lavage_01 Préparer le lieu et le matériel
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+  H 3180 ‘Abdallah ibn ‘Abbâs (qu’Allah l'agrée, lui et son père) relate : « Alors qu’un homme était à la station de ’Arafat, il tomba de sa monture et se brisa le cou. Le Messager d’Allah (sur lui la paix et le salut) dit alors : « Lavez-le avec de l’eau et du jujubier. Puis, enroulez-le dans ses deux vêtements, mais ne l’embaumez pas et ne lui couvrez pas la tête, car il sera ressuscité le Jour du Jugeme | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== lavage_02 Respecter la dignité du défunt
+  H 6402 Abû Râfi’ (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « Celui qui a lavé un mort et a caché ses défauts, Allah lui pardonne quarante fois ! » | Rapporté par Al-Bayhaqî - Rapporté par Al-Ḥâkim - Rapporté par Aṭ-Ṭabarânî | Authentique
+  H 5364 'Â`ichah (qu'Allah l'agrée) relate que le Prophète (qu'Allah le couvre d'éloges et le préserve) a dit : « N’insultez pas les morts, car ils sont parvenus à ce qu'ils ont avancé comme œuvres. » | Rapporté par Al Bukhârî | Authentique
+  D 5400 اللَّهُمَّ اغْفِرْ لِفُلاَنٍ (بِاسْمِهِ) وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ  | « Ô Allah ! Pardonne à untel (en le nommant) et élève son rang parmi les bien-guidés. Sois son successeur auprès de ceux qu’il laisse derrière lui parmi ceux qui demeurent. Pardonne-nous ainsi qu’à lu
+
+== lavage_03 Qui peut laver le défunt
+  S abudawud:3141 Aïcha a dit : si c'était à refaire, seules ses épouses auraient lavé le Prophète ﷺ.
+  H 6402 Abû Râfi’ (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « Celui qui a lavé un mort et a caché ses défauts, Allah lui pardonne quarante fois ! » | Rapporté par Al-Bayhaqî - Rapporté par Al-Ḥâkim - Rapporté par Aṭ-Ṭabarânî | Authentique
+
+== lavage_04 Préparer le corps
+  H 10962 ʽAlî ibn Abî Ṭâlib (qu'Allah l'agrée) relate que lorsqu'il effectua le lavage mortuaire du Prophète (sur lui la paix et le salut) il chercha sur lui ce que l'on cherche [généralement] sur le mort, mais il n'en trouva rien. Il dit alors : « [Je te rachèterai] par mon père ! Tu sens bon. Tu sentais bon en étant vivant, et tu sens bon en étant mort ! » | Rapporté par Ibn Mâjah | Authentique
+
+== lavage_05 Protéger l'intimité
+  H 6402 Abû Râfi’ (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « Celui qui a lavé un mort et a caché ses défauts, Allah lui pardonne quarante fois ! » | Rapporté par Al-Bayhaqî - Rapporté par Al-Ḥâkim - Rapporté par Aṭ-Ṭabarânî | Authentique
+
+== lavage_06 Nettoyer le corps
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+
+== lavage_07 Faire les ablutions du défunt
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+
+== lavage_08 Laver le corps
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+
+== lavage_09 Le camphre dans le dernier lavage
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+  S bukhari:1265 Au sujet d'un pèlerin mort en état d'Ihram : lavez-le avec de l'eau et du jujubier, enveloppez-le dans deux étoffes, ne le parfumez pas et ne lui couvrez pas la tête, car il sera ressuscité en prononçant la Talbiyah.
+
+== lavage_10 Sécher le corps
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+
+== lavage_11 Préparer le linceul
+  H 5319 ʽÂ’ishah (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) fut enveloppé dans plusieurs linceuls de couleur blanche, du Yémen, et qui n’avaient ni manches, ni turban. | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:943 Lorsque l'un de vous enveloppe son frère dans le linceul, qu'il le fasse avec soin.
+
+== lavage_12 Envelopper le défunt
+  S muslim:943 Lorsque l'un de vous enveloppe son frère dans le linceul, qu'il le fasse avec soin.
+
+== lavage_13 Particularités pour l'homme et la femme
+  S bukhari:1253 Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+  H 5319 ʽÂ’ishah (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) fut enveloppé dans plusieurs linceuls de couleur blanche, du Yémen, et qui n’avaient ni manches, ni turban. | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== lavage_14 Situations particulières
+  S bukhari:1343 Le Prophète ﷺ ordonna d'enterrer les martyrs d'Uhud avec leur sang : ils ne furent pas lavés et il n'accomplit pas la prière sur eux.
+  S bukhari:1265 Au sujet d'un pèlerin mort en état d'Ihram : lavez-le avec de l'eau et du jujubier, enveloppez-le dans deux étoffes, ne le parfumez pas et ne lui couvrez pas la tête, car il sera ressuscité en prononçant la Talbiyah.
+  H 3180 ‘Abdallah ibn ‘Abbâs (qu’Allah l'agrée, lui et son père) relate : « Alors qu’un homme était à la station de ’Arafat, il tomba de sa monture et se brisa le cou. Le Messager d’Allah (sur lui la paix et le salut) dit alors : « Lavez-le avec de l’eau et du jujubier. Puis, enroulez-le dans ses deux vêtements, mais ne l’embaumez pas et ne lui couvrez pas la tête, car il sera ressuscité le Jour du Jugeme | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+######## La prière funéraire
+
+== janaza_01 Définition et importance
+  H 5397 Abû Hurayrah (qu’Allah l’agrée) relate du Messager d’Allah (sur lui la paix et le salut) qu'il a dit : « Celui qui accompagne le défunt jusqu’à ce que l’on prie sur lui aura un Qîrâṭ et celui qui l’accompagne jusqu’à ce qu’il soit enterré aura, lui, deux Qîrâṭ. - On demanda : Mais que représentent deux Qîrâṭ ? - Il répondit : L'équivalent de deux grandes montagnes. » Et dans une version : « La plu | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:947 Tout défunt sur lequel prie un groupe de cent musulmans intercédant tous en sa faveur voit leur intercession acceptée.
+
+== janaza_02 Les conditions
+  S muslim:224 Aucune prière n'est acceptée sans purification.
+
+== janaza_03 Disposition de l'imam et des fidèles
+  H 5396 Abû Hurayrah (qu’Allah l’agrée) a dit : « Le Prophète (sur lui la paix et le salut) annonça la mort du Négus le jour-même de sa mort. Il sortit alors à l’endroit en plein air réservé à la prière. Ils se mirent tous en rang, il pria et prononça quatre fois : « Allâhu Akbar ! » (Allah est plus Grand [que tout]). » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4851 Jâbir ibn ‘Abdillah (qu’Allah l’agrée, lui et son père) a dit : « Le Prophète (sur lui la paix et le salut) a prié sur le Négus et je me trouvais dans le deuxième ou troisième rang. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:947 Tout défunt sur lequel prie un groupe de cent musulmans intercédant tous en sa faveur voit leur intercession acceptée.
+
+== janaza_04 Position de l'imam selon le défunt
+  S abudawud:3194 Anas se plaça au niveau de la tête pour prier sur un homme et prononça quatre Takbir. Pour une femme, il se plaça au niveau des hanches. Il confirma que le Prophète ﷺ priait ainsi.
+  H 5209 Samurah ibn Jundub (qu'Alllah l'agrée) relate : « J'ai prié derrière le Prophète (sur lui la paix et le salut) sur une femme qui était morte après avoir accouché ; il s'est tenu debout au niveau du milieu de son corps. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== janaza_05 Premier Takbir
+  V 1:1-7 Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux[1]. Louange à Allah, Seigneur de la Création[1], le Tout Miséricordieux, le Très Miséricordieux, Maître souverain du Jour de la rétribution. C’est Toi seul que nous adorons et de Toi seul que nous implorons aide. Guide-nous dans le droit chemin, chemin de ceux que Tu as comblés de Tes grâces, non celui des réprouvés[1], ni celui des égarés[2].
+  S bukhari:1335 Ibn 'Abbas récita la Fatiha dans la prière funéraire et dit : je l'ai fait pour que l'on sache que c'est une sunna.
+  S nasai:1989 La sunna dans la prière funéraire est de réciter la Fatiha à voix basse après le premier Takbir, puis de prononcer trois autres Takbir, le salut venant après le dernier.
+
+== janaza_06 Deuxième Takbir
+  D 2300 اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلَى إِبْرَاهِيمَ، وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِك | « Ô Allah ! Prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Abraham et sur la famille d'Abraham. Certes, Tu es digne de louange et de glorification. Ô Allah ! Bénis Muhammad et la
+  H 5396 Abû Hurayrah (qu’Allah l’agrée) a dit : « Le Prophète (sur lui la paix et le salut) annonça la mort du Négus le jour-même de sa mort. Il sortit alors à l’endroit en plein air réservé à la prière. Ils se mirent tous en rang, il pria et prononça quatre fois : « Allâhu Akbar ! » (Allah est plus Grand [que tout]). » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== janaza_07 Troisième Takbir
+  D 5500 اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَق | « Ô Allah ! Pardonne-lui et fais-lui miséricorde, protège-le et absous-le. Honore son arrivée, élargis son entrée, lave-le avec de l’eau, de la neige et de la grêle, et nettoie-le de ses fautes comme 
+  D 5501 اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا ف | « Ô Allah ! Pardonne à nos vivants et à nos morts, à nos présents et à nos absents, à nos jeunes et à nos aînés, à nos hommes et à nos femmes. Ô Allah ! Quiconque Tu fais vivre parmi nous, alors fais-
+  D 5502 اللَّهُمَّ إِنَّ فُلاَنَ بْنَ فُلاَنٍ فِي ذِمَّتِكَ، وَحَبْلِ جِوَارِكَ، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ، وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَق | « Ô Allah ! Voici untel fils d’untel sous Ta protection et dans Ton voisinage. Protège-le donc de l’épreuve de la tombe et du châtiment de l’Enfer. Tu es Le Digne de loyauté et de Vérité. Pardonne-lui
+  D 5503 اللَّهُمَّ عَبْدُكَ وَابْنُ أَمَتِكَ احْتَاجَ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهِ، إِنْ كَانَ مُحْسِناً فَزِدْ فِي حَسَنَاتِهِ، وَإِنْ كَانَ مُسِي | « Ô Allah ! Ton serviteur, fils de Ton serviteur a besoin de Ta miséricorde et Tu n’as nul besoin de le châtier. Certes, s’il était vertueux, alors augmente ses bonnes actions ; et, s’il agissait mal,
+  S abudawud:3199 Lorsque vous priez sur le défunt, soyez sincères dans l'invocation que vous faites pour lui.
+
+== janaza_08 Quatrième Takbir
+  S abudawud:3201 Priant sur un défunt, le Prophète ﷺ demanda pardon pour les vivants et les morts, petits et grands, hommes et femmes, présents et absents, puis dit : ô Allah, ne nous prive pas de sa récompense et ne nous égare pas après lui.
+  H 8872 ‘Abdallah ibn abî Awfâ (qu’Allah l'agrée, lui et son père) a accompli quatre « Takbîr » au cours de la prière mortuaire pour l’une de ses filles décédée. Après le quatrième « Takbîr », il demeura le temps qui sépare les deux précédents à prier pour son pardon et à invoquer Allah en sa faveur. Il a alors dit : « C’est ainsi que le Messager d’Allah (sur lui la paix et le salut) faisait. » Et dans un | Rapporté par Ibn Mâjah - Rapporté par Al-Ḥâkim | Bon
+
+== janaza_09 Le Taslim
+  S nasai:1989 La sunna dans la prière funéraire est de réciter la Fatiha à voix basse après le premier Takbir, puis de prononcer trois autres Takbir, le salut venant après le dernier.
+  H 8872 ‘Abdallah ibn abî Awfâ (qu’Allah l'agrée, lui et son père) a accompli quatre « Takbîr » au cours de la prière mortuaire pour l’une de ses filles décédée. Après le quatrième « Takbîr », il demeura le temps qui sépare les deux précédents à prier pour son pardon et à invoquer Allah en sa faveur. Il a alors dit : « C’est ainsi que le Messager d’Allah (sur lui la paix et le salut) faisait. » Et dans un | Rapporté par Ibn Mâjah - Rapporté par Al-Ḥâkim | Bon
+
+== janaza_10 La prière sur un enfant
+  D 5600 اللَّهُمَّ أَعِذْهُ مِنْ عَذَابِ القَبْرِ | « Ô Allah ! Protège-le du châtiment de la tombe. »
+  D 5601 اللَّهُمَّ اجْعَلْهُ فَرَطاً وَذُخْراً لِوَالِدَيْهِ، وَشَفِيعاً مُجَاباً، اللَّهُمَّ ثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَعْظِمْ بِهِ أُجورَهُمَا، وَأَلْحِقْهُ بِ | « Ô Allah ! Fais qu'il soit une avance et une épargne pour ses parents, un intercesseur à l'intercession exaucée. Ô Allah ! Alourdis grâce à lui leurs balances et augmente leurs récompenses. Fais-le r
+  D 5602 اللَّهُمَّ اجْعَلْهُ لَنَا فَرَطاً، وَسَلَفاً، وَأَجْراً | « Ô Allah ! Fais de lui pour nous un précurseur, un prédécesseur et une récompense. »
+
+== janaza_11 La prière en l'absence du corps
+  H 5396 Abû Hurayrah (qu’Allah l’agrée) a dit : « Le Prophète (sur lui la paix et le salut) annonça la mort du Négus le jour-même de sa mort. Il sortit alors à l’endroit en plein air réservé à la prière. Ils se mirent tous en rang, il pria et prononça quatre fois : « Allâhu Akbar ! » (Allah est plus Grand [que tout]). » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 5210 Abdullah ibn 'Abbâs (qu'Allah l'agrée, lui et son père) relate que le Prophète (sur lui la paix et le salut) pria sur la tombe d'un défunt après qu'il eut été mis en terre. Il proclama alors sur lui quatre fois la grandeur d'Allah (« At-Takbîr »). | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4851 Jâbir ibn ‘Abdillah (qu’Allah l’agrée, lui et son père) a dit : « Le Prophète (sur lui la paix et le salut) a prié sur le Négus et je me trouvais dans le deuxième ou troisième rang. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== janaza_12 Celui qui arrive en retard
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+
+== janaza_13 Accompagner et enterrer
+  D 5800 بِسْمِ اللَّهِ وَعَلَى سُنَّةِ رَسُولِ اللَّهِ | « Au nom d'Allah et sur la Tradition du Messager d'Allah. »
+  D 5900 اللَّهُمَّ اغْفِرْ لَهُ، اللَّهُمَّ ثَبِّتْهُ | « Ô Allah ! Pardonne-lui. Ô Allah ! Affermis-le.»
+  D 5700 إِنَّ للَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمَّى... فَلْتَصْبِرْ وَلْتَحْتَسِبْ | « C'est à Allah qu'appartient ce qu'Il a pris, et c'est à Lui qu'appartient ce qu'Il a donné, et toute chose a - auprès de Lui - un délai déterminé... Patiente donc et escompte la récompense d'Allah. 
+  H 10647 Aboû Marthad Al-Ghanawî (qu'Allah l'agrée) relate que le Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) a dit : « Ne vous asseyez pas sur les tombes, et ne priez pas dans leur direction ! » | Rapporté par Muslim | Authentique
+  H 3295 Anas ibn Mâlik (qu'Allah l'agrée) relate que : « Le Prophète (sur lui la paix et le salut) passa près d’une femme en pleurs au pied d’une tombe. Il lui dit : « Crains Allah et fais preuve de patience ! - Laisse-moi ! lui répondit-elle sans le reconnaître, tu n’as pas été atteint par mon malheur ! Tu ne sais pas ce que c’est ! » Il fût dit à cette femme qu'il s'agissait du Prophète (sur lui la paix | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S abudawud:3221 Après un enterrement, le Prophète ﷺ disait : demandez pardon pour votre frère et implorez pour lui la fermeté, car il est à présent interrogé.
+
+== janaza_14 Erreurs fréquentes
+  H 8872 ‘Abdallah ibn abî Awfâ (qu’Allah l'agrée, lui et son père) a accompli quatre « Takbîr » au cours de la prière mortuaire pour l’une de ses filles décédée. Après le quatrième « Takbîr », il demeura le temps qui sépare les deux précédents à prier pour son pardon et à invoquer Allah en sa faveur. Il a alors dit : « C’est ainsi que le Messager d’Allah (sur lui la paix et le salut) faisait. » Et dans un | Rapporté par Ibn Mâjah - Rapporté par Al-Ḥâkim | Bon
+  S abudawud:3199 Lorsque vous priez sur le défunt, soyez sincères dans l'invocation que vous faites pour lui.
+
+######## Le Hajj
+
+== hajj_01 Préparation spirituelle et matérielle
+  V 2:197 Le pèlerinage se déroule en des mois déterminés[1]. Quiconque s’impose d’accomplir le pèlerinage[2] au cours de ces mois doit s’interdire tout rapport conjugal[3], tout péché et toute vaine dispute pendant la durée du pèlerinage. Et sachez qu’il n’est de bien que vous accomplissiez dont Allah n’ait connaissance. Emportez des provisions de route, mais sachez que le meilleur viatique est la crainte d’Allah. Craignez-Moi donc, vous qui êtes doués de raison !
+  S muslim:1350 Celui qui vient à cette Maison sans propos ni acte charnel et sans désobéissance revient comme au jour où sa mère l'a mis au monde.
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+
+== hajj_02 Conditions et obligation
+  V 3:97 S’y trouvent des signes manifestes, au nombre desquels la station d’Abraham[1]. Quiconque y pénètre se trouve en sécurité. Se rendre en pèlerinage à ce sanctuaire est un devoir envers Allah pour quiconque en a les moyens. Quant à celui qui, par impiété, se détourne de cette obligation, qu’il sache qu’Allah peut parfaitement se passer des hommes.
+  S bukhari:8 L'islam est bâti sur cinq piliers : l'attestation qu'il n'y a de divinité qu'Allah et que Muhammad est Son messager, l'accomplissement de la prière, le versement de la zakat, le Hajj et le jeûne de Ramadan.
+  S bukhari:1862 La femme ne voyage qu'avec un proche parent.
+
+== hajj_03 Les types de Hajj
+  V 2:196 Accomplissez pour Allah le grand et le petit pèlerinage[1]. Si vous en êtes empêchés[2], acquittez-vous d’un sacrifice selon vos moyens[3]. Mais ne vous rasez pas la tête avant que l’offrande ne soit parvenue au lieu de son immolation. Que celui d’entre vous qui, malade ou souffrant d’une affection de la tête, serait contraint de se raser avant le moment prescrit se rachète par un jeûne, une aumône ou le sacrifice d’une bête. Une fois en mesure d’accomplir le pèlerinage, celui qui aura joui d’un
+  H 4537 ‘Abdallah ibn ‘Abbâs (qu’Allah l’agrée, lui et son père) relate que le Messager d’Allah (sur lui la paix et le salut) et ses Compagnons arrivèrent le matin du quatrième jour [de Dhûl Ḥijjah]. Il ordonna alors à ses Compagnons de faire une ‘Umrah [et de se désacraliser]. Les Compagnons demandèrent : « Ô Messager d’Allah ! Quelle désacralisation ? » Il leur répondit : « La désacralisation totale ! » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 3067 ʽImrân ibn Ḥuṣayn (qu'Allah l'agrée, lui et son père) dit : « Le verset de l'aisance a été révélé dans le livre d'Allah, Exalté soit-Il, nous l'avons donc pratiqué avec le Messager d'Allah (sur lui la paix et salut). Rien n'a été révélé qui l'annule et il ne l'a pas interdit jusqu'à sa mort. C'est un homme qui a donné son avis. » Al-Bukhârî a dit : « Il est dit qu'il s'agit de ʽUmar ». Dans la ver | Rapporté par Muslim - Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4529 Jâbir (qu’Allah l’agrée) a dit : « Nous sommes arrivés avec le Messager d’Allah (sur lui la paix et le salut) en disant : « Nous voici répondant à Ton appel pour le Pèlerinage ! » Mais, le Messager d’Allah (sur lui la paix et le salut) nous ordonna d’en faire une ‘Umrah, ce que nous fîmes. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== hajj_04 Le Miqat et l'entrée en Ihram
+  V 2:197 Le pèlerinage se déroule en des mois déterminés[1]. Quiconque s’impose d’accomplir le pèlerinage[2] au cours de ces mois doit s’interdire tout rapport conjugal[3], tout péché et toute vaine dispute pendant la durée du pèlerinage. Et sachez qu’il n’est de bien que vous accomplissiez dont Allah n’ait connaissance. Emportez des provisions de route, mais sachez que le meilleur viatique est la crainte d’Allah. Craignez-Moi donc, vous qui êtes doués de raison !
+  S bukhari:1524 Le Prophète ﷺ a fixé les Miqat : Dhu al-Hulayfa pour Médine, al-Juhfa pour le Cham, Qarn al-Manazil pour le Najd, Yalamlam pour le Yémen. Ils valent pour ces habitants et pour quiconque y passe en voulant le Hajj ou la Oumrah. Celui qui est en deçà part de chez lui, et les gens de La Mecque depuis L
+  H 4544 Abdallah ibn 'Umar (qu'Allah l’agrée, lui et son père) relate qu'un homme a demandé : « Ô Messager d'Allah ! Quel vêtement porte celui qui est en état de sacralisation ? - Il répondit : Il ne doit porter ni tunique, ni turban, ni pantalon, ni vêtement à capuche, ni chaussettes en cuir, sauf si quelqu'un ne trouve pas de sandales. Dans ce cas, qu'il porte des chaussettes en cuir qu'il coupera en de | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4532 ‘Abdallah ibn ‘Abbâs (qu’Allah l’agrée, lui et son père) relate qu’il a entendu le Messager d’Allah (sur lui la paix et le salut) dire lors d’un sermon à ‘Arafât : « Quiconque ne trouve pas de sandales, qu’il mette des chaussettes en cuir ! Et quiconque ne trouve pas de pagne, qu’il porte un pantalon ! » | Rapporté par Al-Bûkhârî | Authentique
+  H 10010 ʽÂ’ishah (qu'Allah l'agrée) a dit : « Nous sortîmes en compagnie du Messager d'Allah (sur lui la paix et le salut) sans autre intention que le Pèlerinage. Quand nous fûmes à Sarif, j'eus mes règles. Le Messager d'Allah (sur lui la paix et le salut) entra auprès de moi tandis que je pleurais. Il me demanda : " Qu'as-tu à pleurer ? - Je répondis : Par Allah ! J'aurais souhaité ne pas être sortie cet | Rapporté par Muslim | Authentique
+
+== hajj_05 Les interdictions de l'Ihram
+  V 2:196 Accomplissez pour Allah le grand et le petit pèlerinage[1]. Si vous en êtes empêchés[2], acquittez-vous d’un sacrifice selon vos moyens[3]. Mais ne vous rasez pas la tête avant que l’offrande ne soit parvenue au lieu de son immolation. Que celui d’entre vous qui, malade ou souffrant d’une affection de la tête, serait contraint de se raser avant le moment prescrit se rachète par un jeûne, une aumône ou le sacrifice d’une bête. Une fois en mesure d’accomplir le pèlerinage, celui qui aura joui d’un
+  V 2:197 Le pèlerinage se déroule en des mois déterminés[1]. Quiconque s’impose d’accomplir le pèlerinage[2] au cours de ces mois doit s’interdire tout rapport conjugal[3], tout péché et toute vaine dispute pendant la durée du pèlerinage. Et sachez qu’il n’est de bien que vous accomplissiez dont Allah n’ait connaissance. Emportez des provisions de route, mais sachez que le meilleur viatique est la crainte d’Allah. Craignez-Moi donc, vous qui êtes doués de raison !
+  V 5:95 Vous qui croyez ! Ne tuez pas de gibier alors que vous êtes en état de sacralisation. Quiconque tuera de façon délibérée un gibier devra expier son geste par l’immolation d’une bête[1] équivalente - selon le jugement de deux musulmans intègres - qui sera sacrifiée dans le territoire sacré[2], ou se racheter en offrant aux pauvres sa valeur en nourriture ou en jeûnant un nombre équivalent de jours[3]. Le coupable goûtera ainsi aux conséquences de son geste. Allah vous pardonne cependant vos agiss
+  H 4544 Abdallah ibn 'Umar (qu'Allah l’agrée, lui et son père) relate qu'un homme a demandé : « Ô Messager d'Allah ! Quel vêtement porte celui qui est en état de sacralisation ? - Il répondit : Il ne doit porter ni tunique, ni turban, ni pantalon, ni vêtement à capuche, ni chaussettes en cuir, sauf si quelqu'un ne trouve pas de sandales. Dans ce cas, qu'il porte des chaussettes en cuir qu'il coupera en de | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4536 Abdullah ibn Ma'qil (qu'Allah l'agrée) dit : « Je m'assis auprès de Ka'b ibn 'Ujrah et l'interrogeai sur l'expiation. Il me dit : " C'est à mon sujet qu'elle fut révélée. On me porta jusqu'au Messager d'Allah (sur lui la paix et le salut), alors que j'avais des vermines plein le visage. Il me dit : Je ne pensais pas que tu souffrais à ce point ! Disposes-tu d'un mouton ? - Non, répondis-je. Il dit | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 10844 Ṣafwân ibn Ya’lâ relate : « Ya’lâ a dit à ‘Umar (qu'Allah l'agrée) : " Montre-moi le Prophète (sur lui la paix et le salut) au moment où il reçoit la Révélation. " Il a dit : " Pendant que le Prophète (sur lui la paix et le salut) était à Ji’irrânah avec un groupe de ses Compagnons, un homme vint à lui et demanda : ‘Ô Messager d’Allah ! Que dis-tu d’une personne qui s’est sacralisé en vue d’une ‘U | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== hajj_06 La Talbiyah et les invocations
+  D 11500 لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ | « Je réponds à Ton appel, Ô Allah, je réponds à Ton appel ! Je réponds à Ton appel, Tu n’as pas d’associé, je réponds à Ton appel ! Certes, la Louange et le Bienfait t’appartiennent, ainsi que la Roya
+  S abudawud:1814 Gabriel est venu m'ordonner de demander à mes Compagnons d'élever la voix en prononçant la Talbiyah.
+  S muslim:1218 Le Prophète ﷺ éleva la voix pour l'Unicité par les paroles de la Talbiyah.
+
+== hajj_07 L'arrivée à Masjid al-Haram
+  D 1302 اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ | « Ô Allah ! Ouvre-moi les portes de Ta miséricorde. »
+  D 1300 أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ | « Je me réfugie auprès d'Allah, le Majestueux, auprès de Son visage noble et Son autorité éternelle, contre Satan le lapidé. »
+  V 3:96 Le premier temple établi pour les hommes est celui de Baca[1], sanctuaire béni et sûre direction pour les hommes[2].
+  H 3309 ‘Abdullah ibn ‘Umar (qu’Allah l’agrée, lui et son père) relate : « Lors du Pélerinage d'adieu, le Messager d’Allah (sur lui la paix et le salut) accompli la ‘Umrah suivie du Pèlerinage et fit des offrandes. Il sacrifia donc les bêtes qu’il avait amenées avec lui depuis Dhûl Ḥulayfah. Le Messager d’Allah (sur lui la paix et le salut) commença en prononçant la formule d’entrée dans les rites de la ‘ | Rapporté par Al-Bukhârî et Muslim dans ses deux versions | Authentique
+
+== hajj_08 Le Tawaf
+  D 52  | 
+  V 22:29 Qu’ils accomplissent l’ensemble des rites du pèlerinage et tous leurs vœux avant d’effectuer les circuits rituels autour de l’antique Demeure.
+  V 2:201 Et il en est qui implorent : « Seigneur ! Accorde-nous bonheur ici-bas et félicité dans l’au-delà, et préserve-nous du châtiment de l’Enfer ! »
+  S bukhari:1597 Omar dit à la Pierre noire : je sais que tu es une pierre qui ne nuit ni ne profite, et si je n'avais pas vu le Prophète ﷺ t'embrasser, je ne t'aurais pas embrassée.
+  S bukhari:1613 Le Prophète ﷺ tourna autour de la Maison sur un chameau, et chaque fois qu'il arrivait au coin, il le désignait avec un objet et disait Allahu akbar.
+  S abudawud:1884 Le Prophète ﷺ et ses Compagnons firent la Oumrah depuis al-Ji'rana : ils pressèrent le pas autour de la Maison, le vêtement passé sous l'aisselle droite et rejeté sur l'épaule gauche.
+  H 3309 ‘Abdullah ibn ‘Umar (qu’Allah l’agrée, lui et son père) relate : « Lors du Pélerinage d'adieu, le Messager d’Allah (sur lui la paix et le salut) accompli la ‘Umrah suivie du Pèlerinage et fit des offrandes. Il sacrifia donc les bêtes qu’il avait amenées avec lui depuis Dhûl Ḥulayfah. Le Messager d’Allah (sur lui la paix et le salut) commença en prononçant la formule d’entrée dans les rites de la ‘ | Rapporté par Al-Bukhârî et Muslim dans ses deux versions | Authentique
+
+== hajj_09 Les deux unités de prière après le Tawaf
+  V 2:125 Nous avons fait du Sanctuaire[1] un havre de paix où convergent inlassablement les hommes auxquels Nous avons dit : « Adoptez la station d’Abraham[2] comme lieu de prière. » Nous avons ordonné à Abraham et Ismaël de faire de Mon sanctuaire un lieu saint[3] exclusivement réservé à ceux qui viennent y accomplir les circuits rituels, y faire une retraite, s’y incliner et s’y prosterner en prière.
+  V 109:1-6 Dis : « Vous mécréants qui avez rejeté la foi ! Je n’adore pas les dieux que vous adorez, et vous n’adorez pas le Dieu que j’adore. Je ne vénérerai jamais vos fausses divinités, et vous ne vénérerez jamais mon Seigneur. Vous suivez votre culte et moi le mien. »
+  V 112:1-4 Dis : « Allah est la seule et unique divinité. Allah est le Maître dont nul ne peut se passer[1]. Il n’a pas engendré, ni été Lui-même engendré. Et nul dans Sa création n’est à même de L’égaler. »
+  S muslim:1218b Arrivé à la Maison, le Prophète ﷺ toucha le coin, pressa le pas trois tours et marcha quatre tours, puis il avança vers la station d'Ibrahim et récita : « Prenez la station d'Ibrahim pour lieu de prière. »
+  H 4300 Ibn ‘Abbâs (qu’Allah l’agrée, lui et son père) a dit : « J’ai servi au Messager d’Allah (sur lui la paix et le salut) de l’eau de Zamzam qu’il but en étant debout. » An-Nazzâl ibn Sabrah (qu’Allah l’agrée) a dit : « On apporta de l’eau à ‘Alî (qu’Allah l’agrée) qui se trouvait sur une place de Koufa nommée « Bab ar-Raḥabah ». Il but debout et dit : « J’ai certes vu le Messager d’Allah (sur lui la  | Rapporté par Al-Bûkhârî. | Bon.
+
+== hajj_10 Le Sa'i entre Safa et Marwa
+  D 11801 لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْ | « Il n’y a aucune divinité [digne d'adoration] excepté Allah, Seul et sans associé à Lui. À Lui la Royauté et à Lui la louange, et Il est Omnipotent sur toute chose. Il n'y a aucune divinité [digne d'
+  V 2:158 Le rite d’As-Safâ et Al-Marwah appartient assurément au culte institué par Allah. Quiconque se rend au Sanctuaire pour accomplir le grand ou le petit pèlerinage ne commet donc aucun péché s’il effectue entre ces deux monticules le va-et-vient rituel[1]. Que celui qui accomplit volontairement une bonne œuvre sache qu’Allah est Très Reconnaissant et Omniscient.
+  S muslim:1218c Près de Safa, le Prophète ﷺ récita : « Safa et Marwa font partie des rites d'Allah » et dit : je commence par ce par quoi Allah a commencé.
+  H 8346 Ibn ‘Abbâs (qu’Allah l'agrée, lui et son père) relate : « Abraham (sur lui la paix et le salut) conduisit la mère d’Ismaël [Hâjar] et son fils Ismaël [Ismâ'îl], qu’elle allaitait encore, et les installa près de la Maison [la Ka’bah], sous un grand arbre à l’emplacement de la source de Zamzam, dans la partie la plus élevée de l’emplacement de la Mosquée. À ce époque-là, il n’y avait personne à La M | Rapporté par Al-Bûkhârî | Authentique
+
+== hajj_11 Le jour de Tarwiyah, 8 Dhul-Hijja
+  S muslim:1218d Le jour de Tarwiyah, ils se rendirent à Mina en état d'Ihram pour le Hajj. Le Prophète ﷺ y pria Dhuhr, Asr, Maghrib, Isha et Fajr, puis attendit que le soleil soit levé.
+  D 11500 لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ | « Je réponds à Ton appel, Ô Allah, je réponds à Ton appel ! Je réponds à Ton appel, Tu n’as pas d’associé, je réponds à Ton appel ! Certes, la Louange et le Bienfait t’appartiennent, ainsi que la Roya
+
+== hajj_12 La station à Arafat, 9 Dhul-Hijja
+  D 11900 لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ | « Il n’y a aucune divinité [digne d'adoration] excepté Allah, Seul, sans associé. La Royauté Lui appartient et la louange Lui revient. Et Il est Omnipotent sur toute chose. »
+  V 2:198 Vous ne commettrez aucun péché en recherchant quelque faveur de votre Seigneur[1]. Après avoir déferlé d’Arafat[2], invoquez le nom d’Allah[3] dans le territoire sacré de Mouzdalifah[4]. Invoquez le nom de Celui qui vous a guidés alors que vous étiez auparavant parmi les égarés.
+  S tirmidhi:889 Le Hajj, c'est Arafat. Celui qui y vient la nuit de Muzdalifah avant le lever de l'aube a atteint le Hajj.
+  S muslim:1348 Il n'est pas de jour où Allah affranchisse du Feu plus de serviteurs que le jour d'Arafat.
+  S muslim:1218e J'ai sacrifié ici, mais tout Mina est lieu de sacrifice. J'ai stationné ici, mais tout Arafat est lieu de station, et tout Muzdalifah est lieu de station.
+
+== hajj_13 La nuit à Muzdalifah
+  V 2:198 Vous ne commettrez aucun péché en recherchant quelque faveur de votre Seigneur[1]. Après avoir déferlé d’Arafat[2], invoquez le nom d’Allah[3] dans le territoire sacré de Mouzdalifah[4]. Invoquez le nom de Celui qui vous a guidés alors que vous étiez auparavant parmi les égarés.
+  S bukhari:1683 À Muzdalifah, le Maghrib et l'Isha sont déplacés de leur heure habituelle : les gens n'y arrivent qu'à la nuit, et la prière de l'aube s'y fait dès son début.
+  S bukhari:1679 Asma quitta Muzdalifah après le coucher de la lune et expliqua que le Prophète ﷺ l'avait permis aux femmes.
+  S muslim:1218e J'ai sacrifié ici, mais tout Mina est lieu de sacrifice. J'ai stationné ici, mais tout Arafat est lieu de station, et tout Muzdalifah est lieu de station.
+
+== hajj_14 Mina et la lapidation des Jamarat
+  V 2:203 Invoquez le nom d’Allah un nombre limité de jours[1]. Quiconque s’empresse de quitter Mina après deux jours seulement ne commet aucun mal, pas plus que celui qui préfère s’attarder[2], à condition de se préserver du péché. Craignez Allah et sachez que c’est vers Lui que vous serez rassemblés.
+  S nasai:3057 Le matin d'al-'Aqaba, le Prophète ﷺ demanda des cailloux de la taille de ceux que l'on lance entre deux doigts et dit : avec des cailloux comme ceux-ci, et gardez-vous de l'exagération en religion.
+  S muslim:1297 Le jour du sacrifice, le Prophète ﷺ dit : apprenez de moi vos rites, car je ne sais pas si je ferai un autre Hajj après celui-ci.
+  S muslim:1299 Le Prophète ﷺ lapida la stèle le jour du sacrifice dans la matinée, et les jours suivants après que le soleil eut passé le zénith.
+  H 4448 ʽAbdurahmân ibn Yazîd an-Nakhaʽî relate qu’il accomplit le Pèlerinage avec Ibn Mas’ûd qu’il vit jeter sept pierres sur la grande stèle. Il laissa la Kaʽbah sur sa gauche, Minâ sur sa droite, puis il dit : « C’est l’endroit où se tint celui à qui fut révélé la Sourate : « Al-Baqarah » (La vache), sur lui la paix et le salut. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== hajj_15 Le sacrifice
+  V 2:196 Accomplissez pour Allah le grand et le petit pèlerinage[1]. Si vous en êtes empêchés[2], acquittez-vous d’un sacrifice selon vos moyens[3]. Mais ne vous rasez pas la tête avant que l’offrande ne soit parvenue au lieu de son immolation. Que celui d’entre vous qui, malade ou souffrant d’une affection de la tête, serait contraint de se raser avant le moment prescrit se rachète par un jeûne, une aumône ou le sacrifice d’une bête. Une fois en mesure d’accomplir le pèlerinage, celui qui aura joui d’un
+  V 22:36 Nous avons fait pour vous des chamelles des bêtes sacrificielles où vous trouvez bien des avantages. Prononcez donc sur elles le nom d’Allah lorsqu’elles sont sur le point d’être immolées. Puis, lorsqu’elles gisent sans vie sur le flanc, vous pouvez vous nourrir de leur chair sans oublier d’en distribuer une partie aux nécessiteux qui s’abstiennent de quémander comme aux mendiants. Nous vous les avons ainsi soumises afin que vous vous montriez reconnaissants.
+  V 22:37 Ni leur chair, ni leur sang ne parviendront à Allah. Seules Lui parviennent les œuvres que vous accomplissez dans le but de Lui plaire. C’est ainsi qu’Allah a mis ces bêtes à votre disposition afin que vous Le glorifiiez[1] pour vous avoir guidés. Fais donc heureuse annonce aux adorateurs sincères du Seigneur.
+  S muslim:1305 Arrivé à Mina, le Prophète ﷺ lapida la stèle, gagna son campement, sacrifia, puis se fit raser en présentant le côté droit puis le gauche.
+  S muslim:1218e J'ai sacrifié ici, mais tout Mina est lieu de sacrifice. J'ai stationné ici, mais tout Arafat est lieu de station, et tout Muzdalifah est lieu de station.
+
+== hajj_16 Le rasage ou la coupe des cheveux
+  V 48:27 Les événements qu’Allah fit voir en rêve à Son Messager se réaliseront certainement : vous entrerez en toute sécurité dans la Mosquée sacrée, par la volonté d’Allah, tête rasée ou cheveux coupés, sans être inquiétés. Il savait alors ce que vous ignoriez[1] et vous a accordé avant cela[2] une première victoire[3].
+  S bukhari:1727 Le Prophète ﷺ invoqua à plusieurs reprises la miséricorde pour ceux qui se rasent, puis y ajouta ceux qui raccourcissent leurs cheveux.
+  S muslim:1305 Arrivé à Mina, le Prophète ﷺ lapida la stèle, gagna son campement, sacrifia, puis se fit raser en présentant le côté droit puis le gauche.
+  S muslim:1306 Interrogé sur ce qui avait été avancé ou retardé parmi les rites de ce jour, le Prophète ﷺ répondait chaque fois : fais-le, il n'y a pas de mal.
+  H 3052 Anas ibn Mâlik (qu'Allah l'agrée) relate : « Le Messager d'Allah (sur lui la paix et le salut) se rendit à Minâ. Il alla à la stèle, la lapida, puis revint là où il résidait à Minâ afin d'effectuer le sacrifice. Ensuite, il dit au coiffeur : « Vas-y ! », en montrant le côté droit de sa tête, puis le côté gauche. Enfin, il distribua ses cheveux aux gens. » Dans une version : « Lorsqu'il lapida la s | Rapporté par Muslim dans ses deux versions | Authentique
+
+== hajj_17 Le Tawaf al-Ifadah
+  V 22:29 Qu’ils accomplissent l’ensemble des rites du pèlerinage et tous leurs vœux avant d’effectuer les circuits rituels autour de l’antique Demeure.
+  H 5208 ʽÂ’ishah (qu’Allah l’agrée) relate : « Alors que nous accomplissions le Pèlerinage avec le Prophète (sur lui la paix et le salut), nous déferlâmes le jour du sacrifice et c'est alors que Ṣafiyyah (qu’Allah l’agrée) fut indisposée. Quand le Prophète (sur lui la paix et le salut) voulut faire avec elle ce qu'un homme fait avec sa femme, je lui dis : "Ô, Messager d'Allah ! Elle est indisposée ! - Il  | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:1306 Interrogé sur ce qui avait été avancé ou retardé parmi les rites de ce jour, le Prophète ﷺ répondait chaque fois : fais-le, il n'y a pas de mal.
+
+== hajj_18 Les jours de Tashriq, 11, 12 et 13
+  V 2:203 Invoquez le nom d’Allah un nombre limité de jours[1]. Quiconque s’empresse de quitter Mina après deux jours seulement ne commet aucun mal, pas plus que celui qui préfère s’attarder[2], à condition de se préserver du péché. Craignez Allah et sachez que c’est vers Lui que vous serez rassemblés.
+  S bukhari:1751 Ibn Omar lapidait la petite stèle avec sept cailloux en disant Allahu akbar à chacun, s'avançait et invoquait longuement, mains levées, face à la Qibla ; il faisait de même à la stèle moyenne, puis lapidait celle d'al-'Aqaba sans s'y arrêter. Il dit : c'est ainsi que j'ai vu faire le Prophète ﷺ.
+  S muslim:1141 Les jours de Tashriq sont des jours où l'on mange et où l'on boit.
+  S muslim:1299 Le Prophète ﷺ lapida la stèle le jour du sacrifice dans la matinée, et les jours suivants après que le soleil eut passé le zénith.
+  H 3108 ‘Abdullah ibn ‘Umar (qu’Allah l'agrée, lui et son père) relate qu’Al-‘Abbâs ibn ‘Abd Al-Muṭṭalib demanda l’autorisation au Messager d’Allah (sur lui la paix et le salut) de passer la nuit à La Mecque, lors des nuits de Mina, afin d’abreuver les pèlerins et ce dernier la lui donna. | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== hajj_19 Le Tawaf al-Wada
+  H 3229 Abdullah ibn 'Abbas (qu'Allah l'agrée, lui et son père) a dit : « Les gens ont reçu l'ordre de clore leur Pèlerinage par une visite à la Kaʽbah. Les femmes indisposées en sont toutefois exemptées. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 5208 ʽÂ’ishah (qu’Allah l’agrée) relate : « Alors que nous accomplissions le Pèlerinage avec le Prophète (sur lui la paix et le salut), nous déferlâmes le jour du sacrifice et c'est alors que Ṣafiyyah (qu’Allah l’agrée) fut indisposée. Quand le Prophète (sur lui la paix et le salut) voulut faire avec elle ce qu'un homme fait avec sa femme, je lui dis : "Ô, Messager d'Allah ! Elle est indisposée ! - Il  | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== hajj_20 La fin du pèlerinage
+  V 2:200 Une fois les rites du pèlerinage achevés, glorifiez et louez Allah de la même manière que vous louez vos ancêtres, voire avec plus de ferveur. Il est des hommes qui disent : « Seigneur ! Accorde-nous Tes faveurs ici-bas ! » Ceux-là n’auront aucune part à la vie éternelle.
+  V 2:201 Et il en est qui implorent : « Seigneur ! Accorde-nous bonheur ici-bas et félicité dans l’au-delà, et préserve-nous du châtiment de l’Enfer ! »
+  H 2758 Aboû Hourayrah (qu'Allah l'agrée) relate : "J'ai entendu le Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) dire : "Quiconque effectue le Pèlerinage pour Allah, sans avoir de rapport sexuel et sans commettre de désobéissance, revient comme au jour où sa mère l'a mis au monde !" | Rapporté par Al Bukhârî et Muslim | Authentique
+
+######## La Oumrah
+
+== umra_01 Préparation
+  V 2:196 Accomplissez pour Allah le grand et le petit pèlerinage[1]. Si vous en êtes empêchés[2], acquittez-vous d’un sacrifice selon vos moyens[3]. Mais ne vous rasez pas la tête avant que l’offrande ne soit parvenue au lieu de son immolation. Que celui d’entre vous qui, malade ou souffrant d’une affection de la tête, serait contraint de se raser avant le moment prescrit se rachète par un jeûne, une aumône ou le sacrifice d’une bête. Une fois en mesure d’accomplir le pèlerinage, celui qui aura joui d’un
+  H 2753 D'après Ibn 'Abbâs (qu'Allah les agrée tous les deux) qui a dit : Le Messager d’Allah ﷺ a dit à une femme parmi les Ansârs qu'il nomma mais Ibn 'Abbâs a dit qu'il avait oublié son nom : " Qu'est-ce qui t'empêche d'accomplir le pèlerinage avec nous ? " Elle a dit : " Nous n'avions que deux montures. Le père et le fils ont fait le pèlerinage avec une monture et le père nous a laissé une monture pour | Rapporté par Al Bukhârî et Muslim | Authentique
+
+== umra_02 L'Ihram
+  S bukhari:1524 Le Prophète ﷺ a fixé les Miqat : Dhu al-Hulayfa pour Médine, al-Juhfa pour le Cham, Qarn al-Manazil pour le Najd, Yalamlam pour le Yémen. Ils valent pour ces habitants et pour quiconque y passe en voulant le Hajj ou la Oumrah. Celui qui est en deçà part de chez lui, et les gens de La Mecque depuis L
+  S bukhari:1784 Le Prophète ﷺ ordonna à Abd ar-Rahman ibn Abi Bakr d'emmener Aïcha et de lui faire accomplir la Oumrah depuis at-Tan'im.
+  H 4544 Abdallah ibn 'Umar (qu'Allah l’agrée, lui et son père) relate qu'un homme a demandé : « Ô Messager d'Allah ! Quel vêtement porte celui qui est en état de sacralisation ? - Il répondit : Il ne doit porter ni tunique, ni turban, ni pantalon, ni vêtement à capuche, ni chaussettes en cuir, sauf si quelqu'un ne trouve pas de sandales. Dans ce cas, qu'il porte des chaussettes en cuir qu'il coupera en de | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== umra_03 L'intention
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+  H 4550 Jâbir ibn 'Abdillah (qu’Allah l’agrée) relate : « Le Prophète (sur lui la paix et le salut) et ses Compagnons s'engagèrent dans le Pèlerinage , et aucun d'entre eux n'avait d'offrande avec lui à l'exception du Prophète (sur lui la paix et le salut) et de Ṭalḥah. 'Ali (qu’Allah l’agrée), revenant du Yémen, dit : "Je m'engage dans le même rite que le Prophète (sur lui la paix et le salut). " Le Prop | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== umra_04 La Talbiyah
+  D 11500 لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ، وَالنِّعْمَةَ، لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ | « Je réponds à Ton appel, Ô Allah, je réponds à Ton appel ! Je réponds à Ton appel, Tu n’as pas d’associé, je réponds à Ton appel ! Certes, la Louange et le Bienfait t’appartiennent, ainsi que la Roya
+  S abudawud:1814 Gabriel est venu m'ordonner de demander à mes Compagnons d'élever la voix en prononçant la Talbiyah.
+
+== umra_05 L'arrivée à La Mecque
+  V 3:96-97 Le premier temple établi pour les hommes est celui de Baca[1], sanctuaire béni et sûre direction pour les hommes[2]. S’y trouvent des signes manifestes, au nombre desquels la station d’Abraham[1]. Quiconque y pénètre se trouve en sécurité. Se rendre en pèlerinage à ce sanctuaire est un devoir envers Allah pour quiconque en a les moyens. Quant à celui qui, par impiété, se détourne de cette obligation, qu’il sache qu’Allah peut parfaitement se passer des hommes.
+  H 3309 ‘Abdullah ibn ‘Umar (qu’Allah l’agrée, lui et son père) relate : « Lors du Pélerinage d'adieu, le Messager d’Allah (sur lui la paix et le salut) accompli la ‘Umrah suivie du Pèlerinage et fit des offrandes. Il sacrifia donc les bêtes qu’il avait amenées avec lui depuis Dhûl Ḥulayfah. Le Messager d’Allah (sur lui la paix et le salut) commença en prononçant la formule d’entrée dans les rites de la ‘ | Rapporté par Al-Bukhârî et Muslim dans ses deux versions | Authentique
+
+== umra_06 L'entrée à Masjid al-Haram
+  D 1302 اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ | « Ô Allah ! Ouvre-moi les portes de Ta miséricorde. »
+  D 1300 أَعُوذُ بِاللَّهِ العَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ | « Je me réfugie auprès d'Allah, le Majestueux, auprès de Son visage noble et Son autorité éternelle, contre Satan le lapidé. »
+  S abudawud:1884 Le Prophète ﷺ et ses Compagnons firent la Oumrah depuis al-Ji'rana : ils pressèrent le pas autour de la Maison, le vêtement passé sous l'aisselle droite et rejeté sur l'épaule gauche.
+
+== umra_07 Le Tawaf
+  D 52  | 
+  V 22:29 Qu’ils accomplissent l’ensemble des rites du pèlerinage et tous leurs vœux avant d’effectuer les circuits rituels autour de l’antique Demeure.
+  V 2:201 Et il en est qui implorent : « Seigneur ! Accorde-nous bonheur ici-bas et félicité dans l’au-delà, et préserve-nous du châtiment de l’Enfer ! »
+  S bukhari:1613 Le Prophète ﷺ tourna autour de la Maison sur un chameau, et chaque fois qu'il arrivait au coin, il le désignait avec un objet et disait Allahu akbar.
+  S muslim:1218b Arrivé à la Maison, le Prophète ﷺ toucha le coin, pressa le pas trois tours et marcha quatre tours, puis il avança vers la station d'Ibrahim et récita : « Prenez la station d'Ibrahim pour lieu de prière. »
+  H 3309 ‘Abdullah ibn ‘Umar (qu’Allah l’agrée, lui et son père) relate : « Lors du Pélerinage d'adieu, le Messager d’Allah (sur lui la paix et le salut) accompli la ‘Umrah suivie du Pèlerinage et fit des offrandes. Il sacrifia donc les bêtes qu’il avait amenées avec lui depuis Dhûl Ḥulayfah. Le Messager d’Allah (sur lui la paix et le salut) commença en prononçant la formule d’entrée dans les rites de la ‘ | Rapporté par Al-Bukhârî et Muslim dans ses deux versions | Authentique
+
+== umra_08 La prière après le Tawaf
+  V 2:125 Nous avons fait du Sanctuaire[1] un havre de paix où convergent inlassablement les hommes auxquels Nous avons dit : « Adoptez la station d’Abraham[2] comme lieu de prière. » Nous avons ordonné à Abraham et Ismaël de faire de Mon sanctuaire un lieu saint[3] exclusivement réservé à ceux qui viennent y accomplir les circuits rituels, y faire une retraite, s’y incliner et s’y prosterner en prière.
+  V 109:1-6 Dis : « Vous mécréants qui avez rejeté la foi ! Je n’adore pas les dieux que vous adorez, et vous n’adorez pas le Dieu que j’adore. Je ne vénérerai jamais vos fausses divinités, et vous ne vénérerez jamais mon Seigneur. Vous suivez votre culte et moi le mien. »
+  V 112:1-4 Dis : « Allah est la seule et unique divinité. Allah est le Maître dont nul ne peut se passer[1]. Il n’a pas engendré, ni été Lui-même engendré. Et nul dans Sa création n’est à même de L’égaler. »
+  S muslim:1218b Arrivé à la Maison, le Prophète ﷺ toucha le coin, pressa le pas trois tours et marcha quatre tours, puis il avança vers la station d'Ibrahim et récita : « Prenez la station d'Ibrahim pour lieu de prière. »
+
+== umra_09 Le Sa'i
+  D 11801 لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، أَنْ | « Il n’y a aucune divinité [digne d'adoration] excepté Allah, Seul et sans associé à Lui. À Lui la Royauté et à Lui la louange, et Il est Omnipotent sur toute chose. Il n'y a aucune divinité [digne d'
+  V 2:158 Le rite d’As-Safâ et Al-Marwah appartient assurément au culte institué par Allah. Quiconque se rend au Sanctuaire pour accomplir le grand ou le petit pèlerinage ne commet donc aucun péché s’il effectue entre ces deux monticules le va-et-vient rituel[1]. Que celui qui accomplit volontairement une bonne œuvre sache qu’Allah est Très Reconnaissant et Omniscient.
+  S muslim:1218c Près de Safa, le Prophète ﷺ récita : « Safa et Marwa font partie des rites d'Allah » et dit : je commence par ce par quoi Allah a commencé.
+  H 8346 Ibn ‘Abbâs (qu’Allah l'agrée, lui et son père) relate : « Abraham (sur lui la paix et le salut) conduisit la mère d’Ismaël [Hâjar] et son fils Ismaël [Ismâ'îl], qu’elle allaitait encore, et les installa près de la Maison [la Ka’bah], sous un grand arbre à l’emplacement de la source de Zamzam, dans la partie la plus élevée de l’emplacement de la Mosquée. À ce époque-là, il n’y avait personne à La M | Rapporté par Al-Bûkhârî | Authentique
+
+== umra_10 Le rasage ou la coupe
+  V 48:27 Les événements qu’Allah fit voir en rêve à Son Messager se réaliseront certainement : vous entrerez en toute sécurité dans la Mosquée sacrée, par la volonté d’Allah, tête rasée ou cheveux coupés, sans être inquiétés. Il savait alors ce que vous ignoriez[1] et vous a accordé avant cela[2] une première victoire[3].
+  S bukhari:1727 Le Prophète ﷺ invoqua à plusieurs reprises la miséricorde pour ceux qui se rasent, puis y ajouta ceux qui raccourcissent leurs cheveux.
+
+== umra_11 La sortie de l'Ihram
+  V 2:196 Accomplissez pour Allah le grand et le petit pèlerinage[1]. Si vous en êtes empêchés[2], acquittez-vous d’un sacrifice selon vos moyens[3]. Mais ne vous rasez pas la tête avant que l’offrande ne soit parvenue au lieu de son immolation. Que celui d’entre vous qui, malade ou souffrant d’une affection de la tête, serait contraint de se raser avant le moment prescrit se rachète par un jeûne, une aumône ou le sacrifice d’une bête. Une fois en mesure d’accomplir le pèlerinage, celui qui aura joui d’un
+  S bukhari:1784 Le Prophète ﷺ ordonna à Abd ar-Rahman ibn Abi Bakr d'emmener Aïcha et de lui faire accomplir la Oumrah depuis at-Tan'im.
+
+######## La Zakat
+
+== zakat_01 Définition et importance
+  V 9:103 Prélève sur leurs biens une aumône propre à les purifier de leurs péchés et à les rendre plus vertueux, et prie pour eux, car tes prières leur apporteront quiétude et sérénité. Allah entend tout et sait tout.
+  V 2:43 Accomplissez la prière, acquittez-vous de l’aumône[1] et inclinez-vous humblement avec les musulmans.
+  H 65000 D'après 'AbdaLlah ibn 'Umar (qu'Allah les agrée tous les deux) : Le Messager d'Allah ﷺ a dit : " L'Islam a été bâti sur cinq piliers  : l'attestation qu'il n'y a aucune divinité [digne d'adoration] excepté Allah et que Muḥammad est le serviteur d'Allah et Son Messager, l'accomplissement de la prière, l'acquittement de l'aumône légale, le pèlerinage à la Demeure et le jeûne de Ramadan. " | Rapporté par Al Bukhârî et Muslim | Authentique
+  H 5512 Aboû Hourayrah (qu'Allah l'agrée) relate que le Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) a dit : " Une aumône n'a jamais diminué un bien, Allah n'ajoute que fierté à un serviteur qui pardonne et personne ne se montre humble pour Allah sans qu'Allah n'élève son rang. " | Rapporté par Muslim | Authentique
+  S muslim:987 Celui qui possède de l'or ou de l'argent et n'en acquitte pas le droit verra ces biens changés pour lui en plaques de feu au Jour de la résurrection.
+
+== zakat_02 Les personnes concernées
+  S bukhari:1395 Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+  S ibnmajah:1792 Pas de zakat sur un bien avant qu'une année lunaire ne se soit écoulée.
+
+== zakat_03 Zakat al-Mal et Zakat al-Fitr
+  V 9:103 Prélève sur leurs biens une aumône propre à les purifier de leurs péchés et à les rendre plus vertueux, et prie pour eux, car tes prières leur apporteront quiétude et sérénité. Allah entend tout et sait tout.
+  S bukhari:1503 Le Prophète ﷺ a rendu obligatoire la zakat al-Fitr, un sa' de dattes ou un sa' d'orge, pour tout musulman, homme ou femme, petit ou grand, et a ordonné de la verser avant que les gens ne sortent pour la prière.
+  S abudawud:1573 Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+
+== zakat_04 Le Nisab
+  S abudawud:1573 Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+  S muslim:979 Il n'y a pas de zakat en dessous de cinq wasq de récoltes, de cinq chameaux, ni de cinq onces d'argent.
+  H 4547 Abû Sa'îd Al-Khudrî (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Il n'y a pas d'aumône légale à payer sur moins de cinq onces d'argent, ni sur moins de cinq chameaux et ni sur moins de cinq « Awsuq ». » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== zakat_05 Le Hawl, l'année lunaire
+  S ibnmajah:1792 Pas de zakat sur un bien avant qu'une année lunaire ne se soit écoulée.
+  S abudawud:1573 Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+
+== zakat_06 Les biens concernés
+  H 4519 Abû Hurayrah (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « Aucune aumône n’incombe au musulman pour son esclave ou son cheval. » Et dans une version : « Sauf l'aumône de la rupture du jeûne pour l’esclave. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4547 Abû Sa'îd Al-Khudrî (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Il n'y a pas d'aumône légale à payer sur moins de cinq onces d'argent, ni sur moins de cinq chameaux et ni sur moins de cinq « Awsuq ». » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S muslim:979 Il n'y a pas de zakat en dessous de cinq wasq de récoltes, de cinq chameaux, ni de cinq onces d'argent.
+
+== zakat_07 L'or et l'argent
+  V 9:34 Vous qui croyez ! Sachez que nombre de docteurs de la loi et de moines s’approprient injustement les biens de leurs semblables et s’emploient à les détourner de la voie d’Allah. A ceux qui amassent l’or et l’argent, sans en consacrer une partie à la cause d’Allah[1], tu peux dès à présent annoncer un douloureux châtiment.
+  S muslim:987 Celui qui possède de l'or ou de l'argent et n'en acquitte pas le droit verra ces biens changés pour lui en plaques de feu au Jour de la résurrection.
+  S abudawud:1564 Interrogé par Umm Salama sur ses bijoux en or, le Prophète ﷺ dit : ce qui atteint le montant soumis à la zakat et dont la zakat est versée n'est pas un trésor thésaurisé.
+
+== zakat_08 Argent liquide et comptes bancaires
+  V 9:103 Prélève sur leurs biens une aumône propre à les purifier de leurs péchés et à les rendre plus vertueux, et prie pour eux, car tes prières leur apporteront quiétude et sérénité. Allah entend tout et sait tout.
+  S abudawud:1573 Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+
+== zakat_09 Revenus et placements
+  S ibnmajah:1792 Pas de zakat sur un bien avant qu'une année lunaire ne se soit écoulée.
+
+== zakat_10 Les marchandises commerciales
+  V 2:267 Vous qui croyez ! Donnez en aumône de vos biens les plus précieux acquis honnêtement et des produits de la terre que Nous avons fait pousser pour vous. Ne choisissez pas ce que vous possédez de plus vil pour en faire l’aumône, alors que vous-mêmes ne l’accepteriez qu’à contrecœur[1]. Et sachez qu’Allah peut parfaitement se passer de vos aumônes et qu’Il est digne de toutes les louanges.
+  S abudawud:1573 Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+
+== zakat_11 Créances et dettes
+  S bukhari:1395 Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+
+== zakat_12 Les bénéficiaires
+  V 9:60 L’aumône légale est réservée aux pauvres, aux nécessiteux, à ceux chargés de la collecter, à ceux dont les cœurs sont à gagner[1], à l’affranchissement des esclaves et au rachat des captifs, aux musulmans incapables de rembourser leurs dettes, à ceux qui luttent pour la cause d’Allah et aux voyageurs démunis. Voilà ce qu’Allah, Omniscient et infiniment Sage, vous impose.
+  S bukhari:1395 Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+  H 3125 Abû Moussa Al-Ash’arî (qu’Allah l’agrée) relate que le Prophète (sur lui la paix et le salut) a dit : « Le consignataire musulman intègre, qui exécute ce qui lui a été ordonné, qui verse la somme due dans son entièreté, de bon cœur et à celui à qui il lui a été ordonné de le faire, sera [compté] comme l’un des bienfaiteurs. » Dans une version : « Celui qui verse ce qui lui a été ordonné de verser. | Rapporté par Al-Bûkhârî - Rapporté par Al-Bukhârî et Muslim, selon la narration d'Al-Bukhârî | Authentique
+  H 10102 Abû Hurayrah (qu’Allah l’agrée) relate : « Al-Ḥassan ibn ‘Alî (qu'Allah l’agrée, lui et son père) prit l'une des dattes réservées à l’aumône et la mit dans sa bouche. Le Messager d’Allah (sur lui la paix et le salut) lui dit alors : " Attention ! Attention ! Jette-la ! Ne sais-tu pas que nous ne mangeons pas les aumônes !? " » Dans une version : « … les aumônes ne nous sont pas autorisées ! » | Rapporté par Muslim - Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== zakat_13 Distribution et paiement
+  V 2:271 Faire l’aumône publiquement est déjà une bonne chose, mais il est préférable de donner aux pauvres en toute discrétion. Allah, qui est parfaitement informé de ce que vous faites, effacera ainsi une partie de vos péchés.
+  H 8414 Abû Hurayrah (qu’Allah l’agrée) relate que le Messager d’Allah (sur lui la paix et le salut) a dit : « Un homme a dit : "Je vais certes faire une aumône ! " Il sortit avec son aumône et en fit don à un voleur. Au matin, les gens disaient : " On a fait une aumône à un voleur ! " Il dit alors : " Ô Allah ! Loué sois-Tu ! Je vais certes faire une aumône ! " Il sortit avec son aumône et en fit don à u | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 6073 ‘Umar ibn Al-Khaṭṭâb (qu’Allah l’agrée) dit : « J’ai donné un cheval dans le sentier d’Allah et celui qui l’avait en sa possession n’en a pas pris soin. Je voulus alors le racheter, pensant qu’il le vendrait pour pas cher. Je questionnai à ce propos le Prophète (sur lui la paix et le salut) qui répondit : « Ne l’achète pas et ne reviens pas sur ton aumône, même s’il te le vend pour une pièce d’arg | Rapporté par Al-Bukhârî et Muslim | Authentique
+  S bukhari:1 Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+
+== zakat_14 Zakat al-Fitr
+  S bukhari:1503 Le Prophète ﷺ a rendu obligatoire la zakat al-Fitr, un sa' de dattes ou un sa' d'orge, pour tout musulman, homme ou femme, petit ou grand, et a ordonné de la verser avant que les gens ne sortent pour la prière.
+  S bukhari:1506 Nous versions pour la zakat al-Fitr un sa' de nourriture, d'orge, de dattes, de fromage séché ou de raisins secs.
+  S bukhari:1511 Les Compagnons la donnaient un jour ou deux avant la fête.
+  S abudawud:1609 Le Prophète ﷺ a prescrit la zakat al-Fitr pour purifier le jeûneur des paroles vaines et inconvenantes et pour nourrir les pauvres. Versée avant la prière, elle est une zakat acceptée. Versée après, elle est une simple aumône.
+
+######## Les cinq piliers de l'islam
+
+== piliers_01 La Shahada
+  D 900 أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ | « J'atteste qu'il n'y a aucune divinité [digne d'adoration] excepté Allah, Seul et sans associé ; et j'atteste que Muhammad est Son serviteur et Son Messager »
+  V 3:18 Allah témoigne, de même que les anges et les hommes de science, qu’il n’est de divinité en droit d’être adorée que Lui et qu’Il est toute justice. Il n’est de dieu digne d’être vénéré que Lui, le Tout-Puissant, l’infiniment Sage.
+  V 47:19 Sache donc qu’il n’est de divinité digne d’être adorée qu’Allah et implore le pardon de tes péchés, ainsi que ceux des croyants et des croyantes. Allah connaît aussi bien vos activités diurnes que le lieu de votre repos nocturne.
+  V 48:29 Mouhammad est le Messager d’Allah. Ses compagnons sont implacables à l’égard des impies, pleins de compassion les uns envers les autres. On peut les voir s’incliner et se prosterner en prière, recherchant les grâces et la satisfaction d’Allah, le visage marqué par les prosternations. Telle est leur description dans la Torah, tandis que dans l’Evangile ils sont comparés à une semence d’où jaillissent de jeunes pousses lui donnant force et vigueur, et qui ne cesse alors de se gonfler pour finaleme
+  H 65000 D'après 'AbdaLlah ibn 'Umar (qu'Allah les agrée tous les deux) : Le Messager d'Allah ﷺ a dit : " L'Islam a été bâti sur cinq piliers  : l'attestation qu'il n'y a aucune divinité [digne d'adoration] excepté Allah et que Muḥammad est le serviteur d'Allah et Son Messager, l'accomplissement de la prière, l'acquittement de l'aumône légale, le pèlerinage à la Demeure et le jeûne de Ramadan. " | Rapporté par Al Bukhârî et Muslim | Authentique
+  S bukhari:8 L'islam est bâti sur cinq piliers : l'attestation qu'il n'y a de divinité qu'Allah et que Muhammad est Son messager, l'accomplissement de la prière, le versement de la zakat, le Hajj et le jeûne de Ramadan.
+
+== piliers_02 La Salat
+  V 4:103 Une fois la prière accomplie, vous pouvez invoquer le nom d’Allah, debout, assis ou allongés sur le côté. Et lorsque vous vous retrouvez en sécurité, accomplissez la prière de façon normale. La prière doit être observée par les croyants à des heures déterminées.
+  V 2:238 Accomplissez assidûment vos prières, en particulier la plus méritoire des prières[1], en vous tenant humblement devant Allah.
+  V 29:45 Récite ce qui t’est révélé du Livre et veille à l’accomplissement de la prière. La prière détourne, en effet, des actes abominables et condamnables. Rien n’est plus méritoire que l’invocation du nom d’Allah. Le Seigneur connaît parfaitement vos œuvres.
+  H 4563 D'après 'Umar Ibn Al Khattâb (qu'Allah l'agrée) qui a dit : « Un jour, alors que nous étions assis auprès du Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) voici que nous apparut un homme aux habits d’une vive blancheur et aux cheveux d’une noirceur intense, sans trace visible de voyage, personne parmi nous ne le connaissait. Il vint s’asseoir en face du Prophète (qu'Allah le couvre | Rapporté par Muslim | Authentique
+  S bukhari:528 Les cinq prières sont comparées à une rivière devant la porte où l'on se laverait cinq fois par jour : par elles, Allah efface les péchés.
+  S bukhari:756 Pas de prière pour celui qui ne récite pas l'ouverture du Livre.
+  S muslim:612 Le Prophète ﷺ a indiqué la fin du temps de chacune des cinq prières : le lever du soleil pour Fajr, l'entrée du Asr pour Dhuhr, le jaunissement du soleil pour Asr, la disparition de la lueur du crépuscule pour Maghrib, et la moitié de la nuit pour Isha.
+  S muslim:82 Entre l'homme et l'associationnisme et la mécréance, il y a l'abandon de la prière.
+
+== piliers_03 La Zakat
+  V 9:103 Prélève sur leurs biens une aumône propre à les purifier de leurs péchés et à les rendre plus vertueux, et prie pour eux, car tes prières leur apporteront quiétude et sérénité. Allah entend tout et sait tout.
+  V 9:60 L’aumône légale est réservée aux pauvres, aux nécessiteux, à ceux chargés de la collecter, à ceux dont les cœurs sont à gagner[1], à l’affranchissement des esclaves et au rachat des captifs, aux musulmans incapables de rembourser leurs dettes, à ceux qui luttent pour la cause d’Allah et aux voyageurs démunis. Voilà ce qu’Allah, Omniscient et infiniment Sage, vous impose.
+  H 3689 D'après Abû Hurayrah (qu'Allah l'agrée) : Un bédouin vint demander au Prophète ﷺ :  « Indique-moi une œuvre qui si je l'accomplis, j’entrerai au Paradis ! » Il a répondu : « Adore Allah sans rien Lui associer, accomplis les prières prescrites, acquitte-toi de l’aumône obligatoire et jeûne le mois de Ramadan. »  Il (le bédouin) a dit : « Par Celui qui détient mon âme dans Sa Main ! Je n’ajouterai r | Rapporté par Al Bukhârî et Muslim | Authentique
+  S bukhari:1395 Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+
+== piliers_04 Le Sawm, jeûne de Ramadan
+  V 2:183-185 Vous qui croyez ! Le jeûne vous est prescrit - de même qu’il fut prescrit aux nations qui vous ont précédés - afin de vous préserver du péché. Il vous est prescrit de jeûner un nombre limité de jours[1]. Quiconque parmi vous est malade ou en voyage est dispensé de jeûne, mais devra le compenser par un nombre équivalent de jours. Quant à ceux qui, pouvant le supporter, préfèrent s’en dispenser, ils devront en compensation nourrir un nécessiteux[2]. Quiconque se montre plus généreux le sera pour s
+  V 2:187 Il vous est dorénavant permis, les nuits de Ramadan, d’avoir des rapports avec vos épouses qui sont pour vous un vêtement, de même que vous êtes pour elles un vêtement[1]. Allah savait que vous trichiez parfois avec vous-mêmes[2]. Il a donc accepté votre repentir, allégé vos obligations et vous a pardonné. Vous pouvez désormais avoir des relations avec elles en espérant obtenir ce qu’Allah vous a prédestiné[3]. Mangez et buvez jusqu’au moment où se distingueront clairement les premières lueurs d
+  H 4196 Aboû Hourayrah (qu'Allah l'agrée) relate que Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) a dit : "Quiconque jeûne Ramadan en ayant foi et en espérant la récompense, ses péchés précédents lui seront pardonnés." | Rapporté par Al Bukhârî et Muslim | Authentique
+  H 3015 ʽAbdullah ibn ʽUmar (qu'Allah l'agrée, lui et son père) relate que le Prophète (sur lui la paix et le salut) a dit : « Bilâl appelle à la prière alors qu'il fait encore nuit. Par conséquent, mangez et buvez jusqu’à ce que vous entendiez l’appel à la prière d’Ibn Ummi Maktûm. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4546 Umar ibn Al-Khaṭṭâb (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Lorsque la nuit apparaît de ce côté et que le jour s'en va de l'autre côté, le jeûneur mange ! » | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 6105 Amr ibn Al-'Âṣ (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « La différence entre notre jeûne et celui des Gens du Livre est la collation prise avant l'aube. » | Rapporté par Muslim | Authentique
+
+== piliers_05 Le Hajj
+  V 3:97 S’y trouvent des signes manifestes, au nombre desquels la station d’Abraham[1]. Quiconque y pénètre se trouve en sécurité. Se rendre en pèlerinage à ce sanctuaire est un devoir envers Allah pour quiconque en a les moyens. Quant à celui qui, par impiété, se détourne de cette obligation, qu’il sache qu’Allah peut parfaitement se passer des hommes.
+  V 22:27 Nous lui avons ordonné d’appeler les hommes à venir y accomplir le pèlerinage à pied ou sur toute monture efflanquée, en provenance des contrées les plus éloignées,
+  H 2758 Aboû Hourayrah (qu'Allah l'agrée) relate : "J'ai entendu le Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) dire : "Quiconque effectue le Pèlerinage pour Allah, sans avoir de rapport sexuel et sans commettre de désobéissance, revient comme au jour où sa mère l'a mis au monde !" | Rapporté par Al Bukhârî et Muslim | Authentique
+  S muslim:1350 Celui qui vient à cette Maison sans propos ni acte charnel et sans désobéissance revient comme au jour où sa mère l'a mis au monde.
+
+######## Les six piliers de la foi
+
+== foi_01 La foi en Allah
+  V 112:1-4 Dis : « Allah est la seule et unique divinité. Allah est le Maître dont nul ne peut se passer[1]. Il n’a pas engendré, ni été Lui-même engendré. Et nul dans Sa création n’est à même de L’égaler. »
+  V 2:255 Allah ! Il n’est de divinité digne d’être adorée que Lui, le Dieu Vivant et Eternel[1]. Il n’est gagné ni par le sommeil, ni même par la somnolence. Tout ce qui se trouve dans les cieux et sur la terre Lui appartient. Qui donc pourrait intercéder auprès de Lui sans Sa permission ? Il connaît leur avenir comme leur passé[2], tandis que les hommes n’embrassent de Sa science et de Ses mystères que ce qu’Il veut bien leur dévoiler. Son Koursi[3] embrasse les cieux et la terre dont Il assure la péren
+  V 42:11 Créateur des cieux et de la terre, Il vous a donné des épouses de votre espèce et a mis à votre disposition des bestiaux, mâles et femelles. C’est ainsi qu’Il vous multiplie. Rien ne Lui est comparable, et Il entend tout et voit tout.
+  V 7:180 C’est Allah qui possède les noms les plus sublimes. Invoquez-Le donc par ces noms et laissez ceux qui s’emploient à les profaner. Ils recevront la rétribution méritée de leurs œuvres.
+  H 4563 D'après 'Umar Ibn Al Khattâb (qu'Allah l'agrée) qui a dit : « Un jour, alors que nous étions assis auprès du Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) voici que nous apparut un homme aux habits d’une vive blancheur et aux cheveux d’une noirceur intense, sans trace visible de voyage, personne parmi nous ne le connaissait. Il vint s’asseoir en face du Prophète (qu'Allah le couvre | Rapporté par Muslim | Authentique
+
+== foi_02 La foi aux anges
+  V 2:285 Le Messager a cru en ce qui lui a été révélé de la part de son Seigneur, de même que les croyants, tous ont cru en Allah, en Ses anges, Ses Ecritures et Ses Messagers, affirmant : « Nous ne faisons aucune différence entre Ses Messagers. » Disant encore : « Nous avons entendu Tes paroles et nous obéissons à Tes ordres. Nous implorons, Seigneur, Ton pardon. C’est à Toi que nous retournerons. »
+  V 21:26-27 Les idolâtres prétendent que le Tout Miséricordieux s’est donné des filles. Gloire à Lui ! Les anges sont au contraire des serviteurs honorés qui se gardent de prendre la parole avant Lui et de transgresser Ses ordres.
+  V 66:6 Vous qui croyez ! Préservez-vous, ainsi que vos familles, d’un feu alimenté par les hommes et les pierres, et gardé par des anges implacables et redoutables qui ne désobéissent jamais à Allah, mais dont ils exécutent au contraire tous les ordres.
+  V 2:98 Que celui qui est l’ennemi d’Allah, de Ses anges, de Ses Messagers, de Gabriel et de Michaël, sache qu’Allah est l’ennemi des mécréants.
+  V 82:10-12 alors que vos œuvres sont soigneusement consignées, par de nobles scribes, des anges honorés connaissant les actes que vous accomplissez.
+  H 8264 ʽÂ’ishah (qu'Allah l'agrée) relate que le Messager d'Allah (sur lui la paix et le salut) a dit : « Les Anges ont été créés de lumière, les Djinns d'un feu aux flammes noirâtres intenses, et Adam a été créé de ce qui vous a été décrit. » | Rapporté par Muslim | Authentique
+  H 10418 Ibn Mas’ûd (qu'Allah l'agrée) relate : « Le Messager d'Allah (sur lui la paix et le salut) a dit : " J'ai vu Jibrîl [ l'Ange Gabriel ], à côté du lotus de la limite, et il avait six-cent ailes. " » Il a dit : « J'ai questionné 'Âṣim au sujet des ailes, mais il a refusé de m'informer. Alors, certains de ses Compagnons m'ont dit : " Certes, les ailes recouvrent la distance entre l'orient et l'occide | Rapporté par Aḥmad | Bon
+
+== foi_03 La foi aux livres
+  V 2:285 Le Messager a cru en ce qui lui a été révélé de la part de son Seigneur, de même que les croyants, tous ont cru en Allah, en Ses anges, Ses Ecritures et Ses Messagers, affirmant : « Nous ne faisons aucune différence entre Ses Messagers. » Disant encore : « Nous avons entendu Tes paroles et nous obéissons à Tes ordres. Nous implorons, Seigneur, Ton pardon. C’est à Toi que nous retournerons. »
+  V 5:48 Et Nous t’avons révélé le Livre de vérité qui vient confirmer les Ecritures qui l’ont précédé, en établir l’authenticité et prévaloir sur elles. Juge donc entre eux selon les lois révélées par Allah. Ne te plie pas à leurs désirs en te détournant de ce qui t’est parvenu de la vérité. A chaque nation, Nous avons confié une loi et indiqué une voie à suivre. Si Allah l’avait voulu, Il aurait fait de vous une seule et unique nation professant la même religion. Mais Il a voulu vous éprouver par ce qu
+  V 17:55 Ton Seigneur connaît parfaitement ceux qui peuplent les cieux et la terre. Nous avons, en vérité, élevé certains prophètes au-dessus des autres, confiant ainsi les Psaumes à David.
+  V 87:18-19 Ces vérités se trouvent déjà dans les premières Ecritures, dans les Ecritures révélées à Abraham et à Moïse.
+  V 15:9 C’est Nous, en vérité, qui avons révélé le Coran et c’est Nous qui veillons à son intégrité[1].
+  H 65046 Aboû Hourayrah (qu'Allah l'agrée) relate : « Les Gens du Livre lisaient la Torah en hébreu et l'expliquaient en arabe aux musulmans. Le Messager d'Allah (qu’Allah le couvre d’éloges et le préserve) a alors dit : "Ne déclarez pas véridique les gens du Livre, et ne les traitez pas non-plus de menteurs ! Dites : { Nous avons cru en Allah et en ce qui nous a été révélé } [Sourate Al-Baqarah (La Vache) | Rapporté par Al Bukhârî | Authentique
+
+== foi_04 La foi aux prophètes
+  V 2:285 Le Messager a cru en ce qui lui a été révélé de la part de son Seigneur, de même que les croyants, tous ont cru en Allah, en Ses anges, Ses Ecritures et Ses Messagers, affirmant : « Nous ne faisons aucune différence entre Ses Messagers. » Disant encore : « Nous avons entendu Tes paroles et nous obéissons à Tes ordres. Nous implorons, Seigneur, Ton pardon. C’est à Toi que nous retournerons. »
+  V 16:36 Nous avons suscité à chaque peuple un Messager qui l’a exhorté à adorer Allah et à fuir les fausses divinités. Certains furent guidés par Nous, d’autres voués à l’égarement. Parcourez donc la terre et considérez la fin des peuples qui ont traité les prophètes d’imposteurs.
+  V 33:40 Mouhammad n’est le père d’aucun homme parmi vous[1], mais le Messager d’Allah et le sceau des prophètes. Allah a une parfaite connaissance de toute chose.
+  V 4:164 Il est des Messagers dont Nous t’avons fait le récit et d’autres dont Nous ne t’avons pas fait mention. Allah a bel et bien parlé à Moïse.
+  H 4217 Anas ibn Mâlik (qu’Allah l’agrée) relate au sujet du Messager d’Allah (sur lui la paix et le salut) : « Certes Allah, à Lui la Puissance et la Grandeur, intensifia la fréquence de la Révélation sur le Messager d’Allah (sur lui la paix et le salut) à l’approche de sa mort et jusqu’à ce qu’il décède. Lors de ce laps de temps, elle fut plus soutenue qu’à l’ordinaire. » | Rapporté par Al-Bukhârî et Muslim | Authentique
+
+== foi_05 La foi au Jour dernier
+  V 7:187 Ils t’interrogent au sujet de l’Heure, voulant connaître le jour de son avènement. Réponds-leur : « Nul autre que mon Seigneur n’en a connaissance et Lui seul sera en mesure de la manifester le moment voulu. Son avènement est inconnu de ceux qui peuplent les cieux et la terre pour lesquels l’Heure sera lourde de conséquence. Elle ne surviendra d’ailleurs que soudainement. » Ils t’interrogent comme si tu en étais toi-même informé[1]. Dis : « Allah seul en a connaissance. » Mais la plupart des hom
+  V 21:47 Le Jour de la résurrection, Nous dresserons les balances de la justice. Nul ne sera donc lésé. Chaque action, aussi insignifiante soit-elle[1], sera pesée. Nous suffisons pour tenir le compte de leurs œuvres.
+  V 99:6-8 Ce Jour-là, les hommes quitteront séparément le lieu de leur rassemblement afin que chacun découvre la rétribution de ses œuvres. Quiconque aura accompli une once de bien le verra. Et quiconque aura commis une once de mal le verra.
+  V 2:4 qui croient au Livre[1] qui t’a été révélé[2] et aux Ecritures[3] révélées avant toi, et qui ont une foi inébranlable en l’au-delà.
+  H 4563 D'après 'Umar Ibn Al Khattâb (qu'Allah l'agrée) qui a dit : « Un jour, alors que nous étions assis auprès du Messager d'Allah (qu'Allah le couvre d'éloges et le préserve) voici que nous apparut un homme aux habits d’une vive blancheur et aux cheveux d’une noirceur intense, sans trace visible de voyage, personne parmi nous ne le connaissait. Il vint s’asseoir en face du Prophète (qu'Allah le couvre | Rapporté par Muslim | Authentique
+
+== foi_06 La foi au destin, bon ou mauvais
+  V 54:49 Nous avons créé toute chose selon un décret préalable.
+  V 57:22-23 Nul malheur ne s’abat sur terre ou sur vos personnes qui ne soit consigné dans un livre avant même qu’il ne se produise par Notre volonté[1], chose des plus aisées pour Allah. Sachant cela, vous ne serez pas affligés par ce qui vous a échappé et ne vous réjouirez pas avec insolence de ce que vous avez obtenu. Allah n’aime pas les êtres orgueilleux et prétentieux
+  V 76:3 Nous lui avons indiqué la voie à suivre, qu’il se montre reconnaissant[1] ou ingrat.
+  V 64:11 Nulle épreuve ne touche l’homme qu’Allah n’ai décidée. Mais Allah raffermit le cœur de celui qui croit en Lui[1]. Allah a une parfaite connaissance de toute chose.
+  H 65038 'Abdoullah ibn 'Amr ibn Al-'Âṣ (qu'Allah l'agrée, lui et son père) relate : «J'ai entendu le Messager d'Allah (qu’Allah le couvre d’éloges et le préserve) dire : "Allah a écrit les destinées des créatures cinquante mille ans avant qu'Il ne créé les cieux et la Terre, et Son Trône était sur l'eau." | Rapporté par Muslim | Authentique
+  H 8869 `Ali ( qu'Allah l'agrée ) relate : " Alors que nous assistions à un enterrement à Baqî` Al-Gharqad, le messager d'Allah (sur lui la paix et le salut) vint et s'assit. Nous nous assîmes autour de lui et, alors qu'il tenait un bâton, il baissa la tête et se mit à taper le sol avec son extrémité, avant de dire : " Il n'en est pas un d'entre vous qui n'ait dores et déjà sa place écrite, au Paradis ou  | Rapporté par Al-Bukhârî et Muslim | Authentique
+  H 4811 D'après Ibn 'Abbâs (qu'Allah l'agrée, lui et son père) : « Un jour où je me trouvais derrière le Prophète (qu'Allah le couvre d'éloges et le préserve) il a dit : "  Ô jeune garçon ! Je vais t’enseigner quelques paroles : Préserve Allah et Il te préservera. Préserve Allah et tu Le trouveras devant toi. Lorsque tu demandes, demande alors à Allah. Lorsque tu cherches de l’aide, alors cherche l'aide d | Rapporté par At-Tirmidhî | Authentique
+  H 65039 Ṭâwous relate : « J'ai rencontré des personnes parmi les Compagnons du Messager d'Allah (qu’Allah le couvre d’éloges et le préserve) qui disaient que toute chose est prédestinée. » Il a dit : « J'ai entendu 'Abdoullâh ibn 'Oumar (qu'Allah l'agrée, lui et son père) dire que le Messager d'Allah (qu’Allah le couvre d’éloges et le préserve) a dit : "Toute chose est prédestinée, y compris l'impuissance | Rapporté par Muslim | Authentique

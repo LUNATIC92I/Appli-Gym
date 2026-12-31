@@ -41,7 +41,7 @@ enum class ZakatStatus { NO_PRICE, BELOW_NISAB, HAWL_PENDING, HAWL_UNKNOWN, DUE 
 data class ZakatResult(val lines: List<ZakatLine>, val base: BigDecimal, val nisab: BigDecimal?, val status: ZakatStatus, val due: BigDecimal, val estimate: BigDecimal)
 
 object Zakat {
-    /** Un quart de dixième, soit 2,5 %. Ne concerne que la monnaie, l'or, l'argent et les biens de commerce. */
+    /** Un quart du dixième, soit 2,5 %. Ne concerne que la monnaie, l'or, l'argent et les biens de commerce. */
     val RATE: BigDecimal = BigDecimal("0.025")
     private val ADDED = listOf(ZakatItem.CASH, ZakatItem.BANK, ZakatItem.GOLD, ZakatItem.SILVER, ZakatItem.GOODS, ZakatItem.INVESTMENTS)
 

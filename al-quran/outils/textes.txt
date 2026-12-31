@@ -34,10 +34,10 @@ calibrate|Boussole peu précise : décrivez un huit avec le téléphone.|الب�
 cancel|Annuler|إلغاء
 certificate_body|pour avoir suivi le module|لإتمام وحدة
 certificate_disclaimer|Ce document atteste un parcours d'apprentissage dans l'application. Il n'est pas une certification religieuse officielle et n'autorise ni à enseigner ni à donner des avis juridiques.|تثبت هذه الوثيقة مسار تعلم داخل التطبيق. وليست إجازة شرعية رسمية ولا تخول التدريس ولا الإفتاء.
-certificate_how|Le certificat s'obtient en validant toutes les étapes du module et en réussissant son évaluation à %1$d %%.|تمنح الشهادة عند إتمام جميع خطوات الوحدة والنجاح في تقييمها بنسبة %1$d %%.
-certificate_line|%1$d étapes validées, évaluation réussie avec %2$d sur %3$d|%1$d خطوة منجزة، والنجاح في التقييم بنتيجة %2$d من %3$d
-certificate_locked|Toutes les étapes validées et évaluation réussie à %1$d %%|إتمام جميع الخطوات والنجاح في التقييم بنسبة %1$d %%
-certificate_missing|Il reste %1$d étapes à valider pour obtenir le certificat.|بقي %1$d من الخطوات للحصول على الشهادة.
+certificate_how|Le certificat s'obtient en validant toutes les étapes du module et en réussissant son évaluation à %1$d %%.|تمنح الشهادة عند إتمام جميع خطوات الوحدة والنجاح في تقييمها بنسبة %1$d %%.
+certificate_line|Étapes validées : %1$d. Évaluation réussie avec %2$d sur %3$d.|الخطوات المنجزة: %1$d. النجاح في التقييم بنتيجة %2$d من %3$d.
+certificate_locked|Toutes les étapes validées et évaluation réussie à %1$d %%|إتمام جميع الخطوات والنجاح في التقييم بنسبة %1$d %%
+certificate_missing|Étapes encore à valider : %1$d|الخطوات المتبقية: %1$d
 certificate_name_hint|Ajoutez votre prénom dans votre profil pour qu'il figure sur le certificat.|أضف اسمك في ملفك ليظهر في الشهادة.
 certificate_of|Certificat pédagogique du module %1$s|شهادة تعليمية لوحدة %1$s
 certificate_ready|Disponible|متاحة
@@ -116,7 +116,7 @@ detail_3|3. Année lunaire|٣. الحول
 detail_4|4. Montant|٤. المقدار
 detail_nisab|%1$s g à %2$s le gramme, soit %3$s|%1$s غ بسعر %2$s للغرام، أي %3$s
 detail_none|Aucun montant à ce stade|لا مقدار في هذه المرحلة
-detail_rate|%1$s x 2,5 %% = %2$s|%1$s × ٢٫٥ ٪ = %2$s
+detail_rate|%1$s x 2,5 %% = %2$s|%1$s × ٢٫٥ ٪ = %2$s
 details|Détails|التفاصيل
 dhikr_source_note|Textes et références repris de La Citadelle du Musulman et du Coran. Le degré d'authenticité indiqué est celui donné par l'ouvrage.|النصوص والمراجع من حصن المسلم والقرآن الكريم، ودرجة الصحة كما وردت في الكتاب.
 dhikr_week_caption|Répétitions des sept derniers jours|الأذكار خلال الأيام السبعة الأخيرة
@@ -141,14 +141,14 @@ erase_ok|Vos données ont été effacées.|تم مسح بياناتك.
 evening_zikr|Zikr du soir|أذكار المساء
 exact_allow|Autoriser les alarmes précises|السماح بالمنبهات الدقيقة
 exact_text|Sans l'autorisation des alarmes précises, Android peut retarder les rappels de plusieurs minutes.|دون إذن المنبهات الدقيقة قد يؤخر النظام التذكير عدة دقائق.
-exam_failed|Le seuil de réussite est de %1$d %%. Revoyez les leçons concernées puis recommencez.|حد النجاح %1$d %%. راجع الدروس المعنية ثم أعد المحاولة.
+exam_failed|Le seuil de réussite est de %1$d %%. Revoyez les leçons concernées puis recommencez.|حد النجاح %1$d %%. راجع الدروس المعنية ثم أعد المحاولة.
 exam_open_step|Ouvrir la leçon|فتح الدرس
-exam_passed|Évaluation réussie. Le seuil est de %1$d %%.|نجحت في التقييم. الحد المطلوب %1$d %%.
+exam_passed|Évaluation réussie. Le seuil est de %1$d %%.|نجحت في التقييم. الحد المطلوب %1$d %%.
 exam_review|Questions à revoir|أسئلة للمراجعة
 example|Exemple dans le Coran|مثال من القرآن
 explain_gold|Vous avez retenu le Nisab de l'or, suivi par plusieurs institutions contemporaines.|اخترت نصاب الذهب، وتأخذ به عدة هيئات معاصرة.
 explain_silver|Vous avez retenu le Nisab de l'argent. Plus bas, il rend la zakat due plus tôt, au profit des pauvres.|اخترت نصاب الفضة، وهو أقل فتجب به الزكاة قبل غيره لمصلحة الفقراء.
-explain_text|Le taux d'un quart de dixième, soit 2,5 %%, s'applique au total des biens concernés et non à leur seule part au-dessus du Nisab. Un revenu mensuel n'est pas compté en lui-même : seul compte ce qu'il en reste.|يطبق ربع العشر على مجموع المال الزكوي لا على ما زاد عن النصاب وحده. ولا يحسب الدخل الشهري لذاته، بل ما بقي منه.
+explain_text|Le taux d'un quart du dixième, soit 2,5 %%, s'applique au total des biens concernés et non à leur seule part au-dessus du Nisab. Un revenu mensuel n'est pas compté en lui-même : seul compte ce qu'il en reste.|يطبق ربع العشر على مجموع المال الزكوي لا على ما زاد عن النصاب وحده. ولا يحسب الدخل الشهري لذاته، بل ما بقي منه.
 explain_title|Comprendre ce résultat|فهم النتيجة
 explanation|Explication|الشرح
 export|Exporter|تصدير
@@ -165,8 +165,8 @@ fitr_amount|Montant par personne|المبلغ لكل شخص
 fitr_amount_text|Saisissez le montant annoncé cette année par votre mosquée ou l'autorité de votre pays.|أدخل المبلغ الذي أعلنه مسجدك أو الجهة المختصة في بلدك هذه السنة.
 fitr_calculator|Calculateur de Zakat al-Fitr|حاسبة زكاة الفطر
 fitr_calculator_text|Selon la taille du foyer, en nourriture ou en argent|حسب عدد أفراد الأسرة، طعاما أو نقدا
-fitr_detail_food|%1$d personnes x %2$s kg|%1$d أشخاص × %2$s كغ
-fitr_detail_money|%1$d personnes x %2$s|%1$d أشخاص × %2$s
+fitr_detail_food|Personnes : %1$d, à %2$s kg chacune|عدد الأشخاص: %1$d، لكل منهم %2$s كغ
+fitr_detail_money|Personnes : %1$d, à %2$s chacune|عدد الأشخاص: %1$d، لكل منهم %2$s
 fitr_equivalent|Valeur équivalente : %1$s|القيمة المقابلة: %1$s
 fitr_fill|Indiquez le montant par personne.|أدخل المبلغ لكل شخص.
 fitr_food|En nourriture|طعاما
@@ -203,7 +203,7 @@ greeting|As-salamu alaykum|السلام عليكم
 greeting_name|As-salamu alaykum, %1$s|السلام عليكم، %1$s
 guide|Guide pratique de l'islam|الدليل العملي للإسلام
 guide_actions|Actions à effectuer|الأعمال المطلوبة
-guide_actions_done|%1$d actions cochées sur %2$d|%1$d من %2$d عمل
+guide_actions_done|Actions cochées : %1$d sur %2$d|الأعمال المحددة: %1$d من %2$d
 guide_best|Meilleur résultat : %1$d sur %2$d|أفضل نتيجة: %1$d من %2$d
 guide_certificate|Certificat pédagogique|شهادة تعليمية
 guide_check|Valider : %1$s|تأكيد: %1$s
@@ -211,7 +211,7 @@ guide_conditions|Conditions et règles|الشروط والأحكام
 guide_done|Étape validée|خطوة منجزة
 guide_errors|Erreurs fréquentes|أخطاء شائعة
 guide_exam|Évaluation du module|تقييم الوحدة
-guide_exam_text|%1$d questions, réussite à %2$d %%|%1$d أسئلة، النجاح عند %2$d %%
+guide_exam_text|%1$d questions, réussite à %2$d %%|%1$d أسئلة، النجاح عند %2$d %%
 guide_french_only|Les explications détaillées sont rédigées en français. Les versets, hadiths, invocations et titres sont en arabe.|الشروح المفصلة مكتوبة بالفرنسية. أما الآيات والأحاديث والأدعية والعناوين فبالعربية.
 guide_intro|Les rites et les obligations expliqués étape par étape, avec leurs références dans le Coran, la Sunna et le fiqh des quatre écoles.|شرح العبادات والفرائض خطوة خطوة، مع أدلتها من القرآن والسنة وفقه المذاهب الأربعة.
 guide_invocations|Invocations|الأدعية والأذكار
@@ -226,7 +226,7 @@ guide_order|Remettre dans l'ordre|رتب الخطوات
 guide_path|Parcours|المسار
 guide_path_text|Cochez chaque étape au fur et à mesure. Votre progression reste enregistrée sur cet appareil, même sans connexion.|حدد كل خطوة عند إتمامها. يحفظ تقدمك على هذا الجهاز ولو دون اتصال.
 guide_practice|S'exercer|التدريب
-guide_progress|%1$d étapes validées sur %2$d|تم إنجاز %1$d من %2$d خطوة
+guide_progress|Étapes validées : %1$d sur %2$d|الخطوات المنجزة: %1$d من %2$d
 guide_references|Références|الأدلة
 guide_reset|Remettre à zéro|إعادة التعيين
 guide_reset_confirm|Les étapes et les actions cochées de ce module seront décochées. Les résultats des évaluations sont conservés.|سيلغى تحديد خطوات هذه الوحدة وأعمالها. وتبقى نتائج التقييم محفوظة.
@@ -236,7 +236,7 @@ guide_short|Guide pratique|الدليل العملي
 guide_step_done|Étape validée, toucher pour annuler|الخطوة منجزة، المس للإلغاء
 guide_step_of|Étape %1$d sur %2$d|الخطوة %1$d من %2$d
 guide_step_validate|Valider cette étape|تأكيد هذه الخطوة
-guide_steps_done|%1$d étapes sur %2$d|%1$d من %2$d خطوة
+guide_steps_done|Étapes validées : %1$d sur %2$d|الخطوات المنجزة: %1$d من %2$d
 guide_text|Hajj, Oumrah, ablutions, funérailles, zakat, piliers|الحج والعمرة والطهارة والجنازة والزكاة والأركان
 guide_tools|Outils|أدوات
 hadith_source|Source : HadeethEnc.com, hadith n° %1$d|المصدر: موسوعة الأحاديث النبوية، رقم %1$d
@@ -301,7 +301,7 @@ last_quizzes|Derniers quiz|آخر الاختبارات
 learn|Apprendre|التعلم
 lesson_done|Leçon validée|اكتمل الدرس
 lesson_n|Leçon %1$d|الدرس %1$d
-lesson_score|%1$d bonnes réponses sur %2$d|%1$d إجابات صحيحة من %2$d
+lesson_score|Bonnes réponses : %1$d sur %2$d|الإجابات الصحيحة: %1$d من %2$d
 lessons|Enseignements à retenir|ما يستفاد
 licence_line|Conditions : %1$s|شروط الاستعمال: %1$s
 line_ignored|Non pris en compte par la règle choisie|غير محسوب وفق القاعدة المختارة
@@ -395,7 +395,7 @@ page_n|Page %1$d|الصفحة %1$d
 pages|Pages|الصفحات
 partial|Versets présents : %1$d sur %2$d|الآيات الموجودة: %1$d من %2$d
 pause|Pause|إيقاف مؤقت
-percent|%1$d %%|%1$d ٪
+percent|%1$d %%|%1$d ٪
 phase_check|Vérifier|تحقق
 phase_done|Terminer|انته
 phase_observe|Observer|شاهد
@@ -499,6 +499,7 @@ school_all|Comparer les quatre|مقارنة المذاهب الأربعة
 school_hanafi|Hanafite|الحنفي
 school_hanbali|Hanbalite|الحنبلي
 school_maliki|Malikite|المالكي
+school_none|Aucune école choisie|لم يختر مذهب
 school_ref|Résumé d'après al-Jazîrî, Le fiqh selon les quatre écoles, tome 1, p. %1$s|ملخص من الفقه على المذاهب الأربعة للجزيري، ج ١، ص %1$s
 school_see_all|Voir les quatre écoles|عرض المذاهب الأربعة
 school_shafii|Chaféite|الشافعي

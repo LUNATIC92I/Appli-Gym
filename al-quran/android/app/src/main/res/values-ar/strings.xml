@@ -36,10 +36,10 @@
     <string name="cancel">إلغاء</string>
     <string name="certificate_body">لإتمام وحدة</string>
     <string name="certificate_disclaimer">تثبت هذه الوثيقة مسار تعلم داخل التطبيق. وليست إجازة شرعية رسمية ولا تخول التدريس ولا الإفتاء.</string>
-    <string name="certificate_how">تمنح الشهادة عند إتمام جميع خطوات الوحدة والنجاح في تقييمها بنسبة %1$d %%.</string>
-    <string name="certificate_line">%1$d خطوة منجزة، والنجاح في التقييم بنتيجة %2$d من %3$d</string>
-    <string name="certificate_locked">إتمام جميع الخطوات والنجاح في التقييم بنسبة %1$d %%</string>
-    <string name="certificate_missing">بقي %1$d من الخطوات للحصول على الشهادة.</string>
+    <string name="certificate_how">تمنح الشهادة عند إتمام جميع خطوات الوحدة والنجاح في تقييمها بنسبة %1$d %%.</string>
+    <string name="certificate_line">الخطوات المنجزة: %1$d. النجاح في التقييم بنتيجة %2$d من %3$d.</string>
+    <string name="certificate_locked">إتمام جميع الخطوات والنجاح في التقييم بنسبة %1$d %%</string>
+    <string name="certificate_missing">الخطوات المتبقية: %1$d</string>
     <string name="certificate_name_hint">أضف اسمك في ملفك ليظهر في الشهادة.</string>
     <string name="certificate_of">شهادة تعليمية لوحدة %1$s</string>
     <string name="certificate_ready">متاحة</string>
@@ -143,9 +143,9 @@
     <string name="evening_zikr">أذكار المساء</string>
     <string name="exact_allow">السماح بالمنبهات الدقيقة</string>
     <string name="exact_text">دون إذن المنبهات الدقيقة قد يؤخر النظام التذكير عدة دقائق.</string>
-    <string name="exam_failed">حد النجاح %1$d %%. راجع الدروس المعنية ثم أعد المحاولة.</string>
+    <string name="exam_failed">حد النجاح %1$d %%. راجع الدروس المعنية ثم أعد المحاولة.</string>
     <string name="exam_open_step">فتح الدرس</string>
-    <string name="exam_passed">نجحت في التقييم. الحد المطلوب %1$d %%.</string>
+    <string name="exam_passed">نجحت في التقييم. الحد المطلوب %1$d %%.</string>
     <string name="exam_review">أسئلة للمراجعة</string>
     <string name="example">مثال من القرآن</string>
     <string name="explain_gold">اخترت نصاب الذهب، وتأخذ به عدة هيئات معاصرة.</string>
@@ -167,8 +167,8 @@
     <string name="fitr_amount_text">أدخل المبلغ الذي أعلنه مسجدك أو الجهة المختصة في بلدك هذه السنة.</string>
     <string name="fitr_calculator">حاسبة زكاة الفطر</string>
     <string name="fitr_calculator_text">حسب عدد أفراد الأسرة، طعاما أو نقدا</string>
-    <string name="fitr_detail_food">%1$d أشخاص × %2$s كغ</string>
-    <string name="fitr_detail_money">%1$d أشخاص × %2$s</string>
+    <string name="fitr_detail_food">عدد الأشخاص: %1$d، لكل منهم %2$s كغ</string>
+    <string name="fitr_detail_money">عدد الأشخاص: %1$d، لكل منهم %2$s</string>
     <string name="fitr_equivalent">القيمة المقابلة: %1$s</string>
     <string name="fitr_fill">أدخل المبلغ لكل شخص.</string>
     <string name="fitr_food">طعاما</string>
@@ -205,7 +205,7 @@
     <string name="greeting_name">السلام عليكم، %1$s</string>
     <string name="guide">الدليل العملي للإسلام</string>
     <string name="guide_actions">الأعمال المطلوبة</string>
-    <string name="guide_actions_done">%1$d من %2$d عمل</string>
+    <string name="guide_actions_done">الأعمال المحددة: %1$d من %2$d</string>
     <string name="guide_best">أفضل نتيجة: %1$d من %2$d</string>
     <string name="guide_certificate">شهادة تعليمية</string>
     <string name="guide_check">تأكيد: %1$s</string>
@@ -213,7 +213,7 @@
     <string name="guide_done">خطوة منجزة</string>
     <string name="guide_errors">أخطاء شائعة</string>
     <string name="guide_exam">تقييم الوحدة</string>
-    <string name="guide_exam_text">%1$d أسئلة، النجاح عند %2$d %%</string>
+    <string name="guide_exam_text">%1$d أسئلة، النجاح عند %2$d %%</string>
     <string name="guide_french_only">الشروح المفصلة مكتوبة بالفرنسية. أما الآيات والأحاديث والأدعية والعناوين فبالعربية.</string>
     <string name="guide_intro">شرح العبادات والفرائض خطوة خطوة، مع أدلتها من القرآن والسنة وفقه المذاهب الأربعة.</string>
     <string name="guide_invocations">الأدعية والأذكار</string>
@@ -228,7 +228,7 @@
     <string name="guide_path">المسار</string>
     <string name="guide_path_text">حدد كل خطوة عند إتمامها. يحفظ تقدمك على هذا الجهاز ولو دون اتصال.</string>
     <string name="guide_practice">التدريب</string>
-    <string name="guide_progress">تم إنجاز %1$d من %2$d خطوة</string>
+    <string name="guide_progress">الخطوات المنجزة: %1$d من %2$d</string>
     <string name="guide_references">الأدلة</string>
     <string name="guide_reset">إعادة التعيين</string>
     <string name="guide_reset_confirm">سيلغى تحديد خطوات هذه الوحدة وأعمالها. وتبقى نتائج التقييم محفوظة.</string>
@@ -238,7 +238,7 @@
     <string name="guide_step_done">الخطوة منجزة، المس للإلغاء</string>
     <string name="guide_step_of">الخطوة %1$d من %2$d</string>
     <string name="guide_step_validate">تأكيد هذه الخطوة</string>
-    <string name="guide_steps_done">%1$d من %2$d خطوة</string>
+    <string name="guide_steps_done">الخطوات المنجزة: %1$d من %2$d</string>
     <string name="guide_text">الحج والعمرة والطهارة والجنازة والزكاة والأركان</string>
     <string name="guide_tools">أدوات</string>
     <string name="hadith_source">المصدر: موسوعة الأحاديث النبوية، رقم %1$d</string>
@@ -303,7 +303,7 @@
     <string name="learn">التعلم</string>
     <string name="lesson_done">اكتمل الدرس</string>
     <string name="lesson_n">الدرس %1$d</string>
-    <string name="lesson_score">%1$d إجابات صحيحة من %2$d</string>
+    <string name="lesson_score">الإجابات الصحيحة: %1$d من %2$d</string>
     <string name="lessons">ما يستفاد</string>
     <string name="licence_line">شروط الاستعمال: %1$s</string>
     <string name="line_ignored">غير محسوب وفق القاعدة المختارة</string>
@@ -501,6 +501,7 @@
     <string name="school_hanafi">الحنفي</string>
     <string name="school_hanbali">الحنبلي</string>
     <string name="school_maliki">المالكي</string>
+    <string name="school_none">لم يختر مذهب</string>
     <string name="school_ref">ملخص من الفقه على المذاهب الأربعة للجزيري، ج ١، ص %1$s</string>
     <string name="school_see_all">عرض المذاهب الأربعة</string>
     <string name="school_shafii">الشافعي</string>

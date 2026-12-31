@@ -90,7 +90,7 @@ n: Référence pour les actions : Académie internationale de fiqh islamique, r�
 s: ibnmajah:1792
 q: Un salaire entièrement dépensé chaque mois est-il soumis à la zakat ?|Non|Oui, à 2,5 %|Oui, à 5 %|Rien n'est resté en possession pendant une année lunaire.
 @zakat_10|Les marchandises commerciales|عروض التجارة|z_goods
-x: Les biens achetés pour être revendus sont évalués à la fin de l'année lunaire et soumis au taux d'un quart de dixième, soit 2,5 %.
+x: Les biens achetés pour être revendus sont évalués à la fin de l'année lunaire et soumis au taux d'un quart du dixième, soit 2,5 %.
 a: Faites l'inventaire du stock destiné à la vente.
 a: Évaluez-le à son prix de vente courant à la date annuelle.
 a: Ajoutez l'argent du commerce et les créances recouvrables.

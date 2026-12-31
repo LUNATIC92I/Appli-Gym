@@ -104,7 +104,7 @@ class AppTest {
     @Test fun apprentissage() {
         start(); tap("Apprendre"); wait("Programme débutant"); shot("27-apprendre"); tap("Programme débutant"); wait("Al-Ikhlas"); shot("28-programme"); tap("Al-Ikhlas"); wait("1. Écouter et répéter"); shot("29-memoriser")
         ui.onNodeWithTag("mask").performSemanticsAction(SemanticsActions.SetProgress) { it(2f) }; wait("La moitié des mots masqués"); ui.onNodeWithTag("list").performScrollToNode(hasText("J'ai mémorisé ce passage")); shot("30-masque"); tap("J'ai mémorisé ce passage")
-        until { runBlocking { user.dao.allMemos().size == 4 && user.dao.allLessons().single().lesson == "s112" } }; back(); back()
+        until { runBlocking { user.dao.allMemos().size == 4 && user.dao.allLessons().singleOrNull()?.lesson == "s112" } }; back(); back()
         tap("Commencer la révision"); wait("Afficher le verset"); shot("31-revision"); repeat(4) { tap("Afficher le verset"); if (it == 0) shot("32-revision-verset"); tap("Bien") }; wait("Séance terminée", true); assertTrue(runBlocking { user.dao.due(user.today()) }.isEmpty()); tap("Retour à l'apprentissage")
         tap("Vocabulaire du Coran"); wait("Leçon 1", true); tap("Leçon 1"); tap("Afficher le sens"); wait("Exemple dans le Coran"); shot("33-vocabulaire"); tap("Facile"); until { runBlocking { user.dao.allVocab().size == 1 } }; back(); back()
         tap("Quiz"); wait("Sur quel passage ?"); shot("34-quiz"); tap("Commencer"); wait(hasTestTag("choice_0")); repeat(10) { i -> tag("choice_0"); if (i == 0) shot("35-question"); wait(hasText("Suivant") or hasText("Voir le résultat")); tap(if (i == 9) "Voir le résultat" else "Suivant") }; wait("Recommencer"); shot("36-resultat"); until { runBlocking { user.dao.allQuiz().singleOrNull()?.total == 10 } }
