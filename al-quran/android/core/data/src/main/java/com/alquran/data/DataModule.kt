@@ -43,6 +43,7 @@ object DataModule {
     @Provides @Singleton fun api(http: OkHttpClient): TafsirApi = Retrofit.Builder().baseUrl(TafsirRepository.HOSTS.first()).client(http)
         .addConverterFactory(Json { ignoreUnknownKeys = true }.asConverterFactory("application/json".toMediaType())).build().create(TafsirApi::class.java)
     @Provides @Singleton fun tafsir(c: ContentDatabase, u: UserDatabase, api: TafsirApi) = TafsirRepository(c.dao(), u.dao(), api)
+    @Provides @Singleton fun metals(http: OkHttpClient, u: UserDatabase, clock: Clock) = MetalRepository(u.dao(), http, clock)
     @Provides @Singleton fun audio(@ApplicationContext c: Context, http: OkHttpClient) = AudioStore(File(c.filesDir, "audio"), http)
     @Provides @Singleton fun downloads(@ApplicationContext c: Context) = Downloads(WorkManager.getInstance(c))
 }

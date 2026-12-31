@@ -1,0 +1,70 @@
+@@piliers|pillars|Les cinq piliers de l'islam|أركان الإسلام الخمسة|Sens, conditions et pratique de chaque pilier|معنى كل ركن وشروطه
+o: Remettez les cinq piliers dans l'ordre du hadith cité ici : attestation, prière, zakat, Hajj, jeûne|L'attestation de foi|La prière|La zakat|Le Hajj|Le jeûne de Ramadan
+@piliers_01|La Shahada|الشهادتان|p_shahada
+x: La Shahada est l'attestation qu'il n'y a de divinité digne d'adoration qu'Allah et que Muhammad ﷺ est Son messager. C'est par elle que l'on entre dans l'islam.
+x: La première partie affirme l'unicité d'Allah et écarte toute autre adoration. La seconde engage à suivre l'enseignement du Prophète ﷺ.
+a: Comprenez son sens avant de la prononcer.
+a: Prononcez-la avec sincérité.
+a: Traduisez-la dans vos actes : adoration d'Allah seul, respect de la Sunna, bon comportement.
+c: La connaissance de son sens, la certitude, la sincérité et l'acceptation de ce qu'elle implique.
+e: La réduire à une formule sans conséquence dans la conduite.
+d: 900
+v: 3:18;47:19;48:29
+h: 65000
+s: bukhari:8
+q: Par quoi entre-t-on dans l'islam ?|L'attestation de foi|Le Hajj|Le jeûne|La Shahada est le premier pilier et la condition des autres.
+q: Qu'affirme la première partie de la Shahada ?|L'unicité d'Allah dans l'adoration|L'obligation du Hajj|Le nombre des prières|Elle nie toute divinité digne d'adoration autre qu'Allah.
+@piliers_02|La Salat|الصلاة|p_prayer
+x: La prière s'accomplit cinq fois par jour, à des heures fixées. Elle est le lien régulier entre le croyant et Allah, et le deuxième pilier de l'islam.
+a: Purifiez-vous, couvrez-vous et orientez-vous vers la Qibla.
+a: Priez chaque prière en son temps : Fajr, Dhuhr, Asr, Maghrib et Isha.
+a: Suivez l'ordre des gestes : Takbir, récitation, inclinaison, redressement, prosternations, Tachahud, salut.
+a: Consultez les horaires dans l'onglet Prières de l'application.
+c: Être purifié, être entré dans le temps de la prière, couvrir son corps, faire face à la Qibla, avoir l'intention.
+e: Prier trop vite, sans marquer de pause dans l'inclinaison et la prosternation.
+e: Retarder la prière au-delà de son temps sans excuse.
+v: 4:103;2:238;29:45
+h: 4563
+s: bukhari:528;bukhari:756;muslim:612;muslim:82
+q: Combien de prières obligatoires compte une journée ?|Cinq|Trois|Sept|Fajr, Dhuhr, Asr, Maghrib et Isha.
+q: À quoi le Prophète ﷺ compare-t-il les cinq prières ?|Une rivière où l'on se lave cinq fois par jour|Une montagne|Un voyage|Elles effacent les péchés comme l'eau enlève la saleté.
+@piliers_03|La Zakat|الزكاة|z_scale
+x: La zakat est une part obligatoire de certains biens, versée à des bénéficiaires définis. Elle purifie les biens et soutient ceux qui sont dans le besoin.
+a: Vérifiez chaque année lunaire si vos biens atteignent le Nisab.
+a: Calculez puis versez la somme due.
+a: Consultez le module Zakat et son calculateur pour le détail.
+c: Posséder le Nisab, pendant une année lunaire pour l'argent, l'or et les marchandises.
+e: Négliger de la calculer en pensant qu'une aumône libre la remplace.
+v: 9:103;9:60
+h: 3689
+s: bukhari:1395
+q: Quel verset énumère les bénéficiaires de la zakat ?|9:60|5:6|2:158|Il cite huit catégories.
+q: Sur quels biens le taux de 2,5 % s'applique-t-il ?|Or, argent, monnaie et marchandises|Tous les biens sans exception|Le logement habité|Les récoltes et le bétail ont leurs propres barèmes, et les biens d'usage sont exemptés.
+@piliers_04|Le Sawm, jeûne de Ramadan|صوم رمضان|p_fast
+x: Le jeûne consiste à s'abstenir de manger, de boire et de relations conjugales, de l'aube au coucher du soleil, avec l'intention d'adorer Allah. Il est obligatoire pendant le mois de Ramadan.
+a: Formez l'intention avant l'aube.
+a: Prenez le repas de la fin de la nuit, puis arrêtez-vous à l'aube.
+a: Rompez le jeûne dès le coucher du soleil.
+a: Gardez votre langue et votre conduite.
+c: Être musulman, pubère, doué de raison et capable de jeûner.
+c: Le malade et le voyageur peuvent rompre et rattrapent plus tard. La femme en période de règles ou de lochies ne jeûne pas et rattrape les jours.
+c: Celui qui ne pourra plus jeûner, en raison de l'âge ou d'une maladie durable, nourrit un pauvre pour chaque jour, selon la majorité.
+e: Jeûner malgré un danger médical avéré.
+e: Continuer à manger après l'entrée de l'aube.
+n: Celui qui mange ou boit par oubli poursuit son jeûne.
+v: 2:183-185;2:187
+h: 4196;3015;4546;6105
+q: Quand commence le jeûne ?|À l'aube|Au lever du soleil|À midi|Le verset 2:187 fixe l'aube comme début et la nuit comme fin.
+q: Que fait le voyageur qui ne jeûne pas ?|Il rattrape les jours plus tard|Il en est dispensé pour toujours|Il jeûne la nuit|Le verset 2:185 demande un nombre égal d'autres jours.
+@piliers_05|Le Hajj|الحج|h_mosque
+x: Le Hajj est le pèlerinage à La Mecque, à une période déterminée, avec des rites précis. Il est obligatoire une fois dans la vie pour celui qui en a la capacité.
+a: Préparez-vous moralement, financièrement et physiquement.
+a: Étudiez les vingt étapes dans le module Hajj.
+a: Suivez votre progression avec la liste interactive pendant le voyage.
+c: Être musulman, pubère, doué de raison, libre et capable.
+e: Reporter sans raison alors que les conditions sont réunies.
+v: 3:97;22:27
+h: 2758
+s: muslim:1350
+q: Quelle condition le verset 3:97 pose-t-il ?|La capacité|Un âge minimal de quarante ans|La résidence en Arabie|« Pour ceux qui en ont la possibilité. »
+q: Quel lieu est au centre du Hajj selon le hadith ?|Arafat|Médine|Jérusalem|« Le Hajj, c'est Arafat. »

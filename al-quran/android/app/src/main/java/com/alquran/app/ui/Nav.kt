@@ -52,6 +52,15 @@ import kotlinx.serialization.Serializable
 @Serializable object SettingsRoute
 @Serializable object DownloadsRoute
 @Serializable object SourcesRoute
+@Serializable object GuideRoute
+@Serializable data class GuideModuleRoute(val id: String)
+@Serializable data class GuideStepRoute(val id: String)
+@Serializable data class GuideLearnRoute(val id: String)
+@Serializable data class GuideExamRoute(val id: String)
+@Serializable data class GuideOrderRoute(val id: String)
+@Serializable data class CertificateRoute(val id: String)
+@Serializable object HajjUmraRoute
+@Serializable data class ZakatRoute(val tab: Int = 0)
 
 @Composable
 fun AppNav(nav: NavHostController, audio: AudioController) {
@@ -63,6 +72,8 @@ fun AppNav(nav: NavHostController, audio: AudioController) {
     }
     val go: (Any) -> Unit = { open(it, false) }
     val back: () -> Unit = { nav.popBackStack() }
+    /** D'une étape à la suivante, l'écran est remplacé : le retour ramène au module et non à chaque étape parcourue. */
+    val sibling: (Any) -> Unit = { r -> if (r is GuideStepRoute || r is GuideLearnRoute) nav.navigate(r) { nav.currentBackStackEntry?.destination?.id?.let { popUpTo(it) { inclusive = true } } } else open(r, false) }
     val tabs = listOf(Triple(HomeRoute as Any, R.string.tab_home, R.drawable.ic_home), Triple(QuranRoute, R.string.quran, R.drawable.ic_menu_book), Triple(ZikrRoute(), R.string.zikr, R.drawable.ic_misbaha),
         Triple(LearnRoute, R.string.learn, R.drawable.ic_school), Triple(PrayersRoute, R.string.prayers, R.drawable.ic_mosque))
     val onTab = dest != null && tabs.any { dest.hasRoute(it.first::class) }
@@ -106,6 +117,15 @@ fun AppNav(nav: NavHostController, audio: AudioController) {
             composable<SettingsRoute> { SettingsScreen(go, back) }
             composable<DownloadsRoute> { DownloadsScreen(back) }
             composable<SourcesRoute> { SourcesScreen(back) }
+            composable<GuideRoute> { GuideScreen(go, back) }
+            composable<GuideModuleRoute> { GuideModuleScreen(go, back) }
+            composable<GuideStepRoute> { GuideStepScreen(sibling, back) }
+            composable<GuideLearnRoute> { GuideLearnScreen(sibling, back) }
+            composable<GuideExamRoute> { GuideExamScreen(go, back) }
+            composable<GuideOrderRoute> { GuideOrderScreen(back) }
+            composable<CertificateRoute> { CertificateScreen(go, back) }
+            composable<HajjUmraRoute> { HajjUmraScreen(go, back) }
+            composable<ZakatRoute> { ZakatScreen(it.toRoute<ZakatRoute>().tab, go, back) }
         }
     }
 }

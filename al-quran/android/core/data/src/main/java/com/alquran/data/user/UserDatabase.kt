@@ -1,6 +1,7 @@
 package com.alquran.data.user
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -30,6 +31,15 @@ import kotlinx.serialization.Serializable
 @Serializable @Entity(tableName = "lesson_done") data class LessonDone(@PrimaryKey val lesson: String, val at: Long)
 /** Cache des tafsirs téléchargés, vérifiés avant enregistrement. Reconstituable : absent de la sauvegarde. */
 @Entity(tableName = "tafsir_cache", primaryKeys = ["source", "ayah"]) data class TafsirCache(val source: String, val ayah: Int, val text: String)
+
+/** Guide pratique. [item] : rang de l'action cochée, ou -1 lorsque l'étape entière est validée. */
+@Serializable @Entity(tableName = "guide_progress", primaryKeys = ["step", "item"]) data class GuideProgress(val step: String, val item: Int, val at: Long)
+/** kind : lesson (étape), order (remise en ordre) ou exam (évaluation du module). */
+@Serializable @Entity(tableName = "guide_result", indices = [Index("module")]) data class GuideResult(@PrimaryKey(autoGenerate = true) val id: Long = 0, val kind: String, val module: String, val step: String, val correct: Int, val total: Int, val at: Long)
+/** Calcul de zakat conservé. kind : mal ou fitr. Les montants gardent leur écriture décimale exacte. [detail] : saisies et règles, en JSON. */
+@Serializable @Entity(tableName = "zakat_record", indices = [Index("at")]) data class ZakatRecord(@PrimaryKey(autoGenerate = true) val id: Long = 0, val kind: String, val status: String, val currency: String, val base: String, val nisab: String, val due: String, val detail: String, val at: Long)
+/** Dernier prix connu du gramme de métal pur. Reconstituable : absent de la sauvegarde. */
+@Entity(tableName = "metal_price", primaryKeys = ["metal", "currency"]) data class MetalPrice(val metal: String, val currency: String, val perGram: Double, val date: String, val fetchedAt: Long)
 
 data class DayCount(val day: Long, val count: Int)
 data class LabelTotal(val label: String, val total: Int, val sessions: Int)
@@ -82,6 +92,20 @@ interface UserDao {
     @Query("SELECT COUNT(*) FROM tafsir_cache") fun cacheSize(): Flow<Int>
     @Query("DELETE FROM tafsir_cache") suspend fun clearTafsirCache()
 
+    @Query("SELECT * FROM guide_progress") fun guideProgress(): Flow<List<GuideProgress>>
+    @Query("SELECT * FROM guide_progress WHERE step = :step") fun guideProgressOf(step: String): Flow<List<GuideProgress>>
+    @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun putGuide(l: List<GuideProgress>)
+    @Query("DELETE FROM guide_progress WHERE step = :step AND item = :item") suspend fun removeGuide(step: String, item: Int)
+    @Query("DELETE FROM guide_progress WHERE step LIKE :module || '\\_%' ESCAPE '\\'") suspend fun resetGuide(module: String)
+    @Insert suspend fun add(r: GuideResult): Long
+    @Query("SELECT * FROM guide_result ORDER BY at DESC, id DESC") fun guideResults(): Flow<List<GuideResult>>
+    @Insert suspend fun add(z: ZakatRecord): Long
+    @Query("SELECT * FROM zakat_record ORDER BY at DESC, id DESC") fun zakatRecords(): Flow<List<ZakatRecord>>
+    @Query("SELECT * FROM zakat_record WHERE id = :id") suspend fun zakatRecord(id: Long): ZakatRecord?
+    @Query("DELETE FROM zakat_record WHERE id = :id") suspend fun removeZakat(id: Long)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putPrices(l: List<MetalPrice>)
+    @Query("SELECT * FROM metal_price WHERE currency = :currency") fun metalPrices(currency: String): Flow<List<MetalPrice>>
+
     @RawQuery suspend fun raw(q: RoomRawQuery): Int
 
     // Sauvegarde et restauration
@@ -95,6 +119,11 @@ interface UserDao {
     @Query("SELECT * FROM vocab_state") suspend fun allVocab(): List<VocabState>
     @Query("SELECT * FROM quiz_result") suspend fun allQuiz(): List<QuizResult>
     @Query("SELECT * FROM lesson_done") suspend fun allLessons(): List<LessonDone>
+    @Query("SELECT * FROM guide_progress ORDER BY step, item") suspend fun allGuideProgress(): List<GuideProgress>
+    @Query("SELECT * FROM guide_result") suspend fun allGuideResults(): List<GuideResult>
+    @Query("SELECT * FROM zakat_record") suspend fun allZakat(): List<ZakatRecord>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putGuideResults(l: List<GuideResult>)
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putZakat(l: List<ZakatRecord>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putBookmarks(l: List<Bookmark>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putFavorites(l: List<Favorite>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun putReadings(l: List<Reading>)
@@ -108,8 +137,10 @@ interface UserDao {
 
 @Database(
     entities = [Bookmark::class, Favorite::class, Reading::class, AyahRead::class, TasbihSession::class, DhikrProgress::class, Memo::class,
-        VocabState::class, QuizResult::class, LessonDone::class, TafsirCache::class],
-    version = 1, exportSchema = true,
+        VocabState::class, QuizResult::class, LessonDone::class, TafsirCache::class,
+        GuideProgress::class, GuideResult::class, ZakatRecord::class, MetalPrice::class],
+    // 1 vers 2 : quatre tables ajoutées, aucune table existante modifiée.
+    version = 2, exportSchema = true, autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class UserDatabase : RoomDatabase() {
     abstract fun dao(): UserDao
@@ -118,7 +149,8 @@ abstract class UserDatabase : RoomDatabase() {
     suspend fun clearPersonal() = PERSONAL.forEach { t -> dao().raw(RoomRawQuery("DELETE FROM $t")) }
 
     companion object {
-        private val PERSONAL = listOf("bookmark", "favorite", "reading", "ayah_read", "tasbih", "dhikr_progress", "memo", "vocab_state", "quiz_result", "lesson_done")
+        private val PERSONAL = listOf("bookmark", "favorite", "reading", "ayah_read", "tasbih", "dhikr_progress", "memo", "vocab_state", "quiz_result", "lesson_done",
+            "guide_progress", "guide_result", "zakat_record")
         /** Aucune migration destructive : les données personnelles exigent une migration écrite et testée. */
         fun open(context: Context): UserDatabase = Room.databaseBuilder(context, UserDatabase::class.java, "user.db").build()
     }

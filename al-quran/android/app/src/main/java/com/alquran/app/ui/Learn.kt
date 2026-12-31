@@ -113,6 +113,7 @@ fun LearnScreen(go: (Any) -> Unit, vm: LearnViewModel = hiltViewModel()) {
                 }
             }
             item {
+                NavRow(t(R.string.guide), t(R.string.guide_text), R.drawable.ic_auto_stories, { go(GuideRoute) }); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 NavRow(t(R.string.program), t(R.string.program_progress, s.lessons, BeginnerProgram.lessons.size), R.drawable.ic_school, { go(ProgramRoute) }); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 NavRow(t(R.string.memorize_surah), t(R.string.memorize_text), R.drawable.ic_headphones, { pick = true }); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 NavRow(t(R.string.quiz), t(R.string.quiz_text), R.drawable.ic_quiz, { go(QuizRoute) }); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)

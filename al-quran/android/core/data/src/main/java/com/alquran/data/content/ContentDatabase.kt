@@ -8,8 +8,9 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [SourceEntity::class, SurahEntity::class, AyahEntity::class, TranslationEntity::class, TafsirEntity::class, TafsirHashEntity::class,
         CategoryEntity::class, DhikrEntity::class, DhikrCategoryEntity::class, HadithEntity::class, TopicEntity::class, TopicRefEntity::class,
-        VocabEntity::class, CityEntity::class, AyahFts::class, DhikrFts::class, HadithFts::class, TopicFts::class],
-    version = 1, exportSchema = true,
+        VocabEntity::class, CityEntity::class, AyahFts::class, DhikrFts::class, HadithFts::class, TopicFts::class,
+        GuideModuleEntity::class, GuideStepEntity::class, GuideBlockEntity::class, GuideSchoolEntity::class, GuideQuizEntity::class, CitationEntity::class, GuideFts::class],
+    version = 2, exportSchema = true,
 )
 abstract class ContentDatabase : RoomDatabase() {
     abstract fun dao(): ContentDao

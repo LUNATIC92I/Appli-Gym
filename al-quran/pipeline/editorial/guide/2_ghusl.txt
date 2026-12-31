@@ -1,0 +1,110 @@
+@@ghusl|ghusl|Les grandes ablutions|الغسل|Al-Ghusl, le bain rituel complet|الغسل الكامل
+o: Remettez dans l'ordre les étapes du Ghusl selon la Sunna|Avoir l'intention|Se laver les mains|Laver les parties intimes|Faire les petites ablutions|Faire pénétrer l'eau jusqu'aux racines des cheveux|Verser l'eau trois fois sur la tête|Laver le côté droit puis le gauche
+@ghusl_01|Définition|تعريف الغسل|g_water
+x: Le Ghusl consiste à faire parvenir une eau purifiante sur l'ensemble du corps, avec l'intention de lever l'impureté majeure. Il est prescrit par le Coran.
+a: Retenez la différence : le Wudu lève l'impureté mineure, le Ghusl lève l'impureté majeure.
+v: 5:6;4:43
+q: Que lève le Ghusl ?|L'impureté majeure|Seulement la saleté visible|Uniquement l'impureté mineure|Le Ghusl est le bain rituel qui lève l'impureté majeure.
+@ghusl_02|Quand le Ghusl est obligatoire|موجبات الغسل|g_when
+x: Quatre situations sont communes aux écoles : l'état de janaba, la fin des règles, la fin des lochies et la mort d'un musulman, que les vivants ont alors le devoir de laver.
+a: Accomplissez le Ghusl après un rapport conjugal, même sans éjaculation.
+a: Accomplissez-le après une émission de sperme, y compris pendant le sommeil si une trace est constatée.
+a: Accomplissez-le à la fin des règles et à la fin des lochies.
+c: Un rêve sans aucune trace n'oblige pas au Ghusl.
+n: En état de janaba, on s'abstient de la prière, du Tawaf et de séjourner à la mosquée. Le jeûne de celui qui se réveille dans cet état reste valable.
+e: Croire que le bain n'est obligatoire qu'en cas d'éjaculation.
+h: 3533;3351
+f: Conversion à l'islam|Obligatoire en cas de janaba, sinon recommandé|Obligatoire en cas de janaba, sinon recommandé|Obligatoire en cas de janaba, sinon recommandé|Obligatoire|101-106
+q: Un rapport conjugal sans éjaculation oblige-t-il au Ghusl ?|Oui|Non|Seulement le vendredi|Le hadith cité rend le bain obligatoire dès la pénétration.
+@ghusl_03|Conditions de validité|شروط الصحة|g_check
+x: Le bain est valable lorsque l'eau purifiante atteint toute la surface du corps, sans obstacle.
+a: Retirez vernis, cire, pâte, colle et toute matière étanche.
+a: Déplacez une bague ou un bracelet serré pour que l'eau passe dessous.
+c: Une eau pure et purifiante.
+c: L'arrêt des règles ou des lochies avant de commencer.
+c: L'absence d'obstacle entre l'eau et la peau.
+e: Oublier les zones cachées : nombril, aisselles, plis, arrière des oreilles.
+v: 5:6
+f: Statut de l'intention|Sunna|Obligatoire|Obligatoire|Condition de validité|101-106
+q: Que doit-on faire d'une bague serrée ?|La déplacer pour que l'eau passe dessous|La laisser sans y toucher|La remplacer par une autre|L'eau doit atteindre toute la peau.
+@ghusl_04|Ce qui est obligatoire et ce qui est recommandé|الفرائض والسنن|g_list
+x: Le minimum obligatoire est de faire parvenir l'eau à tout le corps. La manière complète, transmise par Aïcha et Maymuna, y ajoute les gestes de la Sunna.
+a: Obligatoire pour toutes les écoles : laver tout le corps, cheveux et peau.
+a: Recommandé : Bismillah, mains, parties intimes, petites ablutions, tête trois fois, côté droit avant le gauche.
+e: Refaire son bain parce que l'on a omis un geste recommandé.
+h: 3316
+f: Obligations du Ghusl|Trois : rincer la bouche, rincer le nez, laver tout le corps|Cinq : intention, tout le corps, continuité, frotter, passer les doigts dans les cheveux|L'intention et laver tout le corps|Laver tout le corps, bouche et nez compris, avec l'intention|101-106
+q: Quelles écoles rendent obligatoire le rinçage de la bouche et du nez dans le Ghusl ?|Hanafite et hanbalite|Malikite et chaféite|Aucune|Les rincer dans tous les cas met d'accord toutes les écoles.
+@ghusl_05|L'intention et la préparation|النية والاستعداد|w_heart
+x: On se prépare dans un lieu fermé, à l'abri des regards, avec l'intention de lever l'impureté majeure.
+a: Isolez-vous et préparez l'eau, le savon et une serviette.
+a: Ayez l'intention de vous purifier de l'impureté majeure.
+a: Dites Bismillah avant d'entrer dans la salle d'eau si celle-ci comprend des toilettes.
+s: bukhari:1
+d: 800
+q: Qu'est-ce qui distingue le Ghusl d'une douche ordinaire ?|L'intention de se purifier|La température de l'eau|La durée|La majorité des écoles exigent l'intention, et toutes la recommandent.
+@ghusl_06|Se laver les mains|غسل الكفين|w_hands
+x: On commence par se laver les mains deux ou trois fois avant de les plonger dans le récipient.
+a: Lavez les deux mains deux ou trois fois.
+e: Plonger des mains non lavées dans un récipient.
+h: 10031
+s: muslim:316
+q: Par quoi commençait le Prophète ﷺ dans le Ghusl ?|Le lavage des mains|Le lavage des pieds|Le rinçage des cheveux|Aïcha et Maymuna décrivent toutes deux ce premier geste.
+@ghusl_07|Laver les parties intimes|غسل الفرج|g_wash
+x: On lave les parties intimes et toute trace de salissure avec la main gauche, puis on se nettoie de nouveau la main.
+a: Versez l'eau de la main droite et lavez de la main gauche.
+a: Nettoyez ensuite la main gauche avec du savon.
+e: Reporter ce lavage à la fin du bain.
+h: 10031
+s: muslim:316
+q: Avec quelle main lave-t-on les parties intimes ?|La main gauche|La main droite|Peu importe selon le hadith|Dans le hadith d'Aïcha, l'eau est versée de la main droite sur la gauche.
+@ghusl_08|Faire les petites ablutions|الوضوء قبل الغسل|w_order
+x: On accomplit les ablutions comme pour la prière. On peut laver les pieds à ce moment, ou les laisser pour la fin si l'on se trouve dans un endroit où l'eau stagne.
+a: Rincez la bouche et le nez, lavez le visage et les bras, passez la main sur la tête.
+a: Lavez les pieds maintenant, ou à la fin du bain.
+n: Après un Ghusl complet, il n'est pas nécessaire de refaire les petites ablutions, sauf si elles ont été rompues entre-temps.
+h: 3316;10032
+q: Quand peut-on laver les pieds dans le Ghusl ?|Avec les ablutions ou à la fin|Jamais|Avant l'intention|Maymuna rapporte que le Prophète ﷺ s'écarta puis se lava les pieds à la fin.
+@ghusl_09|Laver la tête et les cheveux|غسل الرأس|g_head
+x: On fait pénétrer l'eau avec les doigts jusqu'à la racine des cheveux, puis on verse trois fois l'eau sur la tête.
+a: Passez les doigts mouillés à la racine des cheveux.
+a: Versez l'eau trois fois sur la tête.
+c: L'eau doit atteindre le cuir chevelu.
+e: Mouiller seulement la surface des cheveux.
+h: 3316;10032;10030
+f: Tresses|Pas besoin de les défaire si l'eau atteint les racines, pour la femme|Pas besoin de les défaire si l'eau passe, en pressant les cheveux|À défaire seulement si l'eau ne passe pas autrement|À défaire pour les règles et les lochies, non pour la janaba|101-106
+q: Combien de fois verse-t-on l'eau sur la tête selon la Sunna ?|Trois fois|Sept fois|Dix fois|Le hadith d'Aïcha et celui d'Umm Salama citent trois fois.
+@ghusl_10|Laver tout le corps|تعميم الجسد|g_body
+x: On verse l'eau sur l'ensemble du corps en commençant par le côté droit.
+a: Lavez le côté droit, puis le côté gauche.
+a: Frottez les zones où l'eau glisse : aisselles, nombril, derrière les genoux, plis, derrière les oreilles.
+a: Terminez par les pieds si vous ne les avez pas lavés.
+c: Aucune zone ne doit rester sèche.
+e: Se laver rapidement sous un filet d'eau sans vérifier le dos et les plis.
+h: 3316;10031
+q: Par quel côté commence-t-on ?|Le côté droit|Le côté gauche|Les pieds|Commencer par la droite est la pratique du Prophète ﷺ dans la purification.
+@ghusl_11|Règles et lochies|الحيض والنفاس|g_calendar
+x: Pendant les règles et les lochies, la femme ne prie pas et ne jeûne pas. Elle rattrape le jeûne, mais pas les prières. À l'arrêt du sang, elle accomplit le Ghusl puis reprend la prière.
+a: Assurez-vous de l'arrêt du sang avant le bain.
+a: Lavez soigneusement les cheveux et le corps, puis utilisez si possible un parfum sur un morceau de tissu pour effacer l'odeur.
+a: Reprenez la prière dès le bain accompli, sans attendre la fin du délai maximal.
+c: Un saignement qui dépasse la durée reconnue n'est plus compté comme des règles : la femme se lave, prie et jeûne.
+e: Attendre quarante jours après un accouchement alors que le sang s'est arrêté plus tôt.
+e: Retarder la prière après l'arrêt du sang.
+n: En cas de saignement irrégulier ou prolongé, consultez une personne qualifiée et un professionnel de santé.
+v: 2:222
+h: 10015;10008
+s: muslim:332;bukhari:306;bukhari:321
+f: Durée maximale des lochies|40 jours|60 jours|60 jours, 40 étant la durée habituelle|40 jours|121-122
+f: Durée maximale des règles|10 jours|15 jours en général, avec des cas selon l'habitude|15 jours|15 jours|117-118
+q: La femme rattrape-t-elle les prières manquées pendant ses règles ?|Non, mais elle rattrape le jeûne|Oui, toutes|Oui, seulement Fajr|Aïcha l'explique dans le hadith rapporté par al-Bukhari.
+@ghusl_12|Précautions et impossibilité d'utiliser l'eau|تنبيهات والتيمم|t_earth
+x: Si l'eau manque ou présente un danger réel, le Tayammum remplace le Ghusl jusqu'à ce que l'usage de l'eau redevienne possible.
+a: Vérifiez les zones difficiles avant de vous sécher.
+a: En cas de blessure, lavez ce qui peut l'être et suivez l'avis médical pour le reste.
+a: Si l'eau est absente ou dangereuse, faites le Tayammum.
+e: Abandonner la prière parce que l'on ne peut pas se laver.
+v: 4:43
+h: 10019;10023
+s: abudawud:334
+q: Que fait la personne en janaba qui ne peut pas utiliser l'eau ?|Le Tayammum, puis elle prie|Elle attend plusieurs jours sans prier|Elle prie sans purification|Le Tayammum remplace aussi les grandes ablutions.

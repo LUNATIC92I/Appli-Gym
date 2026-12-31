@@ -1,0 +1,152 @@
+@@zakat|scale|La Zakat|الزكاة|Comprendre, calculer et distribuer|فهم الزكاة وحسابها وصرفها
+o: Remettez dans l'ordre les étapes du calcul de la zakat|Recenser les biens concernés|Retirer les dettes admises par la règle suivie|Comparer le total au Nisab|Vérifier que l'année lunaire est écoulée|Calculer le quart du dixième|Remettre la zakat aux bénéficiaires
+@zakat_01|Définition et importance|تعريفها وأهميتها|z_scale
+x: La zakat est une part déterminée de certains biens, due à des bénéficiaires fixés par le Coran. Le mot évoque la purification et l'accroissement. Elle est le troisième pilier de l'islam et accompagne très souvent la prière dans le Coran.
+a: Distinguez la zakat, obligatoire et calculée, de l'aumône libre, ou sadaqa.
+a: Versez-la avec l'intention d'accomplir cette obligation.
+c: L'intention est requise au moment du versement ou de la mise de côté de la somme.
+e: Compter un cadeau ou un impôt comme zakat.
+v: 9:103;2:43
+h: 65000;5512
+s: muslim:987
+q: En quoi la zakat diffère-t-elle de la sadaqa ?|Elle est obligatoire et déterminée|Elle est facultative|Elle concerne seulement les riches commerçants|La zakat obéit à des conditions, à un seuil et à des bénéficiaires précis.
+@zakat_02|Les personnes concernées|من تجب عليه|z_person
+x: La zakat est due par le musulman libre qui possède pleinement un bien atteignant le seuil, pendant une année lunaire.
+a: Vérifiez que vous possédez réellement le bien et pouvez en disposer.
+a: Vérifiez que le seuil est atteint.
+c: Être musulman, propriétaire du bien, au-dessus du Nisab, avec une année lunaire écoulée pour les biens concernés.
+e: Penser que la zakat est réservée aux personnes très riches.
+s: bukhari:1395;ibnmajah:1792
+f: Biens de l'enfant et de la personne sans discernement|Pas de zakat sur leur argent|Due, versée par le tuteur|Due, versée par le tuteur|Due, versée par le tuteur|536-537
+q: Quelle condition n'est pas requise ?|Être commerçant|Posséder le bien|Atteindre le Nisab|Toute personne remplissant les conditions est concernée, quel que soit son métier.
+@zakat_03|Zakat al-Mal et Zakat al-Fitr|زكاة المال وزكاة الفطر|z_two
+x: Deux obligations différentes portent le nom de zakat. Zakat al-Mal porte sur les biens. Zakat al-Fitr est liée à la fin de Ramadan et se compte par personne.
+a: Zakat al-Mal : calculez-la une fois par année lunaire sur les biens concernés.
+a: Zakat al-Fitr : versez-la avant la prière de l'Aïd, pour chaque personne à charge.
+e: Penser que le versement de l'une dispense de l'autre.
+v: 9:103
+s: bukhari:1503;abudawud:1573
+q: Laquelle se calcule par personne ?|Zakat al-Fitr|Zakat al-Mal|Les deux|Zakat al-Fitr est une quantité de nourriture par personne.
+@zakat_04|Le Nisab|النصاب|z_gold
+x: Le Nisab est le seuil à partir duquel la zakat est due. Les textes citent vingt dinars d'or et deux cents dirhams d'argent.
+a: Retenez 85 grammes d'or pur ou 595 grammes d'argent pur, équivalences courantes aujourd'hui.
+a: Choisissez une référence, l'or ou l'argent, puis appliquez-la à la valeur du jour.
+a: Conservez la même référence d'une année à l'autre.
+c: Le métal est compté selon son titre : 100 grammes d'or 18 carats contiennent 75 grammes d'or pur.
+n: Une autre estimation, répandue chez des juristes hanafites du sous-continent indien, retient 87,48 grammes d'or et 612,36 grammes d'argent. Le calculateur propose les deux. Le Nisab de l'argent, plus bas, rend la zakat due plus tôt et profite davantage aux pauvres. Celui de l'or est retenu par plusieurs institutions contemporaines.
+e: Employer un prix ancien de l'or ou de l'argent.
+s: abudawud:1573;muslim:979
+h: 4547
+q: Quel est l'équivalent courant du Nisab de l'or ?|85 grammes d'or pur|20 grammes|595 grammes|Vingt dinars d'or correspondent à environ 85 grammes selon l'estimation la plus répandue.
+@zakat_05|Le Hawl, l'année lunaire|الحول|z_hawl
+x: Le Hawl est l'écoulement d'une année lunaire, environ 354 jours, sur un bien qui atteint le Nisab. Les récoltes font exception : leur zakat est due à la récolte.
+a: Notez la date hégirienne à laquelle vous avez atteint le Nisab.
+a: Faites votre calcul chaque année à cette date.
+a: Si vous l'ignorez, estimez-la au mieux puis gardez-la.
+e: Compter en année solaire : onze jours environ sont perdus chaque année.
+s: ibnmajah:1792;abudawud:1573
+f: Baisse sous le Nisab en cours d'année|Sans effet si le Nisab est atteint au début et à la fin|L'année est interrompue, le profit suivant toutefois son capital|L'année est interrompue|L'année est interrompue|538-543
+f: Argent de même nature reçu en cours d'année|Rejoint le total à la date annuelle|A sa propre année, sauf le profit du capital|A sa propre année, sauf le profit du commerce|A sa propre année, sauf le profit du commerce|538-543
+q: Sur quel calendrier se compte le Hawl ?|Lunaire|Solaire|Au choix|Une année lunaire compte environ 354 jours.
+@zakat_06|Les biens concernés|الأموال الزكوية|z_list
+x: Toute possession n'est pas soumise à la zakat. Le taux de 2,5 % concerne l'or, l'argent, la monnaie et les marchandises. Les récoltes et le bétail suivent d'autres règles.
+a: Comptez l'or, l'argent, la monnaie, les marchandises et les créances selon leur règle.
+a: Ne comptez pas votre logement, vos vêtements, vos meubles, votre véhicule d'usage et vos outils de travail.
+a: Pour les récoltes et le bétail, interrogez une personne qualifiée : le calculateur ne les traite pas.
+c: Un logement mis en location n'est pas soumis à la zakat pour sa valeur. Ce sont les loyers conservés qui rejoignent votre argent.
+e: Appliquer 2,5 % à la totalité de son patrimoine.
+h: 4519;4547
+s: muslim:979
+q: Lequel de ces biens n'est pas soumis à la zakat ?|Le logement que l'on habite|L'or épargné|Le stock d'un commerce|Les biens d'usage personnel en sont exemptés.
+@zakat_07|L'or et l'argent|الذهب والفضة|z_gold
+x: L'or et l'argent épargnés, en lingots, pièces ou objets, sont soumis à la zakat lorsqu'ils atteignent le Nisab. Les bijoux portés font l'objet d'une divergence ancienne.
+a: Pesez les pièces et notez leur titre en carats.
+a: Calculez le poids de métal pur, puis sa valeur au prix du jour.
+a: Pour les bijoux portés, suivez votre école.
+c: On compte le poids du métal, sans les pierres ni la valeur du travail.
+e: Oublier les bijoux conservés comme épargne : ils sont comptés par toutes les écoles.
+v: 9:34
+s: muslim:987;abudawud:1564
+f: Bijoux licites portés par la femme|Zakat due|Non due|Non due, sauf excès|Non due|546-547
+q: Quelle école rend la zakat due sur les bijoux portés ?|Hanafite|Chaféite|Malikite|Les hanafites s'appuient sur la portée générale des textes et sur le hadith d'Umm Salama.
+@zakat_08|Argent liquide et comptes bancaires|النقود والحسابات|z_bank
+x: La monnaie actuelle suit les règles de l'or et de l'argent. L'Académie internationale de fiqh islamique l'a confirmé dans sa résolution n° 21 (9/3).
+a: Additionnez les espèces, les comptes courants et l'épargne disponible à la date de votre Hawl.
+a: Convertissez les devises étrangères au cours du jour.
+c: Le total est comparé au Nisab avec les autres biens de même nature.
+e: Oublier un compte peu utilisé ou un portefeuille électronique.
+n: Les intérêts bancaires n'entrent pas dans le calcul : selon la majorité des juristes, on s'en défait au profit d'œuvres d'intérêt général, sans les compter comme zakat.
+v: 9:103
+s: abudawud:1573
+q: Quel solde retient-on ?|Celui de la date annuelle|Le plus élevé de l'année|La moyenne des douze mois|On évalue les avoirs le jour où l'année lunaire s'achève.
+@zakat_09|Revenus et placements|الدخل والاستثمارات|z_invest
+x: Un salaire dépensé au fil des mois n'est pas soumis à la zakat. Seule compte la part épargnée qui remplit les conditions. Pour les placements, tout dépend de l'intention et de la nature des actifs.
+a: Salaire et loyers : comptez ce qu'il en reste à la date annuelle, selon la règle de votre école pour les sommes récentes.
+a: Actions achetées pour être revendues : comptez leur valeur de marché.
+a: Actions conservées pour leur rendement : référez-vous aux comptes de l'entreprise, ou interrogez une personne qualifiée.
+c: Si l'entreprise a déjà versé la zakat pour ses actionnaires, vous n'avez pas à la verser une seconde fois.
+e: Verser 2,5 % de chaque salaire en croyant que c'est une règle unanime.
+n: Référence pour les actions : Académie internationale de fiqh islamique, résolution n° 28 (3/4), Djeddah, 1988.
+s: ibnmajah:1792
+q: Un salaire entièrement dépensé chaque mois est-il soumis à la zakat ?|Non|Oui, à 2,5 %|Oui, à 5 %|Rien n'est resté en possession pendant une année lunaire.
+@zakat_10|Les marchandises commerciales|عروض التجارة|z_goods
+x: Les biens achetés pour être revendus sont évalués à la fin de l'année lunaire et soumis au taux d'un quart de dixième, soit 2,5 %.
+a: Faites l'inventaire du stock destiné à la vente.
+a: Évaluez-le à son prix de vente courant à la date annuelle.
+a: Ajoutez l'argent du commerce et les créances recouvrables.
+c: Les meubles, machines, véhicules de livraison et locaux ne sont pas des marchandises.
+c: Les écoles exigent l'intention de commerce au moment de l'acquisition, avec des nuances.
+e: Évaluer le stock à son prix d'achat lorsque sa valeur a changé.
+v: 2:267
+s: abudawud:1573
+f: Marchandise invendue depuis longtemps|Évaluée chaque année|Pour celui qui attend une hausse, due à la vente pour une seule année|Évaluée chaque année|Évaluée chaque année|550-553
+q: À quelle valeur évalue-t-on le stock ?|Sa valeur courante à la fin de l'année lunaire|Son prix d'achat|Sa valeur d'il y a un an|C'est la valeur à la date du calcul qui est retenue.
+@zakat_11|Créances et dettes|الديون|z_debt
+x: Une créance est de l'argent que l'on vous doit. Une dette est de l'argent que vous devez. Leur effet sur la zakat varie selon les écoles.
+a: Classez vos créances : recouvrables, douteuses ou perdues.
+a: Comptez les créances recouvrables maintenant, ou attendez de les percevoir selon la règle suivie.
+a: Déduisez les dettes exigibles si votre école le prévoit.
+c: Pour un crédit de longue durée, beaucoup d'avis contemporains ne déduisent que les échéances proches. Interrogez une personne qualifiée.
+e: Déduire la totalité d'un crédit immobilier de vingt ans sans avis qualifié.
+e: Annuler la dette d'un pauvre et la compter comme zakat : la majorité des juristes ne l'admet pas.
+s: bukhari:1395
+f: Dettes du propriétaire|Déduites|Déduites pour la monnaie, l'or et l'argent, si aucun autre bien ne peut les couvrir|Non déduites|Déduites|538-549
+f: Créance sur un débiteur solvable|Due pour chaque année, versée à la perception|Due pour une seule année, à la perception, sauf commerce courant|Due dès que l'on peut recouvrer la somme|Due à la perception, pour les années passées|547-549
+q: Quelle école ne déduit pas les dettes ?|Chaféite|Hanafite|Hanbalite|Pour les chaféites, la dette n'empêche pas l'obligation.
+@zakat_12|Les bénéficiaires|مصارف الزكاة|z_people
+x: Le verset 9:60 cite huit catégories : les pauvres, les nécessiteux, ceux qui travaillent à la collecte, ceux dont on veut gagner les cœurs, l'affranchissement des captifs, les personnes endettées, la voie d'Allah et le voyageur démuni.
+a: Cherchez d'abord parmi vos proches éligibles et dans votre entourage.
+a: Remettez la zakat directement ou par un organisme fiable et transparent.
+a: Préservez la dignité de la personne : il n'est pas nécessaire de lui annoncer qu'il s'agit de la zakat.
+c: On ne la verse pas à ses parents, à ses enfants, ni à son épouse, dont on a la charge.
+e: Financer avec la zakat des projets qui n'entrent dans aucune des huit catégories.
+v: 9:60
+s: bukhari:1395
+h: 3125;10102
+f: Répartition|Une seule catégorie suffit|Une seule catégorie suffit|Toutes les catégories présentes|Une seule catégorie suffit|562-567
+q: Combien de catégories de bénéficiaires le Coran cite-t-il ?|Huit|Cinq|Dix|Elles sont énumérées au verset 9:60.
+@zakat_13|Distribution et paiement|إخراج الزكاة|z_give
+x: La zakat se verse sans retard injustifié lorsque l'année est écoulée.
+a: Versez la somme dès que l'obligation est établie.
+a: Gardez une trace de la date et du montant.
+a: Pour un transfert vers une autre région, donnez la priorité au besoin le plus fort.
+c: La valeur peut être versée en monnaie pour l'argent, l'or et les marchandises.
+e: Attendre Ramadan alors que l'échéance est passée depuis plusieurs mois.
+e: Reprendre ou racheter ce que l'on a donné.
+v: 2:271
+h: 8414;6073
+s: bukhari:1
+q: Peut-on retarder la zakat jusqu'à Ramadan alors qu'elle est due avant ?|Non, on la verse à son échéance|Oui, toujours|Oui, pendant deux ans|Le droit des bénéficiaires naît à l'échéance.
+@zakat_14|Zakat al-Fitr|زكاة الفطر|z_fitr
+x: Zakat al-Fitr est due à la fin de Ramadan. Elle purifie le jeûneur de ses manquements et nourrit les pauvres le jour de la fête. Elle est obligatoire pour toutes les écoles, les hanafites employant le terme wajib.
+a: Comptez toutes les personnes dont vous avez la charge, enfants compris.
+a: Donnez un sa' de nourriture de base par personne, soit environ 2,5 à 3 kilogrammes selon la denrée.
+a: Versez-la avant la prière de l'Aïd. Un ou deux jours plus tôt est permis.
+a: Remettez-la aux pauvres et aux nécessiteux.
+c: Posséder de quoi nourrir sa famille le jour et la nuit de l'Aïd. Les hanafites exigent la possession du Nisab.
+e: La verser après la prière de l'Aïd sans excuse : elle n'est plus qu'une aumône ordinaire selon le hadith.
+n: Paiement en argent : les hanafites l'admettent, et des institutions contemporaines le retiennent pour l'intérêt des pauvres. Les chaféites et les hanbalites demandent de la nourriture, comme la position connue des malikites. Le calculateur propose les deux modalités.
+s: bukhari:1503;bukhari:1506;bukhari:1511;abudawud:1609
+f: Quantité par personne|Un demi-sa' de blé, ou un sa' d'orge, de dattes ou de raisins secs|Un sa'|Un sa'|Un sa'|567-570
+f: Versement anticipé|Admis, même longtemps avant|Un ou deux jours avant|Dès le début de Ramadan|Un ou deux jours avant|567-570
+q: Avant quel moment verse-t-on Zakat al-Fitr ?|La prière de l'Aïd|Le milieu de Ramadan|La fin de Shawwal|Le Prophète ﷺ ordonna de la verser avant la sortie des gens pour la prière.

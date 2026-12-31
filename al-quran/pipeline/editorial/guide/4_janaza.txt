@@ -1,0 +1,135 @@
+@@janaza|rows|La prière funéraire|صلاة الجنازة|Salat al-Janazah, les quatre Takbir|التكبيرات الأربع
+o: Remettez dans l'ordre les quatre Takbir|Premier Takbir|Récitation d'al-Fatiha ou louange|Deuxième Takbir|Prière sur le Prophète ﷺ|Troisième Takbir|Invocations pour le défunt|Quatrième Takbir|Brève invocation|Taslim
+@janaza_01|Définition et importance|تعريفها وفضلها|j_rows
+x: La prière funéraire est une demande de pardon pour le défunt. Elle se fait debout, sans inclinaison ni prosternation. C'est un devoir collectif des vivants envers le musulman décédé.
+a: Assistez-y lorsque vous le pouvez, et accompagnez le défunt jusqu'à l'enterrement.
+a: Priez avec sincérité pour la personne décédée.
+h: 5397
+s: muslim:947
+q: La prière funéraire comporte-t-elle des prosternations ?|Non|Oui, deux|Oui, quatre|Elle s'accomplit debout, avec quatre Takbir et le salut final.
+@janaza_02|Les conditions|الشروط|j_check
+x: Les conditions habituelles de la prière s'appliquent, auxquelles s'ajoutent celles qui concernent le défunt.
+a: Faites vos ablutions, couvrez-vous et orientez-vous vers la Qibla.
+a: Assurez-vous que le défunt a été lavé et enveloppé.
+c: Le défunt est musulman et a été purifié.
+c: Le corps est placé devant les fidèles, selon la majorité.
+c: Rester debout pour celui qui en est capable.
+e: Prier avec des chaussures souillées.
+s: muslim:224
+f: Corps porté pendant la prière|Non admis|Admis|Admis|Non admis|470-476
+q: Quelle condition concerne le défunt ?|Avoir été lavé|Avoir plus de quinze ans|Être enterré le jour même|La prière s'accomplit sur un défunt musulman déjà purifié.
+@janaza_03|Disposition de l'imam et des fidèles|ترتيب الصفوف|j_rows
+x: L'imam se place devant, le défunt devant lui, les fidèles en rangs derrière.
+a: Placez le défunt en travers devant l'imam, du côté de la Qibla.
+a: Formez des rangs serrés. Plusieurs rangs, trois si possible, sont recommandés.
+a: Les femmes qui assistent à la prière se placent derrière les hommes.
+e: Laisser le corps derrière l'imam.
+h: 5396;4851
+s: muslim:947
+q: Où se trouve le corps ?|Devant l'imam|Derrière les rangs|À gauche des fidèles|L'imam prie face à la Qibla avec le défunt devant lui.
+@janaza_04|Position de l'imam selon le défunt|موقف الإمام|j_imam
+x: L'imam ne se place pas au même endroit pour un homme et pour une femme. Le hadith d'Anas et celui de Samura décrivent ces positions.
+a: Pour un homme, placez-vous au niveau de la tête ou de la poitrine selon votre école.
+a: Pour une femme, placez-vous au niveau du milieu du corps ou selon votre école.
+c: Cette position relève de la recommandation : la prière reste valable si elle n'est pas respectée.
+s: abudawud:3194
+h: 5209
+f: Pour un homme|À la poitrine|Au milieu du corps|À la tête|À la poitrine|474-476
+f: Pour une femme|À la poitrine|Aux épaules|Au milieu du corps|Au milieu du corps|474-476
+q: Où Anas se plaça-t-il pour prier sur un homme ?|Au niveau de la tête|Au niveau des pieds|Au niveau des genoux|Il indiqua que telle était la pratique du Prophète ﷺ.
+@janaza_05|Premier Takbir|التكبيرة الأولى|j_t1
+x: On forme l'intention, on lève les mains et l'on dit Allahu akbar. On récite ensuite à voix basse la Fatiha, ou la louange selon l'école hanafite.
+a: Ayez l'intention de prier sur ce défunt.
+a: Levez les mains et dites Allahu akbar.
+a: Récitez la Fatiha à voix basse, ou l'invocation d'ouverture chez les hanafites.
+e: Réciter à voix haute comme dans une prière du matin.
+v: 1:1-7
+s: bukhari:1335;nasai:1989
+f: Récitation de la Fatiha|Non comme récitation. Une louange la remplace, et la Fatiha est admise comme invocation|Déconseillée. On loue Allah, on prie sur le Prophète ﷺ et on invoque|Pilier de la prière|Pilier, après le premier Takbir|470-475
+q: Que récite-t-on après le premier Takbir selon les chaféites et les hanbalites ?|La Fatiha|Le Tachahud|La Talbiyah|Ibn 'Abbas la récita et dit que c'est une sunna, au sens de pratique transmise.
+@janaza_06|Deuxième Takbir|التكبيرة الثانية|j_t2
+x: On dit de nouveau Allahu akbar, puis l'on prie sur le Prophète ﷺ comme dans le Tachahud.
+a: Dites Allahu akbar.
+a: Récitez la prière sur le Prophète ﷺ, dite Ibrahimiyya.
+e: Passer directement à l'invocation pour le défunt.
+d: 2300
+h: 5396
+f: Lever les mains à chaque Takbir|Au premier seulement|Au premier seulement|À chaque Takbir|À chaque Takbir|470-477
+f: Prière sur le Prophète ﷺ|Sunna|Recommandée|Pilier|Pilier|470-475
+q: Que récite-t-on après le deuxième Takbir ?|La prière sur le Prophète ﷺ|La Fatiha|L'invocation pour le défunt|On emploie la formule récitée à la fin du Tachahud.
+@janaza_07|Troisième Takbir|التكبيرة الثالثة|j_t3
+x: Après le troisième Takbir viennent les invocations pour le défunt. C'est le but même de cette prière.
+a: Dites Allahu akbar.
+a: Récitez l'une des invocations rapportées, ou invoquez avec vos propres mots si vous ne les connaissez pas.
+a: Pour une femme, on adapte les pronoms au féminin.
+c: Invoquer pour le défunt est un pilier.
+e: Réciter une formule sans penser au défunt.
+d: 5500;5501;5502;5503
+s: abudawud:3199
+q: Que demande le Prophète ﷺ à ceux qui prient sur un défunt ?|D'être sincères dans l'invocation|De prier en silence sans invoquer|De réciter une longue sourate|« Soyez sincères dans l'invocation que vous faites pour lui. »
+@janaza_08|Quatrième Takbir|التكبيرة الرابعة|j_t4
+x: On prononce le dernier Takbir, puis l'on marque une courte pause ou l'on ajoute une brève invocation.
+a: Dites Allahu akbar.
+a: Faites une brève invocation ou observez un court silence selon votre école.
+c: Les quatre Takbir sont des piliers : en omettre un volontairement annule la prière.
+s: abudawud:3201
+h: 8872
+f: Après le quatrième Takbir|Salut directement|Invocation|Brève invocation|Court silence, puis salut|470-476
+q: Combien de Takbir comporte la prière funéraire ?|Quatre|Deux|Six|Le Prophète ﷺ prononça quatre Takbir sur le Négus, et les quatre écoles les comptent comme piliers.
+@janaza_09|Le Taslim|التسليم|j_salam
+x: La prière se conclut par le salut.
+a: Dites As-salamu 'alaykum wa rahmatullah en tournant la tête à droite.
+a: Ajoutez un second salut à gauche si votre école le prévoit.
+e: Se disperser avant que l'imam n'ait salué.
+s: nasai:1989
+h: 8872
+f: Nombre de saluts|Deux|Un|Deux|Un, un second étant permis|470-477
+q: Selon les malikites et les hanbalites, combien de saluts suffisent ?|Un|Trois|Aucun|Les hanafites et les chaféites en font deux.
+@janaza_10|La prière sur un enfant|الصلاة على الطفل|j_child
+x: La prière sur l'enfant suit le même ordre. L'invocation change : on demande que l'enfant soit pour ses parents une avance et une intercession.
+a: Accomplissez les quatre Takbir dans le même ordre.
+a: Après le troisième, invoquez pour l'enfant et pour ses parents.
+c: Un enfant né vivant est lavé, enveloppé, et l'on prie sur lui.
+d: 5600;5601;5602
+n: Certaines de ces invocations sont rapportées de Compagnons ou de leurs successeurs. Leur source est indiquée sous chaque texte.
+q: Pour qui invoque-t-on aussi lors de la prière sur un enfant ?|Ses parents|L'imam|Les voisins|On demande que l'enfant soit pour eux une récompense mise en réserve.
+@janaza_11|La prière en l'absence du corps|صلاة الغائب|j_absent
+x: Le Prophète ﷺ pria à Médine sur le Négus, mort en Abyssinie. Les écoles ne tirent pas toutes la même règle de cet événement.
+a: Suivez l'avis de votre école ou de l'imam de votre mosquée.
+a: Si vous arrivez après l'enterrement, renseignez-vous sur la possibilité de prier près de la tombe.
+h: 5396;5210;4851
+f: Prière sur un absent|Non admise, le cas du Négus étant propre au Prophète ﷺ|Non admise|Admise|Admise, dans la limite d'un mois|470-476
+q: Sur qui le Prophète ﷺ pria-t-il en son absence ?|Le Négus|Un roi de Perse|Un habitant de Médine|Il annonça sa mort le jour même et fit aligner les rangs.
+@janaza_12|Celui qui arrive en retard|المسبوق|j_late
+x: Celui qui rejoint la prière après un ou plusieurs Takbir suit l'imam, puis complète ce qui lui manque.
+a: Rejoignez le rang et suivez l'imam à partir de là où il en est.
+a: Après le salut de l'imam, prononcez les Takbir manqués.
+a: Si l'on s'apprête à enlever le corps, enchaînez les Takbir sans longues invocations.
+e: Quitter la prière parce que l'on a manqué le début.
+n: Hanafites et malikites demandent d'attendre le Takbir suivant de l'imam avant d'entrer. Les hanbalites entrent immédiatement. Référence : al-Jazîrî, vol. 1, p. 478.
+s: bukhari:1
+q: Que fait celui qui a manqué deux Takbir ?|Il les complète après le salut de l'imam|Il recommence seul depuis le début|Il ne fait rien|Il suit l'imam puis rattrape ce qui lui manque.
+@janaza_13|Accompagner et enterrer|الاتباع والدفن|j_burial
+x: Porter le défunt et l'enterrer sont des devoirs collectifs. On le dépose dans la tombe sur le côté droit, tourné vers la Qibla.
+a: Accompagnez le convoi avec calme.
+a: En déposant le corps, dites la formule rapportée.
+a: Après l'enterrement, restez un moment pour demander le pardon et la fermeté pour le défunt.
+a: Présentez vos condoléances avec des paroles simples.
+e: S'asseoir ou marcher sur les tombes.
+e: Élever la voix en se lamentant.
+d: 5800;5900;5700
+h: 10647;3295
+s: abudawud:3221
+q: Que demande-t-on pour le défunt après l'enterrement ?|Le pardon et la fermeté|La richesse de ses héritiers|Rien de particulier|C'est la consigne du Prophète ﷺ dans le hadith d'Uthman.
+@janaza_14|Erreurs fréquentes|أخطاء شائعة|j_check
+x: Les erreurs les plus courantes viennent d'une confusion avec la prière ordinaire.
+a: Ne faites ni inclinaison ni prosternation.
+a: Récitez à voix basse.
+a: Comptez les quatre Takbir.
+a: Si vous ne connaissez pas les textes, dites au moins : Ô Allah, pardonne-lui et fais-lui miséricorde.
+e: S'incliner par habitude après la Fatiha.
+e: Saluer après le troisième Takbir.
+e: Retarder longtemps l'enterrement sans nécessité.
+h: 8872
+s: abudawud:3199
+q: Quelle erreur vient d'une confusion avec la prière ordinaire ?|S'incliner|Rester debout|Invoquer pour le défunt|La prière funéraire ne comporte aucune inclinaison.

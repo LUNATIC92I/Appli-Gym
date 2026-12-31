@@ -1,0 +1,72 @@
+@@foi|light|Les six piliers de la foi|أركان الإيمان الستة|Leçons progressives et quiz|دروس متدرجة واختبارات
+o: Remettez les six piliers dans l'ordre du hadith de Gabriel|La foi en Allah|La foi en Ses anges|La foi en Ses livres|La foi en Ses messagers|La foi au Jour dernier|La foi au destin
+@foi_01|La foi en Allah|الإيمان بالله|f_light
+x: Croire en Allah, c'est reconnaître qu'Il existe, qu'Il est le seul Créateur et Seigneur, le seul à mériter l'adoration, et qu'Il possède les plus beaux noms et des attributs parfaits.
+x: Cette foi s'appuie sur la réflexion, sur la révélation et sur la nature saine de l'être humain. Elle s'exprime par l'adoration, la confiance et la gratitude.
+a: Méditez sur un signe de la création cité par le Coran.
+a: Apprenez le sens d'un des noms d'Allah.
+a: Adressez vos invocations à Allah seul.
+c: Affirmer pour Allah ce qu'Il a affirmé de Lui-même, sans Le comparer à Ses créatures.
+e: Imaginer Allah sous une forme : rien ne Lui ressemble.
+v: 112:1-4;2:255;42:11;7:180
+h: 4563
+q: Quelle sourate résume l'unicité d'Allah ?|Al-Ikhlas|Al-Fil|Al-'Asr|La sourate 112 affirme qu'Allah est unique, sans enfant ni égal.
+q: Que dit le verset 42:11 ?|Rien n'est semblable à Allah|Allah a créé en deux jours|Le Hajj est obligatoire|Ce verset écarte toute ressemblance entre Allah et Ses créatures.
+@foi_02|La foi aux anges|الإيمان بالملائكة|f_wings
+x: Les anges sont des serviteurs d'Allah, créés de lumière. Ils n'appartiennent pas au monde visible, exécutent les ordres d'Allah et ne Lui désobéissent pas.
+x: Parmi ceux que les textes nomment : Jibril, chargé de la révélation, et Mikail. D'autres inscrivent les actes ou recueillent les âmes.
+a: Retenez le rôle de Jibril dans la transmission du Coran.
+a: Pensez aux anges qui inscrivent vos actes avant de parler ou d'agir.
+c: Croire à leur existence et à ce que les textes authentiques en disent, sans rien inventer.
+e: Donner aux anges des formes ou des noms sans source.
+e: Leur adresser des invocations.
+n: Aucun ange n'est représenté dans ce guide.
+v: 2:285;21:26-27;66:6;2:98;82:10-12
+h: 8264;10418
+q: De quoi les anges ont-ils été créés ?|De lumière|D'argile|D'eau|Le hadith de Aïcha rapporté par Muslim le précise.
+q: Quel ange transmit la révélation ?|Jibril|Mikail|Aucun ange|Le Coran le nomme au verset 2:97.
+@foi_03|La foi aux livres|الإيمان بالكتب|f_books
+x: Allah a révélé des livres à Ses messagers pour guider les hommes. Le Coran cite les feuillets d'Ibrahim et de Musa, la Torah, le Psautier, l'Évangile et le Coran lui-même.
+x: Le Coran est la dernière révélation. Il confirme la vérité des révélations précédentes et sert de référence pour en juger le contenu actuel.
+a: Lisez un passage du Coran chaque jour et cherchez-en le sens.
+a: Apprenez à quel prophète chaque livre a été révélé.
+c: Croire à l'origine divine de ces livres dans leur révélation première.
+e: Affirmer ou démentir sans preuve un récit des livres antérieurs que le Coran ne mentionne pas.
+v: 2:285;5:48;17:55;87:18-19;15:9
+h: 65046
+q: Quel livre fut donné à Dawud ?|Le Psautier (Zabur)|L'Évangile|La Torah|Le verset 17:55 le mentionne.
+q: Que promet le verset 15:9 ?|La préservation du Rappel révélé|La fin des prières|Un nouveau livre|Allah S'engage à préserver ce qu'Il a révélé.
+@foi_04|La foi aux prophètes|الإيمان بالرسل|f_lamps
+x: Allah a envoyé des messagers à toutes les communautés, avec un même appel : adorer Allah seul. Le Coran en nomme vingt-cinq, dont Nuh, Ibrahim, Musa, 'Isa et Muhammad ﷺ, le dernier d'entre eux.
+x: Les prophètes sont des êtres humains choisis. Ils transmettent fidèlement leur message et servent de modèles. Ils ne sont pas adorés.
+a: Lisez le récit d'un prophète dans la rubrique Histoire de l'application.
+a: Retenez une qualité que ce récit met en valeur.
+c: Croire en tous les prophètes, sans en renier aucun.
+e: Rejeter un prophète tout en croyant aux autres.
+n: Aucun prophète n'est représenté dans ce guide.
+v: 2:285;16:36;33:40;4:164
+h: 4217
+q: Qui est le dernier des prophètes ?|Muhammad ﷺ|'Isa|Musa|Le verset 33:40 le nomme sceau des prophètes.
+q: Quel est l'appel commun des prophètes ?|Adorer Allah seul|Construire des villes|Voyager|Le verset 16:36 le résume.
+@foi_05|La foi au Jour dernier|الإيمان باليوم الآخر|f_scale
+x: Croire au Jour dernier, c'est croire à la résurrection, au jugement, à la rétribution des actes, au Paradis et à l'Enfer. Son heure n'est connue que d'Allah.
+x: Cette foi donne un sens à la responsabilité : aucune injustice n'est oubliée et aucun bien n'est perdu.
+a: Faites chaque soir un bref examen de votre journée.
+a: Réparez un tort causé à quelqu'un.
+c: S'en tenir à ce que rapportent le Coran et les hadiths authentiques.
+e: Fixer une date pour la fin du monde.
+v: 7:187;21:47;99:6-8;2:4
+h: 4563
+q: Qui connaît l'heure du Jour dernier ?|Allah seul|Les anges|Les savants|Le verset 7:187 l'affirme.
+q: Que disent les versets 99:7-8 ?|Le poids d'un atome de bien ou de mal sera vu|La zakat est obligatoire|Le jour dure mille ans|Chaque acte, même infime, sera montré à son auteur.
+@foi_06|La foi au destin, bon ou mauvais|الإيمان بالقدر خيره وشره|f_pen
+x: Croire au destin, c'est croire qu'Allah connaît toute chose, qu'Il l'a inscrite, que rien n'arrive sans Sa volonté et qu'Il est le Créateur de toute chose.
+x: L'être humain garde un choix réel et répond de ses actes. Le Prophète ﷺ demanda d'agir et de ne pas s'en remettre passivement à ce qui est écrit.
+a: Face à une épreuve, faites preuve de patience et cherchez une solution.
+a: Face à une réussite, remerciez Allah sans orgueil.
+a: Prenez les moyens nécessaires, puis placez votre confiance en Allah.
+e: Invoquer le destin pour excuser une faute ou l'inaction.
+v: 54:49;57:22-23;76:3;64:11
+h: 65038;8869;4811;65039
+q: La foi au destin dispense-t-elle d'agir ?|Non, il faut prendre les moyens|Oui|Seulement en cas d'épreuve|« Œuvrez donc, chacun sera mené vers ce pour quoi il fut créé. »
+q: Que demande l'islam face à une épreuve ?|La patience et l'action utile|Le désespoir|L'accusation des autres|Le verset 64:11 relie la foi à la guidance du cœur dans l'épreuve.

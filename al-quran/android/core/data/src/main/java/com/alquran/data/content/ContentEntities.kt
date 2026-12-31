@@ -92,3 +92,35 @@ data class HadithFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val ar
 @Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
 @Entity(tableName = "topic_fts")
 data class TopicFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val topic: String, val ar: String, val fr: String)
+
+/** Guide pratique : un module réunit des étapes. [orderFr] : éléments de l'exercice de remise en ordre, dans le bon ordre, un par ligne. */
+@Entity(tableName = "guide_module")
+data class GuideModuleEntity(
+    @PrimaryKey val id: String, val position: Int, val icon: String, val titleFr: String, val titleAr: String, val subtitleFr: String, val subtitleAr: String,
+    val exerciseFr: String, val orderFr: String,
+)
+
+@Entity(tableName = "guide_step", indices = [Index("module", "position")])
+data class GuideStepEntity(@PrimaryKey val id: String, val module: String, val position: Int, val titleFr: String, val titleAr: String, val illustration: String)
+
+/**
+ * Contenu d'une étape. kind = text, action, condition, error, note (texte rédigé dans [textFr]),
+ * dhikr ([a] : identifiant), ayah ([a]..[b]), hadith ([a] : HadeethEnc) ou citation ([ref] : [CitationEntity]).
+ */
+@Entity(tableName = "guide_block", primaryKeys = ["step", "position"])
+data class GuideBlockEntity(val step: String, val position: Int, val kind: String, val textFr: String, val a: Int, val b: Int, val ref: String)
+
+/** Avis des quatre écoles sur un point, avec les pages de l'ouvrage de fiqh comparé consulté. */
+@Entity(tableName = "guide_school", primaryKeys = ["step", "position"])
+data class GuideSchoolEntity(val step: String, val position: Int, val subjectFr: String, val hanafi: String, val maliki: String, val shafii: String, val hanbali: String, val pages: String)
+
+@Entity(tableName = "guide_quiz", indices = [Index("module"), Index("step")])
+data class GuideQuizEntity(@PrimaryKey val id: Int, val module: String, val step: String, val question: String, val good: String, val wrong1: String, val wrong2: String, val explanation: String)
+
+/** Extrait de hadith découpé dans le recueil par le générateur. [meaningFr] est une paraphrase de la rédaction, signalée comme telle. */
+@Entity(tableName = "citation")
+data class CitationEntity(@PrimaryKey val id: String, val collection: String, val number: Int, val textAr: String, val meaningFr: String, val gradeFr: String, val gradeAr: String)
+
+@Fts4(tokenizer = FtsOptions.TOKENIZER_UNICODE61)
+@Entity(tableName = "guide_fts")
+data class GuideFts(@PrimaryKey @ColumnInfo(name = "rowid") val id: Int, val topic: String, val ar: String, val fr: String)

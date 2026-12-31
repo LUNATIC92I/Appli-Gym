@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="360dp" android:height="220dp" android:viewportWidth="360" android:viewportHeight="220">
+<path android:fillColor="#F8F4E9" android:pathData="M14,0H346a14,14 0 0,1 14,14V206a14,14 0 0,1 -14,14H14a14,14 0 0,1 -14,-14V14a14,14 0 0,1 14,-14Z"/>
+<path android:fillColor="#8A6A45" android:pathData="M109,170h142a4,4 0 0,1 4,4v10a4,4 0 0,1 -4,4h-142a4,4 0 0,1 -4,-4v-10a4,4 0 0,1 4,-4Z"/>
+<path android:fillColor="#F8F4E9" android:pathData="M114,174h132a1,1 0 0,1 1,1v1a1,1 0 0,1 -1,1h-132a1,1 0 0,1 -1,-1v-1a1,1 0 0,1 1,-1Z"/>
+<path android:fillColor="#3E8468" android:pathData="M116,150h128a4,4 0 0,1 4,4v10a4,4 0 0,1 -4,4h-128a4,4 0 0,1 -4,-4v-10a4,4 0 0,1 4,-4Z"/>
+<path android:fillColor="#F8F4E9" android:pathData="M121,154h118a1,1 0 0,1 1,1v1a1,1 0 0,1 -1,1h-118a1,1 0 0,1 -1,-1v-1a1,1 0 0,1 1,-1Z"/>
+<path android:fillColor="#B9975B" android:pathData="M112,130h136a4,4 0 0,1 4,4v10a4,4 0 0,1 -4,4h-136a4,4 0 0,1 -4,-4v-10a4,4 0 0,1 4,-4Z"/>
+<path android:fillColor="#F8F4E9" android:pathData="M117,134h126a1,1 0 0,1 1,1v1a1,1 0 0,1 -1,1h-126a1,1 0 0,1 -1,-1v-1a1,1 0 0,1 1,-1Z"/>
+<path android:fillColor="#2B3A34" android:pathData="M120,110h120a4,4 0 0,1 4,4v10a4,4 0 0,1 -4,4h-120a4,4 0 0,1 -4,-4v-10a4,4 0 0,1 4,-4Z"/>
+<path android:fillColor="#F8F4E9" android:pathData="M125,114h110a1,1 0 0,1 1,1v1a1,1 0 0,1 -1,1h-110a1,1 0 0,1 -1,-1v-1a1,1 0 0,1 1,-1Z"/>
+<path android:fillColor="#FFFDF7" android:strokeColor="#0F5B43" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M180,100Q150,80 112,88V38Q150,32 180,50Q210,32 248,38V88Q210,80 180,100Z"/>
+<path android:strokeColor="#0F5B43" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M180,50L180,98"/>
+<path android:strokeColor="#C9C2B0" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M126,52Q150,48 168,58M126,64Q150,60 168,70M192,58Q210,48 234,52M192,70Q210,60 234,64"/>
+</vector>

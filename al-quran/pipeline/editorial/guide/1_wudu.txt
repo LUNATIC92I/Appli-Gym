@@ -1,0 +1,184 @@
+@@wudu|wudu|Les petites ablutions|الوضوء|Al-Wudu, geste par geste|الوضوء خطوة بخطوة
+o: Remettez les gestes des ablutions dans l'ordre de la Sunna|Se laver les mains|Se rincer la bouche|Rincer le nez|Se laver le visage|Se laver les bras jusqu'aux coudes|Passer les mains sur la tête|Essuyer les oreilles|Se laver les pieds jusqu'aux chevilles
+@wudu_01|Conditions et préparation|الشروط والاستعداد|w_water
+x: Les ablutions, ou Wudu, lèvent l'impureté mineure. Elles sont exigées pour la prière et pour le Tawaf selon la majorité des juristes. Le verset 5:6 fixe leurs quatre actes obligatoires : laver le visage, laver les bras jusqu'aux coudes, passer la main sur la tête et laver les pieds jusqu'aux chevilles.
+a: Vérifiez que l'eau est pure et qu'elle n'a pas été altérée par une impureté.
+a: Allez d'abord aux toilettes si nécessaire et nettoyez toute trace d'impureté.
+a: Retirez ce qui empêche l'eau d'atteindre la peau : vernis, peinture, cire, colle.
+a: Utilisez peu d'eau et fermez le robinet entre les gestes.
+c: Être musulman et doué de raison, disposer d'une eau purifiante, et n'avoir aucun obstacle sur les parties à laver.
+c: Pour la femme, ne pas être en période de règles ou de lochies.
+e: Laisser un vernis à ongles ou une pâte sur la peau : l'eau n'atteint pas l'ongle et le lavage est incomplet.
+e: Gaspiller l'eau, même lorsqu'elle est abondante.
+v: 5:6
+h: 8374
+s: muslim:224
+q: Quel verset énonce les quatre actes obligatoires des ablutions ?|Le verset 5:6|Le verset 2:183|Le verset 9:60|Le verset 5:6 ordonne de laver le visage et les bras jusqu'aux coudes, de passer la main sur la tête et de laver les pieds jusqu'aux chevilles.
+@wudu_02|L'intention|النية|w_heart
+x: L'intention est la décision du cœur de se purifier pour Allah. Elle distingue un acte d'adoration d'un simple lavage. Il n'est pas nécessaire de la formuler à voix haute.
+a: Avant de commencer, ayez à l'esprit que vous vous purifiez pour la prière ou pour lever l'impureté mineure.
+c: L'intention est présente au plus tard lorsque l'on commence à laver le visage.
+e: Répéter plusieurs fois une formule par scrupule : l'intention se trouve dans le cœur.
+s: bukhari:1
+f: Statut de l'intention|Sunna|Obligatoire|Obligatoire|Condition de validité|59-60
+q: Où se trouve l'intention ?|Dans le cœur|Uniquement dans une formule récitée|Dans le lavage des mains|L'intention est une décision du cœur. Les actes valent par les intentions, selon le hadith rapporté par al-Bukhari.
+@wudu_03|Dire Bismillah|التسمية|w_bismillah
+x: On commence en mentionnant le nom d'Allah. Le hadith qui fonde cette pratique est discuté quant à sa force, ce qui explique les avis différents sur son caractère obligatoire. La prononcer reste la pratique la plus sûre.
+a: Dites Bismillah avant de vous laver les mains.
+a: Si vous l'oubliez, dites-la dès que vous vous en souvenez.
+e: Refaire toutes les ablutions parce que l'on a oublié cette formule : l'oubli ne les annule pas.
+d: 800
+h: 8384
+q: Que dit-on au début des ablutions ?|Bismillah|Allahu akbar|Amin|Mentionner le nom d'Allah au début est établi par la pratique et par le hadith cité.
+@wudu_04|Se laver les mains|غسل الكفين|w_hands
+x: On se lave les deux mains jusqu'aux poignets avant de les plonger dans l'eau ou de toucher le visage.
+a: Versez l'eau sur les deux mains et lavez-les trois fois jusqu'aux poignets.
+a: Faites passer l'eau entre les doigts et sous une bague serrée.
+c: Ce lavage initial est une sunna. Le lavage obligatoire des mains a lieu avec les bras.
+e: Croire que ce premier lavage dispense de laver de nouveau les mains avec les avant-bras.
+h: 3313
+s: bukhari:162
+q: Combien de fois se lave-t-on les mains au début, selon la description d'Uthman ?|Trois fois|Une seule fois sans eau|Sept fois|Uthman, décrivant les ablutions du Prophète ﷺ, se lava les mains trois fois.
+@wudu_05|Se rincer la bouche|المضمضة|w_mouth
+x: On introduit l'eau dans la bouche, on la fait circuler, puis on la rejette.
+a: Prenez de l'eau dans la main droite et portez-la à la bouche.
+a: Faites-la circuler puis rejetez-la. Répétez jusqu'à trois fois.
+e: Se contenter de mouiller les lèvres.
+e: Exagérer le rinçage pendant le jeûne au risque d'avaler de l'eau.
+h: 8375
+f: Rincer la bouche et le nez|Sunna|Sunna|Sunna|Obligatoire, car ils font partie du visage|59-60
+q: Quelle école juge obligatoire le rinçage de la bouche et du nez dans les ablutions ?|L'école hanbalite|L'école chaféite|L'école malikite|Les hanbalites les rattachent au visage. Les trois autres écoles y voient une sunna dans les petites ablutions.
+@wudu_06|Rincer le nez|الاستنشاق والاستنثار|w_nose
+x: On aspire légèrement l'eau par le nez avec la main droite, puis on la rejette en s'aidant de la main gauche.
+a: Aspirez l'eau par les narines avec la main droite.
+a: Rejetez-la en soufflant, la main gauche sur le nez. Répétez jusqu'à trois fois.
+e: Aspirer l'eau trop fortement pendant le jeûne.
+e: Toucher le bout du nez sans y faire entrer d'eau.
+h: 3444
+s: bukhari:162
+q: Avec quelle main rejette-t-on l'eau du nez ?|La main gauche|La main droite|Aucune, on ne la rejette pas|On prend l'eau de la main droite et l'on nettoie de la main gauche.
+@wudu_07|Se laver le visage|غسل الوجه|w_face
+x: Premier acte obligatoire cité par le Coran. Le visage va du haut du front, à la naissance habituelle des cheveux, jusqu'au bas du menton, et d'une oreille à l'autre.
+a: Prenez l'eau à deux mains et lavez tout le visage.
+a: Faites pénétrer l'eau à travers une barbe clairsemée. Pour une barbe épaisse, lavez-en l'extérieur et passez-y les doigts.
+a: Lavez une fois au minimum, trois fois au plus.
+c: L'eau doit couler sur toute la surface, y compris le contour, les tempes et les plis.
+e: Oublier la zone située entre la joue et l'oreille.
+e: Dépasser trois lavages.
+v: 5:6
+h: 3313
+q: Quelles sont les limites du visage en largeur ?|D'une oreille à l'autre|D'une joue à l'autre|D'un œil à l'autre|Le visage s'étend d'une oreille à l'autre, et du haut du front au bas du menton.
+@wudu_08|Se laver les bras jusqu'aux coudes|غسل اليدين إلى المرفقين|w_arms
+x: Deuxième acte obligatoire. On lave le bras droit puis le gauche, du bout des doigts jusqu'au coude inclus.
+a: Lavez le bras droit, des doigts au coude inclus, en frottant.
+a: Faites de même avec le bras gauche.
+a: Lavez une à trois fois chaque bras.
+c: Le coude fait partie de la zone à laver.
+e: Commencer au poignet en oubliant la main, ou s'arrêter avant le coude.
+e: Laisser une montre ou un bracelet serré empêcher l'eau de passer.
+v: 5:6
+h: 8383;3356
+q: Le coude doit-il être lavé ?|Oui, il fait partie de la zone obligatoire|Non, on s'arrête avant|Seulement en été|Le lavage va jusqu'aux coudes inclus, par accord des quatre écoles.
+@wudu_09|Passer les mains sur la tête|مسح الرأس|w_head
+x: Troisième acte obligatoire. On passe les mains humides sur la tête, sans laver les cheveux.
+a: Mouillez vos mains avec une eau nouvelle.
+a: Passez-les du front vers la nuque, puis ramenez-les au point de départ.
+a: Faites ce geste une seule fois.
+c: La main doit être humide et passer directement sur la tête ou les cheveux.
+e: Laver la tête comme le visage : il s'agit d'un passage de la main.
+e: Toucher seulement quelques cheveux alors que l'on suit une école qui exige toute la tête.
+v: 5:6
+h: 8381
+s: bukhari:185
+f: Surface obligatoire de la tête|Un quart de la tête|Toute la tête|Une partie, même petite|Toute la tête, oreilles comprises|59-60
+q: Comment passe-t-on les mains sur la tête selon la Sunna ?|De l'avant vers l'arrière puis retour|Uniquement sur la nuque|En versant l'eau trois fois|Abdullah ibn Zayd a montré ce geste, fait une seule fois.
+@wudu_10|Essuyer les oreilles|مسح الأذنين|w_ears
+x: On essuie l'intérieur des oreilles avec les index et l'extérieur avec les pouces.
+a: Placez les index humides dans les oreilles.
+a: Passez les pouces derrière les oreilles, de bas en haut.
+e: Enfoncer le doigt profondément : on se contente des plis visibles.
+s: abudawud:135
+f: Statut|Sunna|Sunna|Sunna|Obligatoire, les oreilles faisant partie de la tête|59-60
+q: Quel doigt essuie l'extérieur de l'oreille ?|Le pouce|L'index|L'auriculaire|Le hadith rapporté par Abu Dawud décrit les index à l'intérieur et les pouces à l'extérieur.
+@wudu_11|Se laver les pieds jusqu'aux chevilles|غسل الرجلين إلى الكعبين|w_feet
+x: Quatrième acte obligatoire. On lave le pied droit puis le gauche, chevilles incluses, en insistant sur les talons et entre les orteils.
+a: Lavez le pied droit jusqu'à la cheville incluse, puis le gauche.
+a: Passez un doigt entre les orteils et frottez les talons.
+a: Lavez une à trois fois chaque pied.
+c: Aucune partie du pied ne doit rester sèche, même de la taille d'un ongle.
+e: Négliger les talons : le Prophète ﷺ a mis en garde contre cet oubli.
+e: Passer la main mouillée sur le pied nu au lieu de le laver.
+n: Celui qui porte des chaussons de cuir (khuff) enfilés en état de purification peut passer la main humide dessus au lieu de laver les pieds, sous des conditions détaillées par chaque école.
+v: 5:6
+h: 3535;8386;8390
+q: Quelle partie du pied le Prophète ﷺ a-t-il citée dans une mise en garde ?|Les talons|Les ongles des orteils|La voûte plantaire|« Malheur aux talons » : le hadith vise ceux qui les laissaient secs.
+@wudu_12|L'ordre et la continuité|الترتيب والموالاة|w_order
+x: Suivre l'ordre du verset et enchaîner les gestes sans longue interruption est la manière constante du Prophète ﷺ.
+a: Respectez l'ordre : visage, bras, tête, pieds.
+a: Enchaînez avant que la partie précédente ne sèche.
+e: S'interrompre longtemps entre deux gestes puis reprendre là où l'on s'était arrêté.
+v: 5:6
+h: 65081;65082
+f: Ordre des gestes|Sunna|Sunna|Obligatoire|Obligatoire|59-60
+f: Continuité|Sunna|Obligatoire|Sunna|Obligatoire|59-60
+q: Pour quelles écoles l'ordre des gestes est-il obligatoire ?|Chaféite et hanbalite|Hanafite et malikite|Aucune|Hanafites et malikites y voient une sunna. Le suivre met d'accord tous les avis.
+@wudu_13|Les invocations après les ablutions|الدعاء بعد الوضوء|w_dua
+x: Une fois les ablutions achevées, on prononce l'attestation de foi et les invocations rapportées, puis l'on peut accomplir deux unités de prière.
+a: Prononcez l'attestation de foi.
+a: Ajoutez l'une des invocations ci-dessous.
+a: Si vous le pouvez, priez deux unités avec attention.
+e: Attribuer au Prophète ﷺ une invocation particulière pour chaque membre lavé : aucune n'est retenue dans ce guide, faute de source authentique.
+d: 900;901;902
+h: 3313;6263
+q: Que prononce-t-on après les ablutions selon le hadith de Muslim ?|L'attestation de foi|La Talbiyah|Le Taslim|Le hadith n° 234 de Muslim mentionne l'attestation de foi après des ablutions bien faites.
+@wudu_14|Ce qui annule les ablutions|نواقض الوضوء|w_cancel
+x: Les écoles s'accordent sur plusieurs causes et divergent sur d'autres. Le tableau présente les positions qui changent la pratique.
+a: Refaites vos ablutions après l'urine, les selles, les gaz, le madhy (liquide séminal clair) ou le wady.
+a: Refaites-les après une perte de conscience : évanouissement, ivresse, crise.
+a: Pour le sommeil, le contact et le sang, reportez-vous à votre école.
+c: L'annulation doit être certaine. Un simple doute ne l'établit pas.
+e: Interrompre la prière sur une simple impression.
+v: 5:6
+h: 3064;8397;8395
+s: muslim:360
+f: Sommeil|Annule si l'on dort couché ou sur la hanche, non assis de façon stable|Annule s'il est profond|Annule si le corps n'est pas fermement assis au sol|Annule, sauf léger, assis ou debout|73-79
+f: Contact entre homme et femme|N'annule pas|Annule si l'on recherche ou ressent le plaisir|Annule sans tissu entre les peaux, hors proches parents|Annule avec désir et sans tissu|73-79
+f: Toucher ses parties intimes|N'annule pas|Annule, avec des conditions|Annule avec la paume|Annule avec la main|73-79
+f: Sang sortant d'une blessure|Annule s'il coule|N'annule pas|N'annule pas|Annule s'il est abondant|73-79
+q: Un doute sur la perte des ablutions suffit-il à les annuler ?|Non, il faut une certitude|Oui, toujours|Oui, mais seulement la nuit|Le hadith cité demande de ne pas quitter la prière avant d'entendre un bruit ou de sentir une odeur.
+@wudu_15|Ce qui n'annule pas les ablutions|ما لا ينقض الوضوء|w_ok
+x: Beaucoup de gestes ordinaires ne changent rien à l'état de purification.
+a: Gardez vos ablutions après avoir mangé, bu, parlé, transpiré ou pleuré.
+a: Gardez-les après un léger assoupissement assis.
+a: Une même ablution peut servir à plusieurs prières tant qu'elle n'est pas rompue.
+c: Viande de chameau : un hadith authentique demande de refaire les ablutions. L'école hanbalite le suit. Se purifier de nouveau met d'accord tous les avis.
+e: Refaire systématiquement ses ablutions par scrupule en croyant que c'est obligatoire.
+h: 65080;8394
+s: muslim:360
+q: Peut-on accomplir plusieurs prières avec les mêmes ablutions ?|Oui, tant qu'elles ne sont pas rompues|Non, jamais|Seulement en voyage|Anas rapporte que les Compagnons gardaient leurs ablutions jusqu'à ce qu'un événement les rompe.
+@wudu_16|Erreurs fréquentes et ablutions à refaire|أخطاء شائعة|w_check
+x: Une partie obligatoire laissée sèche rend le lavage incomplet. Le Prophète ﷺ demanda à un homme dont un espace grand comme un ongle était resté sec de refaire correctement ses ablutions.
+a: Si vous découvrez aussitôt une zone sèche, lavez-la puis reprenez les gestes suivants.
+a: Si un long moment s'est écoulé, refaites les ablutions entières.
+a: Si vous avez prié avec un obstacle étanche sur l'ongle, refaites les ablutions et la prière.
+a: Si un doute vous revient sans cesse, ne le suivez pas.
+e: Laver plus de trois fois, parler longuement entre les gestes, ou négliger les talons et les coudes.
+h: 8386
+s: abudawud:135
+q: Que faire si une partie obligatoire est restée sèche et que beaucoup de temps a passé ?|Refaire les ablutions|Ne rien faire|Seulement demander pardon|C'est ce que demanda le Prophète ﷺ à l'homme du hadith cité.
+@wudu_17|Quand l'eau manque : le Tayammum|التيمم|t_earth
+x: Le Tayammum remplace les petites et les grandes ablutions lorsque l'eau est absente ou que son usage est dangereux. Il consiste à passer sur le visage et les mains un peu de terre pure.
+a: Ayez l'intention de vous purifier et dites Bismillah.
+a: Posez les deux paumes sur une terre pure, puis soufflez pour enlever l'excédent.
+a: Passez les paumes sur tout le visage, puis sur les mains.
+c: L'eau est introuvable, ou son usage aggraverait une maladie ou mettrait en danger.
+c: Retirez bagues et bracelets.
+e: Pratiquer le Tayammum par commodité alors que l'eau est disponible et sans danger.
+e: Se rouler dans la terre ou en couvrir tout le corps.
+n: Le Tayammum cesse dès que l'eau est trouvée et utilisable, et par tout ce qui rompt les ablutions.
+v: 5:6;4:43
+h: 10019;10023
+s: bukhari:338;bukhari:335;abudawud:332;abudawud:334
+f: Limite des mains|Jusqu'aux coudes, avec deux poses des paumes|Jusqu'aux poignets, le reste jusqu'aux coudes étant une sunna|Jusqu'aux coudes, avec deux poses des paumes|Jusqu'aux poignets|146-150
+f: Matière utilisée|Tout ce qui est de la nature de la terre : terre, sable, pierre|Terre, sable, pierre, et ce qui s'y rattache|Terre ou sable produisant de la poussière|Terre produisant de la poussière|146
+q: Quelles parties du corps le Tayammum concerne-t-il ?|Le visage et les mains|La tête et les pieds|Tout le corps|Le verset 5:6 et le hadith d'Ammar citent le visage et les mains.

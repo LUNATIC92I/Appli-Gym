@@ -1,0 +1,120 @@
+@@umra|sai|La Oumrah|العمرة|Le petit pèlerinage en onze étapes|مناسك العمرة في إحدى عشرة خطوة
+o: Remettez les rites de la Oumrah dans l'ordre|Entrer en Ihram au Miqat|Prononcer la Talbiyah|Accomplir sept tours autour de la Kaaba|Prier deux unités|Accomplir sept trajets entre Safa et Marwa|Se raser ou raccourcir les cheveux
+@umra_01|Préparation|الاستعداد للعمرة|h_bag
+x: La Oumrah peut s'accomplir toute l'année. Elle demande une préparation proche de celle du Hajj, pour une durée beaucoup plus courte.
+a: Vérifiez votre passeport, votre visa et les autorisations demandées pour entrer dans la mosquée sacrée.
+a: Réglez vos dettes exigibles et prévenez vos proches.
+a: Apprenez les quatre actes : Ihram, Tawaf, Sa'i, rasage ou coupe.
+c: Mêmes conditions de capacité que pour le Hajj.
+e: Partir sans connaître l'emplacement de son Miqat.
+v: 2:196
+h: 2753
+f: Statut de la Oumrah|Sunna fortement recommandée, une fois dans la vie|Sunna fortement recommandée, une fois dans la vie|Obligatoire une fois dans la vie|Obligatoire une fois dans la vie|615-619
+q: Pendant quel mois une Oumrah a-t-elle une récompense comparée à celle d'un Hajj ?|Ramadan|Rajab|Safar|Le hadith cité mentionne Ramadan. Elle ne remplace pas pour autant le Hajj obligatoire.
+@umra_02|L'Ihram|الإحرام|h_ihram
+x: On se prépare à l'Ihram avant le Miqat : hygiène, bain, tenue. L'état de sacralisation commence avec l'intention.
+a: Coupez vos ongles, prenez un bain et parfumez votre corps avant l'intention.
+a: Homme : revêtez les deux pièces de tissu. Femme : gardez une tenue ample et couvrante, sans gants ni voile attaché sur le visage.
+a: Celui qui se trouve à La Mecque sort jusqu'à un lieu hors du territoire sacré, comme at-Tan'im.
+c: L'Ihram est un pilier pour trois écoles et une condition pour les hanafites.
+e: Mettre du parfum sur le tissu de l'Ihram.
+s: bukhari:1524;bukhari:1784
+h: 4544
+q: D'où celui qui séjourne à La Mecque entre-t-il en Ihram pour la Oumrah ?|D'un lieu hors du territoire sacré|De sa chambre|De la Kaaba|Aïcha fut envoyée à at-Tan'im pour cette raison.
+@umra_03|L'intention|النية|w_heart
+x: Au Miqat, on décide dans son cœur d'entrer dans le rite de la Oumrah et on l'exprime par la Talbiyah.
+a: Formez l'intention au Miqat ou juste avant de le survoler.
+a: Dites : Labbayka 'Umratan, je réponds à Ton appel pour une Oumrah.
+a: Respectez dès cet instant les interdictions de l'Ihram.
+c: Si une maladie risque de vous arrêter, vous pouvez formuler une condition au moment de l'intention, selon les chaféites et les hanbalites.
+e: Franchir le Miqat sans intention, puis la former à l'hôtel.
+s: bukhari:1
+h: 4550
+q: À quel moment l'Ihram commence-t-il ?|Au moment de l'intention|En mettant les deux tissus|En arrivant à La Mecque|La tenue prépare à l'Ihram, l'intention le fait commencer.
+@umra_04|La Talbiyah|التلبية|h_talbiya
+x: La Talbiyah accompagne le trajet jusqu'à La Mecque.
+a: Répétez-la souvent, surtout en changeant de lieu ou de direction.
+a: Cessez-la en commençant le Tawaf selon la majorité.
+e: Continuer la Talbiyah pendant le Tawaf.
+d: 11500
+s: abudawud:1814
+q: Quand cesse la Talbiyah de la Oumrah selon la majorité ?|Au début du Tawaf|À la fin du Sa'i|Après la coupe des cheveux|Le Tawaf a ses propres invocations.
+@umra_05|L'arrivée à La Mecque|الوصول إلى مكة|h_road
+x: On arrive avec calme. Rien n'oblige à commencer les rites immédiatement : on peut déposer ses bagages, manger et se reposer.
+a: Déposez vos affaires et repérez le chemin de la mosquée.
+a: Refaites vos ablutions.
+a: Restez en Ihram : ses interdictions s'appliquent toujours.
+e: Retirer la tenue d'Ihram pour se reposer et porter un vêtement cousu.
+v: 3:96-97
+h: 3309
+q: Peut-on se reposer avant de commencer la Oumrah ?|Oui, en restant en Ihram|Non, jamais|Oui, en quittant l'Ihram|Le repos ne met pas fin à l'état d'Ihram.
+@umra_06|L'entrée à Masjid al-Haram|دخول المسجد الحرام|h_mosque
+x: On entre du pied droit avec l'invocation de la mosquée, puis l'on se dirige vers la Pierre noire.
+a: Entrez du pied droit et prononcez l'invocation.
+a: Rejoignez le niveau adapté à votre condition : rez-de-chaussée, étages ou circuit pour fauteuils.
+a: Homme : dégagez l'épaule droite.
+e: Prendre des photos au milieu de la foule.
+d: 1302;1300
+s: abudawud:1884
+q: Quelle épaule l'homme dégage-t-il pour ce Tawaf ?|La droite|La gauche|Aucune|Le tissu passe sous l'aisselle droite et revient sur l'épaule gauche.
+@umra_07|Le Tawaf|الطواف|h_tawaf
+x: Sept tours autour de la Kaaba, en la gardant à gauche, de la Pierre noire à la Pierre noire.
+a: Commencez au niveau de la Pierre noire et dites Allahu akbar.
+a: Homme : pressez le pas pendant trois tours, puis marchez pendant quatre.
+a: Entre le coin yéménite et la Pierre noire, récitez l'invocation du verset 2:201.
+a: Comptez vos tours. En cas de doute, retenez le nombre le plus petit.
+c: Passer à l'extérieur du Hijr et accomplir sept tours.
+c: Être en état de purification selon la majorité.
+e: Couper par le Hijr.
+e: Vouloir atteindre la Pierre noire au prix d'une bousculade.
+n: Translittération de l'invocation du verset 2:201 : Rabbanâ âtinâ fî d-dunyâ hasanatan wa fî l-âkhirati hasanatan wa qinâ 'adhâba n-nâr.
+d: 52
+v: 22:29;2:201
+s: bukhari:1613;muslim:1218b
+h: 3309
+q: Combien de tours compte le Tawaf ?|Sept|Trois|Neuf|Sept tours complets, de la Pierre noire à la Pierre noire.
+@umra_08|La prière après le Tawaf|ركعتا الطواف|h_maqam
+x: On prie deux unités derrière la station d'Ibrahim, ou ailleurs dans la mosquée en cas d'affluence.
+a: Couvrez vos deux épaules.
+a: Récitez al-Kafirun puis al-Ikhlas après la Fatiha.
+a: Buvez de l'eau de Zamzam.
+e: Prier l'épaule découverte.
+v: 2:125;109:1-6;112:1-4
+s: muslim:1218b
+q: Quelles sourates sont recommandées ?|Al-Kafirun et al-Ikhlas|Al-Baqara et Al 'Imran|Al-Falaq et an-Nas|Jabir les cite dans sa description du pèlerinage du Prophète ﷺ.
+@umra_09|Le Sa'i|السعي|h_sai
+x: Sept trajets entre Safa et Marwa. On part de Safa, on termine à Marwa.
+a: Montez sur Safa, tournez-vous vers la Kaaba, louez Allah et invoquez trois fois.
+a: Marchez jusqu'à Marwa. Homme : pressez le pas entre les repères verts.
+a: Répétez jusqu'au septième trajet.
+c: Le Sa'i suit un Tawaf valable.
+e: Commencer à Marwa : ce trajet n'est pas compté.
+e: Refaire un Sa'i surérogatoire en dehors du Hajj ou de la Oumrah.
+d: 11801
+v: 2:158
+s: muslim:1218c
+h: 8346
+f: Statut du Sa'i dans la Oumrah|Obligatoire, compensé si on l'omet|Pilier|Pilier|Pilier|594-619
+q: Un aller de Safa à Marwa compte pour combien de trajets ?|Un|Un demi|Deux|L'aller compte pour un et le retour pour un autre.
+@umra_10|Le rasage ou la coupe|الحلق أو التقصير|h_hair
+x: L'homme se rase ou raccourcit l'ensemble de ses cheveux. La femme en coupe une petite longueur.
+a: Utilisez un matériel propre et personnel.
+a: Homme : rasez ou raccourcissez toute la tête.
+a: Femme : coupez l'équivalent d'une phalange à l'extrémité des cheveux, à l'abri des regards.
+e: Quitter l'Ihram avant cet acte.
+e: Ne couper que quelques cheveux.
+v: 48:27
+s: bukhari:1727
+f: Statut|Obligatoire|Obligatoire|Pilier|Obligatoire|615-619
+q: Que vaut-il mieux pour l'homme ?|Se raser|Ne rien couper|Couper une seule mèche|Le Prophète ﷺ invoqua davantage pour ceux qui se rasent.
+@umra_11|La sortie de l'Ihram|التحلل|h_home
+x: Avec le rasage ou la coupe, la Oumrah est terminée et toutes les interdictions de l'Ihram sont levées.
+a: Reprenez vos vêtements habituels.
+a: Remerciez Allah et profitez de votre séjour pour prier dans la mosquée sacrée.
+a: Avant de partir, un Tawaf d'adieu est recommandé par plusieurs juristes.
+c: Aucune station à Arafat, aucune nuit à Muzdalifah ni lapidation ne sont requises.
+n: Différences avec le Hajj : la Oumrah s'accomplit toute l'année en quelques heures. Le Hajj a lieu du 8 au 13 Dhul-Hijja et comprend Arafat, Muzdalifah, Mina, les Jamarat et le Tawaf al-Ifadah. Le Hajj est l'un des cinq piliers. Le statut de la Oumrah est discuté.
+e: Enchaîner les Oumrah en épuisant ses forces et en encombrant les lieux.
+v: 2:196
+s: bukhari:1784
+q: Quel rite appartient au Hajj et non à la Oumrah ?|La station à Arafat|Le Tawaf|Le Sa'i|Arafat est propre au Hajj.

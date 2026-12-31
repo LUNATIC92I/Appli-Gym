@@ -190,6 +190,7 @@ fun SettingsScreen(go: (Any) -> Unit, back: () -> Unit, vm: SettingsViewModel = 
                 Text(t(R.string.offsets), style = MaterialTheme.typography.titleMedium); Meta(t(R.string.offsets_text))
                 Prayer.entries.forEach { pr -> val v = s.offsets[pr] ?: 0; Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(t(prayerName(pr)), Modifier.weight(1f)); IcButton(R.drawable.ic_remove, t(R.string.minus_minute), { vm.set { copy(offsets = offsets + (pr to ((offsets[pr] ?: 0) - 1).coerceAtLeast(-30))) } }); Text(offsetLabel(v)); IcButton(R.drawable.ic_add, t(R.string.plus_minute), { vm.set { copy(offsets = offsets + (pr to ((offsets[pr] ?: 0) + 1).coerceAtMost(30))) } }) } }
             }
+            item { SectionTitle(t(R.string.guide)); Text(t(R.string.school_title), style = MaterialTheme.typography.titleMedium); Meta(t(R.string.school_text)); SchoolChoice(s.school) { v -> vm.set { copy(school = v) } } }
             item {
                 SectionTitle(t(R.string.my_data)); Meta(t(R.string.data_text)); Gap(8.dp)
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { OutlinedButton({ out.launch("al-quran-${LocalDate.now()}.json") }) { Text(t(R.string.export)) }; OutlinedButton({ open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text(t(R.string.import_)) } }
@@ -223,6 +224,7 @@ class ProfileViewModel @Inject constructor(private val content: ContentRepositor
         "surah" -> content.surah(f.ref.toInt()).let { FavoriteRow(f, it.nameTr, it.nameAr, "", ReaderRoute(it.id)) }
         "ayah" -> content.verses(listOf(f.ref.toInt()), "rashid").firstOrNull()?.let { v -> val s = content.surah(v.ayah.surah); FavoriteRow(f, "${s.nameTr}, ${v.ayah.number}", "${s.nameAr}، ${v.ayah.number}", v.ayah.body, ReaderRoute(s.id, v.ayah.number)) }
         "dhikr" -> content.dhikr(listOf(f.ref.toInt())).firstOrNull()?.let { d -> d.categories.firstOrNull()?.let { FavoriteRow(f, d.titleFr, d.titleAr, d.arabic, DhikrListRoute(it, d.id)) } }
+        "guide" -> content.guideSteps().firstOrNull { it.id == f.ref }?.let { s -> val m = content.guideModules().first { it.id == s.module }; FavoriteRow(f, "${m.titleFr} : ${s.titleFr}", "${m.titleAr}: ${s.titleAr}", "", GuideStepRoute(s.id)) }
         "topic" -> content.topicDetail(f.ref, "rashid")?.topic?.let { FavoriteRow(f, it.titleFr, it.titleAr, "", TopicRoute(it.id)) }
         else -> null
     }
@@ -241,7 +243,7 @@ fun ProfileScreen(go: (Any) -> Unit, back: () -> Unit, vm: ProfileViewModel = hi
             item { NavRow(t(R.string.bookmarks_history), icon = R.drawable.ic_history, onClick = { go(QuranRoute) }); NavRow(t(R.string.zikr_history), icon = R.drawable.ic_restart_alt, onClick = { go(TasbihRoute()) }); NavRow(t(R.string.my_memorization), icon = R.drawable.ic_school, onClick = { go(LearnRoute) }) }
             item { SectionTitle(t(R.string.favorites)) }
             if (st.favorites.isEmpty()) item { Meta(t(R.string.no_favorite)) }
-            items(st.favorites, key = { it.f.type + it.f.ref }) { x -> NavRow(loc(x.fr, x.ar), t(when (x.f.type) { "surah" -> R.string.surah; "ayah" -> R.string.verse; "dhikr" -> R.string.dua; else -> R.string.teaching }), onClick = { go(x.route) }, trailing = { IcButton(R.drawable.ic_favorite_fill, t(R.string.remove_favorite), { vm.remove(x.f) }, tint = MaterialTheme.colorScheme.secondary) }); if (x.detail.isNotEmpty()) ArabicText(x.detail, Modifier.fillMaxWidth(), 19, maxLines = 1); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
+            items(st.favorites, key = { it.f.type + it.f.ref }) { x -> NavRow(loc(x.fr, x.ar), t(when (x.f.type) { "surah" -> R.string.surah; "ayah" -> R.string.verse; "dhikr" -> R.string.dua; "guide" -> R.string.guide_short; else -> R.string.teaching }), onClick = { go(x.route) }, trailing = { IcButton(R.drawable.ic_favorite_fill, t(R.string.remove_favorite), { vm.remove(x.f) }, tint = MaterialTheme.colorScheme.secondary) }); if (x.detail.isNotEmpty()) ArabicText(x.detail, Modifier.fillMaxWidth(), 19, maxLines = 1); HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
         }
         if (edit) FieldSheet(t(R.string.edit_name), { edit = false }, true, { sv.set { copy(name = name.trim()) }; edit = false }) { OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth(), singleLine = true) }
     }

@@ -5,6 +5,8 @@ import com.alquran.data.user.AyahRead
 import com.alquran.data.user.Bookmark
 import com.alquran.data.user.DhikrProgress
 import com.alquran.data.user.Favorite
+import com.alquran.data.user.GuideProgress
+import com.alquran.data.user.GuideResult
 import com.alquran.data.user.LessonDone
 import com.alquran.data.user.Memo
 import com.alquran.data.user.QuizResult
@@ -12,6 +14,8 @@ import com.alquran.data.user.Reading
 import com.alquran.data.user.TasbihSession
 import com.alquran.data.user.UserDatabase
 import com.alquran.data.user.VocabState
+import com.alquran.data.user.ZakatRecord
+import com.alquran.domain.GuideRules
 import com.alquran.domain.Recall
 import com.alquran.domain.ReviewState
 import com.alquran.domain.Spacing
@@ -24,6 +28,8 @@ import java.time.LocalDate
 data class Backup(
     val format: Int = 1, val app: String = "AL-QURAN", val settings: Settings, val bookmarks: List<Bookmark>, val favorites: List<Favorite>, val readings: List<Reading>, val ayahRead: List<AyahRead>,
     val tasbih: List<TasbihSession>, val dhikrProgress: List<DhikrProgress>, val memos: List<Memo>, val vocab: List<VocabState>, val quiz: List<QuizResult>, val lessons: List<LessonDone>,
+    // Absents des sauvegardes de la version 1.0 : une liste vide permet de les relire.
+    val guideProgress: List<GuideProgress> = emptyList(), val guideResults: List<GuideResult> = emptyList(), val zakat: List<ZakatRecord> = emptyList(),
 )
 
 /** Données personnelles : elles restent sur l'appareil. */
@@ -62,8 +68,15 @@ class UserRepository(private val db: UserDatabase, private val settings: Setting
     suspend fun saveQuiz(kind: String, correct: Int, total: Int) { dao.add(QuizResult(kind = kind, correct = correct, total = total, day = today(), at = now())) }
     suspend fun lessonDone(id: String) = dao.put(LessonDone(id, now()))
 
+    suspend fun checkGuide(step: String, item: Int, done: Boolean) = if (done) dao.putGuide(listOf(GuideProgress(step, item, now()))) else { dao.removeGuide(step, item) }
+    /** Valide l'étape et toutes ses actions. */
+    suspend fun validateGuide(step: String, actions: Int) = dao.putGuide(((0 until actions) + GuideRules.STEP).map { GuideProgress(step, it, now()) })
+    suspend fun saveGuideResult(kind: String, module: String, step: String, correct: Int, total: Int) { dao.add(GuideResult(kind = kind, module = module, step = step, correct = correct, total = total, at = now())) }
+    suspend fun saveZakat(kind: String, status: String, currency: String, base: String, nisab: String, due: String, detail: String): Long = dao.add(ZakatRecord(kind = kind, status = status, currency = currency, base = base, nisab = nisab, due = due, detail = detail, at = now()))
+
     suspend fun export(): String = json.encodeToString(Backup.serializer(), Backup(settings = settings.get(), bookmarks = dao.allBookmarks(), favorites = dao.allFavorites(), readings = dao.allReadings(), ayahRead = dao.allRead(),
-        tasbih = dao.allTasbih(), dhikrProgress = dao.allProgress(), memos = dao.allMemos(), vocab = dao.allVocab(), quiz = dao.allQuiz(), lessons = dao.allLessons()))
+        tasbih = dao.allTasbih(), dhikrProgress = dao.allProgress(), memos = dao.allMemos(), vocab = dao.allVocab(), quiz = dao.allQuiz(), lessons = dao.allLessons(),
+        guideProgress = dao.allGuideProgress(), guideResults = dao.allGuideResults(), zakat = dao.allZakat()))
 
     /** Remplace les données actuelles par celles du fichier. Le fichier est entièrement validé avant toute écriture. */
     suspend fun import(text: String) {
@@ -75,6 +88,7 @@ class UserRepository(private val db: UserDatabase, private val settings: Setting
             db.clearPersonal()
             dao.putBookmarks(b.bookmarks); dao.putFavorites(b.favorites); dao.putReadings(b.readings); b.ayahRead.chunked(500).forEach { dao.read(it) }
             dao.putTasbih(b.tasbih); dao.putProgress(b.dhikrProgress); dao.putMemos(b.memos); dao.putVocab(b.vocab); dao.putQuiz(b.quiz); dao.putLessons(b.lessons)
+            dao.putGuide(b.guideProgress); dao.putGuideResults(b.guideResults); dao.putZakat(b.zakat)
         }
         settings.update { b.settings.copy(onboarded = true) }
     }

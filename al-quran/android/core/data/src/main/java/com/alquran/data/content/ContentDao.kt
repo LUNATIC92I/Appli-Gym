@@ -10,6 +10,8 @@ data class DhikrRow(
 data class CategoryRow(val id: String, val kind: String, val titleFr: String, val titleAr: String, val count: Int)
 data class TextRow(val ayah: Int, val text: String, val notes: String)
 
+data class StepCount(val step: String, val count: Int)
+
 @Dao
 interface ContentDao {
     @Query("SELECT * FROM source ORDER BY position") suspend fun sources(): List<SourceEntity>
@@ -46,6 +48,15 @@ interface ContentDao {
     @Query("SELECT DISTINCT t.* FROM topic t JOIN topic_ref r ON r.topic = t.id WHERE r.kind = 'ayah' AND :ayah BETWEEN r.a AND r.b ORDER BY t.category, t.position")
     suspend fun topicsForAyah(ayah: Int): List<TopicEntity>
     @Query("SELECT * FROM hadith WHERE id IN (:ids)") suspend fun hadiths(ids: List<Int>): List<HadithEntity>
+
+    @Query("SELECT * FROM guide_module ORDER BY position") suspend fun guideModules(): List<GuideModuleEntity>
+    @Query("SELECT s.* FROM guide_step s JOIN guide_module m ON m.id = s.module ORDER BY m.position, s.position") suspend fun guideSteps(): List<GuideStepEntity>
+    @Query("SELECT * FROM guide_block WHERE step = :step ORDER BY position") suspend fun guideBlocks(step: String): List<GuideBlockEntity>
+    @Query("SELECT step, COUNT(*) AS count FROM guide_block WHERE kind = 'action' GROUP BY step") suspend fun guideActions(): List<StepCount>
+    @Query("SELECT * FROM guide_school WHERE step = :step ORDER BY position") suspend fun guideSchools(step: String): List<GuideSchoolEntity>
+    @Query("SELECT * FROM guide_quiz WHERE module = :module ORDER BY id") suspend fun guideQuiz(module: String): List<GuideQuizEntity>
+    @Query("SELECT * FROM citation WHERE id IN (:ids)") suspend fun citations(ids: List<String>): List<CitationEntity>
+    @Query("SELECT topic FROM guide_fts WHERE guide_fts MATCH :q ORDER BY rowid LIMIT :limit") suspend fun searchGuide(q: String, limit: Int): List<String>
 
     @Query("SELECT * FROM vocab ORDER BY id") suspend fun vocab(): List<VocabEntity>
     @Query("SELECT * FROM city WHERE search LIKE :prefix || '%' OR search LIKE '% ' || :prefix || '%' ORDER BY population DESC LIMIT 40") suspend fun cities(prefix: String): List<CityEntity>

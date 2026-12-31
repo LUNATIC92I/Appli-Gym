@@ -1,0 +1,67 @@
+# recueil:numéro|premiers mots|derniers mots|sens en français (paraphrase de la rédaction)
+bukhari:1|إنما الأعمال بالنيات|ما نوى|Les actes ne valent que par les intentions, et chacun n'obtient que ce qu'il a eu l'intention de faire.
+bukhari:8|بني الإسلام على خمس|وصوم رمضان|L'islam est bâti sur cinq piliers : l'attestation qu'il n'y a de divinité qu'Allah et que Muhammad est Son messager, l'accomplissement de la prière, le versement de la zakat, le Hajj et le jeûne de Ramadan.
+bukhari:162|إذا توضأ أحدكم|باتت يده|Celui qui fait ses ablutions aspire l'eau par le nez puis la rejette. Celui qui se réveille se lave la main avant de la plonger dans l'eau de ses ablutions, car il ne sait pas où elle a passé la nuit.
+bukhari:185|فدعا بماء|غسل رجليه|Abdullah ibn Zayd montra les ablutions du Prophète ﷺ : il se lava les mains, se rinça la bouche et le nez, se lava le visage trois fois, les bras deux fois jusqu'aux coudes, passa les deux mains sur la tête de l'avant vers la nuque puis revint au point de départ, et se lava les pieds.
+bukhari:306|إنما ذلك عرق|وصلي|À une femme dont le sang ne s'arrêtait pas, le Prophète ﷺ dit que c'était un saignement et non des règles : elle délaisse la prière pendant la durée de ses règles, puis se lave du sang et prie.
+bukhari:321|أتجزي إحدانا|فلا نفعله|Aïcha indiqua que les femmes, du temps du Prophète ﷺ, avaient leurs règles et ne recevaient pas l'ordre de rattraper les prières manquées.
+bukhari:335|وجعلت لي الأرض|فليصل|La terre a été faite pour moi lieu de prière et moyen de purification : que celui que l'heure de la prière atteint prie donc.
+bukhari:338|إنما كان يكفيك هكذا|وجهه وكفيه|Il te suffisait de faire ainsi : le Prophète ﷺ frappa la terre de ses deux paumes, souffla dessus, puis les passa sur son visage et ses mains.
+bukhari:528|أرأيتم لو أن نهرا|الخطايا|Les cinq prières sont comparées à une rivière devant la porte où l'on se laverait cinq fois par jour : par elles, Allah efface les péchés.
+bukhari:756|لا صلاة لمن|الكتاب|Pas de prière pour celui qui ne récite pas l'ouverture du Livre.
+bukhari:1253|اغسلنها ثلاثا|فآذنني|Aux femmes qui lavaient sa fille défunte, le Prophète ﷺ dit : lavez-la trois fois, cinq fois ou davantage si vous le jugez utile, avec de l'eau et du jujubier, mettez du camphre dans le dernier lavage, et prévenez-moi quand vous aurez fini.
+bukhari:1265|اغسلوه بماء وسدر|ملبيا|Au sujet d'un pèlerin mort en état d'Ihram : lavez-le avec de l'eau et du jujubier, enveloppez-le dans deux étoffes, ne le parfumez pas et ne lui couvrez pas la tête, car il sera ressuscité en prononçant la Talbiyah.
+bukhari:1335|صليت خلف ابن عباس رضي الله عنهما على جنازة|سنة|Ibn 'Abbas récita la Fatiha dans la prière funéraire et dit : je l'ai fait pour que l'on sache que c'est une sunna.
+bukhari:1343|وأمر بدفنهم|يصل عليهم|Le Prophète ﷺ ordonna d'enterrer les martyrs d'Uhud avec leur sang : ils ne furent pas lavés et il n'accomplit pas la prière sur eux.
+bukhari:1395|ادعهم إلى شهادة|على فقرائهم|Envoyant Mu'adh au Yémen, le Prophète ﷺ lui demanda d'appeler d'abord à l'attestation de foi, puis d'enseigner les cinq prières, puis une aumône prise sur les biens des riches et rendue aux pauvres.
+bukhari:1503|فرض رسول الله|إلى الصلاة|Le Prophète ﷺ a rendu obligatoire la zakat al-Fitr, un sa' de dattes ou un sa' d'orge, pour tout musulman, homme ou femme, petit ou grand, et a ordonné de la verser avant que les gens ne sortent pour la prière.
+bukhari:1506|كنا نخرج زكاة الفطر|زبيب|Nous versions pour la zakat al-Fitr un sa' de nourriture, d'orge, de dattes, de fromage séché ou de raisins secs.
+bukhari:1511|وكانوا يعطون قبل الفطر|يومين|Les Compagnons la donnaient un jour ou deux avant la fête.
+bukhari:1524|وقت لأهل المدينة|من مكة|Le Prophète ﷺ a fixé les Miqat : Dhu al-Hulayfa pour Médine, al-Juhfa pour le Cham, Qarn al-Manazil pour le Najd, Yalamlam pour le Yémen. Ils valent pour ces habitants et pour quiconque y passe en voulant le Hajj ou la Oumrah. Celui qui est en deçà part de chez lui, et les gens de La Mecque depuis La Mecque.
+bukhari:1597|إني أعلم أنك حجر|ما قبلتك|Omar dit à la Pierre noire : je sais que tu es une pierre qui ne nuit ni ne profite, et si je n'avais pas vu le Prophète ﷺ t'embrasser, je ne t'aurais pas embrassée.
+bukhari:1613|طاف النبي|وكبر|Le Prophète ﷺ tourna autour de la Maison sur un chameau, et chaque fois qu'il arrivait au coin, il le désignait avec un objet et disait Allahu akbar.
+bukhari:1679|إن رسول الله صلى الله عليه وسلم أذن للظعن|للظعن|Asma quitta Muzdalifah après le coucher de la lune et expliqua que le Prophète ﷺ l'avait permis aux femmes.
+bukhari:1683|إن هاتين الصلاتين|هذه الساعة|À Muzdalifah, le Maghrib et l'Isha sont déplacés de leur heure habituelle : les gens n'y arrivent qu'à la nuit, et la prière de l'aube s'y fait dès son début.
+bukhari:1727|اللهم ارحم المحلقين|قال والمقصرين|Le Prophète ﷺ invoqua à plusieurs reprises la miséricorde pour ceux qui se rasent, puis y ajouta ceux qui raccourcissent leurs cheveux.
+bukhari:1751|كان يرمي الجمرة الدنيا|يفعله|Ibn Omar lapidait la petite stèle avec sept cailloux en disant Allahu akbar à chacun, s'avançait et invoquait longuement, mains levées, face à la Qibla ; il faisait de même à la stèle moyenne, puis lapidait celle d'al-'Aqaba sans s'y arrêter. Il dit : c'est ainsi que j'ai vu faire le Prophète ﷺ.
+bukhari:1784|أمره أن يردف عائشة|التنعيم|Le Prophète ﷺ ordonna à Abd ar-Rahman ibn Abi Bakr d'emmener Aïcha et de lui faire accomplir la Oumrah depuis at-Tan'im.
+bukhari:1862|لا تسافر المرأة|محرم|La femme ne voyage qu'avec un proche parent.
+muslim:82|إن بين الرجل|ترك الصلاة|Entre l'homme et l'associationnisme et la mécréance, il y a l'abandon de la prière.
+muslim:224|لا تقبل صلاة|طهور|Aucune prière n'est acceptée sans purification.
+muslim:316|كان رسول الله صلى الله عليه وسلم إذا اغتسل|أصول الشعر|Pour l'impureté majeure, le Prophète ﷺ commençait par se laver les mains, versait l'eau de la droite sur la gauche pour laver ses parties intimes, faisait les ablutions de la prière, puis faisait pénétrer l'eau avec les doigts jusqu'à la racine des cheveux.
+muslim:332|تأخذ إحداكن ماءها|فتطهر بها|Pour le bain de fin de règles : prendre de l'eau et du jujubier, bien se purifier, verser l'eau sur la tête en frottant jusqu'aux racines, verser l'eau sur le corps, puis se purifier avec un morceau d'étoffe parfumé de musc.
+muslim:360|أأتوضأ من لحوم الغنم|نعم فتوضأ من لحوم الإبل|Interrogé sur la viande de mouton, le Prophète ﷺ laissa le choix de refaire les ablutions. Pour la viande de chameau, il répondit : oui, fais les ablutions.
+muslim:612|إذا صليتم الفجر|نصف الليل|Le Prophète ﷺ a indiqué la fin du temps de chacune des cinq prières : le lever du soleil pour Fajr, l'entrée du Asr pour Dhuhr, le jaunissement du soleil pour Asr, la disparition de la lueur du crépuscule pour Maghrib, et la moitié de la nuit pour Isha.
+muslim:943|إذا كفن أحدكم|كفنه|Lorsque l'un de vous enveloppe son frère dans le linceul, qu'il le fasse avec soin.
+muslim:947|ما من ميت|شفعوا فيه|Tout défunt sur lequel prie un groupe de cent musulmans intercédant tous en sa faveur voit leur intercession acceptée.
+muslim:979|ليس فيما دون خمسة|أواق صدقة|Il n'y a pas de zakat en dessous de cinq wasq de récoltes, de cinq chameaux, ni de cinq onces d'argent.
+muslim:987|ما من صاحب ذهب|من نار|Celui qui possède de l'or ou de l'argent et n'en acquitte pas le droit verra ces biens changés pour lui en plaques de feu au Jour de la résurrection.
+muslim:1141|أيام التشريق|وشرب|Les jours de Tashriq sont des jours où l'on mange et où l'on boit.
+muslim:1218|لبيك اللهم لبيك لبيك لا شريك لك|والملك لا شريك لك|Le Prophète ﷺ éleva la voix pour l'Unicité par les paroles de la Talbiyah.
+muslim:1218b|حتى إذا أتينا البيت معه|وبين البيت|Arrivé à la Maison, le Prophète ﷺ toucha le coin, pressa le pas trois tours et marcha quatre tours, puis il avança vers la station d'Ibrahim et récita : « Prenez la station d'Ibrahim pour lieu de prière. »
+muslim:1218c|فلما دنا من الصفا|فبدأ بالصفا|Près de Safa, le Prophète ﷺ récita : « Safa et Marwa font partie des rites d'Allah » et dit : je commence par ce par quoi Allah a commencé.
+muslim:1218d|فلما كان يوم التروية|طلعت الشمس|Le jour de Tarwiyah, ils se rendirent à Mina en état d'Ihram pour le Hajj. Le Prophète ﷺ y pria Dhuhr, Asr, Maghrib, Isha et Fajr, puis attendit que le soleil soit levé.
+muslim:1218e|نحرت ها هنا|وجمع كلها موقف|J'ai sacrifié ici, mais tout Mina est lieu de sacrifice. J'ai stationné ici, mais tout Arafat est lieu de station, et tout Muzdalifah est lieu de station.
+muslim:1297|لتأخذوا مناسككم|حجتي هذه|Le jour du sacrifice, le Prophète ﷺ dit : apprenez de moi vos rites, car je ne sais pas si je ferai un autre Hajj après celui-ci.
+muslim:1299|رمى رسول الله|زالت الشمس|Le Prophète ﷺ lapida la stèle le jour du sacrifice dans la matinée, et les jours suivants après que le soleil eut passé le zénith.
+muslim:1305|أن رسول الله صلى الله عليه وسلم أتى منى|الأيسر|Arrivé à Mina, le Prophète ﷺ lapida la stèle, gagna son campement, sacrifia, puis se fit raser en présentant le côté droit puis le gauche.
+muslim:1306|فما سئل رسول الله|ولا حرج|Interrogé sur ce qui avait été avancé ou retardé parmi les rites de ce jour, le Prophète ﷺ répondait chaque fois : fais-le, il n'y a pas de mal.
+muslim:1348|ما من يوم أكثر|يوم عرفة|Il n'est pas de jour où Allah affranchisse du Feu plus de serviteurs que le jour d'Arafat.
+muslim:1350|من أتى هذا البيت|ولدته أمه|Celui qui vient à cette Maison sans propos ni acte charnel et sans désobéissance revient comme au jour où sa mère l'a mis au monde.
+abudawud:135|فدعا بماء في إناء|هكذا الوضوء|Le Prophète ﷺ se lava les mains, le visage puis les avant-bras trois fois, passa la main sur la tête, mit les index dans ses oreilles en passant les pouces sur leur face externe, puis se lava les pieds, et dit : ainsi sont les ablutions.
+abudawud:332|الصعيد الطيب|خير|La terre pure purifie le musulman, même pendant dix ans. Quand tu trouves l'eau, fais-la passer sur ta peau, cela est meilleur.
+abudawud:334|احتلمت في ليلة باردة|ولم يقل شيئا|Par une nuit très froide, 'Amr ibn al-'As craignit pour sa vie, remplaça le bain par le Tayammum et dirigea la prière. Informé, le Prophète ﷺ sourit et ne lui fit pas de reproche.
+abudawud:1564|ما بلغ أن تؤدى زكاته|بكنز|Interrogé par Umm Salama sur ses bijoux en or, le Prophète ﷺ dit : ce qui atteint le montant soumis à la zakat et dont la zakat est versée n'est pas un trésor thésaurisé.
+abudawud:1573|فإذا كانت لك مائتا درهم|فبحساب ذلك|Deux cents dirhams possédés durant une année lunaire donnent lieu à cinq dirhams. Rien n'est dû sur l'or avant vingt dinars : possédés une année, ils donnent lieu à un demi-dinar, et le surplus se compte à proportion.
+abudawud:1609|فرض رسول الله|من الصدقات|Le Prophète ﷺ a prescrit la zakat al-Fitr pour purifier le jeûneur des paroles vaines et inconvenantes et pour nourrir les pauvres. Versée avant la prière, elle est une zakat acceptée. Versée après, elle est une simple aumône.
+abudawud:1814|أتاني جبريل|بالإهلال|Gabriel est venu m'ordonner de demander à mes Compagnons d'élever la voix en prononçant la Talbiyah.
+abudawud:1884|أن رسول الله|اليسرى|Le Prophète ﷺ et ses Compagnons firent la Oumrah depuis al-Ji'rana : ils pressèrent le pas autour de la Maison, le vêtement passé sous l'aisselle droite et rejeté sur l'épaule gauche.
+abudawud:3141|لو استقبلت من أمري|إلا نساؤه|Aïcha a dit : si c'était à refaire, seules ses épouses auraient lavé le Prophète ﷺ.
+abudawud:3194|فقام عند رأسه|قال نعم|Anas se plaça au niveau de la tête pour prier sur un homme et prononça quatre Takbir. Pour une femme, il se plaça au niveau des hanches. Il confirma que le Prophète ﷺ priait ainsi.
+abudawud:3199|إذا صليتم على الميت|الدعاء|Lorsque vous priez sur le défunt, soyez sincères dans l'invocation que vous faites pour lui.
+abudawud:3201|اللهم اغفر لحينا وميتنا|ولا تضلنا بعده|Priant sur un défunt, le Prophète ﷺ demanda pardon pour les vivants et les morts, petits et grands, hommes et femmes, présents et absents, puis dit : ô Allah, ne nous prive pas de sa récompense et ne nous égare pas après lui.
+abudawud:3221|استغفروا لأخيكم|يسأل|Après un enterrement, le Prophète ﷺ disait : demandez pardon pour votre frère et implorez pour lui la fermeté, car il est à présent interrogé.
+tirmidhi:889|الحج عرفة|أدرك الحج|Le Hajj, c'est Arafat. Celui qui y vient la nuit de Muzdalifah avant le lever de l'aube a atteint le Hajj.
+ibnmajah:1792|لا زكاة في مال|الحول|Pas de zakat sur un bien avant qu'une année lunaire ne se soit écoulée.
+nasai:1989|السنة في الصلاة على الجنازة|الآخرة|La sunna dans la prière funéraire est de réciter la Fatiha à voix basse après le premier Takbir, puis de prononcer trois autres Takbir, le salut venant après le dernier.
+nasai:3057|هات القط لي|في الدين|Le matin d'al-'Aqaba, le Prophète ﷺ demanda des cailloux de la taille de ceux que l'on lance entre deux doigts et dit : avec des cailloux comme ceux-ci, et gardez-vous de l'exagération en religion.

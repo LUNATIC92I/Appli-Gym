@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.alquran.domain.Method
 import com.alquran.domain.Prayer
+import com.alquran.domain.School
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -30,6 +31,8 @@ data class Settings(
     // Tous les rappels sont désactivés tant que la personne ne les choisit pas.
     val prayerAlerts: Set<Prayer> = emptySet(), val preMinutes: Int = 0, val readingAt: Int? = null, val morningAt: Int? = null, val eveningAt: Int? = null,
     val vibrate: Boolean = true,
+    /** Guide pratique. [school] : null affiche les quatre écoles sans préférence. [currency] : vide tant que rien n'est choisi. */
+    val school: School? = null, val currency: String = "",
 )
 
 private val Context.store: DataStore<Preferences> by preferencesDataStore("settings")

@@ -203,6 +203,7 @@ private fun QuickAccess(hour: Int, go: (Any) -> Unit) {
         Triple(R.drawable.ic_menu_book, t(R.string.quran), QuranRoute as Any), Triple(R.drawable.ic_misbaha, t(if (evening) R.string.evening_zikr else R.string.morning_zikr), DhikrListRoute(if (evening) "zikr_soir" else "zikr_matin")),
         Triple(R.drawable.ic_front_hand, t(R.string.duas), ZikrRoute(1)), Triple(R.drawable.ic_restart_alt, t(R.string.tasbih), TasbihRoute(0)),
         Triple(R.drawable.ic_star, t(R.string.wonders_short), TopicsRoute("wonder")), Triple(R.drawable.ic_history_edu, t(R.string.history), TopicsRoute("history")),
+        Triple(R.drawable.ic_auto_stories, t(R.string.guide_short), GuideRoute), Triple(R.drawable.ic_g_kaaba, t(R.string.hajj), GuideModuleRoute("hajj")), Triple(R.drawable.ic_g_scale, t(R.string.zakat), ZakatRoute()),
     )
     items.chunked(3).forEachIndexed { i, row ->
         if (i > 0) Gap(10.dp)

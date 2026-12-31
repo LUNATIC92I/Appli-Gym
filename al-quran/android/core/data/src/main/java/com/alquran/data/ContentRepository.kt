@@ -9,9 +9,17 @@ import com.alquran.data.content.HadithEntity
 import com.alquran.data.content.TopicEntity
 import com.alquran.domain.Ayah
 import com.alquran.domain.Category
+import com.alquran.domain.Citation
 import com.alquran.domain.City
 import com.alquran.domain.Dhikr
+import com.alquran.domain.GuideHit
+import com.alquran.domain.GuideModule
+import com.alquran.domain.GuideQuestion
+import com.alquran.domain.GuideStep
+import com.alquran.domain.GuideStepDetail
 import com.alquran.domain.Hadith
+import com.alquran.domain.School
+import com.alquran.domain.SchoolViews
 import com.alquran.domain.Integrity
 import com.alquran.domain.SearchText
 import com.alquran.domain.Source
@@ -26,8 +34,8 @@ import kotlinx.coroutines.sync.withLock
 
 data class SearchResults(
     val direct: Verse? = null, val surahs: List<Surah> = emptyList(), val verses: List<Verse> = emptyList(), val verseCount: Int = 0,
-    val dhikr: List<Dhikr> = emptyList(), val topics: List<Topic> = emptyList(), val hadiths: List<Hadith> = emptyList(),
-) { val isEmpty get() = direct == null && surahs.isEmpty() && verses.isEmpty() && dhikr.isEmpty() && topics.isEmpty() && hadiths.isEmpty() }
+    val dhikr: List<Dhikr> = emptyList(), val topics: List<Topic> = emptyList(), val hadiths: List<Hadith> = emptyList(), val guide: List<GuideHit> = emptyList(),
+) { val isEmpty get() = direct == null && surahs.isEmpty() && verses.isEmpty() && dhikr.isEmpty() && topics.isEmpty() && hadiths.isEmpty() && guide.isEmpty() }
 
 /** Accès en lecture au contenu livré avec l'application. Entièrement hors connexion. */
 class ContentRepository(private val dao: ContentDao) {
@@ -69,6 +77,23 @@ class ContentRepository(private val dao: ContentDao) {
         val h = dao.hadiths(refs.filter { it.kind == "hadith" }.map { it.a }).associateBy { it.id }
         return TopicDetail(topic(t), refs.filter { it.kind == "ayah" }.map { verses(it.a, it.b, translation) }, refs.filter { it.kind == "hadith" }.mapNotNull { h[it.a]?.let(::hadith) })
     }
+    suspend fun guideModules(): List<GuideModule> = dao.guideModules().map { GuideModule(it.id, it.icon, it.titleFr, it.titleAr, it.subtitleFr, it.subtitleAr, it.exerciseFr, lines(it.orderFr)) }
+    suspend fun guideSteps(): List<GuideStep> = dao.guideSteps().map { GuideStep(it.id, it.module, it.position, it.titleFr, it.titleAr, it.illustration) }
+    /** Nombre d'actions à cocher par étape. */
+    suspend fun guideActions(): Map<String, Int> = dao.guideActions().associate { it.step to it.count }
+    suspend fun guideQuestions(module: String): List<GuideQuestion> = dao.guideQuiz(module).map { GuideQuestion(it.id, it.step, it.question, it.good, listOf(it.wrong1, it.wrong2), it.explanation) }
+    suspend fun guideStep(id: String, translation: String): GuideStepDetail? {
+        val steps = guideSteps(); val s = steps.firstOrNull { it.id == id } ?: return null
+        val b = dao.guideBlocks(id)
+        fun text(kind: String) = b.filter { it.kind == kind }.map { it.textFr }
+        fun refs(kind: String) = b.filter { it.kind == kind }.map { it.a }
+        val h = dao.hadiths(refs("hadith")).associateBy { it.id }; val keys = b.filter { it.kind == "citation" }.map { it.ref }; val c = dao.citations(keys).associateBy { it.id }
+        return GuideStepDetail(s, guideModules().first { it.id == s.module }, steps.count { it.module == s.module }, text("text"), text("action"), text("condition"), text("error"), text("note"),
+            dhikr(refs("dhikr")), b.filter { it.kind == "ayah" }.map { verses(it.a, it.b, translation) }, refs("hadith").mapNotNull { h[it]?.let(::hadith) },
+            keys.mapNotNull { c[it] }.map { Citation(it.id, it.collection, it.number, it.textAr, it.meaningFr, it.gradeFr, it.gradeAr) },
+            dao.guideSchools(id).map { SchoolViews(it.subjectFr, mapOf(School.HANAFI to it.hanafi, School.MALIKI to it.maliki, School.SHAFII to it.shafii, School.HANBALI to it.hanbali), it.pages) },
+            guideQuestions(s.module).filter { it.step == id })
+    }
     suspend fun hadith(id: Int): Hadith? = dao.hadiths(listOf(id)).firstOrNull()?.let(::hadith)
     /** Verset du jour : tiré, de façon stable pour une date, des passages courts cités dans les sujets de l'application. */
     suspend fun verseOfDay(day: Long, translation: String): Verse {
@@ -99,6 +124,7 @@ class ContentRepository(private val dao: ContentDao) {
         return SearchResults(
             surahs = names, verses = verses(dao.searchAyah(m, 100), translation), verseCount = dao.countAyah(m),
             dhikr = dhikr(dao.searchDhikr(m, 40)), topics = dao.searchTopic(m, 40).mapNotNull { dao.topic(it)?.let(::topic) }, hadiths = dao.searchHadith(m, 40).let { dao.hadiths(it) }.map(::hadith),
+            guide = dao.searchGuide(m, 40).let { ids -> val modules = guideModules().associateBy { it.id }; val steps = guideSteps().associateBy { it.id }; ids.mapNotNull { steps[it] }.map { s -> modules.getValue(s.module).let { GuideHit(s, it.titleFr, it.titleAr) } } },
         )
     }
 

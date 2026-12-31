@@ -1,0 +1,150 @@
+@@lavage|shroud|Le lavage mortuaire|غسل الميت|Laver et envelopper le défunt avec dignité|تجهيز الميت بكرامة
+o: Remettez dans l'ordre les étapes du lavage mortuaire|Préparer le lieu et le matériel|Couvrir l'intimité du défunt|Nettoyer les parties intimes avec un gant|Faire les ablutions du défunt|Laver la tête, puis le côté droit et le côté gauche|Verser une dernière eau mêlée de camphre|Sécher le corps|Envelopper dans le linceul
+@lavage_01|Préparer le lieu et le matériel|تجهيز المكان والأدوات|m_table
+x: Laver le défunt musulman est un devoir collectif : lorsque quelques personnes s'en chargent, les autres en sont dispensées. On choisit un lieu fermé, propre et à l'abri des regards.
+a: Prévoyez une table ou un support surélevé, légèrement incliné pour l'écoulement de l'eau.
+a: Réunissez de l'eau, du jujubier (sidr) ou du savon doux, du camphre, des gants, des tissus, des serviettes et le linceul.
+a: Portez des protections adaptées : gants, blouse, masque si nécessaire.
+a: Accomplissez d'abord les démarches exigées par la loi : constat du décès et autorisations.
+c: Le décès doit être constaté officiellement avant toute préparation.
+e: Laisser entrer des personnes qui n'ont pas de rôle dans le lavage.
+n: Cette page prépare et accompagne. Elle ne remplace pas la présence d'une personne formée.
+s: bukhari:1253
+h: 3180
+q: Quel est le statut du lavage du défunt musulman ?|Un devoir collectif|Un acte facultatif|Une obligation pour chaque musulman|Il suffit que quelques personnes l'accomplissent pour que les autres en soient dispensées.
+@lavage_02|Respecter la dignité du défunt|احترام كرامة الميت|m_dignity
+x: Le corps du défunt garde son honneur. On le traite avec la douceur que l'on aurait pour une personne vivante. Ce que l'on voit pendant le lavage reste confidentiel.
+a: Fermez les yeux du défunt avec douceur et invoquez en sa faveur.
+a: Parlez à voix basse et limitez-vous à ce qui est utile.
+a: Taisez tout défaut observé.
+c: Aucune photo, aucun enregistrement, aucun récit de ce qui a été vu.
+e: Manipuler le corps avec brusquerie.
+e: Commenter l'apparence du défunt.
+h: 6402;5364
+d: 5400
+q: Que fait le laveur s'il voit un défaut sur le corps ?|Il le garde secret|Il en informe la famille|Il le note|Le hadith cité promet le pardon à celui qui lave un mort et cache ce qu'il a vu.
+@lavage_03|Qui peut laver le défunt|من يغسل الميت|m_people
+x: Les hommes lavent les hommes et les femmes lavent les femmes. Un jeune enfant peut être lavé par un homme ou par une femme. Entre époux, les écoles divergent sur un point.
+a: Choisissez une personne de confiance, qui connaît les règles du lavage.
+a: Limitez l'équipe au laveur et à ceux qui l'aident.
+c: Le laveur est musulman, doué de raison et digne de confiance.
+c: Sans personne du même sexe, ni conjoint, ni proche parent, on recourt au Tayammum selon les modalités de chaque école.
+e: Confier le lavage à une personne qui en ignore les règles sans l'accompagner.
+s: abudawud:3141
+h: 6402
+f: Lavage entre époux|L'épouse peut laver son mari, le mari ne lave pas son épouse|Permis dans les deux sens|Permis dans les deux sens|Permis dans les deux sens|458-459
+q: Selon les quatre écoles, une épouse peut-elle laver son mari défunt ?|Oui|Non|Seulement avec un autre homme|La divergence porte sur le lavage de l'épouse par son mari, que les hanafites n'admettent pas.
+@lavage_04|Préparer le corps|تهيئة الجسد|m_table
+x: On installe le défunt sur le support, on détend doucement ses membres et on retire ses vêtements en maintenant le corps couvert.
+a: Posez un grand tissu sur le corps avant de retirer les vêtements.
+a: Retirez les vêtements par-dessous le tissu, en les découpant si nécessaire.
+a: Ôtez bijoux et accessoires, et remettez-les à la famille.
+e: Forcer une articulation raidie.
+n: Se couper ou raser les poils, les cheveux et les ongles du défunt est déconseillé par la majorité des écoles. Les hanbalites admettent les ongles et la moustache s'ils sont longs.
+h: 10962
+q: Comment retire-t-on les vêtements ?|Sous un tissu qui couvre le corps|En découvrant tout le corps|On ne les retire jamais|La nudité du défunt reste protégée pendant toute la préparation.
+@lavage_05|Protéger l'intimité|ستر العورة|m_cover
+x: La zone comprise entre le nombril et les genoux reste couverte pendant tout le lavage. Le laveur n'y porte pas le regard et ne la touche jamais à main nue.
+a: Gardez un tissu épais, du nombril aux genoux, du début à la fin.
+a: Portez un gant ou enroulez un tissu autour de votre main.
+a: Détournez le regard.
+c: Couvrir l'intimité est obligatoire.
+e: Employer un tissu qui devient transparent une fois mouillé.
+h: 6402
+q: Comment lave-t-on les parties intimes du défunt ?|Avec un gant ou un tissu, sous la couverture|À main nue|On ne les lave pas|Le contact direct et le regard sont interdits.
+@lavage_06|Nettoyer le corps|تنظيف الجسد|m_water
+x: Avant le lavage rituel, on élimine les impuretés. On relève légèrement le buste et on presse doucement le ventre pour faire sortir ce qui peut l'être, puis on nettoie avec un tissu.
+a: Soulevez doucement le buste, soutenez la tête et le dos.
+a: Pressez le ventre avec légèreté, sauf pour une femme enceinte.
+a: Lavez les parties intimes avec un gant, puis changez de gant.
+a: Nettoyez les dents et les narines avec un tissu humide.
+e: Appuyer fortement sur le ventre.
+e: Utiliser une eau trop chaude.
+n: Le détail de ces gestes figure dans al-Jazîrî, vol. 1, p. 460-464.
+s: bukhari:1253
+q: Pour qui ne presse-t-on pas le ventre ?|La femme enceinte|L'homme âgé|Le jeune adulte|Les juristes l'excluent expressément.
+@lavage_07|Faire les ablutions du défunt|وضوء الميت|m_water
+x: On fait au défunt les ablutions de la prière, en commençant par les membres de droite.
+a: Lavez le visage, puis les bras en commençant par le droit.
+a: Passez la main humide sur la tête, puis lavez les pieds.
+a: Pour la bouche et le nez, suivez votre école.
+e: Verser de l'eau dans la bouche ou le nez sans précaution.
+s: bukhari:1253
+f: Rincer la bouche et le nez|Non, on les essuie avec un tissu|Oui, tête légèrement inclinée|Oui|Non, on les essuie avec un tissu|460-464
+q: Par quel côté commence-t-on ?|Le côté droit|Le côté gauche|Indifférent|Le Prophète ﷺ demanda aux femmes lavant sa fille de commencer par la droite et par les membres des ablutions.
+@lavage_08|Laver le corps|غسل الجسد|m_wash
+x: On lave la tête et la barbe avec une eau mêlée de jujubier ou de savon doux, puis le côté droit et le côté gauche. L'obligation est accomplie par un lavage complet. Trois lavages sont recommandés.
+a: Lavez la tête, puis la barbe s'il y en a une.
+a: Inclinez le corps sur le côté gauche pour laver le côté droit, du cou aux pieds, dos compris.
+a: Inclinez-le sur le côté droit pour laver le côté gauche.
+a: Faites trois lavages, davantage si nécessaire, en terminant sur un nombre impair.
+c: Une fois au moins, l'eau atteint tout le corps.
+e: Retourner le défunt face contre le support.
+e: Poursuivre les lavages sans nécessité.
+s: bukhari:1253
+f: Intention du laveur|Non exigée pour la validité|Non exigée|Recommandée|Condition de validité|463-466
+q: Combien de lavages sont obligatoires ?|Un seul lavage complet|Trois|Sept|Un lavage couvrant tout le corps suffit. Répéter jusqu'à un nombre impair relève de la Sunna.
+@lavage_09|Le camphre dans le dernier lavage|الكافور في الغسلة الأخيرة|m_camphor
+x: On ajoute un peu de camphre à l'eau du dernier lavage. Cette pratique vient d'un ordre du Prophète ﷺ donné aux femmes qui lavaient sa fille.
+a: Diluez une petite quantité de camphre dans la dernière eau.
+a: Versez-la sur l'ensemble du corps.
+c: Le défunt en état d'Ihram n'est pas parfumé, selon les chaféites et les hanbalites.
+e: Mettre du camphre dès le premier lavage.
+s: bukhari:1253;bukhari:1265
+q: Dans quelle eau met-on le camphre ?|Celle du dernier lavage|Celle du premier lavage|Celle des ablutions|C'est la consigne donnée dans le hadith d'Umm 'Atiyya.
+@lavage_10|Sécher le corps|تجفيف الجسد|m_towel
+x: On sèche le corps avec un linge propre afin que le linceul ne soit pas mouillé. Le tissu qui couvre l'intimité est remplacé par un tissu sec sans la découvrir.
+a: Séchez doucement, du haut vers le bas.
+a: Remplacez le tissu mouillé en glissant le tissu sec par-dessus.
+a: Les cheveux d'une femme peuvent être disposés en trois tresses.
+c: Si une impureté sort après le lavage, on la nettoie. Seuls les hanbalites demandent de recommencer le lavage, jusqu'à sept fois.
+e: Frotter la peau.
+s: bukhari:1253
+q: Pourquoi sèche-t-on le corps ?|Pour ne pas mouiller le linceul|Pour le parfumer|Parce que c'est une condition du lavage|Le séchage protège le linceul et relève des actes recommandés.
+@lavage_11|Préparer le linceul|تجهيز الكفن|m_shroud
+x: Le linceul, ou kafan, est un devoir collectif. Un seul tissu couvrant tout le corps suffit à l'obligation. La Sunna est d'en employer trois pour l'homme, blancs, simples et propres.
+a: Choisissez des tissus blancs, propres et suffisamment larges.
+a: Étendez-les l'un sur l'autre, le plus grand en dessous.
+a: Parfumez-les légèrement, sauf pour un pèlerin en Ihram.
+a: Préparez des bandes de tissu pour nouer aux extrémités.
+c: Le linceul est payé d'abord sur les biens du défunt, avant ses dettes et ses legs.
+e: Rechercher un tissu luxueux.
+e: Employer de la soie pour un homme.
+h: 5319
+s: muslim:943
+q: Combien de tissus furent employés pour le Prophète ﷺ ?|Trois|Un|Sept|Aïcha rapporte trois étoffes blanches du Yémen, sans tunique ni turban.
+@lavage_12|Envelopper le défunt|التكفين|m_wrap
+x: On dépose le défunt sur les tissus, sur le dos, puis on rabat chaque tissu d'un côté et de l'autre.
+a: Déposez le corps avec le tissu qui couvre son intimité.
+a: Rabattez le premier tissu d'un côté puis de l'autre, le côté droit venant par-dessus.
+a: Faites de même avec les autres tissus.
+a: Nouez au-dessus de la tête et sous les pieds, puis au milieu si nécessaire.
+a: Dans la tombe, les liens sont dénoués.
+e: Serrer les liens à l'excès.
+e: Écrire des versets du Coran sur le linceul.
+s: muslim:943
+q: Que recommande le Prophète ﷺ à celui qui enveloppe un défunt ?|De le faire avec soin|De le faire très vite|De choisir un tissu coûteux|« Qu'il le fasse avec soin », selon le hadith rapporté par Muslim.
+@lavage_13|Particularités pour l'homme et la femme|ما يخص الرجل والمرأة|m_shroud
+x: Le lavage est le même. Le linceul diffère : trois tissus pour l'homme selon la pratique la plus connue, cinq pièces pour la femme selon plusieurs écoles.
+a: Homme : trois tissus enveloppants.
+a: Femme : un pagne, une tunique, un voile et deux tissus enveloppants, selon la majorité.
+a: Jeune enfant : un ou plusieurs tissus selon sa taille.
+c: Dans tous les cas, un seul tissu couvrant l'ensemble du corps suffit en cas de nécessité.
+s: bukhari:1253
+h: 5319
+f: Linceul de l'homme|Pagne, tunique et tissu enveloppant|Cinq pièces, turban compris|Trois tissus enveloppants|Trois tissus enveloppants, sans turban|466-469
+f: Linceul de la femme|Cinq pièces|Sept pièces|Cinq pièces|Cinq pièces|466-469
+q: Quel est le minimum obligatoire du linceul ?|Un tissu couvrant tout le corps|Trois tissus|Cinq pièces|Les quantités supérieures relèvent de la recommandation.
+@lavage_14|Situations particulières|حالات خاصة|m_dignity
+x: Certaines situations changent la règle : le martyr mort au combat, le pèlerin en Ihram, l'absence d'eau, le corps très abîmé et l'enfant mort-né.
+a: Martyr du champ de bataille : il n'est pas lavé et il est enterré dans ses vêtements.
+a: Pèlerin en Ihram : pour les chaféites et les hanbalites, il est lavé sans parfum et un homme garde la tête découverte.
+a: Absence d'eau, ou corps que l'eau dégraderait : on verse l'eau sans frotter si c'est possible, sinon on pratique le Tayammum.
+a: Maladie contagieuse ou corps très abîmé : suivez les consignes des autorités sanitaires et l'avis d'une personne qualifiée.
+c: Celui qui meurt noyé, brûlé ou de maladie est récompensé comme martyr, mais il est lavé et enveloppé comme les autres.
+e: Exposer les laveurs à un risque sanitaire réel.
+s: bukhari:1343;bukhari:1265
+h: 3180
+f: Prière sur le martyr du combat|Accomplie|Non accomplie|Non accomplie|Non accomplie|479-480
+f: Enfant mort-né|Lavé si sa forme est constituée|Lavé si la vie était certaine|Lavé si sa forme est constituée|Lavé à partir de quatre mois|457
+q: Que fait-on lorsque l'eau est absente ?|Le Tayammum au défunt|On retarde l'enterrement sans limite|Rien n'est requis|Le Tayammum remplace le lavage en cas d'impossibilité.

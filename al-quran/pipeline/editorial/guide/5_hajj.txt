@@ -1,0 +1,269 @@
+@@hajj|kaaba|Le Hajj|الحج|Le grand pèlerinage en vingt étapes|مناسك الحج في عشرين خطوة
+o: Remettez les rites du Hajj dans l'ordre chronologique|Entrer en Ihram au Miqat|Passer le jour de Tarwiyah à Mina|Stationner à Arafat|Passer la nuit à Muzdalifah|Lapider la stèle d'al-'Aqaba|Accomplir le Tawaf al-Ifadah|Séjourner à Mina les jours de Tashriq|Accomplir le Tawaf al-Wada
+@hajj_01|Préparation spirituelle et matérielle|الاستعداد الروحي والمادي|h_bag
+x: Le Hajj demande une intention sincère, des moyens licites et une bonne connaissance des rites. On part après avoir réglé ses droits envers autrui.
+a: Repentez-vous, remboursez vos dettes exigibles ou obtenez l'accord de vos créanciers.
+a: Rédigez votre testament et laissez à votre famille de quoi vivre.
+a: Financez le voyage avec un argent licite.
+a: Réunissez passeport, visa, autorisation de pèlerinage, vaccins exigés, médicaments et chaussures confortables.
+a: Apprenez les rites avant le départ et choisissez un accompagnateur sérieux.
+c: Suivez les autorisations officielles : elles protègent la sécurité de tous.
+e: Partir en laissant sa famille sans ressources.
+e: Négliger l'apprentissage des rites en comptant sur la foule.
+v: 2:197
+s: muslim:1350;bukhari:1
+q: Quelle est la meilleure provision selon le verset 2:197 ?|La piété|L'argent|La nourriture|Le verset invite à se munir de provisions et rappelle que la meilleure est la piété.
+@hajj_02|Conditions et obligation|شروط الوجوب|h_check
+x: Le Hajj est obligatoire une fois dans la vie pour celui qui en a la capacité. Il est le cinquième pilier de l'islam.
+a: Vérifiez votre capacité physique, financière et la sécurité du trajet.
+a: Accomplissez-le sans tarder lorsque les conditions sont réunies.
+c: Être musulman, pubère, doué de raison, libre et capable.
+c: La capacité comprend les moyens du voyage et l'entretien de la famille pendant l'absence.
+c: Pour la femme, plusieurs écoles exigent la présence d'un mari ou d'un proche parent. Les malikites et les chaféites admettent, sous conditions, un groupe sûr pour le Hajj obligatoire.
+e: S'endetter lourdement pour partir alors que l'obligation n'est pas encore née.
+n: Le Hajj d'un enfant est valable, mais il ne le dispense pas du Hajj obligatoire à l'âge adulte.
+v: 3:97
+s: bukhari:8;bukhari:1862
+f: Délai|À accomplir sans retard|À accomplir sans retard|Peut être différé avec l'intention ferme de l'accomplir|À accomplir sans retard|571-574
+q: Combien de fois le Hajj est-il obligatoire ?|Une fois dans la vie|Chaque année|Tous les dix ans|Le verset 3:97 le lie à la capacité. Au-delà d'une fois, il est surérogatoire.
+@hajj_03|Les types de Hajj|أنواع النسك|h_types
+x: Il existe trois manières d'accomplir le Hajj. Toutes sont valables. Elles diffèrent par la place de la Oumrah et par l'offrande.
+a: Tamattu : Oumrah pendant les mois du Hajj, sortie de l'Ihram, puis nouvel Ihram pour le Hajj le 8 Dhul-Hijja. Une offrande est due.
+a: Qiran : Hajj et Oumrah réunis dans un seul Ihram. Une offrande est due.
+a: Ifrad : Hajj seul. Aucune offrande n'est obligatoire.
+c: Celui qui fait Tamattu ou Qiran sans pouvoir offrir une bête jeûne trois jours pendant le Hajj et sept au retour.
+e: Choisir un type sans savoir ce qu'il implique.
+n: Le Tamattu est la formule la plus répandue parmi les pèlerins venant de loin. Demandez à votre groupe quelle formule il suit.
+v: 2:196
+h: 4537;3067;4529
+f: Type préféré|Qiran|Ifrad|Ifrad|Tamattu|619-624
+q: Quel type comporte une Oumrah, une sortie de l'Ihram, puis le Hajj ?|Tamattu|Ifrad|Qiran|Le mot évoque la facilité dont on profite entre les deux Ihram.
+@hajj_04|Le Miqat et l'entrée en Ihram|الميقات والإحرام|h_miqat
+x: Le Miqat est la limite que le pèlerin ne franchit pas sans être en Ihram. L'Ihram est l'état de sacralisation : il commence par l'intention, et non par le vêtement.
+a: Avant le Miqat, coupez vos ongles, lavez-vous et parfumez votre corps, non vos vêtements.
+a: Homme : portez deux pièces de tissu non cousues, un pagne et un châle, de préférence blancs.
+a: Femme : portez une tenue ample et couvrante, sans gants ni voile ajusté sur le visage.
+a: Formez l'intention du rite choisi et prononcez la Talbiyah.
+a: En avion, préparez-vous avant l'embarquement et entrez en Ihram avant de survoler le Miqat.
+c: L'Ihram est un pilier, ou une condition selon les hanafites.
+c: Celui qui dépasse le Miqat sans Ihram doit y revenir. À défaut, il offre une bête.
+e: Attendre l'aéroport de Djeddah alors que le Miqat a déjà été survolé.
+e: Croire que l'Ihram consiste seulement à changer de vêtement.
+n: Les règles n'empêchent pas une femme d'entrer en Ihram. Elle se lave et accomplit tous les rites, sauf le Tawaf.
+v: 2:197
+s: bukhari:1524
+h: 4544;4532;10010
+q: Quel est le Miqat des habitants de Médine ?|Dhu al-Hulayfa|Yalamlam|Al-Juhfa|Le hadith d'Ibn 'Abbas cite Dhu al-Hulayfa pour Médine.
+@hajj_05|Les interdictions de l'Ihram|محظورات الإحرام|h_forbidden
+x: L'état d'Ihram impose de s'abstenir de certains actes, permis en temps normal, jusqu'à la sortie de la sacralisation.
+a: Ne vous coupez ni cheveux ni ongles et n'utilisez aucun parfum.
+a: Homme : ne portez pas de vêtement ajusté au corps et ne vous couvrez pas la tête.
+a: Femme : ne portez ni gants ni voile attaché sur le visage.
+a: Évitez les relations conjugales et ce qui y mène, les disputes et la chasse du gibier terrestre.
+c: Celui qui enfreint une interdiction par nécessité ou maladie compense par un jeûne de trois jours, la nourriture de six pauvres, ou le sacrifice d'une bête.
+c: Un rapport conjugal avant la première sortie de l'Ihram invalide le Hajj.
+e: Utiliser un savon parfumé ou des lingettes parfumées.
+n: Se laver, changer de tissu, porter une ceinture, une montre ou des lunettes et s'abriter sous un parapluie est permis.
+v: 2:196;2:197;5:95
+h: 4544;4536;10844
+f: Conclure un mariage en Ihram|Admis|Interdit|Interdit|Interdit|582-584
+q: Laquelle de ces choses est interdite en Ihram ?|Se parfumer|Se laver à l'eau|Porter des lunettes|Le parfum est interdit dès l'entrée en Ihram.
+@hajj_06|La Talbiyah et les invocations|التلبية والدعاء|h_talbiya
+x: La Talbiyah est la réponse du pèlerin à l'appel d'Allah. On la répète souvent, surtout en changeant de lieu.
+a: Prononcez la Talbiyah dès l'entrée en Ihram.
+a: Homme : élevez la voix sans excès. Femme : dites-la à voix modérée.
+a: Répétez-la en montant, en descendant, après les prières et en rencontrant un groupe.
+c: Pour le Hajj, elle cesse avec la lapidation de la stèle d'al-'Aqaba selon la majorité. Les malikites l'arrêtent à Arafat.
+e: Réciter en chœur derrière un meneur en croyant que c'est une obligation.
+d: 11500
+s: abudawud:1814;muslim:1218
+q: Que signifie Labbayk ?|Je réponds à Ton appel|Je voyage|Je suis arrivé|La formule exprime la réponse à l'appel d'Allah.
+@hajj_07|L'arrivée à Masjid al-Haram|دخول المسجد الحرام|h_mosque
+x: On entre dans la mosquée sacrée avec humilité, du pied droit, en prononçant les invocations de l'entrée à la mosquée.
+a: Déposez d'abord vos bagages et reposez-vous si vous êtes épuisé.
+a: Faites vos ablutions avant de rejoindre le Tawaf.
+a: Entrez du pied droit avec l'invocation de la mosquée.
+a: Convenez d'un point de rencontre avec vos proches.
+e: Croire qu'il existe une porte obligatoire ou une formule imposée en voyant la Kaaba.
+e: Bousculer les autres.
+d: 1302;1300
+v: 3:96
+h: 3309
+q: De quel pied entre-t-on dans la mosquée ?|Le droit|Le gauche|Indifféremment|On commence par la droite pour ce qui est honorable.
+@hajj_08|Le Tawaf|الطواف|h_tawaf
+x: Le Tawaf consiste à tourner sept fois autour de la Kaaba, celle-ci étant à votre gauche. Chaque tour commence et finit à la Pierre noire. À l'arrivée, il s'agit du Tawaf d'arrivée, ou du Tawaf de la Oumrah en cas de Tamattu.
+a: Homme : dégagez l'épaule droite pour ce Tawaf.
+a: Commencez face à la Pierre noire. Touchez-la si c'est possible sans gêner, sinon désignez-la et dites Allahu akbar.
+a: Homme : pressez le pas pendant les trois premiers tours, puis marchez.
+a: Entre le coin yéménite et la Pierre noire, dites l'invocation du verset 2:201.
+a: Le reste du temps, invoquez et rappelez Allah librement.
+c: Sept tours complets, la Kaaba à gauche, à l'extérieur du Hijr et à l'intérieur de la mosquée.
+c: Être en état de purification. Pour les hanafites, c'est une obligation compensable et non une condition.
+e: Passer à l'intérieur du Hijr : ce tour ne compte pas.
+e: Bousculer pour embrasser la Pierre noire.
+e: Suivre un livret fixant une invocation obligatoire pour chaque tour : aucune n'est rapportée.
+n: Translittération de l'invocation du verset 2:201 : Rabbanâ âtinâ fî d-dunyâ hasanatan wa fî l-âkhirati hasanatan wa qinâ 'adhâba n-nâr.
+d: 52
+v: 22:29;2:201
+s: bukhari:1597;bukhari:1613;abudawud:1884
+h: 3309
+q: De quel côté se trouve la Kaaba pendant le Tawaf ?|À gauche|À droite|Devant|On tourne dans le sens inverse des aiguilles d'une montre.
+@hajj_09|Les deux unités de prière après le Tawaf|ركعتا الطواف|h_maqam
+x: Après le Tawaf, on prie deux unités derrière la station d'Ibrahim si la place le permet, sinon n'importe où dans la mosquée.
+a: Couvrez de nouveau votre épaule droite.
+a: Récitez la sourate al-Kafirun dans la première unité et al-Ikhlas dans la seconde.
+a: Buvez de l'eau de Zamzam.
+e: Prier au milieu du flux des pèlerins en bloquant le passage.
+v: 2:125;109:1-6;112:1-4
+s: muslim:1218b
+h: 4300
+f: Statut|Obligatoire (wajib)|Obligatoire (wajib)|Sunna|Sunna|590-594
+q: Où prie-t-on ces deux unités de préférence ?|Derrière la station d'Ibrahim|Sur Safa|À l'intérieur du Hijr uniquement|Le Prophète ﷺ récita le verset 2:125 en s'y rendant.
+@hajj_10|Le Sa'i entre Safa et Marwa|السعي بين الصفا والمروة|h_sai
+x: Le Sa'i se compose de sept trajets entre Safa et Marwa, en souvenir de Hajar cherchant de l'eau pour son fils Ismaël. L'aller compte pour un trajet et le retour pour un autre.
+a: Commencez à Safa, tournez-vous vers la Kaaba, louez Allah et invoquez.
+a: Marchez vers Marwa. Homme : pressez le pas entre les deux repères verts.
+a: À Marwa, faites comme à Safa. C'est la fin du premier trajet.
+a: Terminez le septième trajet à Marwa.
+c: Il vient après un Tawaf valable, commence à Safa et compte sept trajets.
+c: Les ablutions sont recommandées sans être obligatoires.
+e: Compter l'aller et le retour pour un seul trajet.
+e: Courir sur toute la distance.
+n: En Ifrad et en Qiran, celui qui accomplit le Sa'i après le Tawaf d'arrivée ne le refait pas après le Tawaf al-Ifadah.
+d: 11801
+v: 2:158
+s: muslim:1218c
+h: 8346
+f: Statut du Sa'i|Obligatoire, compensé par une offrande si on l'omet|Pilier|Pilier|Pilier|594-596
+q: Où se termine le septième trajet ?|À Marwa|À Safa|À la Kaaba|On part de Safa : les trajets impairs finissent à Marwa.
+@hajj_11|Le jour de Tarwiyah, 8 Dhul-Hijja|يوم التروية|h_mina
+x: Le 8 Dhul-Hijja, les pèlerins se rendent à Mina. Celui qui fait Tamattu reprend l'Ihram depuis son lieu de séjour.
+a: Entrez en Ihram pour le Hajj si vous en étiez sorti.
+a: Rejoignez Mina et priez-y Dhuhr, Asr, Maghrib, Isha et Fajr, à leur heure, les prières de quatre unités étant réduites à deux.
+a: Passez la nuit à Mina.
+c: Ce séjour est une sunna : l'omettre n'invalide pas le Hajj.
+e: S'épuiser ce jour-là en visites, au détriment du jour d'Arafat.
+s: muslim:1218d
+d: 11500
+q: Que fait-on le 8 Dhul-Hijja ?|On se rend à Mina|On lapide les stèles|On accomplit le Tawaf d'adieu|Le Prophète ﷺ y pria cinq prières avant de partir pour Arafat.
+@hajj_12|La station à Arafat, 9 Dhul-Hijja|الوقوف بعرفة|h_arafat
+x: La présence à Arafat est le pilier central du Hajj. Celui qui la manque a manqué le Hajj. C'est un jour d'invocation, de repentir et de rappel.
+a: Rejoignez Arafat après le lever du soleil et vérifiez les panneaux qui en marquent les limites.
+a: Priez Dhuhr et Asr réunies à l'heure de Dhuhr.
+a: Invoquez face à la Qibla, mains levées, jusqu'au coucher du soleil.
+a: Quittez Arafat après le coucher du soleil, avec calme.
+c: Être présent dans les limites d'Arafat, même un court moment, pendant le temps prescrit.
+e: Rester dans la vallée de 'Urana ou hors des limites.
+e: Croire qu'il faut monter sur le mont ar-Rahma.
+e: Partir avant le coucher du soleil.
+e: Passer l'après-midi en conversations.
+n: Le jeûne du jour d'Arafat est recommandé à celui qui n'est pas en pèlerinage. Le pèlerin garde ses forces pour l'invocation.
+d: 11900
+v: 2:198
+s: tirmidhi:889;muslim:1348;muslim:1218e
+f: Début du temps de station|Le 9 après le zénith|La nuit du 10 pour le pilier, l'après-midi du 9 étant obligatoire|Le 9 après le zénith|Le 9 dès l'aube|597-599
+q: Que devient le Hajj de celui qui manque Arafat ?|Il est manqué|Il reste complet|Il est compensé par une aumône|« Le Hajj, c'est Arafat. » Le temps s'achève à l'aube du 10.
+@hajj_13|La nuit à Muzdalifah|المبيت بمزدلفة|h_muzdalifa
+x: Après le coucher du soleil, on quitte Arafat pour Muzdalifah. On y prie Maghrib et Isha réunies et l'on y passe la nuit.
+a: Priez Maghrib et Isha réunies dès votre arrivée.
+a: Reposez-vous jusqu'à l'aube, puis priez Fajr à son début.
+a: Invoquez Allah près d'al-Mash'ar al-Haram, ou à votre emplacement, jusqu'à ce que le jour soit clair.
+a: Ramassez de petits cailloux si vous le souhaitez, puis partez pour Mina avant le lever du soleil.
+c: Les personnes faibles, âgées, malades et celles qui les accompagnent peuvent partir après la première moitié de la nuit.
+e: S'arrêter hors des limites de Muzdalifah.
+e: Laver les cailloux ou croire qu'ils doivent venir de Muzdalifah.
+v: 2:198
+s: bukhari:1683;bukhari:1679;muslim:1218e
+f: Présence exigée|Un moment à l'aube|Une halte, le temps de déposer ses affaires|Un moment dans la seconde moitié de la nuit|La nuit, jusqu'à la seconde moitié au moins|599-602
+q: Quelles prières sont réunies à Muzdalifah ?|Maghrib et Isha|Dhuhr et Asr|Fajr et Dhuhr|Le Maghrib y est retardé jusqu'à l'arrivée.
+@hajj_14|Mina et la lapidation des Jamarat|رمي الجمرات|h_jamarat
+x: Le 10 Dhul-Hijja, on lapide uniquement la grande stèle, celle d'al-'Aqaba, avec sept petits cailloux. Les jours suivants, on lapide les trois.
+a: Lancez sept cailloux l'un après l'autre, en disant Allahu akbar à chaque jet.
+a: Utilisez des cailloux de la taille d'un pois chiche environ.
+a: Choisissez une heure de faible affluence et suivez le sens de circulation.
+c: Chaque caillou est lancé séparément et tombe dans le bassin.
+c: Celui qui ne peut pas lapider pour raison de santé peut désigner un remplaçant.
+e: Lancer les sept cailloux d'un seul coup : ils comptent pour un.
+e: Jeter des chaussures ou de grosses pierres.
+e: Croire que l'on atteint le diable lui-même : ce rite est un rappel d'Allah et une obéissance.
+v: 2:203
+s: nasai:3057;muslim:1297;muslim:1299
+h: 4448
+f: Début du temps, le 10|À partir de l'aube|À partir de l'aube|À partir de la moitié de la nuit|À partir de la moitié de la nuit|599-602
+q: Quelle stèle lapide-t-on le 10 Dhul-Hijja ?|Celle d'al-'Aqaba seulement|Les trois|La petite seulement|Les trois stèles sont lapidées à partir du 11.
+@hajj_15|Le sacrifice|الهدي|h_sacrifice
+x: L'offrande, ou hady, est obligatoire pour celui qui accomplit Tamattu ou Qiran. Elle est facultative en Ifrad.
+a: Choisissez un mouton ou une chèvre par personne, ou une part d'un septième de chameau ou de bovin.
+a: Passez par un organisme officiel si vous ne pouvez pas être présent.
+a: Mangez de l'offrande et donnez-en aux pauvres.
+c: La bête a l'âge requis et ne présente aucun défaut apparent : ni borgne, ni boiteuse, ni malade, ni très maigre.
+c: Le sacrifice a lieu dans le territoire sacré.
+c: Sans moyens, on jeûne trois jours pendant le Hajj et sept au retour.
+e: Confondre l'offrande du Hajj et le sacrifice de l'Aïd.
+e: Remettre l'argent à un inconnu sans garantie.
+v: 2:196;22:36;22:37
+s: muslim:1305;muslim:1218e
+f: Temps du sacrifice pour Tamattu et Qiran|Du 10 au 12|Du 10 au 12|Dès l'Ihram du Hajj, de préférence le 10|Du 10 au 12, après la prière de l'Aïd|626-628
+q: Pour qui l'offrande est-elle obligatoire ?|Celui qui fait Tamattu ou Qiran|Tout pèlerin sans exception|Celui qui fait Ifrad|Le verset 2:196 la lie au fait de réunir Oumrah et Hajj.
+@hajj_16|Le rasage ou la coupe des cheveux|الحلق أو التقصير|h_hair
+x: L'homme se rase la tête ou raccourcit ses cheveux. La femme coupe seulement une petite longueur à l'extrémité. Avec la lapidation, cet acte ouvre la première sortie de l'Ihram.
+a: Homme : faites-vous raser, ce qui est préférable, ou raccourcissez toute la chevelure.
+a: Femme : réunissez vos cheveux et coupez-en l'équivalent d'une phalange.
+a: Commencez par le côté droit.
+c: Après la première sortie, tout redevient permis, sauf les relations conjugales.
+e: Couper seulement quelques mèches à deux ou trois endroits.
+n: Inverser l'ordre des rites du 10 n'entraîne pas de péché selon le hadith cité. Les hanafites et les malikites exigent une compensation dans certains cas.
+v: 48:27
+s: bukhari:1727;muslim:1305;muslim:1306
+h: 3052
+q: Que fait la femme ?|Elle coupe une petite longueur à l'extrémité|Elle se rase la tête|Rien|Le rasage ne concerne que les hommes.
+@hajj_17|Le Tawaf al-Ifadah|طواف الإفاضة|h_tawaf
+x: Ce Tawaf est un pilier du Hajj pour toutes les écoles. On l'accomplit le 10 Dhul-Hijja de préférence, après avoir quitté Mina pour La Mecque.
+a: Accomplissez sept tours, comme pour les autres Tawaf, puis deux unités de prière.
+a: En Tamattu, accomplissez ensuite le Sa'i du Hajj.
+a: Retournez à Mina pour y passer la nuit.
+c: Il vient après la station à Arafat.
+c: La femme qui a ses règles attend d'être purifiée.
+c: Après ce Tawaf, la sortie de l'Ihram est complète, relations conjugales comprises, si les autres rites sont accomplis.
+e: Rentrer chez soi sans l'avoir accompli : rien ne le remplace.
+v: 22:29
+h: 5208
+s: muslim:1306
+f: Temps|Dès l'aube du 10, sans fin, un retard après le 12 étant compensé|Du 10 jusqu'à la fin de Dhul-Hijja|Dès la moitié de la nuit du 10, sans fin|Dès la moitié de la nuit du 10, sans fin|589-590
+q: Peut-on remplacer le Tawaf al-Ifadah par une offrande ?|Non, c'est un pilier|Oui|Oui, en cas de fatigue|Un pilier ne se compense pas.
+@hajj_18|Les jours de Tashriq, 11, 12 et 13|أيام التشريق|h_jamarat
+x: On passe à Mina les nuits du 11 et du 12, et celle du 13 pour qui le souhaite. Chaque jour, on lapide les trois stèles après que le soleil a passé le zénith.
+a: Lapidez la petite stèle, puis la moyenne, puis celle d'al-'Aqaba, avec sept cailloux chacune.
+a: Après les deux premières, écartez-vous et invoquez face à la Qibla. Ne vous arrêtez pas après la troisième.
+a: Si vous écourtez votre séjour, quittez Mina le 12 avant le coucher du soleil.
+a: Rappelez Allah, mangez et buvez : ce ne sont pas des jours de jeûne.
+c: L'ordre des trois stèles est à respecter.
+e: Lapider avant le zénith, contrairement à l'avis de la majorité.
+e: Commencer par la grande stèle.
+v: 2:203
+s: bukhari:1751;muslim:1141;muslim:1299
+h: 3108
+f: Passer les nuits à Mina|Sunna|Obligatoire|Obligatoire|Obligatoire|599-603
+q: Dans quel ordre lapide-t-on les stèles ?|Petite, moyenne, al-'Aqaba|Al-'Aqaba, moyenne, petite|L'ordre est libre|Le hadith d'Ibn Omar décrit cet ordre.
+@hajj_19|Le Tawaf al-Wada|طواف الوداع|h_tawaf
+x: Le Tawaf d'adieu est le dernier acte du pèlerin avant de quitter La Mecque.
+a: Accomplissez-le lorsque vos bagages sont prêts.
+a: Faites sept tours puis deux unités de prière.
+a: Partez ensuite sans vous attarder.
+c: La femme qui a ses règles ou des lochies en est dispensée.
+e: Sortir de la mosquée à reculons en croyant que c'est une sunna.
+e: Faire des achats pendant plusieurs heures après ce Tawaf.
+h: 3229;5208
+f: Statut|Obligatoire pour celui qui vient de loin|Recommandé|Obligatoire|Obligatoire|589-604
+q: Qui est dispensé du Tawaf d'adieu ?|La femme qui a ses règles|L'homme pressé|Celui qui a fait Tamattu|Le hadith d'Ibn 'Abbas mentionne cette dispense.
+@hajj_20|La fin du pèlerinage|ختام الحج|h_home
+x: Le Hajj s'achève, mais ses effets se poursuivent dans la conduite. On rentre en remerciant Allah et en gardant les bonnes habitudes prises pendant le voyage.
+a: Vérifiez que tous les piliers et obligations ont été accomplis.
+a: Compensez ce qui doit l'être après avoir interrogé une personne qualifiée.
+a: Remerciez Allah et demandez-Lui l'acceptation.
+a: Gardez le lien avec la prière, le Coran et le service des autres.
+c: La visite de la mosquée du Prophète ﷺ à Médine est une pratique recommandée. Elle ne fait pas partie des rites du Hajj.
+e: Tirer orgueil du titre de Hajj.
+v: 2:200;2:201
+h: 2758
+q: La visite de Médine fait-elle partie des rites du Hajj ?|Non, mais elle est recommandée|Oui, c'est un pilier|Oui, c'est une condition|Le Hajj est complet sans elle.

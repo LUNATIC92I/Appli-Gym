@@ -45,6 +45,7 @@ import com.alquran.design.Star
 import com.alquran.domain.Category
 import com.alquran.domain.Hadith
 import com.alquran.domain.Surah
+import com.alquran.domain.Verse
 import com.alquran.domain.Topic
 import com.alquran.domain.TopicDetail
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -111,23 +112,28 @@ fun TopicScreen(go: (Any) -> Unit, back: () -> Unit, vm: TopicViewModel = hiltVi
             }
             item { Kind(t(R.string.kind_editorial)); if (ar) ArabicText(x.bodyAr, size = 20) else ReadingText(x.bodyFr, size = 19) }
             if (st.detail.passages.isNotEmpty()) item { Kind(t(R.string.kind_quran)) }
-            items(st.detail.passages, key = { "a${it.first().ayah.id}" }) { v ->
-                val a = v.first().ayah; val s = st.surahs[a.surah - 1]
-                PaperCard(Modifier.fillMaxWidth()) {
-                    QuranText(v.joinToString(" ") { it.ayah.body + "\u00A0﴿" + ContentRepository.arabicDigits(it.ayah.number) + "﴾" }, 25, Modifier.fillMaxWidth())
-                    if (!ar) { Gap(6.dp); ReadingText(v.joinToString(" ") { it.translation.replace(ContentRepository.NOTE, "") }) }
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Meta(if (v.size > 1) t(R.string.surah_verses, s.label(), a.number, v.last().ayah.number) else t(R.string.surah_verse, s.label(), a.number), Modifier.weight(1f), MaterialTheme.colorScheme.secondary)
-                        TextButton({ go(ReaderRoute(a.surah, a.number)) }) { Text(t(R.string.read)) }; TextButton({ go(TafsirRoute(a.id)) }) { Text(t(R.string.tafsir)) }
-                    }
-                }
-            }
+            items(st.detail.passages, key = { "a${it.first().ayah.id}" }) { v -> PassageCard(v, st.surahs[v.first().ayah.surah - 1], go) }
             if (st.detail.hadiths.isNotEmpty()) item { Kind(t(R.string.kind_hadith)) }
             items(st.detail.hadiths, key = { "h${it.id}" }) { HadithCard(it) { c.share(it) } }
             val lessons = if (ar) x.lessonsAr else x.lessonsFr
             if (lessons.isNotEmpty()) item { SectionTitle(t(R.string.lessons)); Gap(6.dp); lessons.forEach { l -> Row(Modifier.padding(vertical = 4.dp), Arrangement.spacedBy(10.dp)) { Star(12.dp, MaterialTheme.colorScheme.secondary, Modifier.padding(top = 7.dp), true); if (ar) ArabicText(l, Modifier.weight(1f), 19) else ReadingText(l, Modifier.weight(1f)) } } }
             val works = if (ar) x.worksAr else x.worksFr
             item { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant); Gap(8.dp); if (works.isNotBlank()) { Meta(t(R.string.works, works)); Gap(6.dp) }; Meta(t(if (history) R.string.history_disclaimer else R.string.topic_disclaimer)) }
+        }
+    }
+}
+
+/** Passage du Coran, sa traduction et les accès à la lecture, au tafsir et, si [onListen] est fourni, à la récitation. */
+@Composable
+fun PassageCard(v: List<Verse>, s: Surah, go: (Any) -> Unit, onListen: (() -> Unit)? = null) {
+    val a = v.first().ayah
+    PaperCard(Modifier.fillMaxWidth()) {
+        QuranText(v.joinToString(" ") { it.ayah.body + "\u00A0﴿" + ContentRepository.arabicDigits(it.ayah.number) + "﴾" }, 25, Modifier.fillMaxWidth())
+        if (!LocalArabicUi.current) { Gap(6.dp); ReadingText(v.joinToString(" ") { it.translation.replace(ContentRepository.NOTE, "") }) }
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            Meta(if (v.size > 1) t(R.string.surah_verses, s.label(), a.number, v.last().ayah.number) else t(R.string.surah_verse, s.label(), a.number), Modifier.weight(1f), MaterialTheme.colorScheme.secondary)
+            if (onListen != null) IcButton(R.drawable.ic_play_arrow, t(R.string.listen), onListen)
+            TextButton({ go(ReaderRoute(a.surah, a.number)) }) { Text(t(R.string.read)) }; TextButton({ go(TafsirRoute(a.id)) }) { Text(t(R.string.tafsir)) }
         }
     }
 }

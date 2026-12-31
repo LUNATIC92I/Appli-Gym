@@ -122,7 +122,7 @@ note("Catégories :", {k: len(set(v)) for k, v in sorted(liens.items())})
 def passage(i, j, f): return " ".join(f(k) for k in range(i, j + 1))
 nomcat = {f"{k}_{i}": (a, b) for k, i, a, b in cats}
 def dfts(d):
-    c = [nomcat[k] for k, v in liens.items() if d[0] in v]
+    c = [nomcat[k] for k, v in sorted(liens.items()) if d[0] in v]
     ar = d[4] or passage(d[10], d[11], lambda k: simple[k - 1]); f = d[6] or passage(d[10], d[11], lambda k: trad["rashid"][k][0])
     return d[0], norm_ar(" ".join([ar, d[3]] + [x[1] for x in c])), norm_fr(" ".join([f, d[2], d[5]] + [x[0] for x in c]))
 ins("dhikr_fts", map(dfts, dh))
@@ -196,7 +196,82 @@ def recherche(v):
     return " ".join(dict.fromkeys(x for x in (norm_fr(v[1]), norm_fr(v[2]), norm_fr(re.sub("['’`-]", "", v[2])), alt(v[3], int(v[14]))) if x))
 ins("city", ((int(v[0]), v[1], recherche(v), v[8], float(v[4]), float(v[5]), v[17], int(v[14])) for v in vil)); note("Villes :", len(vil))
 
-# 9. Sources
+# 9. Guide pratique : rites, avis des écoles, exercices. Chaque référence est contrôlée ; une seule erreur arrête la construction.
+RECUEILS = {"bukhari": "Sahih al-Bukhari", "muslim": "Sahih Muslim", "abudawud": "Sunan Abu Dawud", "tirmidhi": "Jami' at-Tirmidhi", "nasai": "Sunan an-Nasa'i", "ibnmajah": "Sunan Ibn Majah"}
+recueil = {k: json.load(open(p(f"fra/ara-{k}.json"), encoding="utf-8"))["hadiths"] for k in RECUEILS if os.path.exists(p(f"fra/ara-{k}.json"))}
+DEGRES = {"sahih": ("Authentique", "صحيح"), "hasan": ("Bon", "حسن")}
+SAVANTS = {"Al-Albani": ("al-Albani", "الألباني"), "Zubair Ali Zai": ("Zubair Ali Zai", "زبير علي زئي"), "Shuaib Al Arnaut": ("Shu'ayb al-Arna'ut", "شعيب الأرناؤوط")}
+def propre(t):
+    t = re.sub("[\u200e\u200f]", "", t).replace('"', " ").replace("{", "﴿").replace("}", "﴾")
+    t = re.sub(r"﴿\s+", "﴿", re.sub(r"\s+﴾", "﴾", " ".join(t.split())))
+    return re.sub(r"\s+([.،؛:؟!])", r"\1", t).strip(" .،-")
+def suite(mots, cherche, depuis=0):
+    for i in range(depuis, len(mots) - len(cherche) + 1):
+        if mots[i:i + len(cherche)] == cherche: return i
+    return -1
+def extrait(col, num, deb, fin):
+    """Découpe l'extrait dans le recueil, entre les premiers et les derniers mots, sans réécrire le texte."""
+    d, f = norm_ar(deb).split(), norm_ar(fin).split()
+    for h in recueil[col]:
+        if int(float(h.get("arabicnumber") or 0)) != num: continue
+        brut = propre(h["text"]).split(); idx = [(k, m) for k, w in enumerate(brut) for m in norm_ar(w).split()]; mots = [m for _, m in idx]
+        i = suite(mots, d); j = suite(mots, f, i) if i >= 0 else -1
+        if j >= 0: return propre(" ".join(brut[idx[i][0]:idx[j + len(f) - 1][0] + 1])), h.get("grades") or []
+    return None, []
+cites = {}; manque = []
+for l in open(f"{ICI}/editorial/guide/citations.txt", encoding="utf-8"):
+    if l[0] == "#" or not l.strip(): continue
+    cle, deb, fin, sens = l.rstrip("\n").split("|"); col, num = cle.split(":"); num = int(re.sub("[a-z]", "", num)); stop(cle not in cites, "citation en double " + cle)
+    ar, notes = extrait(col, num, deb, fin)
+    if not ar: manque.append(cle); continue
+    if col in ("bukhari", "muslim"): gf, ga = "Authentique", "صحيح"
+    else:
+        avis = {g["name"]: "sahih" if "sahih" in g["grade"].lower() else "hasan" if "hasan" in g["grade"].lower() and "da" not in g["grade"].lower().split("hasan")[0] else "" for g in notes}
+        bons = [n for n in avis if avis[n]]; stop(len(bons) * 2 > len(avis), f"degré insuffisant {cle} {notes}")
+        n = next((n for n in SAVANTS if avis.get(n)), None); stop(n, f"degré sans auteur connu {cle} {notes}")
+        gf, ga = DEGRES[avis[n]][0] + " selon " + SAVANTS[n][0], DEGRES[avis[n]][1] + "، " + SAVANTS[n][1]
+    cites[cle] = (cle, col, num, ar, sens, gf, ga); print(f"\nCIT {cle} [{gf}]\n  {ar}\n  {sens}", file=controle)
+stop(not manque, "extraits introuvables : " + " ".join(manque))
+gm, gs, gb, ge, gq, gf_ = [], [], [], [], [], []; servies = set(); dids = {d[0]: d for d in dh}
+GENRE = {"x": "text", "a": "action", "c": "condition", "e": "error", "n": "note"}
+for fic in sorted(f for f in os.listdir(f"{ICI}/editorial/guide") if re.match(r"\d_", f)):
+    mod = None; etape = None
+    for no, l in enumerate(open(f"{ICI}/editorial/guide/{fic}", encoding="utf-8"), 1):
+        l = l.rstrip("\n"); ou = f"{fic}:{no}"
+        if not l.strip(): continue
+        if l.startswith("@@"):
+            c = l[2:].split("|"); stop(len(c) == 6, ou); mod = c[0]; gm.append([mod, len(gm) + 1, *c[1:], "", ""]); print(f"\n######## {c[2]}", file=controle); continue
+        if l.startswith("@"):
+            c = l[1:].split("|"); stop(len(c) == 4 and all(c) and c[0].startswith(mod + "_"), ou); etape = c[0]; pos = nec = 0
+            gs.append((etape, mod, sum(1 for s in gs if s[1] == mod) + 1, *c[1:])); gf_.append([etape, [c[2], gm[-1][4]], [c[1], gm[-1][3]]]); print(f"\n== {etape} {c[1]}", file=controle); continue
+        stop(re.match(r"[oxacendvhsfq]: ", l), ou); k, v = l[0], l[3:].strip()
+        if k == "o":
+            c = v.split("|"); stop(5 <= len(c) <= 10, ou); gm[-1][7:9] = [c[0], "\n".join(c[1:])]; continue
+        def bloc(genre, texte="", a=0, b=0, ref=""):
+            global pos
+            gb.append((etape, pos, genre, texte, a, b, ref)); pos += 1
+        if k in GENRE: bloc(GENRE[k], v); gf_[-1][2].append(v)
+        elif k == "d":
+            for x in v.split(";"): stop(int(x) in dids, f"{ou} invocation {x}"); bloc("dhikr", a=int(x)); gf_[-1][1].append(dids[int(x)][4]); print("  D", x, dids[int(x)][4][:160], "|", dids[int(x)][6][:200], file=controle)
+        elif k == "v":
+            for x in v.split(";"):
+                m = re.fullmatch(r"(\d+):(\d+)(?:-(\d+))?", x); stop(m, ou); s_, a_, b_ = int(m[1]), int(m[2]), int(m[3] or m[2]); stop((s_, a_) in gid and (s_, b_) in gid and a_ <= b_ <= a_ + 12, f"{ou} verset {x}")
+                a_, b_ = gid[(s_, a_)], gid[(s_, b_)]; bloc("ayah", a=a_, b=b_); print("  V", x, passage(a_, b_, lambda k: trad["rashid"][k][0])[:500], file=controle)
+        elif k == "h":
+            for x in v.split(";"): stop(int(x) in hid, f"{ou} hadith {x}"); bloc("hadith", a=int(x)); print("  H", x, hid[int(x)][2][:400], "|", hid[int(x)][4], "|", hid[int(x)][6], file=controle)
+        elif k == "s":
+            for x in v.split(";"): stop(x in cites, f"{ou} citation {x}"); bloc("citation", ref=x); servies.add(x); gf_[-1][1].append(cites[x][3]); gf_[-1][2].append(cites[x][4]); print("  S", x, cites[x][4][:300], file=controle)
+        elif k == "f": c = v.split("|"); stop(len(c) == 6 and all(c), ou); ge.append((etape, nec, *c)); nec += 1; gf_[-1][2].append(c[0])
+        elif k == "q": c = v.split("|"); stop(len(c) == 5 and all(c) and len(set(c[1:4])) == 3, ou); gq.append((len(gq) + 1, mod, etape, *c))
+stop(len({s[0] for s in gs}) == len(gs), "étape en double"); nq = Counter(q[1] for q in gq); avec = {b[0] for b in gb if b[2] in ("ayah", "hadith", "citation", "dhikr")}
+for m in gm: stop(m[8] and nq[m[0]] >= 10, "module incomplet " + m[0])
+sans = [s[0] for s in gs if s[0] not in avec and s[0] not in {e[0] for e in ge}]; note("Guide, étapes sans référence scripturaire ni page de fiqh :", sans or "aucune")
+note("Guide, citations préparées mais non utilisées :", sorted(set(cites) - servies) or "aucune")
+dess = {s[5] for s in gs}; note("Guide :", len(gm), "modules,", len(gs), "étapes,", len(gb), "blocs,", len(ge), "comparaisons d'écoles,", len(gq), "questions,", len(servies), "citations,", len(dess), "illustrations")
+ins("guide_module", gm); ins("guide_step", gs); ins("guide_block", gb); ins("guide_school", ge); ins("guide_quiz", gq); ins("citation", [cites[c] for c in sorted(servies)])
+ins("guide_fts", ((i, e, norm_ar(" ".join(a)), norm_fr(" ".join(f))) for i, (e, a, f) in enumerate(gf_, 1)))
+
+# 10. Sources
 L = "Republication autorisée sans modification, avec mention de l'éditeur, de la source et de la version"
 S = [("tanzil", "quran", "Texte coranique, graphie uthmanienne, lecture Hafs", "النص القرآني بالرسم العثماني، رواية حفص", "Tanzil Project", "1.1", "https://tanzil.net", "Creative Commons Attribution 3.0, copie à l'identique uniquement", 1, qsha),
  ("kfgqpc", "quran", "Édition de contrôle du texte coranique", "نسخة المقارنة للنص القرآني", "Complexe du Roi Fahd pour l'impression du Saint Coran", "Hafs 20", "https://quranenc.com", "Utilisée pour la comparaison, non affichée", 1, sha("h20/Quran_text.csv")),
@@ -212,13 +287,16 @@ S = [("tanzil", "quran", "Texte coranique, graphie uthmanienne, lecture Hafs", "
  ("gharib", "words", "Al-Muyassar, sens des mots du Coran", "الميسر في غريب القرآن الكريم", "Complexe du Roi Fahd pour l'impression du Saint Coran", "tafsir_api 1.4.1", "https://github.com/spa5k/tafsir_api", "Numérisation diffusée sous licence MIT", 1, sha_dossier("taf/al-muyassar-fi-al-gharib", [f"{i}.json" for i in range(1, 115)])),
  ("hisn", "dhikr", "La Citadelle du Musulman (Hisn al-Muslim)", "حصن المسلم من أذكار الكتاب والسنة", "Sa'îd ibn 'Alî Al-Qahtânî ; édition française IslamHouse, texte arabe hisnmuslim.com", "IslamHouse 2846930", "https://islamhouse.com/fr/books/2846930", "Diffusion gratuite par IslamHouse", 1, sha("cit/risala_fr_hisnul_muslim.pdf")),
  ("hadeethenc", "hadith", "Encyclopédie des hadiths prophétiques traduits", "موسوعة الأحاديث النبوية", "HadeethEnc.com", "API 1", "https://hadeethenc.com/fr", L, 1, sha_dossier("he", sorted(f for f in os.listdir(p("he")) if re.match(r"\d+\.json$", f)))),
+ ("hadith_api", "hadith", "Six recueils de hadiths, texte arabe vocalisé et degrés", "الكتب الستة، النص العربي المشكول والدرجات", "Projet hadith-api, d'après les éditions numérisées des recueils", "1", "https://github.com/fawazahmed0/hadith-api", "Domaine public (Unlicense)", 1, sha_dossier("fra", [f"ara-{k}.json" for k in RECUEILS if k in recueil])),
+ ("jaziri", "fiqh", "Le fiqh selon les quatre écoles", "الفقه على المذاهب الأربعة", "'Abd ar-Rahman al-Jazîrî (m. 1360 H), volume 1", "Dar al-Kutub al-'Ilmiyya, 2e édition, 1424 H", "https://shamela.ws/book/9849", "Ouvrage consulté et résumé en français, texte non reproduit", 1, ""),
+ ("iifa", "fiqh", "Résolutions 21 et 28 sur la monnaie et les actions", "القراران ٢١ و٢٨ بشأن النقود والأسهم", "Académie internationale du fiqh islamique", "1986 et 1988", "https://iifa-aifi.org", "Décisions citées", 1, ""),
  ("everyayah", "audio", "Récitations verset par verset", "التلاوات آية آية", "EveryAyah.com", "", "https://everyayah.com", "Écoute et téléchargement à la demande, conditions à confirmer avant publication commerciale", 0, ""),
  ("geonames", "geo", "Villes et coordonnées", "المدن والإحداثيات", "GeoNames", "cities15000", "https://www.geonames.org", "Creative Commons Attribution 4.0", 1, sha("cities.zip")),
  ("editorial", "editorial", "Textes pédagogiques de l'application", "النصوص التعليمية للتطبيق", "Rédaction AL-QURAN", "1", "", "Textes explicatifs, à relire par une personne qualifiée. Ils ne sont ni Coran, ni hadith, ni tafsir", 1, "")]
 ins("source", (s + (i,) for i, s in enumerate(S)))
 
 db.commit()
-for t in ("ayah_fts", "dhikr_fts", "hadith_fts", "topic_fts"): db.execute(f"INSERT INTO {t}({t}) VALUES('optimize')")
+for t in ("ayah_fts", "dhikr_fts", "hadith_fts", "topic_fts", "guide_fts"): db.execute(f"INSERT INTO {t}({t}) VALUES('optimize')")
 db.commit(); db.execute("VACUUM"); stop(db.execute("PRAGMA integrity_check").fetchone()[0] == "ok", "intégrité SQLite"); db.close()
 z = os.path.getsize(OUT) / 1e6; note(f"content.db : {z:.1f} Mo")
 kt = os.path.join(ICI, "../android/core/domain/src/main/kotlin/com/alquran/domain/Text.kt"); s = open(kt, encoding="utf-8").read()
