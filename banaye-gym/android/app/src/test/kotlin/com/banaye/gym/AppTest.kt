@@ -99,6 +99,15 @@ class TrainingTest : UiBase() {
 
 @HiltAndroidTest @RunWith(RobolectricTestRunner::class)
 class TrackingTest : UiBase() {
+    /** La photo importée se relit avec ses couleurs. ImageDecoder ne lit pas de fichier sous Robolectric : le décodeur BitmapFactory est donc imposé ici. */
+    @Test fun photo_importee_relue_par_l_affichage() { runBlocking {
+        val f = File(app.cacheDir, "essai.png"); val b = android.graphics.Bitmap.createBitmap(900, 1200, android.graphics.Bitmap.Config.ARGB_8888); b.eraseColor(android.graphics.Color.rgb(200, 90, 30)); f.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
+        val stored = photos.file(photos.import(Uri.fromFile(f))!!)
+        val r = coil3.SingletonImageLoader.get(app).execute(coil3.request.ImageRequest.Builder(app).data(stored).size(300, 400).decoderFactory(coil3.decode.BitmapFactoryDecoder.Factory()).build())
+        if (r is coil3.request.ErrorResult) throw AssertionError("Lecture impossible : ${r.throwable}, ${stored.length()} octets", r.throwable)
+        val p = (r as coil3.request.SuccessResult).image.let { (it as coil3.BitmapImage).bitmap.copy(android.graphics.Bitmap.Config.ARGB_8888, false).getPixel(10, 10) }
+        assertTrue("Couleur lue : ${Integer.toHexString(p)}", android.graphics.Color.red(p) > 180 && android.graphics.Color.blue(p) < 60); stored.delete()
+    } }
     @Test fun mesures_photos_et_comparaison() {
         val id = signUp(); wait("COMMENCER MON ENTRAÎNEMENT"); tab("Suivi"); wait("Indice de masse corporelle"); wait("Pas encore de courbe"); icon("Supprimer"); wait("Supprimer cette fiche ?"); tap("Supprimer"); wait("Gardez au moins une pesée", true); tap("Compris"); tap("Ajouter des mesures"); type("Poids", "640"); wait("Entre 30 et 300 kg."); type("Poids", "63,2"); type("Tour de bras", "29"); shot("41-saisie"); tap("Enregistrer"); until("mesure enregistrée") { dao.lastWeight(id) == 63.2 }; assertEquals(29.0, runBlocking { dao.bodyOn(id, LocalDate.now().toEpochDay()) }!!.arm!!, .0)
         runBlocking { for (k in 1L..6L) dao.put(BodyEntry(accountId = id, day = LocalDate.now().toEpochDay() - 7 * k, weight = 63.2 + k * .4, waist = 74 + k * .3)) }; tab("Photos"); wait("Aucune photo"); shot("43-photos-vide")
