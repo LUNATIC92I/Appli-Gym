@@ -70,7 +70,7 @@ data class HomeState(val account: Account, val weight: Double?, val firstWeight:
 }
 
 @HiltViewModel class TrainingViewModel @Inject constructor(accounts: Accounts, private val dao: GymDao, private val workouts: Workouts, val catalog: Catalog, private val scheduler: Scheduler) : AccountViewModel(accounts) {
-    val account = accountFlow.state(null); val history = scoped { dao.history(it) }.map<List<SessionWithSets>, List<SessionWithSets>?> { it }.state(null); val enrollment = scoped { dao.enrollment(it) }.state(null); val custom = scoped { dao.custom(it) }.map<List<CustomWorkout>, List<CustomWorkout>?> { it }.state(null); val running = scoped { dao.running(it) }.state(null)
+    val account = accountFlow.state(null); val history = scoped { dao.history(it) }.map<List<SessionWithSets>, List<SessionWithSets>?> { it }.state(null); val enrollment = scoped { dao.enrollment(it) }.state(null); val enrollmentRead = scoped { dao.enrollment(it) }.map { true }.state(false); val custom = scoped { dao.custom(it) }.map<List<CustomWorkout>, List<CustomWorkout>?> { it }.state(null); val running = scoped { dao.running(it) }.state(null)
     fun sets(exercise: String) = scoped { dao.setsOf(it, exercise) }
     fun items(c: CustomWorkout) = workouts.items(c)
     fun enroll(p: Program, days: List<Int>, start: LocalDate, done: () -> Unit) = go { val a = account(); dao.put(Enrollment(a.id, p.id, start.toEpochDay(), days.sorted().joinToString(","))); scheduler.replan(); done() }
