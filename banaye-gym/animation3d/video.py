@@ -27,6 +27,6 @@ if __name__ == "__main__":
     src, dst, *noms = sys.argv[1:]; os.makedirs(f"{dst}/mouvements", exist_ok=True); os.makedirs(f"{dst}/groupes", exist_ok=True)
     for c in glob.glob(f"{src}/carte_*.png"): Image.open(c).convert("RGB").save(f"{dst}/groupes/{os.path.basename(c)[6:-4]}.webp", quality=82, method=6)
     noms = noms or sorted({os.path.basename(f)[:-7] for f in glob.glob(f"{src}/*_[0-9][0-9].png")})
-    with ThreadPoolExecutor(2) as p:
+    with ThreadPoolExecutor(4) as p:
         for r in p.map(lambda n: un(n, src, dst), noms):
             if r: print(r)
