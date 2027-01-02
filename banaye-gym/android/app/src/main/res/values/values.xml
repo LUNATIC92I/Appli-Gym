@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">BANAYE GYM</string>
+    <color name="noir">#101010</color>
+    <style name="Theme.Banaye" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/noir</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#FF6B00</item>
+    </style>
+</resources>

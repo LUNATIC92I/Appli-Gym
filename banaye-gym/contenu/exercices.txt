@@ -1,0 +1,462 @@
+# developpe_couche|Développé couché|pectoraux|2|Barre, Banc plat|R|4|8-12|120|5.0|1|Grand pectoral|Triceps, Deltoïde antérieur
+P Allongé sur le banc, les yeux sous la barre, pieds à plat au sol. Serrez les omoplates et gardez-les plaquées contre le banc. Saisissez la barre un peu plus large que les épaules, poignets droits.
+E Décrochez la barre et amenez-la au-dessus des épaules, bras tendus. | Descendez-la lentement vers le bas de la poitrine, coudes à environ 45 degrés du buste. | Effleurez la poitrine sans rebond. | Poussez la barre vers le haut et légèrement vers l'arrière jusqu'à tendre les bras.
+R Inspirez pendant la descente, bloquez brièvement en bas, soufflez en fin de poussée.
+F Faire rebondir la barre sur la poitrine | Écarter les coudes à 90 degrés | Décoller les fessiers du banc | Casser les poignets vers l'arrière
+C Demandez une parade dès que la charge devient lourde, ou réglez les sécurités du rack à hauteur de poitrine.
+# developpe_incline|Développé incliné à la barre|pectoraux|2|Barre, Banc incliné|R|4|8-12|120|5.0|1|Faisceau claviculaire du grand pectoral|Deltoïde antérieur, Triceps
+P Banc réglé autour de 30 degrés. Omoplates serrées, pieds ancrés au sol, mains un peu plus larges que les épaules.
+E Décrochez la barre, bras tendus au-dessus du haut de la poitrine. | Descendez vers le haut des pectoraux, sous les clavicules. | Marquez un court arrêt sans relâcher la tension. | Poussez à la verticale jusqu'à l'extension des bras.
+R Inspirez en descendant, soufflez en poussant.
+F Incliner le banc au-delà de 45 degrés, ce qui reporte l'effort sur les épaules | Descendre la barre trop bas sur le ventre | Creuser exagérément le dos
+C Une inclinaison de 30 degrés suffit pour cibler le haut des pectoraux.
+# developpe_couche_halteres|Développé couché aux haltères|pectoraux|1|Haltères, Banc plat|R|3|10-12|90|5.0|1|Grand pectoral|Triceps, Deltoïde antérieur
+P Assis au bout du banc, haltères sur les cuisses. Basculez en arrière et placez les haltères de chaque côté de la poitrine, paumes vers les pieds.
+E Serrez les omoplates et stabilisez les haltères. | Poussez vers le haut en rapprochant légèrement les mains. | Redescendez lentement jusqu'à sentir l'étirement des pectoraux.
+R Soufflez pendant la poussée, inspirez pendant la descente.
+F Cogner les haltères en haut du mouvement | Descendre trop bas au détriment des épaules | Laisser les haltères partir vers l'extérieur
+C Les haltères demandent plus de stabilité : commencez avec une charge inférieure à celle de la barre.
+# ecarte_halteres|Écarté couché aux haltères|pectoraux|2|Haltères, Banc plat|R|3|12-15|75|3.5|1|Grand pectoral|Deltoïde antérieur
+P Allongé sur le banc, haltères au-dessus de la poitrine, paumes face à face, coudes légèrement fléchis.
+E Ouvrez les bras en arc de cercle en gardant la même flexion des coudes. | Arrêtez-vous quand les mains arrivent à hauteur de poitrine. | Refermez les bras comme pour entourer un tronc d'arbre.
+R Inspirez en ouvrant les bras, soufflez en les refermant.
+F Tendre complètement les coudes | Transformer le geste en développé | Prendre trop lourd
+C Cherchez l'étirement et la contraction plutôt que la charge.
+# pompes|Pompes|pectoraux|1|Poids du corps, Tapis|R|3|10-20|60|3.8|0|Grand pectoral|Triceps, Deltoïde antérieur, Abdominaux
+P Mains au sol un peu plus larges que les épaules, bras tendus, corps aligné de la tête aux talons.
+E Gainez le ventre et serrez les fessiers. | Descendez la poitrine près du sol, coudes à 45 degrés. | Repoussez le sol jusqu'à tendre les bras.
+R Inspirez en descendant, soufflez en remontant.
+F Laisser tomber le bassin | Monter les fesses | Ne faire que la moitié de l'amplitude | Rentrer la tête dans les épaules
+C Trop difficile ? Posez les mains sur un banc. Trop facile ? Surélevez les pieds.
+# poulie_vis_a_vis|Écarté à la poulie vis à vis|pectoraux|2|Poulie double|R|3|12-15|60|3.5|1|Grand pectoral|Deltoïde antérieur
+P Poulies en position haute, un pied devant l'autre, buste légèrement penché. Saisissez une poignée dans chaque main, bras ouverts.
+E Gardez les coudes souples et fixes. | Ramenez les mains devant le bassin en contractant les pectoraux. | Tenez une seconde. | Revenez lentement à l'ouverture complète.
+R Soufflez en refermant, inspirez en ouvrant.
+F Balancer le buste | Plier et tendre les coudes | Laisser les charges se poser entre les répétitions
+C Avancez d'un pas supplémentaire pour garder la tension en fin d'étirement.
+# dips|Dips aux barres parallèles|pectoraux|3|Barres parallèles|R|3|6-12|120|5.0|0|Grand pectoral, Triceps|Deltoïde antérieur
+P En appui sur les barres, bras tendus, épaules basses, jambes fléchies derrière vous.
+E Penchez légèrement le buste vers l'avant. | Fléchissez les coudes jusqu'à ce que les bras soient presque parallèles au sol. | Poussez sur les barres pour remonter sans verrouiller brutalement.
+R Inspirez en descendant, soufflez en remontant.
+F Descendre trop bas et forcer sur les épaules | Hausser les épaules | Se balancer
+C Buste penché pour insister sur les pectoraux, buste droit pour insister sur les triceps.
+# tractions|Tractions à la barre fixe|dos|3|Barre fixe|R|4|5-10|120|5.0|0|Grand dorsal|Biceps, Trapèzes, Avant-bras
+P Suspendu à la barre, mains en pronation plus larges que les épaules, bras tendus, abdominaux contractés.
+E Abaissez d'abord les épaules, loin des oreilles. | Tirez les coudes vers le sol pour monter la poitrine vers la barre. | Passez le menton au-dessus de la barre. | Redescendez en contrôle jusqu'à l'extension complète.
+R Soufflez en montant, inspirez en descendant.
+F S'aider d'un élan des jambes | Ne pas tendre les bras en bas | Tirer uniquement avec les bras
+C Utilisez un élastique ou faites seulement la descente lente tant que vous n'atteignez pas cinq répétitions.
+# tirage_vertical|Tirage vertical à la poulie|dos|1|Poulie haute, Barre large|R|3|10-12|90|4.0|1|Grand dorsal|Biceps, Trapèzes
+P Assis, cuisses bloquées sous les boudins, mains en pronation larges sur la barre, buste droit.
+E Inclinez très légèrement le buste vers l'arrière. | Tirez la barre vers le haut de la poitrine en guidant avec les coudes. | Serrez les omoplates une seconde. | Laissez remonter lentement, bras tendus.
+R Soufflez en tirant, inspirez en remontant.
+F Tirer la barre derrière la nuque | Se balancer vers l'arrière | Raccourcir la remontée
+C Pensez à amener les coudes dans vos poches arrière.
+# tirage_horizontal|Tirage horizontal à la poulie|dos|1|Poulie basse, Poignée en V|R|3|10-12|90|4.0|1|Grand dorsal, Rhomboïdes|Biceps, Trapèzes, Lombaires
+P Assis face à la poulie, pieds sur les appuis, genoux légèrement fléchis, dos droit, bras tendus.
+E Redressez le buste à la verticale. | Tirez la poignée vers le nombril, coudes près du corps. | Serrez les omoplates. | Revenez bras tendus en gardant le dos long.
+R Soufflez en tirant, inspirez au retour.
+F Arrondir le bas du dos | Tirer avec un grand élan du buste | Hausser les épaules
+C Le buste bouge peu : ce sont les omoplates qui travaillent.
+# rowing_barre|Rowing barre buste penché|dos|3|Barre|R|4|8-10|120|5.5|1|Grand dorsal, Rhomboïdes|Trapèzes, Biceps, Lombaires
+P Debout, genoux fléchis, buste penché, dos plat, barre tenue en pronation sous les épaules.
+E Gainez le ventre et fixez le buste. | Tirez la barre vers le bas des côtes. | Serrez les omoplates en haut. | Redescendez lentement, bras tendus.
+R Soufflez en tirant, inspirez en descendant.
+F Arrondir le dos | Se redresser à chaque répétition | Tirer la barre vers la poitrine avec les épaules
+C Si votre dos fatigue avant vos dorsaux, préférez le rowing à un bras avec appui.
+# rowing_haltere|Rowing à un bras avec haltère|dos|1|Haltère, Banc plat|R|3|10-12|75|4.5|1|Grand dorsal|Biceps, Trapèzes
+P Un genou et une main en appui sur le banc, dos plat, l'autre main tient l'haltère bras tendu.
+E Gardez le bassin face au sol. | Tirez l'haltère vers la hanche, coude près du corps. | Marquez un arrêt en haut. | Descendez jusqu'à l'étirement complet.
+R Soufflez en tirant, inspirez en descendant.
+F Pivoter le buste pour monter l'haltère | Tirer vers l'épaule | Creuser le dos
+C Faites toutes les répétitions d'un côté, puis de l'autre. Notez le nombre par côté.
+# souleve_de_terre|Soulevé de terre|dos|4|Barre|R|4|4-6|180|6.0|1|Grand dorsal, Érecteurs du rachis, Fessiers|Ischio-jambiers, Quadriceps, Trapèzes, Avant-bras
+P Pieds largeur de bassin, barre au-dessus du milieu du pied. Fléchissez les hanches et les genoux, saisissez la barre juste à l'extérieur des jambes, dos plat, épaules au-dessus de la barre.
+E Tendez les bras et mettez le dos en tension avant de tirer. | Poussez le sol avec les jambes en gardant la barre contre les tibias. | Une fois la barre au-dessus des genoux, avancez les hanches. | Terminez debout, fessiers serrés, sans vous pencher en arrière. | Redescendez en reculant d'abord les hanches.
+R Inspirez et bloquez avant de tirer, soufflez une fois debout.
+F Arrondir le dos | Éloigner la barre des jambes | Monter les hanches avant les épaules | Tirer d'un coup sec
+C Apprenez le geste avec une charge légère et, si possible, le regard d'un professionnel.
+# extension_lombaire|Extension au banc à lombaires|dos|1|Banc à lombaires|R|3|12-15|60|3.5|0|Érecteurs du rachis|Fessiers, Ischio-jambiers
+P Hanches en appui sur le coussin, chevilles calées, bras croisés sur la poitrine.
+E Descendez le buste en pliant aux hanches. | Remontez en contractant les fessiers et le bas du dos. | Arrêtez-vous quand le corps est aligné.
+R Inspirez en descendant, soufflez en remontant.
+F Monter au-delà de l'alignement | Aller trop vite | Relâcher la nuque en arrière
+C Restez lent : deux secondes pour monter, trois pour descendre.
+# curl_barre|Curl biceps à la barre|biceps|1|Barre|R|3|8-12|75|3.5|1|Biceps brachial|Brachial, Avant-bras
+P Debout, pieds largeur de bassin, barre en supination, bras tendus, coudes près du corps.
+E Fixez les coudes contre les côtes. | Montez la barre en fléchissant les avant-bras. | Contractez une seconde en haut. | Descendez lentement jusqu'à l'extension.
+R Soufflez en montant, inspirez en descendant.
+F Balancer le dos | Avancer les coudes | Lâcher la descente
+C Si vous devez vous balancer, la charge est trop lourde.
+# curl_halteres|Curl biceps aux haltères|biceps|1|Haltères|R|3|10-12|60|3.5|1|Biceps brachial|Brachial, Avant-bras
+P Debout, un haltère dans chaque main, paumes vers l'avant, coudes le long du corps.
+E Montez les deux haltères sans bouger les coudes. | Serrez les biceps en haut. | Contrôlez la descente.
+R Soufflez en montant, inspirez en descendant.
+F Prendre de l'élan | Plier les poignets | Raccourcir l'amplitude
+C Vous pouvez alterner les bras pour mieux vous concentrer.
+# curl_marteau|Curl marteau|biceps|1|Haltères|R|3|10-12|60|3.5|1|Brachial, Long supinateur|Biceps brachial
+P Debout, haltères tenus paumes face à face, bras le long du corps.
+E Fléchissez les coudes en gardant les pouces vers le haut. | Montez jusqu'à hauteur d'épaule. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Tourner les poignets | Écarter les coudes | Se pencher en arrière
+C Très utile pour épaissir le bras et renforcer l'avant-bras.
+# curl_incline|Curl incliné|biceps|2|Haltères, Banc incliné|R|3|10-12|75|3.5|1|Longue portion du biceps|Avant-bras
+P Assis sur un banc incliné autour de 55 degrés, dos collé au dossier, bras pendants, paumes vers l'avant.
+E Gardez les coudes sous les épaules. | Fléchissez les avant-bras. | Contractez, puis redescendez jusqu'à l'étirement complet.
+R Soufflez en montant, inspirez en descendant.
+F Avancer les coudes | Décoller la tête et les épaules | Charger trop lourd
+C L'étirement est important : prenez une charge plus légère que debout.
+# curl_pupitre|Curl au pupitre|biceps|2|Barre, Pupitre|R|3|8-12|75|3.5|1|Biceps brachial|Brachial, Avant-bras
+P Assis, aisselles en haut du pupitre, bras posés sur le coussin, barre en supination.
+E Descendez la barre presque jusqu'à l'extension. | Remontez sans décoller les bras. | Serrez en haut sans reposer les avant-bras.
+R Soufflez en montant, inspirez en descendant.
+F Tendre brutalement les coudes en bas | Décoller les fesses | Monter les épaules
+C Gardez une légère flexion en bas pour protéger le coude.
+# curl_poulie|Curl à la poulie basse|biceps|1|Poulie basse, Barre|R|3|12-15|60|3.5|1|Biceps brachial|Avant-bras
+P Face à la poulie basse, barre en supination, coudes près du corps, un petit pas en arrière.
+E Fléchissez les avant-bras en gardant les coudes fixes. | Tenez la contraction une seconde. | Revenez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Se pencher en arrière | Laisser les coudes avancer | Relâcher la tension en bas
+C La poulie garde une tension constante : idéale en fin de séance.
+# extension_poulie|Extension triceps à la poulie|triceps|1|Poulie haute, Barre|R|3|10-15|60|3.5|1|Triceps brachial|Avant-bras
+P Face à la poulie haute, mains en pronation, coudes collés aux côtes, buste légèrement penché.
+E Poussez la barre vers le bas jusqu'à tendre les bras. | Contractez les triceps une seconde. | Remontez jusqu'à ce que les avant-bras dépassent l'horizontale.
+R Soufflez en poussant, inspirez en remontant.
+F Écarter les coudes | Pousser avec les épaules | S'appuyer de tout son poids sur la barre
+C Seuls les avant-bras bougent.
+# extension_nuque|Extension nuque avec haltère|triceps|2|Haltère|R|3|10-12|75|3.5|1|Longue portion du triceps|Deltoïdes
+P Debout, un haltère tenu à deux mains au-dessus de la tête, paumes sous le disque, bras tendus.
+E Fléchissez les coudes pour descendre l'haltère derrière la tête. | Gardez les coudes pointés vers le plafond. | Remontez jusqu'à tendre les bras.
+R Inspirez en descendant, soufflez en remontant.
+F Ouvrir les coudes | Cambrer le bas du dos | Cogner la nuque
+C Serrez les fessiers pour éviter de creuser le dos.
+# barre_au_front|Barre au front|triceps|3|Barre, Banc plat|R|3|8-12|90|3.5|1|Triceps brachial|Avant-bras
+P Allongé sur le banc, barre en pronation au-dessus des épaules, bras tendus.
+E Fléchissez les coudes pour amener la barre près du front. | Gardez les bras immobiles. | Tendez les avant-bras pour remonter.
+R Inspirez en descendant, soufflez en remontant.
+F Écarter les coudes | Bouger les épaules | Descendre trop vite vers le visage
+C Une barre coudée soulage les poignets.
+# kickback_triceps|Extension arrière du triceps|triceps|1|Haltères|R|3|12-15|60|3.5|1|Triceps brachial|Deltoïde postérieur
+P Buste penché, dos plat, bras le long du corps, coudes fléchis à 90 degrés.
+E Tendez les avant-bras vers l'arrière. | Contractez les triceps, bras parallèles au sol. | Revenez à 90 degrés sans baisser les coudes.
+R Soufflez en tendant, inspirez en revenant.
+F Laisser tomber les coudes | Lancer l'haltère | Arrondir le dos
+C Une charge légère et une seconde d'arrêt valent mieux qu'un geste lancé.
+# dips_banc|Dips sur banc|triceps|1|Banc plat|R|3|10-15|60|3.8|0|Triceps brachial|Deltoïde antérieur, Pectoraux
+P Mains sur le bord du banc derrière vous, jambes devant, talons au sol, bassin près du banc.
+E Fléchissez les coudes pour descendre le bassin. | Arrêtez-vous quand les bras approchent de l'horizontale. | Poussez pour remonter.
+R Inspirez en descendant, soufflez en remontant.
+F Éloigner le dos du banc | Descendre trop bas | Hausser les épaules
+C Pliez les genoux pour faciliter, tendez les jambes pour durcir.
+# developpe_serre|Développé couché prise serrée|triceps|3|Barre, Banc plat|R|4|6-10|120|5.0|1|Triceps brachial|Pectoraux, Deltoïde antérieur
+P Allongé comme au développé couché, mains à largeur d'épaules.
+E Descendez la barre vers le bas des pectoraux, coudes près du corps. | Poussez en tendant les bras. | Contractez les triceps en haut.
+R Inspirez en descendant, soufflez en poussant.
+F Serrer les mains au point de tordre les poignets | Écarter les coudes | Rebondir sur la poitrine
+C La largeur d'épaules suffit : plus serré ne cible pas davantage les triceps.
+# developpe_militaire|Développé militaire|epaules|3|Barre|R|4|6-10|120|5.0|1|Deltoïdes|Triceps, Trapèzes
+P Debout, pieds largeur de bassin, barre en appui sur le haut de la poitrine, mains juste plus larges que les épaules.
+E Serrez les fessiers et le ventre. | Poussez la barre à la verticale en reculant légèrement la tête. | Passez la tête sous la barre, bras tendus. | Redescendez en contrôle jusqu'aux clavicules.
+R Inspirez en bas, soufflez en fin de poussée.
+F Cambrer le bas du dos | Pousser la barre vers l'avant | Plier les genoux pour s'aider
+C La barre doit monter en ligne droite, au plus près du visage.
+# developpe_halteres_assis|Développé épaules assis aux haltères|epaules|1|Haltères, Banc incliné|R|3|8-12|90|4.5|1|Deltoïdes|Triceps, Trapèzes
+P Assis, dossier presque droit, haltères à hauteur d'oreilles, paumes vers l'avant.
+E Plaquez le dos contre le dossier. | Poussez les haltères au-dessus de la tête. | Redescendez jusqu'à hauteur d'oreilles.
+R Soufflez en poussant, inspirez en descendant.
+F Décoller le dos | Cogner les haltères | Descendre trop vite
+C Gardez les coudes légèrement en avant du corps pour ménager les épaules.
+# elevations_laterales|Élévations latérales|epaules|1|Haltères|R|3|12-15|60|3.5|1|Deltoïde moyen|Trapèzes
+P Debout, haltères le long du corps, coudes légèrement fléchis.
+E Levez les bras sur les côtés jusqu'à l'horizontale. | Menez le mouvement avec les coudes. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Hausser les épaules | Balancer le buste | Monter au-dessus des épaules
+C Prenez léger et contrôlez : c'est un petit muscle.
+# elevations_frontales|Élévations frontales|epaules|1|Haltères|R|3|12-15|60|3.5|1|Deltoïde antérieur|Pectoraux, Trapèzes
+P Debout, haltères devant les cuisses, paumes vers le corps.
+E Levez les bras devant vous jusqu'à hauteur d'épaules. | Marquez un arrêt. | Redescendez en contrôle.
+R Soufflez en montant, inspirez en descendant.
+F Prendre de l'élan | Cambrer le dos | Monter trop haut
+C Si vous faites déjà beaucoup de développés, deux séries suffisent.
+# oiseau|Oiseau buste penché|epaules|2|Haltères|R|3|12-15|60|3.5|1|Deltoïde postérieur|Trapèzes, Rhomboïdes
+P Buste penché presque à l'horizontale, dos plat, haltères sous la poitrine, coudes souples.
+E Ouvrez les bras sur les côtés. | Serrez légèrement les omoplates. | Redescendez lentement.
+R Soufflez en ouvrant, inspirez en redescendant.
+F Se redresser | Tirer les coudes vers l'arrière | Utiliser l'élan
+C Essentiel pour équilibrer les épaules quand on pousse beaucoup.
+# tirage_visage|Tirage vers le visage|epaules|1|Poulie haute, Corde|R|3|12-15|60|3.5|1|Deltoïde postérieur, Trapèzes|Rhomboïdes, Coiffe des rotateurs
+P Poulie à hauteur de visage, corde tenue pouces vers vous, un pas en arrière, bras tendus.
+E Tirez la corde vers le visage en écartant les mains. | Finissez mains à côté des oreilles, coudes hauts. | Revenez lentement.
+R Soufflez en tirant, inspirez au retour.
+F Tirer vers la poitrine | Se pencher en arrière | Laisser tomber les coudes
+C Un excellent exercice pour la posture et la santé des épaules.
+# haussements_epaules|Haussements d'épaules|epaules|1|Haltères|R|3|12-15|60|3.5|1|Trapèzes supérieurs|Avant-bras
+P Debout, haltères lourds le long du corps, bras tendus.
+E Montez les épaules vers les oreilles. | Tenez une seconde. | Redescendez complètement.
+R Soufflez en montant, inspirez en descendant.
+F Faire rouler les épaules | Plier les coudes | Pousser la tête en avant
+C Le mouvement est vertical, court et contrôlé.
+# crunch|Crunch|abdominaux|1|Tapis, Poids du corps|R|3|15-20|45|2.8|0|Grand droit de l'abdomen|Obliques
+P Allongé sur le dos, genoux fléchis, pieds à plat, mains derrière la tête sans tirer.
+E Plaquez le bas du dos au sol. | Enroulez le buste en décollant les omoplates. | Contractez une seconde. | Redescendez sans relâcher.
+R Soufflez en montant, inspirez en descendant.
+F Tirer sur la nuque | Décoller le bas du dos | Aller trop vite
+C Imaginez rapprocher les côtes du bassin.
+# gainage|Gainage ventral|abdominaux|1|Tapis, Poids du corps|T|3|30-60|45|2.8|0|Transverse, Grand droit de l'abdomen|Lombaires, Épaules, Fessiers
+P Appui sur les avant-bras, coudes sous les épaules, pointes de pieds au sol.
+E Alignez tête, dos, bassin et talons. | Serrez le ventre et les fessiers. | Tenez la position sans bloquer la respiration.
+R Respirez calmement et régulièrement pendant toute la durée.
+F Creuser le bas du dos | Lever les fesses | Retenir sa respiration
+C Arrêtez la série dès que l'alignement se dégrade.
+# gainage_lateral|Gainage latéral|abdominaux|2|Tapis, Poids du corps|T|3|20-45|45|2.8|0|Obliques|Transverse, Épaules, Fessiers
+P Sur le côté, en appui sur un avant-bras, coude sous l'épaule, pieds superposés.
+E Décollez le bassin pour aligner le corps. | Tenez la position, hanches hautes. | Changez de côté à la série suivante.
+R Respiration lente et régulière.
+F Laisser tomber la hanche | Basculer vers l'avant | Enfoncer l'épaule
+C Posez le genou du dessous au sol pour une version plus facile.
+# releve_de_jambes|Relevé de jambes suspendu|abdominaux|3|Barre fixe|R|3|8-15|75|4.0|0|Grand droit de l'abdomen|Obliques, Avant-bras, Fléchisseurs de hanche
+P Suspendu à une barre fixe, bras tendus, jambes verticales.
+E Enroulez le bassin et montez les jambes devant vous. | Arrêtez-vous à l'horizontale ou plus haut. | Redescendez lentement sans vous balancer.
+R Soufflez en montant, inspirez en descendant.
+F Se balancer | Monter les jambes sans enrouler le bassin | Lâcher la descente
+C Commencez genoux fléchis si la version jambes tendues est trop dure.
+# rotation_russe|Rotation russe|abdominaux|2|Haltère, Tapis|R|3|16-24|45|3.8|1|Obliques|Grand droit de l'abdomen
+P Assis, buste incliné vers l'arrière, dos long, pieds légèrement décollés, haltère devant la poitrine.
+E Tournez le buste d'un côté. | Revenez au centre puis tournez de l'autre côté. | Gardez le bassin stable.
+R Soufflez à chaque rotation.
+F Bouger seulement les bras | Arrondir le dos | Aller trop vite
+C Posez les talons au sol pour plus de stabilité. Un passage à droite et un à gauche comptent pour deux.
+# crunch_velo|Crunch vélo|abdominaux|2|Tapis, Poids du corps|R|3|16-24|45|3.8|0|Grand droit de l'abdomen, Obliques|Fléchisseurs de hanche
+P Allongé, mains derrière la tête, omoplates décollées, jambes levées.
+E Rapprochez un coude du genou opposé. | Tendez l'autre jambe. | Alternez en pédalant avec contrôle.
+R Soufflez à chaque rotation.
+F Tirer sur la tête | Aller trop vite | Creuser le bas du dos
+C La rotation vient des épaules, pas des coudes.
+# roue_abdominale|Roue abdominale|abdominaux|4|Roue abdominale, Tapis|R|3|6-12|90|4.0|0|Grand droit de l'abdomen, Transverse|Grand dorsal, Deltoïdes, Lombaires
+P À genoux, mains sur les poignées, roue sous les épaules, dos légèrement arrondi.
+E Faites rouler la roue vers l'avant en gardant le ventre serré. | Allez aussi loin que possible sans creuser le dos. | Revenez en tirant avec les abdominaux.
+R Inspirez en avançant, soufflez en revenant.
+F Creuser le bas du dos | Partir trop loin trop tôt | Tirer avec les bras
+C Faites-la rouler vers un mur pour limiter l'amplitude au début.
+# squat|Squat à la barre|quadriceps|3|Barre, Rack|R|4|6-10|150|6.0|1|Quadriceps, Fessiers|Ischio-jambiers, Lombaires, Adducteurs
+P Barre posée sur les trapèzes, pieds un peu plus larges que le bassin, pointes légèrement ouvertes, regard devant.
+E Inspirez et gainez le ventre. | Reculez les hanches et fléchissez les genoux dans l'axe des pieds. | Descendez jusqu'à ce que les cuisses soient au moins parallèles au sol. | Poussez dans tout le pied pour remonter.
+R Inspirez et bloquez en descendant, soufflez en fin de remontée.
+F Laisser les genoux rentrer | Décoller les talons | Arrondir le bas du dos | Descendre trop peu
+C Réglez les sécurités du rack juste sous votre position basse.
+# squat_avant|Squat avant|quadriceps|4|Barre, Rack|R|4|6-8|150|6.0|1|Quadriceps|Fessiers, Abdominaux
+P Barre sur l'avant des épaules, coudes hauts, buste droit.
+E Gardez les coudes levés. | Descendez à la verticale entre les hanches. | Remontez en poussant le sol, buste droit.
+R Inspirez en descendant, soufflez en remontant.
+F Laisser tomber les coudes | Pencher le buste | Décoller les talons
+C Travaillez la mobilité des poignets et des chevilles avant de charger.
+# presse_cuisses|Presse à cuisses|quadriceps|1|Presse à cuisses|R|4|10-15|120|5.0|1|Quadriceps|Fessiers, Ischio-jambiers
+P Dos et bassin plaqués contre le dossier, pieds à largeur d'épaules au milieu du plateau.
+E Déverrouillez la sécurité, jambes presque tendues. | Fléchissez les genoux vers la poitrine. | Arrêtez-vous avant que le bassin ne décolle. | Poussez sans verrouiller les genoux.
+R Inspirez en descendant, soufflez en poussant.
+F Décoller le bassin | Verrouiller les genoux | Rentrer les genoux
+C Pieds plus hauts pour les fessiers, plus bas pour les quadriceps.
+# leg_extension|Leg extension|quadriceps|1|Machine leg extension|R|3|12-15|60|3.5|1|Quadriceps|Aucun muscle secondaire important
+P Assis, genoux dans l'axe de la machine, boudin au-dessus des chevilles, dos contre le dossier.
+E Tendez les jambes en contrôle. | Contractez les quadriceps une seconde. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Donner un coup pour lancer la charge | Décoller les fesses | Lâcher la descente
+C Évitez les charges très lourdes si vos genoux sont sensibles.
+# fentes|Fentes avec haltères|quadriceps|2|Haltères|R|3|10-12|90|4.5|1|Quadriceps, Fessiers|Ischio-jambiers, Mollets
+P Debout, haltères le long du corps, un grand pas en avant.
+E Descendez à la verticale jusqu'à ce que le genou arrière approche le sol. | Gardez le buste droit. | Poussez dans le talon avant pour remonter.
+R Inspirez en descendant, soufflez en remontant.
+F Faire un pas trop court | Laisser le genou avant rentrer | Se pencher en avant
+C Terminez toutes les répétitions d'une jambe avant de changer.
+# goblet_squat|Goblet squat|quadriceps|1|Haltère|R|3|10-15|75|5.0|1|Quadriceps|Fessiers, Abdominaux, Adducteurs
+P Debout, un haltère tenu verticalement contre la poitrine, pieds un peu plus larges que les épaules.
+E Descendez entre les jambes, buste droit. | Amenez les coudes à l'intérieur des genoux. | Remontez en poussant le sol.
+R Inspirez en descendant, soufflez en remontant.
+F Éloigner l'haltère | Décoller les talons | Arrondir le dos
+C Le meilleur exercice pour apprendre à squatter.
+# squat_bulgare|Squat bulgare|quadriceps|3|Haltères, Banc plat|R|3|8-12|90|5.0|1|Quadriceps, Fessiers|Ischio-jambiers
+P Pied arrière posé sur un banc, pied avant loin devant, haltères le long du corps.
+E Descendez à la verticale sur la jambe avant. | Arrêtez-vous cuisse parallèle au sol. | Remontez en poussant dans le talon.
+R Inspirez en descendant, soufflez en remontant.
+F Placer le pied avant trop près | Pousser avec la jambe arrière | Perdre l'équilibre en allant trop vite
+C Commencez sans charge pour trouver la bonne distance.
+# souleve_roumain|Soulevé de terre roumain|ischios|2|Barre|R|4|8-12|120|5.0|1|Ischio-jambiers, Fessiers|Lombaires, Grand dorsal
+P Debout, barre contre les cuisses, pieds largeur de bassin, genoux souples.
+E Reculez les hanches en gardant le dos plat. | Faites glisser la barre le long des jambes. | Arrêtez-vous sous les genoux, à l'étirement des ischios. | Avancez les hanches pour revenir debout.
+R Inspirez en descendant, soufflez en remontant.
+F Arrondir le dos | Plier les genoux comme au squat | Éloigner la barre
+C Pensez à fermer une porte avec les fesses.
+# souleve_jambes_tendues|Soulevé jambes tendues aux haltères|ischios|2|Haltères|R|3|10-12|90|4.5|1|Ischio-jambiers|Fessiers, Lombaires
+P Debout, haltères devant les cuisses, jambes presque tendues.
+E Penchez le buste depuis les hanches. | Descendez les haltères devant les tibias. | Remontez en serrant les fessiers.
+R Inspirez en descendant, soufflez en remontant.
+F Verrouiller les genoux | Arrondir le dos sous la charge | Tirer avec les bras
+C Limitez l'amplitude à ce que votre souplesse permet, dos plat.
+# good_morning|Good morning|ischios|3|Barre|R|3|8-12|90|4.5|1|Ischio-jambiers, Lombaires|Fessiers
+P Barre légère sur les trapèzes, pieds largeur de bassin, genoux souples.
+E Reculez les hanches et penchez le buste, dos plat. | Arrêtez-vous avant l'horizontale. | Revenez en avançant les hanches.
+R Inspirez en descendant, soufflez en remontant.
+F Charger trop lourd | Arrondir le dos | Fléchir trop les genoux
+C Un exercice de technique : restez léger et précis.
+# leg_curl_allonge|Leg curl allongé|ischios|1|Machine leg curl|R|3|10-15|60|3.5|1|Ischio-jambiers|Mollets
+P Allongé sur le ventre, genoux juste au bord du banc, boudin au-dessus des talons.
+E Fléchissez les genoux pour ramener les talons vers les fesses. | Contractez une seconde. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Décoller le bassin | Lancer la charge | Raccourcir l'amplitude
+C La descente lente fait une grande partie du travail.
+# leg_curl_assis|Leg curl assis|ischios|1|Machine leg curl|R|3|10-15|60|3.5|1|Ischio-jambiers|Mollets
+P Assis, dos contre le dossier, jambes tendues sur le boudin, genoux dans l'axe de la machine.
+E Fléchissez les genoux vers le bas et l'arrière. | Marquez un arrêt. | Revenez lentement jambes tendues.
+R Soufflez en fléchissant, inspirez au retour.
+F Décoller les cuisses | Se pencher en avant | Relâcher la charge
+C Tenez les poignées pour garder le bassin au fond du siège.
+# nordic_curl|Nordic curl|ischios|4|Tapis, Cale-pieds|R|3|4-8|120|4.5|0|Ischio-jambiers|Fessiers, Mollets
+P À genoux, chevilles bloquées, corps droit des genoux à la tête.
+E Descendez vers l'avant le plus lentement possible. | Gardez les hanches ouvertes. | Freinez avec les ischios, puis amortissez avec les mains. | Repoussez le sol pour revenir.
+R Inspirez en descendant, soufflez en remontant.
+F Plier aux hanches | Tomber sans freiner | En faire trop dès la première séance
+C Deux ou trois répétitions suffisent pour débuter : les courbatures sont fortes.
+# hip_thrust|Hip thrust|fessiers|2|Barre, Banc plat|R|4|8-12|120|4.5|1|Grand fessier|Ischio-jambiers, Quadriceps
+P Haut du dos contre un banc, barre protégée sur les hanches, pieds à plat, tibias verticaux en haut du mouvement.
+E Poussez dans les talons pour monter le bassin. | Serrez les fessiers quand le corps est aligné. | Gardez le menton rentré. | Redescendez en contrôle.
+R Soufflez en montant, inspirez en descendant.
+F Cambrer le bas du dos | Pousser sur les pointes | Poser les pieds trop loin
+C Utilisez une mousse autour de la barre.
+# pont_fessier|Pont fessier|fessiers|1|Tapis, Poids du corps|R|3|15-20|45|3.0|0|Grand fessier|Ischio-jambiers, Lombaires
+P Allongé sur le dos, genoux fléchis, pieds à plat près des fessiers, bras au sol.
+E Montez le bassin en serrant les fessiers. | Alignez épaules, hanches et genoux. | Tenez deux secondes, puis redescendez.
+R Soufflez en montant, inspirez en descendant.
+F Cambrer en haut | Pousser sur les pointes | Écarter les genoux
+C Passez sur une jambe pour augmenter la difficulté.
+# kickback_poulie|Extension de hanche à la poulie|fessiers|1|Poulie basse, Sangle de cheville|R|3|12-15|45|3.5|1|Grand fessier|Ischio-jambiers, Lombaires
+P Face à la poulie, sangle à la cheville, mains en appui, buste légèrement penché.
+E Poussez la jambe vers l'arrière. | Contractez le fessier. | Revenez lentement.
+R Soufflez en poussant, inspirez au retour.
+F Cambrer le dos | Balancer la jambe | Tourner le bassin
+C Faites toutes les répétitions d'une jambe, puis changez.
+# abduction_hanche|Abduction de hanche à la poulie|fessiers|1|Poulie basse, Sangle de cheville|R|3|12-15|45|3.5|1|Moyen fessier|Obliques
+P De profil à la poulie, sangle à la cheville extérieure, une main en appui.
+E Écartez la jambe sur le côté, pied vers l'avant. | Tenez une seconde. | Revenez sans relâcher la tension.
+R Soufflez en écartant, inspirez au retour.
+F Pencher le buste | Ouvrir la pointe du pied | Aller trop haut
+C Un moyen fessier solide stabilise le genou et le bassin.
+# montee_banc|Montée sur banc|fessiers|2|Haltères, Banc plat|R|3|10-12|75|5.0|1|Fessiers, Quadriceps|Ischio-jambiers, Mollets
+P Face à un banc stable, haltères en main, un pied entièrement posé dessus.
+E Poussez dans le talon du pied posé. | Montez jusqu'à être debout. | Redescendez lentement sur la même jambe.
+R Soufflez en montant, inspirez en descendant.
+F Pousser avec la jambe au sol | Laisser le genou rentrer | Utiliser un banc trop haut
+C La cuisse doit être proche de l'horizontale au départ.
+# souleve_sumo|Soulevé de terre sumo|fessiers|4|Barre|R|4|5-8|150|6.0|1|Fessiers, Adducteurs|Quadriceps, Ischio-jambiers, Lombaires
+P Pieds très écartés, pointes ouvertes, barre près des tibias, mains à l'intérieur des jambes, dos plat.
+E Poussez les genoux vers l'extérieur. | Poussez le sol et gardez la barre près du corps. | Terminez hanches verrouillées, debout. | Redescendez en contrôle.
+R Inspirez avant de tirer, soufflez debout.
+F Laisser rentrer les genoux | Arrondir le dos | Monter les hanches trop tôt
+C L'écart idéal est celui qui garde vos tibias verticaux.
+# mollets_debout|Extensions des mollets debout|mollets|1|Machine à mollets|R|4|12-20|45|3.5|1|Gastrocnémiens|Soléaire
+P Avant-pieds sur la marche, talons dans le vide, épaules sous les coussins, jambes tendues.
+E Descendez les talons pour étirer les mollets. | Montez le plus haut possible. | Tenez une seconde en haut.
+R Soufflez en montant, inspirez en descendant.
+F Rebondir | Plier les genoux | Faire des demi-amplitudes
+C L'arrêt en haut et en bas change tout.
+# mollets_assis|Extensions des mollets assis|mollets|1|Machine à mollets assis|R|4|15-20|45|3.0|1|Soléaire|Gastrocnémiens
+P Assis, avant-pieds sur la marche, coussin sur les cuisses, genoux à 90 degrés.
+E Descendez les talons. | Poussez sur l'avant des pieds pour monter. | Contractez, puis redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Aller trop vite | Pousser avec les mains | Réduire l'amplitude
+C Genoux fléchis, c'est surtout le soléaire qui travaille.
+# mollets_presse|Mollets à la presse|mollets|2|Presse à cuisses|R|3|15-20|60|3.5|1|Gastrocnémiens, Soléaire|Aucun muscle secondaire important
+P Assis à la presse, avant-pieds en bas du plateau, jambes presque tendues.
+E Laissez le plateau étirer les mollets. | Poussez avec l'avant des pieds. | Revenez lentement.
+R Soufflez en poussant, inspirez au retour.
+F Verrouiller les genoux | Retirer les sécurités | Laisser glisser les pieds
+C Gardez les cales de sécurité en place pendant tout l'exercice.
+# mollets_unilateral|Mollet debout sur une jambe|mollets|2|Haltère, Marche|R|3|10-15|45|3.5|1|Gastrocnémiens|Soléaire, Stabilisateurs de la cheville
+P Un avant-pied sur une marche, talon dans le vide, une main en appui, haltère dans l'autre main.
+E Descendez le talon. | Montez sur la pointe. | Tenez une seconde, puis redescendez.
+R Soufflez en montant, inspirez en descendant.
+F S'aider avec le bras en appui | Basculer la cheville vers l'extérieur | Rebondir
+C Commencez par la jambe la plus faible.
+# curl_poignets|Flexion des poignets|avantbras|1|Barre, Banc plat|R|3|15-20|45|3.0|1|Fléchisseurs de l'avant-bras|Muscles de la main
+P Assis, avant-bras posés sur les cuisses, paumes vers le haut, poignets dans le vide.
+E Laissez la barre descendre vers les doigts. | Enroulez les doigts puis fléchissez les poignets. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Décoller les avant-bras | Charger trop lourd | Aller trop vite
+C Ménagez vos poignets : charge légère et longues séries.
+# extension_poignets|Extension des poignets|avantbras|1|Barre, Banc plat|R|3|15-20|45|3.0|1|Extenseurs de l'avant-bras|Muscles de la main
+P Assis, avant-bras sur les cuisses, paumes vers le bas, poignets dans le vide.
+E Laissez les mains descendre. | Relevez le dos des mains vers le haut. | Contrôlez la descente.
+R Soufflez en montant, inspirez en descendant.
+F Prendre la même charge qu'en flexion | Décoller les avant-bras | Donner des à-coups
+C Utile pour prévenir les douleurs de coude.
+# curl_inverse|Curl inversé|avantbras|2|Barre|R|3|10-15|60|3.5|1|Long supinateur, Extenseurs|Biceps brachial, Brachial
+P Debout, barre en pronation, mains largeur d'épaules, coudes près du corps.
+E Montez la barre sans bouger les coudes. | Gardez les poignets droits. | Redescendez lentement.
+R Soufflez en montant, inspirez en descendant.
+F Casser les poignets | Balancer le buste | Écarter les coudes
+C Prenez environ la moitié de votre charge de curl classique.
+# suspension_barre|Suspension à la barre|avantbras|1|Barre fixe|T|3|20-60|60|3.0|0|Fléchisseurs des doigts|Grand dorsal, Trapèzes
+P Mains en pronation sur la barre fixe, pouces autour de la barre, pieds décollés.
+E Serrez la barre fermement. | Abaissez légèrement les épaules. | Tenez la position sans vous balancer.
+R Respirez calmement, sans bloquer.
+F Relâcher complètement les épaules | Se balancer | Sauter de trop haut à la fin
+C Augmentez la durée de cinq secondes chaque semaine.
+# marche_du_fermier|Marche du fermier|avantbras|2|Haltères|T|3|30-60|75|5.0|1|Fléchisseurs des doigts, Trapèzes|Abdominaux, Quadriceps
+P Debout, un haltère lourd dans chaque main, épaules basses, buste droit.
+E Marchez à petits pas réguliers. | Gardez les haltères immobiles. | Posez-les en pliant les jambes, dos plat.
+R Respiration courte et régulière.
+F Se pencher sur un côté | Faire de trop grands pas | Arrondir le dos à la pose
+C Choisissez une charge que vous tenez au moins trente secondes.
+# course_tapis|Course sur tapis|cardio|1|Tapis de course|T|1|900-1800|60|9.0|0|Système cardiovasculaire, Quadriceps, Mollets|Ischio-jambiers, Fessiers
+P Debout au centre du tapis, regard devant, pince de sécurité attachée.
+E Commencez en marchant deux à trois minutes. | Augmentez la vitesse jusqu'à une allure où vous pouvez parler par phrases courtes. | Posez le pied sous le bassin, bras souples. | Terminez par un retour au calme.
+R Respirez par le nez et la bouche, en rythme avec la foulée.
+F S'accrocher aux barres | Poser le pied loin devant | Partir trop vite
+C Une pente de 1 % reproduit mieux la course en extérieur.
+# velo|Vélo stationnaire|cardio|1|Vélo stationnaire|T|1|900-2400|60|7.0|0|Système cardiovasculaire, Quadriceps|Mollets, Ischio-jambiers, Fessiers
+P Selle à hauteur de hanche, genou légèrement fléchi quand la pédale est en bas.
+E Échauffez-vous trois minutes en souplesse. | Pédalez entre 70 et 90 tours par minute. | Ajustez la résistance pour garder un effort régulier. | Terminez en diminuant la résistance.
+R Respiration ample et régulière.
+F Régler la selle trop bas | Arrondir fortement le dos | Mettre trop de résistance
+C Le vélo ménage les articulations : idéal si vos genoux ou vos chevilles sont sensibles.
+# rameur|Rameur|cardio|2|Rameur|T|1|600-1200|60|7.0|0|Système cardiovasculaire, Dos, Quadriceps|Biceps, Ischio-jambiers, Lombaires
+P Pieds sanglés, tibias verticaux, bras tendus, dos droit penché depuis les hanches.
+E Poussez d'abord avec les jambes. | Ouvrez ensuite le buste. | Terminez en tirant la poignée vers les côtes. | Revenez dans l'ordre inverse : bras, buste, jambes.
+R Soufflez en tirant, inspirez au retour.
+F Tirer avec les bras avant de pousser | Arrondir le dos | Revenir trop vite
+C Le retour doit durer deux fois plus longtemps que la poussée.
+# corde_a_sauter|Corde à sauter|cardio|1|Corde à sauter|T|5|60-120|45|11.0|0|Système cardiovasculaire, Mollets|Quadriceps, Épaules, Avant-bras
+P Debout, coudes près du corps, poignées à hauteur de hanches, corde derrière les pieds.
+E Faites tourner la corde avec les poignets. | Sautez à quelques centimètres du sol. | Amortissez sur l'avant du pied, genoux souples.
+R Respiration courte et régulière.
+F Sauter trop haut | Tourner la corde avec les bras | Atterrir sur les talons
+C Alternez une minute d'effort et trente secondes de repos pour commencer.
+# burpees|Burpees|cardio|3|Poids du corps|R|4|8-15|60|8.0|0|Système cardiovasculaire, Quadriceps, Pectoraux|Triceps, Épaules, Abdominaux, Mollets
+P Debout, pieds largeur de bassin.
+E Accroupissez-vous et posez les mains au sol. | Lancez les pieds en arrière en position de planche. | Ramenez les pieds près des mains. | Sautez, bras au-dessus de la tête.
+R Soufflez pendant le saut, inspirez en descendant.
+F Laisser tomber le bassin en planche | Atterrir jambes tendues | Sacrifier la technique à la vitesse
+C Remplacez le saut par une simple extension pour réduire l'impact.
+# jumping_jacks|Jumping jacks|cardio|1|Poids du corps|T|4|30-60|30|8.0|0|Système cardiovasculaire, Mollets, Épaules|Quadriceps, Adducteurs
+P Debout, pieds joints, bras le long du corps.
+E Sautez en écartant les pieds et en levant les bras. | Revenez pieds joints, bras baissés. | Gardez un rythme régulier.
+R Respirez librement, sans bloquer.
+F Atterrir lourdement | Garder les genoux tendus | Lever les bras à moitié
+C Parfait pour s'échauffer en deux minutes.
+# grimpeur|Grimpeur|cardio|2|Tapis, Poids du corps|T|4|30-45|45|8.0|0|Abdominaux, Quadriceps|Épaules, Obliques, Système cardiovasculaire
+P Position de planche, mains sous les épaules, corps aligné.
+E Ramenez un genou vers la poitrine. | Changez de jambe rapidement. | Gardez le bassin bas et stable.
+R Soufflez à chaque montée de genou.
+F Monter les fesses | Reculer les épaules | Rebondir sur les pieds
+C Ralentissez pour travailler les abdominaux, accélérez pour le cardio.
+# montees_de_genoux|Montées de genoux|cardio|1|Poids du corps|T|4|30-45|30|8.0|0|Système cardiovasculaire, Quadriceps, Abdominaux|Mollets, Fessiers
+P Debout, buste droit, regard devant.
+E Montez un genou à hauteur de hanche. | Alternez en rebondissant sur l'avant du pied. | Accompagnez avec les bras opposés.
+R Respiration rythmée, courte.
+F Se pencher en arrière | Taper les talons au sol | Monter les genoux trop bas
+C Commencez en marchant sur place si vous débutez.
+# kettlebell_swing|Swing avec kettlebell|cardio|3|Kettlebell|R|4|15-20|60|8.0|1|Fessiers, Ischio-jambiers|Lombaires, Épaules, Quadriceps
+P Pieds plus larges que le bassin, kettlebell tenu à deux mains, dos plat.
+E Envoyez le kettlebell entre les jambes en reculant les hanches. | Redressez-vous d'un coup de hanches. | Laissez le poids monter à hauteur de poitrine. | Guidez-le vers le bas et enchaînez.
+R Soufflez en montant, inspirez en descendant.
+F Faire un squat au lieu d'une charnière | Tirer avec les bras | Cambrer en haut
+C La force vient des hanches, les bras ne font que guider.

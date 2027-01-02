@@ -1,0 +1,107 @@
+# id | nom français | catégorie | portion en g | nom de la portion | description exacte USDA SR Legacy
+poulet_blanc|Blanc de poulet, rôti|Viandes et volailles|120|1 filet|Chicken, broilers or fryers, breast, meat only, cooked, roasted
+poulet_cuisse|Cuisse de poulet, rôtie|Viandes et volailles|110|1 cuisse|Chicken, broilers or fryers, thigh, meat only, cooked, roasted
+dinde_blanc|Blanc de dinde, rôti|Viandes et volailles|120|1 tranche épaisse|Turkey, whole, breast, meat only, cooked, roasted
+boeuf_hache_5|Bœuf haché 5 % de matières grasses, cuit|Viandes et volailles|125|1 steak|Beef, ground, 95% lean meat / 5% fat, patty, cooked, broiled
+boeuf_hache_15|Bœuf haché 15 % de matières grasses, cuit|Viandes et volailles|125|1 steak|Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled
+boeuf_rumsteck|Steak de bœuf maigre, grillé|Viandes et volailles|150|1 steak|Beef, top sirloin, steak, separable lean only, trimmed to 1/8" fat, all grades, cooked, broiled
+agneau_gigot|Gigot d'agneau, rôti|Viandes et volailles|120|2 tranches|Lamb, leg, whole (shank and sirloin), separable lean only, trimmed to 1/4" fat, choice, cooked, roasted
+porc_filet|Filet mignon de porc, rôti|Viandes et volailles|120|1 portion|Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted
+jambon|Jambon cuit maigre|Viandes et volailles|45|1 tranche|Ham, sliced, pre-packaged, deli meat (96%fat free, water added)
+saumon|Saumon, cuit|Poissons|130|1 pavé|Fish, salmon, Atlantic, farmed, cooked, dry heat
+thon_naturel|Thon au naturel, en conserve|Poissons|100|1 petite boîte égouttée|Fish, tuna, light, canned in water, without salt, drained solids
+cabillaud|Cabillaud, cuit|Poissons|150|1 dos|Fish, cod, Atlantic, cooked, dry heat
+maquereau|Maquereau, cuit|Poissons|120|1 filet|Fish, mackerel, Atlantic, cooked, dry heat
+sardines|Sardines à l'huile, égouttées|Poissons|90|1 boîte|Fish, sardine, Atlantic, canned in oil, drained solids with bone
+tilapia|Tilapia, cuit|Poissons|120|1 filet|Fish, tilapia, cooked, dry heat
+crevettes|Crevettes, cuites|Poissons|100|1 portion|Crustaceans, shrimp, cooked
+oeuf|Œuf entier, dur|Œufs et laitages|50|1 œuf|Egg, whole, cooked, hard-boiled
+oeuf_blanc|Blanc d'œuf, cru|Œufs et laitages|33|1 blanc|Egg, white, raw, fresh
+yaourt_nature|Yaourt nature au lait partiellement écrémé|Œufs et laitages|125|1 pot|Yogurt, plain, low fat
+yaourt_grec|Yaourt grec nature 0 %|Œufs et laitages|150|1 pot|Yogurt, Greek, plain, nonfat
+cottage|Fromage frais cottage 2 %|Œufs et laitages|100|1 portion|Cheese, cottage, lowfat, 2% milkfat
+lait_demi|Lait demi-écrémé|Œufs et laitages|250|1 grand verre|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D
+lait_entier|Lait entier|Œufs et laitages|250|1 grand verre|Milk, whole, 3.25% milkfat, with added vitamin D
+mozzarella|Mozzarella partiellement écrémée|Œufs et laitages|60|1 demi-boule|Cheese, mozzarella, part skim milk
+emmental|Emmental|Œufs et laitages|30|1 tranche|Cheese, swiss
+parmesan|Parmesan|Œufs et laitages|15|1 cuillère à soupe|Cheese, parmesan, hard
+tofu|Tofu ferme|Légumineuses|100|1 portion|Tofu, raw, firm, prepared with calcium sulfate
+lentilles|Lentilles, cuites|Légumineuses|150|1 portion|Lentils, mature seeds, cooked, boiled, without salt
+pois_chiches|Pois chiches, cuits|Légumineuses|150|1 portion|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+haricots_rouges|Haricots rouges, cuits|Légumineuses|150|1 portion|Beans, kidney, all types, mature seeds, cooked, boiled, without salt
+haricots_blancs|Haricots blancs, cuits|Légumineuses|150|1 portion|Beans, white, mature seeds, cooked, boiled, without salt
+niebe|Niébé (cornilles), cuit|Légumineuses|150|1 portion|Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt
+edamame|Edamame, cuits|Légumineuses|100|1 portion|Edamame, frozen, prepared
+riz_blanc|Riz blanc, cuit|Féculents et céréales|180|1 bol|Rice, white, long-grain, regular, enriched, cooked
+riz_complet|Riz complet, cuit|Féculents et céréales|180|1 bol|Rice, brown, long-grain, cooked
+pates|Pâtes, cuites|Féculents et céréales|200|1 assiette|Pasta, cooked, enriched, without added salt
+pates_completes|Pâtes complètes, cuites|Féculents et céréales|200|1 assiette|Pasta, whole-wheat, cooked
+semoule|Couscous, cuit|Féculents et céréales|180|1 bol|Couscous, cooked
+quinoa|Quinoa, cuit|Féculents et céréales|180|1 bol|Quinoa, cooked
+boulgour|Boulgour, cuit|Féculents et céréales|180|1 bol|Bulgur, cooked
+millet|Millet, cuit|Féculents et céréales|180|1 bol|Millet, cooked
+avoine|Flocons d'avoine|Féculents et céréales|60|1 bol sec|Cereals, oats, regular and quick, not fortified, dry
+pomme_de_terre|Pomme de terre, à l'eau|Féculents et céréales|200|2 moyennes|Potatoes, boiled, cooked in skin, flesh, without salt
+patate_douce|Patate douce, au four|Féculents et céréales|180|1 moyenne|Sweet potato, cooked, baked in skin, flesh, without salt
+manioc|Manioc, cru|Féculents et céréales|150|1 portion|Cassava, raw
+igname|Igname, cuite|Féculents et céréales|150|1 portion|Yam, cooked, boiled, drained, or baked, without salt
+plantain|Banane plantain, bouillie|Féculents et céréales|150|1 portion|Plantains, green, boiled
+mais|Maïs doux, cuit|Féculents et céréales|100|1 portion|Corn, sweet, yellow, cooked, boiled, drained, without salt
+pain_complet|Pain complet|Féculents et céréales|40|1 tranche|Bread, whole-wheat, commercially prepared
+pain_blanc|Pain blanc|Féculents et céréales|40|1 tranche|Bread, white, commercially prepared (includes soft bread crumbs)
+pain_baguette|Pain de type baguette|Féculents et céréales|60|1 quart|Bread, french or vienna (includes sourdough)
+galette_mais|Tortilla de maïs|Féculents et céréales|50|2 tortillas|Tortillas, ready-to-bake or -fry, corn
+muesli|Granola maison|Féculents et céréales|50|1 portion|Cereals ready-to-eat, granola, homemade
+brocoli|Brocoli, cuit|Légumes|150|1 portion|Broccoli, cooked, boiled, drained, without salt
+epinards|Épinards, cuits|Légumes|150|1 portion|Spinach, cooked, boiled, drained, without salt
+haricots_verts|Haricots verts, cuits|Légumes|150|1 portion|Beans, snap, green, cooked, boiled, drained, without salt
+carotte|Carotte, crue|Légumes|100|1 grosse|Carrots, raw
+tomate|Tomate|Légumes|120|1 moyenne|Tomatoes, red, ripe, raw, year round average
+concombre|Concombre|Légumes|100|1 tiers|Cucumber, with peel, raw
+courgette|Courgette, cuite|Légumes|150|1 portion|Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt
+poivron|Poivron rouge, cru|Légumes|120|1 moyen|Peppers, sweet, red, raw
+salade|Laitue romaine|Légumes|80|1 bol|Lettuce, cos or romaine, raw
+chou_fleur|Chou-fleur, cuit|Légumes|150|1 portion|Cauliflower, cooked, boiled, drained, without salt
+champignons|Champignons de Paris, crus|Légumes|100|1 portion|Mushrooms, white, raw
+oignon|Oignon, cru|Légumes|80|1 moyen|Onions, raw
+petits_pois|Petits pois, cuits|Légumes|120|1 portion|Peas, green, cooked, boiled, drained, without salt
+aubergine|Aubergine, cuite|Légumes|150|1 portion|Eggplant, cooked, boiled, drained, without salt
+gombo|Gombo, cuit|Légumes|100|1 portion|Okra, cooked, boiled, drained, without salt
+betterave|Betterave, cuite|Légumes|100|1 petite|Beets, cooked, boiled, drained
+asperges|Asperges, cuites|Légumes|120|8 pointes|Asparagus, cooked, boiled, drained
+banane|Banane|Fruits|120|1 moyenne|Bananas, raw
+pomme|Pomme|Fruits|180|1 moyenne|Apples, raw, with skin
+orange|Orange|Fruits|130|1 moyenne|Oranges, raw, all commercial varieties
+fraises|Fraises|Fruits|150|1 bol|Strawberries, raw
+myrtilles|Myrtilles|Fruits|100|1 petit bol|Blueberries, raw
+mangue|Mangue|Fruits|165|1 bol de morceaux|Mangos, raw
+ananas|Ananas|Fruits|165|1 bol de morceaux|Pineapple, raw, all varieties
+papaye|Papaye|Fruits|150|1 portion|Papayas, raw
+pasteque|Pastèque|Fruits|280|1 tranche|Watermelon, raw
+raisin|Raisin|Fruits|120|1 grappe|Grapes, red or green (European type, such as Thompson seedless), raw
+kiwi|Kiwi|Fruits|75|1 fruit|Kiwifruit, green, raw
+poire|Poire|Fruits|170|1 moyenne|Pears, raw
+goyave|Goyave|Fruits|100|2 petites|Guavas, common, raw
+dattes|Dattes deglet nour|Fruits|30|4 dattes|Dates, deglet noor
+raisins_secs|Raisins secs|Fruits|30|1 poignée|Raisins, dark, seedless
+avocat|Avocat|Matières grasses et oléagineux|100|1 demi|Avocados, raw, all commercial varieties
+amandes|Amandes|Matières grasses et oléagineux|30|1 poignée|Nuts, almonds
+noix|Noix|Matières grasses et oléagineux|30|1 poignée|Nuts, walnuts, english
+cajou|Noix de cajou|Matières grasses et oléagineux|30|1 poignée|Nuts, cashew nuts, raw
+arachides|Arachides grillées|Matières grasses et oléagineux|30|1 poignée|Peanuts, all types, dry-roasted, without salt
+beurre_cacahuete|Beurre de cacahuète|Matières grasses et oléagineux|30|2 cuillères à soupe|Peanut butter, smooth style, without salt
+huile_olive|Huile d'olive|Matières grasses et oléagineux|10|1 cuillère à soupe|Oil, olive, salad or cooking
+huile_arachide|Huile d'arachide|Matières grasses et oléagineux|10|1 cuillère à soupe|Oil, peanut, salad or cooking
+beurre|Beurre|Matières grasses et oléagineux|10|1 noix|Butter, without salt
+graines_lin|Graines de lin|Matières grasses et oléagineux|10|1 cuillère à soupe|Seeds, flaxseed
+graines_chia|Graines de chia|Matières grasses et oléagineux|15|1 cuillère à soupe|Seeds, chia seeds, dried
+sesame|Graines de sésame|Matières grasses et oléagineux|10|1 cuillère à soupe|Seeds, sesame seeds, whole, dried
+tournesol|Graines de tournesol|Matières grasses et oléagineux|20|1 petite poignée|Seeds, sunflower seed kernels, dried
+chocolat_noir|Chocolat noir 70 à 85 %|Produits sucrés|20|2 carrés|Chocolate, dark, 70-85% cacao solids
+miel|Miel|Produits sucrés|20|1 cuillère à soupe|Honey
+confiture|Confiture|Produits sucrés|20|1 cuillère à soupe|Jams and preserves
+sucre|Sucre blanc|Produits sucrés|5|1 cuillère à café|Sugars, granulated
+whey|Protéine de lactosérum en poudre|Compléments et boissons|30|1 dose|Beverages, Whey protein powder isolate
+jus_orange|Jus d'orange|Compléments et boissons|200|1 verre|Orange juice, raw
+cafe|Café noir|Compléments et boissons|200|1 tasse|Beverages, coffee, brewed, prepared with tap water
+the_vert|Thé vert|Compléments et boissons|250|1 tasse|Beverages, tea, green, brewed, regular
